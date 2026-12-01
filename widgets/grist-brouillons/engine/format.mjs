@@ -1,7 +1,7 @@
 // Formatting only: no function here counts, filters or divides.
 //
 // Every function is bound to a locale (locale.mjs). The functions exported by
-// name are the English ones, unchanged since FD01; a collection receives the
+// name are the English ones, unchanged since the first version; a collection receives the
 // ones bound to its own locale through `figdot` (helpers.mjs).
 //
 // fmtN(v)                 1234 -> "1,234" (fr: "1 234"); a string is returned as is; null -> "—"
@@ -16,15 +16,23 @@ export function makeFormat(locale = EN) {
   // { bold: true }, every number (whatever its decimals) is set in <b>; a string
   // value is inserted as is. A placeholder left unfilled is an error, never a
   // sentence with a hole in it.
-  function fillTemplate(tpl, vals, { bold = false } = {}) {
-    const out = String(tpl ?? "").replace(/\{(\w+)(?::\.(\d))?\}/g, (m, k, dec) => {
+  // "{key:@measure}" -> the number at the display precision the figure declares for that measure
+  // (figure.json "precision": { "<measure>": decimals }, passed as { precision }). A measure the figure does
+  // not declare is an error, never a guess.
+  function fillTemplate(tpl, vals, { bold = false, precision = null } = {}) {
+    const out = String(tpl ?? "").replace(/\{(\w+)(?::(?:\.(\d)|@(\w+)))?\}/g, (m, k, dec, measure) => {
       if (!(k in vals)) return m;
       const v = vals[k];
+      if (measure != null) {
+        if (!precision || !Number.isInteger(precision[measure])) throw new Error(`{${k}:@${measure}} : la figure ne déclare pas de précision pour la mesure « ${measure} » (figure.json : "precision": { "${measure}": <décimales> })`);
+        if (typeof v !== "number") throw new Error(`{${k}:@${measure}} needs a number, got ${JSON.stringify(v)}`);
+        dec = String(precision[measure]);
+      }
       if (dec != null && typeof v !== "number") throw new Error(`{${k}:.${dec}} needs a number, got ${JSON.stringify(v)}`);
       const s = fmtN(v, { decimals: dec == null ? undefined : Number(dec) });
       return bold && typeof v !== "string" ? `<b>${s}</b>` : s;
     });
-    if (/\{\w+(?::\.\d)?\}/.test(out)) throw new Error(`a placeholder was not filled in: ${tpl}`);
+    if (/\{\w+(?::(?:\.\d|@\w+))?\}/.test(out)) throw new Error(`a placeholder was not filled in: ${tpl}`);
     return out;
   }
 

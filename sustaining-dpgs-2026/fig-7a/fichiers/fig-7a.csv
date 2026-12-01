@@ -1,0 +1,8 @@
+"year","people","automation","ai_tools","deleted_accounts","events","dpgs_with_ai_review"
+"2024","82153","20648","16645","1631","121077","4"
+"2025","101228","31527","32866","3518","169139","16"
+"2026 (nine months)","72372","24289","65746","2683","165090","18"
+
+"key","value","unit","label"
+"ai_reviewed_pr_share","60.9","percent","Accepted code changes of the last nine months on which an AI tool took part in the review"
+"dpgs_in_series","19","DPGs","DPGs whose review activity the series covers"

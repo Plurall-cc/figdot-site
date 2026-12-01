@@ -1,8 +1,8 @@
-// The language of a collection (FD03, A1). A collection declares its locale in
+// The language of a collection. A collection declares its locale in
 // collection.json ("locale": "fr", or { "lang": "fr", "labels": { ... } }); the
 // engine then writes every frame label, every number and every date in it.
 // Without a declared locale nothing changes: English labels, en-US numbers, ISO
-// dates, exactly as before FD03.
+// dates, exactly as in the first version.
 //
 // One function writes every number the engine prints (formatNumber): the
 // helpers fmtN and fillTemplate, the values at the end of bars, the values in
@@ -16,12 +16,15 @@ export const LABELS = {
     not_measured: "not measured", and: "and",
     unlabelled_one: "{n} label not shown", unlabelled_other: "{n} labels not shown",
     thin_links_one: "{n} link thinner than {px} px, drawn as a fine line", thin_links_other: "{n} links thinner than {px} px, drawn as fine lines",
-    radar_axis: "{axis}: from {min} (centre) to {max} (edge)", radar_axis_reversed: "{axis}: from {min} (edge) to {max} (centre), reversed",
+    radar_axis: "{axis}: from {min} (centre) to {max} (edge)", radar_axis_reversed: "{axis}: from {min} (edge) to {max} (centre), reversed", radar_log: ", logarithmic scale",
     licence: "Licence", licence_unknown: "not recorded",
     stacked_moved_one: "{n} segment too narrow for its label: {list}.", stacked_moved_other: "{n} segments too narrow for their label: {list}.",
     stacked_rounded: "Shares are rounded: those of a bar may not add up to exactly 100%.",
     chain_empty: "no public source",
+    source_files_one: "{n} file", source_files_other: "{n} files", definitions: "Definitions", source_addresses_one: "{n} address", source_addresses_other: "{n} addresses", source_reading_undated: "reading date not recorded",
     stacked_band: "The last bar shares out the same total, {total}, by {criterion}; it is drawn at its own scale, not at the scale of the bars above.",
+    source_access_undated: "Date of access not recorded.", no_public_address: "no public address", source_links: "Links: {n} addresses, listed on the figure page.", source_links_one: "Links: {n} address, listed on the figure page.",
+    full_figure: "Full figure, data and sources:", badge: "See in FigDot",
   },
   fr: {
     unit: "Unité", option: "Option", perimeter: "Périmètre", source: "Source", sources: "Sources",
@@ -30,12 +33,15 @@ export const LABELS = {
     not_measured: "non mesuré", and: "et",
     unlabelled_one: "{n} étiquette non affichée", unlabelled_other: "{n} étiquettes non affichées",
     thin_links_one: "{n} lien de moins de {px} px, dessiné au trait fin", thin_links_other: "{n} liens de moins de {px} px, dessinés au trait fin",
-    radar_axis: "{axis} : de {min} (centre) à {max} (bord)", radar_axis_reversed: "{axis} : de {min} (bord) à {max} (centre), sens inversé",
+    radar_axis: "{axis} : de {min} (centre) à {max} (bord)", radar_axis_reversed: "{axis} : de {min} (bord) à {max} (centre), sens inversé", radar_log: ", échelle logarithmique",
     licence: "Licence", licence_unknown: "non relevée",
     stacked_moved_one: "{n} segment trop étroit pour son étiquette : {list}.", stacked_moved_other: "{n} segments trop étroits pour leur étiquette : {list}.",
     stacked_rounded: "Les parts sont arrondies : celles d'une barre peuvent ne pas faire exactement 100 %.",
     chain_empty: "aucune source publique",
+    source_files_one: "{n} fichier", source_files_other: "{n} fichiers", definitions: "Définitions", source_addresses_one: "{n} adresse", source_addresses_other: "{n} adresses", source_reading_undated: "date de lecture non relevée",
     stacked_band: "La dernière barre répartit le même total, {total}, selon {criterion} ; elle est dessinée à sa propre échelle, pas à celle des barres du dessus.",
+    source_access_undated: "Date de consultation non conservée.", no_public_address: "sans adresse publique", source_links: "Liens : {n} adresses, listées sur la page de la figure.", source_links_one: "Liens : {n} adresse, listée sur la page de la figure.",
+    full_figure: "Figure complète, données et sources :", badge: "Voir dans FigDot",
   },
 };
 const NUMBERS = { en: "en-US", fr: "fr-FR" };
@@ -66,7 +72,15 @@ function dateFr(stamp) {
   const day = Number(d);
   return `${day === 1 ? "1er" : day} ${month} ${y}`;
 }
-const dateEn = stamp => String(stamp).slice(0, 10);
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// "2026-10-22" -> "22 October 2026" ; "2026-10" -> "October 2026" ; "2026" -> "2026"
+function dateEn(stamp) {
+  const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?/.exec(String(stamp));
+  if (!m) throw new Error(`date not understood: ${stamp}`);
+  const [, y, mo, d] = m;
+  if (!mo) return y;
+  return d ? `${Number(d)} ${MONTHS_EN[Number(mo) - 1]} ${y}` : `${MONTHS_EN[Number(mo) - 1]} ${y}`;
+}
 
 // conf: undefined | "en" | "fr" | { lang, numbers?, labels? }. A language the
 // engine does not ship must give every label and its number format.
@@ -82,10 +96,12 @@ export function makeLocale(conf) {
   if (!numbers) throw new Error(`locale ${lang}: no number format (give "numbers", for example "de-DE")`);
   const plain = new Intl.NumberFormat(numbers);
   const fixed = new Map();
+  // un nombre négatif s'écrit avec le signe moins (U+2212), en français comme en anglais, pas avec le trait d'union
+  const minus = s => s.replace(/^-(?=\d)/, "\u2212");
   const formatNumber = (v, { decimals } = {}) => {
-    if (decimals == null) return plain.format(Number(v));
+    if (decimals == null) return minus(plain.format(Number(v)));
     if (!fixed.has(decimals)) fixed.set(decimals, new Intl.NumberFormat(numbers, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }));
-    return fixed.get(decimals).format(Number(v));
+    return minus(fixed.get(decimals).format(Number(v)));
   };
   const fr = lang === "fr";
   return Object.freeze({

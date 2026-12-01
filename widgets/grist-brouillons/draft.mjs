@@ -1,4 +1,4 @@
-// A FigDot draft from a row of a Grist "Figures" table (FD04, D23). One file,
+// A FigDot draft from a row of a Grist "Figures" table (D23). One file,
 // with no import, copied as is into two places, so that both compute the same:
 //   - the collection that receives the drafts: source/grist-draft.mjs, which each
 //     figure's compute.mjs calls (the build);
@@ -6,14 +6,14 @@
 //
 // A draft holds words and a pointer, never a number: the numbers of the drawing
 // and of the subtitle are read from the data table it names, by column and row
-// (D22, and PLR's answer in FD04: "lus dans la table"). This file chooses, orders
+// (D22: "lus dans la table", the words are read in the table). This file chooses, orders
 // and places; it does not add, divide or count. A total or a share is a column of
 // the Grist table (a formula there), not a computation here.
 
-// Column ids of the Figures table (labels in Grist may be anything). FD06 (D24, D42):
+// Column ids of the Figures table (labels in Grist may be anything). Four-module contract (D24, D42):
 // « sous_titre » (the explanatory subtitle, was « phrase »), « option » (was « regle »),
 // « lien_source » (the link to the source's origin). The old ids are still read, so that
-// a document made before FD06 keeps working: OLD_COLUMNS gives, for each, its new id.
+// a document made before the four-module contract keeps working: OLD_COLUMNS gives, for each, its new id.
 export const COLUMNS = ["figure", "iteration", "titre", "sous_titre", "option", "perimetre", "unite", "source", "lien_source", "sans_adresse", "forme", "spec", "table_source", "charte", "statut", "note"];
 export const OLD_COLUMNS = { phrase: "sous_titre", regle: "option" };
 // a cell under its new id, else under its old one

@@ -1,0 +1,181 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "sustaining-dpgs-2026",
+  "title": "Sustaining digital public goods for digital public infrastructure: interim findings",
+  "credit": "",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": "8",
+  "slug": "fig-8"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-01",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/sustaining-dpgs-2026/fig-8/",
+  "embed": "/sustaining-dpgs-2026/embed/fig-8/"
+ },
+ "framing": {
+  "title": "How many companies are known to deploy each DPG?",
+  "subtitle": {
+   "html": "For <b>8</b> of <b>17</b> DPGs, we know of five companies on record or fewer involved in deploying them. For Rafiki and Tazama we have no record at all.",
+   "text": "For 8 of 17 DPGs, we know of five companies on record or fewer involved in deploying them. For Rafiki and Tazama we have no record at all."
+  }
+ },
+ "variables": {
+  "unit": "companies",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "five or fewer",
+    "fill": "#E1E3E8"
+   },
+   {
+    "label": "more than five",
+    "fill": "#374AC8"
+   }
+  ],
+  "notes": [
+   "One bar per DPG. Paler where the count is five or fewer; the dotted line marks five. A DPG with nothing on record has no bar.",
+   "4 DPGs count one or two companies each, 6 in total."
+  ],
+  "definitions": [
+   "Implementer directories published by the product owners are loaded for 11 of the 19 DPGs. None is loaded for DIGIT (its partner page shows logos without names) or for WSO2 Identity Server and Janssen Project (their programmes cover all of the vendor's products)."
+  ],
+  "perimeter": "19 DPGs, of which 17 have something on record"
+ },
+ "sources": [
+  {
+   "words": "DPG Sustainability and Business Models Knowledge Product — Study's implementer register",
+   "date": "23 October 2026",
+   "link": null,
+   "no_link": "study records, not published",
+   "licence": null
+  }
+ ],
+ "table": {
+  "headers": [
+   "dpg",
+   "companies_under_this_rule"
+  ],
+  "rows": [
+   [
+    "MOSIP",
+    "66"
+   ],
+   [
+    "Mifos X",
+    "54"
+   ],
+   [
+    "X-Road",
+    "25"
+   ],
+   [
+    "Mojaloop",
+    "19"
+   ],
+   [
+    "OpenFn",
+    "13"
+   ],
+   [
+    "OpenG2P",
+    "12"
+   ],
+   [
+    "Sunbird",
+    "11"
+   ],
+   [
+    "OpenCRVS",
+    "9"
+   ],
+   [
+    "DHIS2",
+    "6"
+   ],
+   [
+    "Apache Fineract",
+    "5"
+   ],
+   [
+    "DIGIT",
+    "4"
+   ],
+   [
+    "2 or fewer (4 DPGs)",
+    ""
+   ],
+   [
+    "Janssen Project",
+    "0"
+   ],
+   [
+    "CREDEBL",
+    "0"
+   ],
+   [
+    "Tazama",
+    ""
+   ],
+   [
+    "Rafiki",
+    ""
+   ]
+  ]
+ },
+ "counts": [
+  {
+   "key": "dpgs_five_or_fewer",
+   "value": "8",
+   "unit": "DPGs",
+   "label": "DPGs with five companies or fewer on record"
+  },
+  {
+   "key": "dpgs_with_a_record",
+   "value": "17",
+   "unit": "DPGs",
+   "label": "DPGs with at least one company on record"
+  },
+  {
+   "key": "dpgs_in_grouped_row",
+   "value": "4",
+   "unit": "DPGs",
+   "label": "DPGs that count one or two companies, shown together on one row, with no DPG name"
+  },
+  {
+   "key": "companies_in_grouped_row",
+   "value": "6",
+   "unit": "companies",
+   "label": "Companies on that row: all the companies of the DPGs it groups"
+  }
+ ],
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/sustaining-dpgs-2026/fig-8/fichiers/fig-8.dessin-288.svg",
+  "552": "/sustaining-dpgs-2026/fig-8/fichiers/fig-8.dessin-552.svg",
+  "600": "/sustaining-dpgs-2026/fig-8/fichiers/fig-8.dessin-600.svg",
+  "852": "/sustaining-dpgs-2026/fig-8/fichiers/fig-8.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/sustaining-dpgs-2026/fig-8/fichiers/fig-8.png",
+  "svg": "/sustaining-dpgs-2026/fig-8/fichiers/fig-8.svg",
+  "csv": "/sustaining-dpgs-2026/fig-8/fichiers/fig-8.csv"
+ }
+}

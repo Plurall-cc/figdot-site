@@ -22,10 +22,10 @@ function lum(hex) {
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 }
 
-// Values and labels go through the collection's locale (FD03, A1).
+// Values and labels go through the collection's locale.
 export function drawMatrix(encoded, spec, theme, { width, target = "internal", locale = EN }) {
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color;
-  // set by the charter (FD04): gap between cells, share of the labels, smallest cell, ink switch, inks
+  // set by the charter: gap between cells, share of the labels, smallest cell, ink switch, inks
   const M = T.figure.matrix, X = T.figure.text, gap = M.gap;
   const fmt = v => locale.formatNumber(v);
   const num = T.type.numeric ? { style: `font-variant-numeric:${T.type.numeric}` } : {};

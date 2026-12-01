@@ -1,0 +1,199 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "sustaining-dpgs-2026",
+  "title": "Sustaining digital public goods for digital public infrastructure: interim findings",
+  "credit": "",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": "15a",
+  "slug": "fig-15a"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-01",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/sustaining-dpgs-2026/fig-15a/",
+  "embed": "/sustaining-dpgs-2026/embed/fig-15a/"
+ },
+ "framing": {
+  "title": "How many people write the code of a DPG used in dozens of countries?",
+  "subtitle": {
+   "html": "Half the code of each of the <b>19</b> DPGs is written by <b>2</b> to <b>29</b> people. The <b>5</b> DPGs on record in <b>40</b> countries or more have <b>2</b> to <b>15</b>.",
+   "text": "Half the code of each of the 19 DPGs is written by 2 to 29 people. The 5 DPGs on record in 40 countries or more have 2 to 15."
+  }
+ },
+ "variables": {
+  "unit": "countries",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "countries on record",
+    "fill": "#374AC8"
+   }
+  ],
+  "notes": [
+   "One row per DPG."
+  ],
+  "definitions": [
+   "On record: the countries where a deployment record or the product owner's own declaration places the DPG, each counted once.",
+   "People who write half its code: the fewest contributors whose code changes make up half of all the changes ever made to the DPG's own repositories.",
+   "Madagascar is kept under X-Road while the identity of its system is being verified.",
+   "The DPGA's own count of live deployments is in its report Understanding Where DPGs Are Deployed (2026)."
+  ],
+  "perimeter": "19 DPGs"
+ },
+ "sources": [
+  {
+   "words": "DPG Sustainability and Business Models Knowledge Product — Study's country records and its repository profile",
+   "date": "22 October 2026",
+   "link": null,
+   "no_link": "study records, not published",
+   "licence": null
+  }
+ ],
+ "table": {
+  "headers": [
+   "dpg",
+   "countries_on_record",
+   "people_writing_half_of_the_code"
+  ],
+  "rows": [
+   [
+    "DHIS2",
+    "85",
+    "15"
+   ],
+   [
+    "OpenFn",
+    "44",
+    "3"
+   ],
+   [
+    "Apache Fineract",
+    "41",
+    "7"
+   ],
+   [
+    "Mifos X",
+    "41",
+    "15"
+   ],
+   [
+    "Janssen Project",
+    "40",
+    "2"
+   ],
+   [
+    "MOSIP",
+    "32",
+    "20"
+   ],
+   [
+    "X-Road",
+    "21",
+    "7"
+   ],
+   [
+    "OpenCRVS",
+    "13",
+    "6"
+   ],
+   [
+    "DIGIT",
+    "11",
+    "27"
+   ],
+   [
+    "Mojaloop",
+    "11",
+    "9"
+   ],
+   [
+    "OpenG2P",
+    "10",
+    "3"
+   ],
+   [
+    "Mifos Payment Hub EE",
+    "7",
+    "6"
+   ],
+   [
+    "OpenSPP",
+    "6",
+    "3"
+   ],
+   [
+    "Sunbird",
+    "6",
+    "29"
+   ],
+   [
+    "WSO2 Identity Server",
+    "6",
+    "22"
+   ],
+   [
+    "Inji",
+    "5",
+    "11"
+   ],
+   [
+    "CREDEBL",
+    "3",
+    "5"
+   ],
+   [
+    "Tazama",
+    "3",
+    "6"
+   ],
+   [
+    "Rafiki",
+    "0",
+    "9"
+   ]
+  ]
+ },
+ "counts": [
+  {
+   "key": "country_threshold",
+   "value": "40",
+   "unit": "countries",
+   "label": "Number of countries on record from which a DPG counts as widely deployed in the second sentence"
+  },
+  {
+   "key": "dpgs_at_or_above_threshold",
+   "value": "5",
+   "unit": "DPGs",
+   "label": "DPGs on record in at least that many countries"
+  }
+ ],
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/sustaining-dpgs-2026/fig-15a/fichiers/fig-15a.dessin-288.svg",
+  "552": "/sustaining-dpgs-2026/fig-15a/fichiers/fig-15a.dessin-552.svg",
+  "600": "/sustaining-dpgs-2026/fig-15a/fichiers/fig-15a.dessin-600.svg",
+  "852": "/sustaining-dpgs-2026/fig-15a/fichiers/fig-15a.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/sustaining-dpgs-2026/fig-15a/fichiers/fig-15a.png",
+  "svg": "/sustaining-dpgs-2026/fig-15a/fichiers/fig-15a.svg",
+  "csv": "/sustaining-dpgs-2026/fig-15a/fichiers/fig-15a.csv"
+ }
+}

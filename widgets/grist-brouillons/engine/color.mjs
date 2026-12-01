@@ -1,6 +1,6 @@
 // Colour measures, pure (no Node module): WCAG 2.x contrast, CIE76 colour
 // difference in CIELAB, and colour-vision simulation (Machado, Oliveira and
-// Fernandes 2009, severity 1.0). Moved from tools/theme-report.mjs in FD04, for
+// Fernandes 2009, severity 1.0). Moved from tools/theme-report.mjs, for
 // the profile validator (capabilities.mjs).
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const lin = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -29,7 +29,7 @@ export const lab = h => {
 export const dE = (a, b) => { const p = lab(a), q = lab(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
 
 
-// ---------- OKLab (Björn Ottosson, 2020), pour dériver des couleurs (D63, FD05) ----------
+// ---------- OKLab (Björn Ottosson, 2020), pour dériver des couleurs (D63) ----------
 // Un mélange en OKLab garde une teinte et une clarté qui varient régulièrement : c'est ce qu'il faut pour
 // intercaler une marche dans une rampe ou un gris entre l'encre et le papier.
 export const toOklab = h => {

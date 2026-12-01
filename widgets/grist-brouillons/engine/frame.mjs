@@ -1,19 +1,31 @@
 // The frame of an exported figure: everything an image must carry once it
-// travels without its page (FD01 P1), in the four modules of FD06 (D24): the
+// travels without its page (P1), in the four modules of the contract (D24): the
 // framing (title, explanatory subtitle), the drawing(s), the legend and the notes,
 // the mentions (unit and option: variables and options; perimeter; sources and
 // their dates), and the collection's credit line. Every colour, size, stroke and spacing is a
-// theme token; every label comes from the collection's locale (FD03, A1).
+// theme token; every label comes from the collection's locale.
 import { textWidth, wrapRuns, wrapText, htmlToRuns } from "./text.mjs";
 import { familyFor } from "./theme-core.mjs";
 import { esc, n1, rect, line } from "./svg.mjs";
 import { EN } from "./locale.mjs";
+import { markSvg } from "./mark.mjs";
 
-// The modules that may go with the drawing (D25, FD06), and what each carries.
-// The drawing always stays; so does the link to the full figure, when its address
-// is known. Without a list, every module: the image of FD05, to the byte.
-export const MODULES = ["cadrage", "variables", "legende", "sources"];
+// The modules that may go with the drawing, and what each carries. The drawing always stays. The bottom of the figure
+// is three separate elements, each on its own: `sources` (the block of sources and the credit line), `link` (the readable
+// address of the figure's page) and `badge` (the short « See in FigDot » mention with the service's mark). Any combination.
+// Without a list, the defaults of the collection's visibility: the sources always; the link and the mention as soon as the
+// collection's pages exist at their address (open by link, or public), since the page is reachable only then.
+export const MODULES = ["cadrage", "variables", "legende", "sources", "link", "badge"];
+export const PAGE_ONLY = ["link", "badge"];
+export const defaultModules = visibility => new Set(visibility !== "private" ? MODULES : MODULES.filter(m => !PAGE_ONLY.includes(m)));
+export const refusalOfPageModules = (show, visibility) => {
+  const asked = show ? PAGE_ONLY.filter(m => show.has(m)) : [];
+  if (asked.length && visibility === "private")
+    throw new Error(`« ${asked.join("\u00a0» et «\u00a0")} » demandé sur une collection privée : sa page n'est pas accessible, le lien et la mention n'auraient nulle part où mener ; ils ne se règlent que sur une collection ouverte par lien ou publique`);
+};
 const MENTION_MODULE = { unit: "variables", option: "variables", perimeter: "legende", sources: "sources", source: "sources" };
+// l'adresse lisible d'une page : sans « https:// », sans barre finale
+export const readableAddress = a => String(a).replace(/^https?:\/\//, "").replace(/\/+$/, "");
 // "cadrage,sources" -> Set; "" -> the drawing alone; an unknown module is an error
 export function parseModules(list) {
   if (list == null) return null;
@@ -23,28 +35,40 @@ export function parseModules(list) {
   return new Set(ids);
 }
 
+// Une source sur sa ligne : émetteur, titre, date en lettres, puis le nombre d'adresses ou de fichiers s'il y en a. Le titre ne répète
+// pas l'émetteur ; un titre en minuscule initiale (« the study's records ») perd l'article « the » et prend la majuscule, rien d'autre.
+export const sourceTitle = t => { const x = String(t).trim().replace(/^the\s+(?=\S)/, ""); return x.charAt(0).toUpperCase() + x.slice(1); };
+const stop = x => String(x).trim().replace(/[.\s]+$/, "") + ".";
+export const sourceName = s => String(s.issuer && s.title ? `${s.issuer} \u2014 ${sourceTitle(s.title)}` : s.words).trim().replace(/[.\s]+$/, "");
+export function sourceLine(s, locale = EN) {
+  const L = locale.labels, n = k => locale.formatNumber(k);
+  const date = s.as_of ? L.as_of.replace("{date}", locale.formatDate(s.as_of)) : s.undated === "reading" ? L.source_access_undated : L.undated;
+  const addresses = s.page_links?.length ? L[s.page_links.length === 1 ? "source_links_one" : "source_links"].replace("{n}", n(s.page_links.length)) : "";
+  const files = s.links?.length ? stop(L[s.links.length === 1 ? "source_files_one" : "source_files_other"].replace("{n}", n(s.links.length))) : "";
+  return [stop(sourceName(s)), date, addresses, files].filter(Boolean).join(" ");
+}
+
 // The mentions under the drawing, in order: unit, option, perimeter, then either
-// the sources, one line each with its own date (FD03, A2), or the single source
-// in words followed by the date sentence (`dating`), as before FD03.
+// the sources, one line each with its own date, or the single source
+// in words followed by the date sentence (`dating`), as in the first format.
 export function footerMentions(result, locale = EN) {
   const L = locale.labels, ms = [];
   if (result.unit) ms.push({ key: "unit", label: L.unit, lines: [result.unit] });
   if (result.option_label) ms.push({ key: "option", label: L.option, lines: [result.option_label] });
   if (result.perimeter) ms.push({ key: "perimeter", label: L.perimeter, lines: [result.perimeter] });
   if (result.sources) ms.push({ key: "sources", label: result.sources.length > 1 ? L.sources : L.source,
-    // FD10 : numérotées quand un dessin y renvoie (« [2] » dans la chaîne d'étapes)
-    lines: result.sources.map((s, i) => `${result.numbered_sources ? `[${i + 1}] ` : ""}${s.words} (${s.as_of ? locale.formatDate(s.as_of) : L.source_undated})`) });
+    // numérotées quand un dessin y renvoie (« [2] » dans la chaîne d'étapes)
+    lines: result.sources.map((s, i) => `${result.numbered_sources ? `[${i + 1}] ` : ""}${sourceLine(s, locale)}`) });
   else ms.push({ key: "source", label: L.source, lines: [`${result.source_words}. ${result.dating}`] });
   return ms;
 }
 
 // The same mentions as one line of text, for <desc> and for the R5 test. In
-// English with a single source it is, character for character, the FD01 line:
+// English with a single source it is, character for character, the original line:
 // "Unit: … Rule: … Perimeter: … Source: …. Data as of …".
 export function ruleLine(result, locale = EN) {
   const ms = footerMentions(result, locale);
-  return locale.typo(ms.map(m => m.label + locale.colon + m.lines.join(locale.listSep)).join(". ")
-    + (result.sources ? "." : ""));
+  return locale.typo(ms.map(m => m.label + locale.colon + m.lines.join(m.key === "sources" || m.key === "source" ? " " : locale.listSep)).join(". "));
 }
 
 function runsSvg(lines, x, y0, size, lead, fill, weights) {
@@ -53,13 +77,14 @@ function runsSvg(lines, x, y0, size, lead, fill, weights) {
     + `</text>`).join("");
 }
 
-// show: a Set of MODULES, or null for all of them. link: the address of the full
-// figure (D25), printed last, small; required when a module is left out.
-export function composeExport({ meta, result, drawings, theme, width, target = "internal", credit, locale = EN, show = null, link = null }) {
+// show: a Set of MODULES, or null for the four frame modules (and the link and the mention when `link` is given).
+// link: the address of the full figure, for the readable link and the mention.
+export function composeExport({ meta, result, drawings, theme, width, target = "internal", credit, locale = EN, show = null, link = null, legendPosition = "bottom" }) {
   const has = m => !show || show.has(m);
-  if (show && MODULES.some(m => !show.has(m)) && !link) throw new Error("une image dont un module est décoché porte le lien vers la figure complète (D25) : donnez son adresse (--site)");
+  if (show && PAGE_ONLY.some(m => show.has(m)) && !link) throw new Error("le lien et la mention demandent l'adresse de la figure complète : donnez-la (--site)");
+  const showLink = !!link && (!show || show.has("link")), showBadge = !!link && (!show || show.has("badge"));
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color, L = T.type.line_height;
-  const X = T.frame.text, I = role => C[role];   // the inks of the frame's texts (composition.text, FD04)
+  const X = T.frame.text, I = role => C[role];   // the inks of the frame's texts (composition.text)
   const pad = S.pad, inner = width - pad * 2;
   const typo = locale.typo;
   const title = typo(meta.title);
@@ -78,19 +103,37 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
       { regular: W.bold, bold: W.bold });
     y += S.inline;
     const sentLead = Math.round(Z.sentence * L.text);
-    lineBlock(wrapRuns(T, htmlToRuns(result.subtitle.html), inner, Z.sentence, W), Z.sentence, sentLead, I(X.sentence), W);
+    const sentence = wrapRuns(T, htmlToRuns(result.subtitle.html), inner, Z.sentence, W);
+    // le soulignement d'accent de la charte, sous les nombres en gras de la phrase (derrière le texte) ; une charte qui n'en déclare pas n'en dessine pas
+    const u = T.data?.accent_underline;
+    if (u) sentence.forEach((runs, i) => {
+      let x = pad;
+      for (const r of runs) {
+        const w = textWidth(T, r.text, Z.sentence, r.bold ? W.bold : W.regular);
+        if (r.bold && r.text.trim()) {
+          const lead = r.text.length - r.text.trimStart().length, shown = r.text.trim();
+          const x0 = x + textWidth(T, r.text.slice(0, lead), Z.sentence, W.bold), w0 = textWidth(T, shown, Z.sentence, W.bold);
+          const base = y + Z.sentence + i * sentLead, boxH = sentLead, centre = base - Z.sentence * 0.35;
+          bits.push(rect(x0, centre - boxH / 2 + u.start * boxH, w0, (u.end - u.start) * boxH, { fill: u.color }));
+        }
+        x += w;
+      }
+    });
+    lineBlock(sentence, Z.sentence, sentLead, I(X.sentence), W);
     y += S.block;
   }
 
-  for (const d of drawings) {
+  const drawAll = () => { for (const d of drawings) {
     if (d.width > inner + 0.5) throw new Error(`drawing ${d.width}px wider than the frame's ${inner}px`);
     const inside = d.svg.replace(/^<svg /, `<svg x="${n1(pad)}" y="${n1(y)}" `);
     bits.push(inside);
     y += d.height + S.block;
-  }
+  } };
+  // la légende au-dessus du dessin quand la figure ou sa collection le déclarent (legendPosition « top »), sinon au-dessous
+  if (legendPosition !== "top") drawAll();
 
   // Legend entries: [label, fill, stroke?] for a swatch, or an object
-  // { label, fill?, stroke?, shape: "box" | "line", width? } (FD03, A4): a line
+  // { label, fill?, stroke?, shape: "box" | "line", width? }: a line
   // is drawn as a stroke across the swatch, for a boundary or a trace.
   const legend = drawings.flatMap(d => d.legend || [])
     .map(e => (Array.isArray(e) ? { label: e[0], fill: e[1], stroke: e[2], shape: "box" } : { shape: "box", ...e }));
@@ -108,11 +151,18 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
       } else {
         bits.push(rect(lx, y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular }));
       }
+      // le soulignement de la charte (jaune « stabilo ») sous le libellé d'une entrée d'accent, derrière le texte
+      if (e.underline) {
+        const u = e.underline, boxH = Z.label * L.text, centre = y + sw - 1 - Z.label * 0.35, pad2 = S.inline / 4;
+        bits.push(rect(lx + sw + gapAfter - pad2, centre - boxH / 2 + u.start * boxH, textWidth(T, label, Z.label, W.regular) + 2 * pad2, (u.end - u.start) * boxH, { fill: u.color }));
+      }
       bits.push(`<text x="${n1(lx + sw + gapAfter)}" y="${n1(y + sw - 1)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(label)}</text>`);
       lx += w + gapItem;
     }
     y += lineH + S.inline;
+    if (legendPosition === "top") y += S.inline;   // un peu d'air entre la légende et le dessin qui la suit
   }
+  if (legendPosition === "top") drawAll();
 
   const smallLead = Math.round(Z.small * L.text);
   const notes = has("legende") ? result.notes || [] : [];
@@ -127,20 +177,33 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
     y += S.inline / 2;
     lineBlock(wrapText(T, typo(credit), inner, Z.small, W.regular).map(t => [{ text: t }]), Z.small, smallLead, I(X.credit), W);
   }
-  if (link) {
-    // the discreet link to the full figure (D25): always there once its address is known
+  if (showLink || showBadge) {
+    // le lien à gauche (lisible, sans https://), la mention à droite : le logo du service, puis les mots
     y += S.inline / 2;
-    const room = inner;
-    const lines = wrapText(T, link, room, Z.small, W.regular);
-    y += Z.small;
-    bits.push(lines.map((t, i) => `<text x="${n1(pad)}" y="${n1(y + i * smallLead)}" font-size="${Z.small}" fill="${I(X.credit)}" data-fit="${n1(room)}">${esc(t)}</text>`).join(""));
-    y += (lines.length - 1) * smallLead + (smallLead - Z.small);
+    const markH = Math.round(Z.small * 1.25), gap = Math.round(S.inline / 2);
+    const badgeText = typo(locale.labels.badge), badgeW = showBadge ? markH + gap + textWidth(T, badgeText, Z.small, W.regular) : 0;
+    const linkText = typo(`${locale.labels.full_figure} ${readableAddress(link)}`);
+    // côte à côte quand l'adresse tient à côté de la mention ; sinon la mention passe sous le lien, toujours alignée à droite
+    const tooWide = ls => ls.some(t => textWidth(T, t, Z.small, W.regular) > (inner - badgeW - S.block) + 1e-6);
+    const beside = showBadge && showLink && !tooWide(wrapText(T, linkText, inner - badgeW - S.block, Z.small, W.regular));
+    const room = showBadge && showLink && beside ? inner - badgeW - S.block : inner;
+    const lines = showLink ? wrapText(T, linkText, room, Z.small, W.regular) : [];
+    const linkH = lines.length ? Z.small + (lines.length - 1) * smallLead : 0;
+    const stacked = showBadge && showLink && !beside;
+    const rowH = stacked ? linkH + S.inline / 2 + markH : Math.max(markH, linkH);
+    if (showLink) bits.push(lines.map((t, i) => `<text x="${n1(pad)}" y="${n1(y + Z.small + i * smallLead)}" font-size="${Z.small}" fill="${I(X.credit)}" data-fit="${n1(room)}">${esc(t)}</text>`).join(""));
+    if (showBadge) {
+      const bx = pad + inner - badgeW, by = stacked ? y + rowH - markH : y + (rowH - markH) / 2;
+      bits.push(`<g data-badge="figdot"><svg x="${n1(bx)}" y="${n1(by)}" width="${markH}" height="${markH}" viewBox="0 0 100 100">${markSvg(C.ink, C.paper)}</svg>`
+        + `<text x="${n1(pad + inner)}" y="${n1(by + markH / 2 + Z.small * 0.35)}" font-size="${Z.small}" fill="${I(X.credit)}" text-anchor="end">${esc(badgeText)}</text></g>`);
+    }
+    y += rowH;
   }
   y += S.block;
   bits.push(rect(pad, y, inner, T.frame.rule_height, { fill: C.rule_bar }));
   const height = Math.ceil(y + T.frame.rule_height + pad);
 
-  // The mentions (FD03, A3), one per line, the label set apart from its text.
+  // The mentions, one per line, the label set apart from its text.
   //  "columns": labels in a column of their own, every text aligned after it;
   //             the sources one under the other in the text column.
   //  "inline":  each mention a paragraph that starts with its label in bold and
@@ -176,7 +239,7 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   const desc = typo(result.subtitle.text) + " " + ruleLine(result, locale);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${height}" `
     + `viewBox="0 0 ${n1(width)} ${height}" font-family="${esc(familyFor(T, target))}" data-target="${esc(target)}" `
-    // FD10 : un dessin qui expose sa structure (le tableau de texte : role="table") ne doit pas être rendu muet par role="img"
+    // un dessin qui expose sa structure (le tableau de texte : role="table") ne doit pas être rendu muet par role="img"
     + `role="${drawings.some(d => d.structure) ? "group" : "img"}" aria-label="${esc(title + ". " + typo(result.subtitle.text))}">`
     + `<title>${esc(title)}</title><desc>${esc(desc)}</desc>`
     + rect(0, 0, width, height, { fill: C.paper })

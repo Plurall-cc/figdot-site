@@ -1,4 +1,4 @@
-// Le registre des formes (FD06, D44 et D58). Une forme est un module à signature
+// Le registre des formes (D44 et D58). Une forme est un module à signature
 // commune :
 //
 //   draw(encoded, spec, theme, { width, target, locale }) -> { svg, width, height, legend }
@@ -15,7 +15,7 @@
 // - `name` : son nom, en français.
 //
 // Ce fichier est pur : le widget Grist l'exécute dans un navigateur. Il ne connaît que
-// les deux formes de FD01 (barres, matrice). Les formes qui calculent avec D3 sont
+// les deux premières formes (barres, matrice). Les formes qui calculent avec D3 sont
 // réunies dans catalog.mjs, que seul Node charge : aucune ne va dans une page publique
 // ni dans le widget.
 import { drawBars } from "../spec/bars.mjs";
@@ -25,21 +25,23 @@ const REF = { type: "string", pattern: "^(theme|collection):" };
 
 export const BARS = {
   kind: "bars", name: "barres", draw: drawBars, minWidth: 60,
-  capability: () => "barres",
+  // une classe qui prend la couleur principale éclaircie (data.sequential.0) demande la rampe de la charte : la dérivation de D63 la complète
+  capability: spec => (JSON.stringify(spec?.classes ?? {}).includes("data.sequential") ? "matrice" : "barres"),
   narrow: "à 640 px ou moins (composition.narrow), si un libellé devait être coupé, chaque libellé passe au-dessus de sa barre, entier ; sous 60 px de place pour les barres, erreur",
   schema: { type: "object", required: ["kind", "classes"], properties: {
     kind: { const: "bars" },
     classes: { type: "object" },
-    mark: { type: "object", properties: { at: { type: "number" }, label: { type: "string" } } },
+    mark: { type: "object", properties: { at: { type: "number" }, label: { type: "string" }, style: { enum: ["dashed", "solid"] } } },
+    axis: { type: "object", additionalProperties: false, properties: { domain: { type: "array", minItems: 2, maxItems: 2, items: { type: "number" } }, ticks: { type: "array", items: { type: "number" } }, title: { type: "string" } } },
     tail_header: { type: "string" },
-    // FD10 : une seconde colonne de nombres, d'une autre nature que la barre ; jamais dessinée
+    // une seconde colonne de nombres, d'une autre nature que la barre ; jamais dessinée
     extra: { type: "object", required: ["header"], additionalProperties: false, properties: { header: { type: "string", minLength: 1 }, unit: { type: "string", minLength: 1 }, decimals: { type: "number", minimum: 0, maximum: 6 } } },
   } },
 };
 
 export const MATRIX = {
   kind: "matrix", name: "matrice", draw: drawMatrix, minWidth: 14,
-  // une matrice qui peint avec la palette divergente ne dépend pas de la rampe (FD05)
+  // une matrice qui peint avec la palette divergente ne dépend pas de la rampe
   capability: spec => (spec?.scale?.palette === "theme:data.diverging" ? null : "matrice"),
   narrow: "les en-têtes de colonnes se tournent de 90° quand ils ne tiennent pas ; sous 14 px par cellule, erreur",
   schema: { type: "object", required: ["kind", "scale"], properties: {

@@ -1,0 +1,175 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "sustaining-dpgs-2026",
+  "title": "Sustaining digital public goods for digital public infrastructure: interim findings",
+  "credit": "",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": "12a",
+  "slug": "fig-12a"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-01",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/sustaining-dpgs-2026/fig-12a/",
+  "embed": "/sustaining-dpgs-2026/embed/fig-12a/"
+ },
+ "framing": {
+  "title": "Do the companies that deploy a DPG also contribute to its code?",
+  "subtitle": {
+   "html": "At least <b>10</b> of the <b>36</b> to <b>39</b> companies named on a deployment have also contributed code to the DPG they deploy.",
+   "text": "At least 10 of the 36 to 39 companies named on a deployment have also contributed code to the DPG they deploy."
+  }
+ },
+ "variables": {
+  "unit": "companies",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "also in the DPG's code history",
+    "fill": "#E2B23A"
+   },
+   {
+    "label": "no code contribution traced",
+    "fill": "#C3C9EE"
+   }
+  ],
+  "notes": [
+   "One bar per DPG.",
+   "4 DPGs count one or two companies each, 4 in total. 2 of these companies also contributed code to the DPG they deploy; for 2, no code contribution is traced."
+  ],
+  "definitions": [
+   "41 deployment and company pairs, over 24 deployments of 9 DPGs in 21 countries. A company is counted when a deployment record names it; only code contributions traced to a company are counted, so the figure is a floor.",
+   "A company named on deployments of two DPGs is counted under each, so the bars add up to 40.",
+   "Three further pairs name organisations whose legal form could not be established; they are not counted."
+  ],
+  "perimeter": "41 deployment and company pairs, over 24 deployments of 9 DPGs in 21 countries"
+ },
+ "sources": [
+  {
+   "words": "DPG Sustainability and Business Models Knowledge Product — Study's upstream-contribution records and its company register",
+   "date": "23 October 2026",
+   "link": null,
+   "no_link": "study records, not published",
+   "licence": null
+  }
+ ],
+ "table": {
+  "headers": [
+   "dpg",
+   "also_in_code_history",
+   "no_code_contribution_traced",
+   "companies_named"
+  ],
+  "rows": [
+   [
+    "MOSIP",
+    "2",
+    "13",
+    "15"
+   ],
+   [
+    "DHIS2",
+    "0",
+    "6",
+    "6"
+   ],
+   [
+    "Mojaloop",
+    "3",
+    "3",
+    "6"
+   ],
+   [
+    "OpenCRVS",
+    "1",
+    "4",
+    "5"
+   ],
+   [
+    "X-Road",
+    "2",
+    "2",
+    "4"
+   ],
+   [
+    "2 or fewer (4 DPGs)",
+    "",
+    "",
+    ""
+   ]
+  ]
+ },
+ "counts": [
+  {
+   "key": "dpgs_in_grouped_row",
+   "value": "4",
+   "unit": "DPGs",
+   "label": "DPGs that count one or two companies, shown together on one row, with no DPG name"
+  },
+  {
+   "key": "companies_in_grouped_row",
+   "value": "4",
+   "unit": "companies",
+   "label": "Companies on that row: all the companies of the DPGs it groups"
+  },
+  {
+   "key": "traced_in_grouped_row",
+   "value": "2",
+   "unit": "companies",
+   "label": "Of those companies, those also in the code history of the DPG they deploy"
+  },
+  {
+   "key": "untraced_in_grouped_row",
+   "value": "2",
+   "unit": "companies",
+   "label": "Of those companies, those with no code contribution traced"
+  },
+  {
+   "key": "firms_with_code_trace_min",
+   "value": "10",
+   "unit": "companies",
+   "label": "Companies named on a deployment that have also contributed code to the DPG they deploy, floor"
+  },
+  {
+   "key": "firms_named_min",
+   "value": "36",
+   "unit": "companies",
+   "label": "Companies named on a deployment, floor"
+  },
+  {
+   "key": "firms_named_max",
+   "value": "39",
+   "unit": "companies",
+   "label": "Companies named on a deployment, ceiling"
+  }
+ ],
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/sustaining-dpgs-2026/fig-12a/fichiers/fig-12a.dessin-288.svg",
+  "552": "/sustaining-dpgs-2026/fig-12a/fichiers/fig-12a.dessin-552.svg",
+  "600": "/sustaining-dpgs-2026/fig-12a/fichiers/fig-12a.dessin-600.svg",
+  "852": "/sustaining-dpgs-2026/fig-12a/fichiers/fig-12a.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/sustaining-dpgs-2026/fig-12a/fichiers/fig-12a.png",
+  "svg": "/sustaining-dpgs-2026/fig-12a/fichiers/fig-12a.svg",
+  "csv": "/sustaining-dpgs-2026/fig-12a/fichiers/fig-12a.csv"
+ }
+}

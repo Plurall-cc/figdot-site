@@ -1,7 +1,7 @@
 // The pure part of themes and chart-family profiles: no file system, no Node
-// module. It runs in a browser as it runs in Node (FD04, lot 0 c).
+// module. It runs in a browser as it runs in Node.
 //
-// A chart-family profile (FD04, D21; docs/chart-family-profile.md) has three tiers:
+// A chart-family profile (D21; docs/chart-family-profile.md) has three tiers:
 //   1. tokens       tokens.json, a Design Tokens file (format module 2025.10):
 //                   colours, fonts, dimensions, under the design system's own names;
 //   2. style        profile.json "style": what the figure uses, by role, each a
@@ -11,7 +11,7 @@
 //                   frame (margins, title colour, rule bar, mentions layout, narrow
 //                   widths). Never the sentence, numbers, rule, perimeter or sources.
 // The engine draws from one internal theme object (the shape theme.json files had
-// before FD04). compileProfile turns tokens + profile into that object; the
+// before chart-family profiles existed). compileProfile turns tokens + profile into that object; the
 // former theme.json files are read through the same table (legacyToProfile).
 
 export const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
@@ -36,12 +36,13 @@ export const REQUIRED = [
   "frame.rule_height",
 ];
 
-// What the engine used to fix in its own code (FD04 inventory, a), now read from
+// What the engine used to fix in its own code (inventory, a), now read from
 // the charter. The defaults are the former fixed values: a theme that says nothing
 // draws exactly as before.
 export const DEFAULTS = {
   figure: {
     legend: "legend",                         // "legend" only: the engine does not label directly yet
+    value_weight: "bold",                     // the values at the end of bars (bars, stacked bars): "bold" or "regular"
     text: { label: "ink_2", value: "ink", secondary: "ink_3" },
     mark: { dash: "2 3", color: "ink_3" },
     bars: { label_share: 0.34 },
@@ -209,7 +210,7 @@ export function compileProfile(profile, tokens) {
 }
 
 // Objects merge key by key; a leaf, a list (a palette) or a { value, from } pair
-// is replaced whole (FD03, A6; kept by FD04 for palettes: a ramp is replaced whole).
+// is replaced whole (kept for palettes: a ramp is replaced whole).
 export function mergeTheme(base, over) {
   if (isLeaf(base) || isLeaf(over)) return over === undefined ? base : over;
   const out = { ...base };
@@ -240,17 +241,49 @@ export function finishTheme(raw) {
   t.type.files = t.type.files || [];
   const missing = REQUIRED.filter(p => get(t, p) == null);
   if (missing.length) throw new Error(`theme ${t.name}: missing tokens ${missing.join(", ")}`);
+  completeRoles(t);
   return t;
 }
+
+// les rôles de couleur du bloc « drawing » d'un export (docs/export-folder-format.md, §10), déclarés par la charte dans
+// style.data.roles. Un rôle que la charte ne déclare pas est complété comme le moteur le faisait avant que les rôles soient déclarés, et la complétion est
+// dite (theme.roles_derived) : le validateur l'écrit en avertissement. Une charte qui ne déclare rien dessine exactement comme avant.
+export const DRAWING_ROLES = ["main", "main_light", "main_dark", "accent", "secondary", "muted", "hollow"];
+const ROLE_FALLBACK = {
+  main: d => [d.highlight, "la mise en avant (data.highlight)"],
+  main_light: d => [d.sequential[0], "la première marche de la rampe séquentielle"],
+  main_dark: d => [d.sequential[d.sequential.length - 1], "la dernière marche de la rampe séquentielle"],
+  accent: d => [d.accent ?? d.categorical[1], d.accent ? "l'accent des données (data.accent)" : "la deuxième couleur de la palette catégorielle"],
+  secondary: d => [d.categorical[1], "la deuxième couleur de la palette catégorielle"],
+  muted: d => [d.muted, "le retrait (data.muted)"],
+  hollow: d => [{ fill: d.not_measured.fill, stroke: d.not_measured.stroke }, "le style « non mesuré » (data.not_measured)"],
+};
+export function completeRoles(t) {
+  const given = t.data.roles || {};
+  t.data.roles = { ...given };
+  t.roles_derived = [];
+  for (const r of DRAWING_ROLES) {
+    const ok = r === "hollow" ? given.hollow?.fill && given.hollow?.stroke : typeof given[r] === "string";
+    if (ok) continue;
+    const [v, what] = ROLE_FALLBACK[r](t.data);
+    t.data.roles[r] = v;
+    t.roles_derived.push(`${r} : ${what}${typeof v === "string" ? ` (${v})` : ` (${v.fill}, contour ${v.stroke})`}`);
+  }
+  return t;
+}
+// les rôles d'une charte, même construite à la main (tests) : ceux qu'elle porte, sinon complétés sans la toucher
+export const rolesOf = T => T.data.roles?.hollow ? T.data.roles : completeRoles({ data: { ...T.data } }).data.roles;
 
 // A colour reference from a collection: "theme:<path>" or a declared hex the
 // collection owns. Anything else is an error, never a silent default.
 export function resolveColor(theme, ref) {
   if (typeof ref !== "string") throw new Error(`colour reference must be a string: ${JSON.stringify(ref)}`);
   if (ref.startsWith("theme:")) {
-    const path = ref.slice(6), v = get(theme, path);
+    const path = ref.slice(6);
+    // un rôle « accent » que la charte ne déclare pas (data.accent) prend la deuxième couleur de sa palette catégorielle
+    const v = get(theme, path) ?? (path === "data.accent" ? get(theme, "data.categorical.1") : undefined);
     if (typeof v !== "string") {
-      // a palette asked for beyond its end: said plainly, never recycled (FD03, HALT 1, answer 3)
+      // a palette asked for beyond its end: said plainly, never recycled (answer 3)
       const m = /^(.*)\.(\d+)$/.exec(path), list = m && get(theme, m[1]);
       if (Array.isArray(list)) throw new Error(`theme ${theme.name} has ${list.length} colours in ${m[1]}; ${ref} asks for colour ${Number(m[2]) + 1}. `
         + `A figure with more classes than the palette must say so: use fewer classes, another theme, or colours of its own in the collection's palettes`);
@@ -263,11 +296,11 @@ export function resolveColor(theme, ref) {
 }
 
 // Text family for a target. A font whose licence is not established for public
-// use is referenced only in internal outputs (FD01 HALT 1, Q6).
+// use is referenced only in internal outputs (Q6).
 export const familyFor = (theme, target) =>
   target === "public" && !theme.type.public_font_ok ? theme.type.family_public : theme.type.family;
 
-// The theme as one target sees it (FD03, A8).
+// The theme as one target sees it.
 export function forTarget(theme, target) {
   if (familyFor(theme, target) === theme.type.family) return theme;
   const metrics = theme.type.metrics_public;

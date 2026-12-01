@@ -9,7 +9,7 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^(.*)$ https://figdot.plurall.cc/$1 [R=301,L]
 </IfModule>
 
-# ---- Fichiers cachés refusés, dossiers jamais listés, barre finale sur l'adresse du site (FD08) ----
+# ---- Fichiers cachés refusés, dossiers jamais listés, barre finale sur l'adresse du site ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # tout fichier ou dossier dont le nom commence par un point (.git, .env…) : refusé, sauf /.well-known/ (renouvellement du certificat)
@@ -25,7 +25,7 @@ RewriteCond %{REQUEST_FILENAME}/index.html !-f
 RewriteRule ^ - [R=404,L]
 </IfModule>
 
-# ---- Fichiers cachés refusés, sans mod_rewrite (FD08) ----
+# ---- Fichiers cachés refusés, sans mod_rewrite ----
 <IfModule !mod_rewrite.c>
 <IfModule mod_alias.c>
 RedirectMatch 403 "(^|/)\.(?!well-known/)"
@@ -57,6 +57,7 @@ AddOutputFilterByType DEFLATE text/html text/css text/javascript application/jso
 # ---- Qui peut afficher une page dans un cadre : repérer les pages d'intégration et le widget ----
 <IfModule mod_setenvif.c>
 SetEnvIf Request_URI "^/[^/]+/embed/" FIGDOT_EMBED
+SetEnvIf Request_URI "^/[^/]+/theme/[^/]+/embed/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/_essai/[^/]+/[^/]+/embed/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/widgets/grist-brouillons/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/embed\.js$" FIGDOT_C_EMBEDJS

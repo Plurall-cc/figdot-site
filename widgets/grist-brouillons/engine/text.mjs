@@ -4,14 +4,14 @@
 export const METRIC_CHARS =
   " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
   + " éèêàâçôûîïëüöäÉ’‘“”–—…·×€°"
-  // FD03 (A1, A8): French text. Narrow no-break space (the French thousands
+  // French text. Narrow no-break space (the French thousands
   // separator and the space before ; ! ? %), guillemets, ligatures, accented capitals.
   + "\u202F«»œŒæÆÀÂÄÇÈÊËÎÏÔÖÙÛÜŸù";
 
 // The characters a number is written with. A theme that sets a numeric variant
 // (type.numeric, "tabular-nums") measures them with it, in type.metrics_numeric,
 // and the variant is applied to numbers in columns only (bar values, cell values):
-// in running text, Inter's tabular forms would widen the hyphen too (FD03).
+// in running text, Inter's tabular forms would widen the hyphen too.
 export const NUMERIC_CHARS = "0123456789 \u00A0\u202F.,:;%+-\u2212\u2013()";
 
 function table(theme, weight, m = theme.type.metrics) {
@@ -55,7 +55,8 @@ export function wrapRuns(theme, runs, room, size, weights = { regular: 400, bold
   for (const x of words) {
     if (x.space) { if (line.length) { line.push({ text: " ", bold: x.bold, space: true }); width += w(x); } continue; }
     const ww = w(x);
-    if (line.length && width + ww > room) {
+    // une tolérance d'arrondi : un texte dont la colonne a été mesurée sur lui-même (barres empilées) ne passe plus à la ligne pour un millième de pixel
+    if (line.length && width + ww > room + 1e-6) {
       while (line.length && line[line.length - 1].space) line.pop();
       lines.push(line); line = []; width = 0;
     }

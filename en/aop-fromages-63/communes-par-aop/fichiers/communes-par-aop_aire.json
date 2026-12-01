@@ -21,8 +21,8 @@
   "updated": "2026-11-24"
  },
  "address": {
-  "page": "/aop-fromages-63/communes-par-aop/",
-  "embed": "/aop-fromages-63/embed/communes-par-aop/"
+  "page": "/en/aop-fromages-63/communes-par-aop/",
+  "embed": "/en/aop-fromages-63/embed/communes-par-aop/"
  },
  "framing": {
   "title": "How many Puy-de-Dôme communes each PDO cheese covers",
@@ -68,25 +68,25 @@
  "sources": [
   {
    "words": "French National Institute of Origin and Quality (INAO), list of communes in AOC and PDO areas",
-   "date": "2025-10-09",
+   "date": "9 October 2025",
    "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
    "licence": "Licence Ouverte / Open Licence (Etalab, fr-lo)"
   },
   {
    "words": "INAO, AOC, PDO and PGI areas and products",
-   "date": "2025-03-10",
+   "date": "10 March 2025",
    "link": "https://static.data.gouv.fr/resources/aires-et-produits-aoc-aop-et-igp/20251009-122906/2025-03-10-comagri-aires-produits.csv",
    "licence": "Licence Ouverte / Open Licence (fr-lo)"
   },
   {
    "words": "INAO, register of products under an official quality and origin label",
-   "date": "2025-12-31",
+   "date": "31 December 2025",
    "link": "https://static.data.gouv.fr/resources/referentiel-des-produits-sous-signe-officiel-didentification-de-la-qualite-et-de-lorigine-siqo/20251231-153733/2025-12-31-inao-ref-produit-siqo.csv",
    "licence": "Licence Ouverte / Open Licence 2.0"
   },
   {
    "words": "INAO, specification of the Saint-Nectaire appellation, approved version",
-   "date": "2025-11-06",
+   "date": "6 November 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
    "licence": "administrative act published in the Bulletin officiel; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
   },
