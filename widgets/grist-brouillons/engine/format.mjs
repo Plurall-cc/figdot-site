@@ -40,7 +40,7 @@ export function makeFormat(locale = EN) {
     : xs.slice(0, -1).join(", ") + ` ${locale.labels.and} ` + xs[xs.length - 1];
 
   const dataAsOf = (stamp, someUndated) => !stamp ? locale.labels.undated
-    : locale.labels.as_of.replace("{date}", locale.formatDate(stamp)) + (someUndated ? " " + locale.labels.some_undated : "");
+    : locale.asOf(stamp) + (someUndated ? " " + locale.labels.some_undated : "");
 
   return { fmtN, fillTemplate, joinAnd, stripTags, dataAsOf, formatDate: locale.formatDate, typo: locale.typo };
 }

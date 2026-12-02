@@ -53,7 +53,7 @@ const stop = x => String(x).trim().replace(/[.\s]+$/, "") + ".";
 export const sourceName = s => String(s.issuer && s.title ? `${s.issuer} \u2014 ${sourceTitle(s.title)}` : s.words).trim().replace(/[.\s]+$/, "");
 export function sourceLine(s, locale = EN) {
   const L = locale.labels, n = k => locale.formatNumber(k);
-  const date = s.as_of ? L.as_of.replace("{date}", locale.formatDate(s.as_of)) : s.undated === "reading" ? L.source_access_undated : L.undated;
+  const date = s.as_of ? locale.asOf(s.as_of) : s.undated === "reading" ? L.source_access_undated : L.undated;
   const addresses = s.page_links?.length ? L[s.page_links.length === 1 ? "source_links_one" : "source_links"].replace("{n}", n(s.page_links.length)) : "";
   const files = s.links?.length ? stop(L[s.links.length === 1 ? "source_files_one" : "source_files_other"].replace("{n}", n(s.links.length))) : "";
   return [stop(sourceName(s)), date, addresses, files].filter(Boolean).join(" ");

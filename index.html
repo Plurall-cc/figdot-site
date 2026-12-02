@@ -49,9 +49,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #37
 .fd-st::before{content:"";position:absolute;left:-9px;top:0;width:12px;height:12px;border-radius:50%;background:#374AC8;border:2px solid #FFFFFF}
 .fd-st-box{min-height:0;text-align:left;align-items:flex-start}.fd-st-charte{align-items:stretch}.fd-st-charte>p{text-align:left}
 .fd-st>.fd-st-box::after,.fd-st>.fd-st-box::before{display:none}}
-html:not(.fd-js) .fd-stage{height:auto;display:flex;flex-direction:column;gap:28px}
+html:not(.fd-js) .fd-stage,html:not(.fd-js) .fd-stage.fd-story{height:auto;display:flex;flex-direction:column;gap:28px}
 html:not(.fd-js) .fd-sc{position:static;opacity:1;transform:none;pointer-events:auto}
 html:not(.fd-js) .fd-grow,html:not(.fd-js) .fd-pop{transform:none}
+.fd-story{height:372px}.fd-say b{background:linear-gradient(to bottom,transparent 60%,#FBE89A 60%,#FBE89A 92%,transparent 92%)}
+.fd-draw{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s ease .35s}[data-step="4"] .fd-draw,html:not(.fd-js) .fd-draw{clip-path:inset(0)}
+.fd-draw svg{display:block;width:100%;height:auto}.fd-w280{display:none}
+@media (max-width:520px){.fd-story{height:430px}.fd-w280{display:block}.fd-w420{display:none}}
+@media (prefers-reduced-motion:reduce){.fd-draw{clip-path:inset(0);transition:none}}
 html:not(.fd-js) .fd-ctl,html:not(.fd-js) .fd-dots{display:none}
 .fd-mod{position:relative}
 .fd-cbx{position:absolute;opacity:0;width:1px;height:1px;margin:0}
@@ -166,7 +171,7 @@ html:not(.fd-js) .fd-ctl,html:not(.fd-js) .fd-dots{display:none}
 <div style="flex: 1 1 560px; min-width: 0; max-width: 680px; display: flex">
 <article id="figure" aria-label="Demo figure, as it is published" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border: 3px solid #374AC8; box-shadow: 8px 8px 0 #374AC8; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: 'DM Sans', system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #374AC8">Figure 2 · PDO cheeses of Puy-de-Dôme</div>
-<div style="margin: 0 -28px -28px"><iframe data-figdot src="/en/aop-fromages-63/embed/communes-par-aop/" title="How many Puy-de-Dôme communes each PDO cheese covers" width="100%" height="1200" loading="lazy" style="border: 0; width: 100%; display: block"></iframe></div></article>
+<div style="margin: 0 -28px -28px"><iframe data-figdot src="/aop-fromages-63/embed/communes-par-aop/" title="How many Puy-de-Dôme communes each PDO cheese covers" width="100%" height="1200" loading="lazy" style="border: 0; width: 100%; display: block"></iframe></div></article>
 </div>
 <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div style="min-width: 0; border-top: 3px solid #374AC8; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #374AC8">01</div><h3 style="margin: 0; font-size: 19px; font-weight: 700">Framing</h3><p style="margin: 0; font-size: 15px; color: #2A2D33">A title that asks the question, a subtitle that explains what the figure shows.</p></div>
@@ -208,7 +213,7 @@ html:not(.fd-js) .fd-ctl,html:not(.fd-js) .fd-dots{display:none}
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #374AC8">Collections</div>
 <h2 id="t-collections" style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; color: #1A2270">Public collections</h2>
 </div>
-<a href="/en/aop-fromages-63/" style="display: flex; flex-direction: column; gap: 10px; max-width: 560px; padding: 24px; border: 1px solid #E1E3E8; text-decoration: none; color: #0F1115; background: #FFFFFF">
+<a href="/aop-fromages-63/" style="display: flex; flex-direction: column; gap: 10px; max-width: 560px; padding: 24px; border: 1px solid #E1E3E8; text-decoration: none; color: #0F1115; background: #FFFFFF">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #374AC8">Demo collection</span>
 <span style="font-size: 22px; font-weight: 700; color: #1A2270">PDO cheeses of Puy-de-Dôme</span>
 <span style="font-size: 15px; color: #2A2D33">A map, bars, a matrix. Each figure comes with its framing, its options, its definitions and its dated sources.</span>
@@ -302,9 +307,9 @@ html:not(.fd-js) .fd-ctl,html:not(.fd-js) .fd-dots{display:none}
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 10px">
 <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5E68">Download</div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="/en/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.png" download style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #1A2270; border: 1px solid #1A2270; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none">Image (PNG)</a>
-<a href="/en/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.svg" download style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #1A2270; border: 1px solid #1A2270; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none">Vector (SVG)</a>
-<a href="/en/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.csv" download style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #1A2270; border: 1px solid #1A2270; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none">Data (CSV)</a>
+<a href="/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.png" download style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #1A2270; border: 1px solid #1A2270; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none">Image (PNG)</a>
+<a href="/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.svg" download style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #1A2270; border: 1px solid #1A2270; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none">Vector (SVG)</a>
+<a href="/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.csv" download style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #1A2270; border: 1px solid #1A2270; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none">Data (CSV)</a>
 </div>
 <p style="margin: 0; font-size: 14px; color: #5A5E68">The images downloaded here are the full figure, with its four modules; an image with only the chosen modules is made by the export command.</p>
 </div>
@@ -312,10 +317,10 @@ html:not(.fd-js) .fd-ctl,html:not(.fd-js) .fd-dots{display:none}
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <div aria-label="Preview" style="background: #FFFFFF; border: 1px solid #E1E3E8; display: flex; flex-direction: column">
 <div style="padding: 14px 22px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5E68">Preview</div>
-<iframe id="fd-preview" data-figdot src="/en/aop-fromages-63/embed/communes-par-aop/" data-src="/en/aop-fromages-63/embed/communes-par-aop/" title="How many Puy-de-Dôme communes each PDO cheese covers" width="100%" height="1200" loading="lazy" style="border: 0; width: 100%; display: block"></iframe></div>
+<iframe id="fd-preview" data-figdot src="/aop-fromages-63/embed/communes-par-aop/" data-src="/aop-fromages-63/embed/communes-par-aop/" title="How many Puy-de-Dôme communes each PDO cheese covers" width="100%" height="1200" loading="lazy" style="border: 0; width: 100%; display: block"></iframe></div>
 <div style="background: #1A2270; color: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FBE89A">The code to paste</span><button type="button" data-fd="copy" hidden data-label="Copy the code" data-done="Copied" style="min-height: 36px; padding: 0 12px; background: transparent; color: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 8px; font-size: 13px; font-weight: 700">Copy the code</button></div>
-<pre data-fd="code" data-src="https://figdot.plurall.cc/en/aop-fromages-63/embed/communes-par-aop/" style="margin: 0; overflow-x: auto; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; line-height: 1.6; white-space: pre">&lt;iframe data-figdot src=&quot;https://figdot.plurall.cc/en/aop-fromages-63/embed/communes-par-aop/&quot; title=&quot;How many Puy-de-Dôme communes each PDO cheese covers&quot; width=&quot;100%&quot; height=&quot;1200&quot; loading=&quot;lazy&quot; style=&quot;border:0;width:100%&quot;&gt;&lt;/iframe&gt;
+<pre data-fd="code" data-src="https://figdot.plurall.cc/aop-fromages-63/embed/communes-par-aop/" style="margin: 0; overflow-x: auto; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; line-height: 1.6; white-space: pre">&lt;iframe data-figdot src=&quot;https://figdot.plurall.cc/aop-fromages-63/embed/communes-par-aop/&quot; title=&quot;How many Puy-de-Dôme communes each PDO cheese covers&quot; width=&quot;100%&quot; height=&quot;1200&quot; loading=&quot;lazy&quot; style=&quot;border:0;width:100%&quot;&gt;&lt;/iframe&gt;
 &lt;script src=&quot;https://figdot.plurall.cc/embed.js&quot; async&gt;&lt;/script&gt;</pre>
 </div>
 </div>
@@ -326,7 +331,7 @@ html:not(.fd-js) .fd-ctl,html:not(.fd-js) .fd-dots{display:none}
 <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 40px">
 <div style="border-top: 1px solid #442CE3; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #5A5E68">
 <span>FigDot, a Plurall service</span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="/mentions-legales/" style="padding: 8px 0">Legal notice</a><a href="mailto:contact@plurall.cc" style="padding: 8px 0">contact@plurall.cc</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="/legal/" style="padding: 8px 0">Legal notice</a><a href="mailto:contact@plurall.cc" style="padding: 8px 0">contact@plurall.cc</a></span>
 </div>
 </div>
 </footer>

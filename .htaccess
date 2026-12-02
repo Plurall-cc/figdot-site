@@ -9,6 +9,13 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^(.*)$ https://figdot.plurall.cc/$1 [R=301,L]
 </IfModule>
 
+# ---- Une seule règle de langues : l'anglais à la racine, le français sous /fr/ ----
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^en(?:/(.*))?$ https://figdot.plurall.cc/$1 [R=301,L]
+RewriteRule ^mentions-legales(?:/(.*))?$ https://figdot.plurall.cc/fr/mentions-legales/ [R=301,L]
+</IfModule>
+
 # ---- Anciennes adresses des figures ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -75,8 +82,8 @@ AddOutputFilterByType DEFLATE text/html text/css text/javascript application/jso
 
 # ---- Qui peut afficher une page dans un cadre : repérer les pages d'intégration et le widget ----
 <IfModule mod_setenvif.c>
-SetEnvIf Request_URI "^/[^/]+/embed/" FIGDOT_EMBED
-SetEnvIf Request_URI "^/[^/]+/theme/[^/]+/embed/" FIGDOT_EMBED
+SetEnvIf Request_URI "^/(?:[a-z][a-z]/)?[^/]+/embed/" FIGDOT_EMBED
+SetEnvIf Request_URI "^/(?:[a-z][a-z]/)?[^/]+/theme/[^/]+/embed/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/_essai/[^/]+/[^/]+/embed/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/widgets/grist-brouillons/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/embed\.js$" FIGDOT_C_EMBEDJS

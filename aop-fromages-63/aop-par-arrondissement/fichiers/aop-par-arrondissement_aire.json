@@ -1,10 +1,10 @@
 {
  "format": "figdot.published-figure/2",
- "lang": "fr",
+ "lang": "en",
  "collection": {
   "id": "aop-fromages-63",
-  "title": "Les AOP fromagères du Puy-de-Dôme",
-  "credit": "Données publiques de l’INAO, de l’Insee et de l’IGN.",
+  "title": "PDO cheeses of Puy-de-Dôme",
+  "credit": "Public data from INAO, Insee and IGN.",
   "licence": {
    "id": "CC-BY-4.0",
    "label": "CC BY 4.0",
@@ -25,30 +25,30 @@
   "embed": "/aop-fromages-63/embed/aop-par-arrondissement/"
  },
  "framing": {
-  "title": "Les AOP fromagères dans les cinq arrondissements",
+  "title": "PDO cheeses across the five arrondissements",
   "subtitle": {
-   "html": "Affinage compris, l’aire du Saint-Nectaire s’étend aux <b>5</b> arrondissements du département ; celle de la Fourme de Montbrison ne touche que celui d’Ambert.",
-   "text": "Affinage compris, l’aire du Saint-Nectaire s’étend aux 5 arrondissements du département ; celle de la Fourme de Montbrison ne touche que celui d’Ambert."
+   "html": "Ripening included, the Saint-Nectaire area reaches all <b>5</b> arrondissements of the département; the Fourme de Montbrison area only touches that of Ambert.",
+   "text": "Ripening included, the Saint-Nectaire area reaches all 5 arrondissements of the département; the Fourme de Montbrison area only touches that of Ambert."
   }
  },
  "variables": {
-  "unit": "communes de chaque arrondissement",
+  "unit": "communes of each arrondissement",
   "option": {
    "key": "aire",
-   "label": "Aire entière, affinage compris",
-   "definition": "Les communes de l’aire géographique de chaque appellation, telle que la donne la liste de l’INAO ; elle comprend l’affinage.",
-   "text": "aire géographique entière, affinage compris",
+   "label": "Whole area, ripening included",
+   "definition": "The communes of each appellation's geographic area, as given by the INAO list; it includes ripening.",
+   "text": "whole geographic area, ripening included",
    "default": true
   },
   "options": [
    {
     "key": "aire",
-    "label": "Aire entière, affinage compris",
+    "label": "Whole area, ripening included",
     "address": "/aop-fromages-63/aop-par-arrondissement/"
    },
    {
     "key": "lait",
-    "label": "Production du lait et fabrication",
+    "label": "Milk production and cheese-making",
     "address": "/aop-fromages-63/aop-par-arrondissement/lait/"
    }
   ]
@@ -56,73 +56,73 @@
  "legend": {
   "entries": [
    {
-    "label": "aucune commune",
+    "label": "no commune",
     "fill": "#FFFFFF",
     "stroke": "#E1E3E8"
    },
    {
-    "label": "1 à 10",
+    "label": "1 to 10",
     "fill": "#C8D2F4",
     "stroke": "#E1E3E8"
    },
    {
-    "label": "11 à 50",
+    "label": "11 to 50",
     "fill": "#8497E3",
     "stroke": "#E1E3E8"
    },
    {
-    "label": "51 à 100",
+    "label": "51 to 100",
     "fill": "#2638A8",
     "stroke": "#E1E3E8"
    },
    {
-    "label": "plus de 100",
+    "label": "over 100",
     "fill": "#141B5C",
     "stroke": "#E1E3E8"
    }
   ],
   "notes": [
-   "Nombre de communes par arrondissement : Ambert 58, Clermont-Ferrand 73, Issoire 133, Riom 155, Thiers 44.",
-   "Sayat n’est comprise que pour quatre parcelles dans l’aire du Cantal et dans celle du Salers ; elle est comptée comme une commune entière, comme dans la liste de l’INAO."
+   "Communes per arrondissement: Ambert 58, Clermont-Ferrand 73, Issoire 133, Riom 155, Thiers 44.",
+   "Only four plots of Sayat lie within the Cantal area and the Salers area; it is counted as a whole commune, as in the INAO list."
   ],
-  "perimeter": "les 463 communes du Puy-de-Dôme au code officiel géographique 2025 ; 7 anciens codes de la liste INAO comptés dans leur commune actuelle, qui y figure déjà ; Sayat, comprise en partie dans l’aire du Cantal et du Salers, comptée entière"
+  "perimeter": "the 463 communes of Puy-de-Dôme in the 2025 official geographic code; 7 former codes of the INAO list counted in their current commune, which is already listed; Sayat, partly within the Cantal and Salers area, counted whole"
  },
  "sources": [
   {
-   "words": "Institut national de l’origine et de la qualité (INAO), liste des communes des aires AOC et AOP",
-   "date": "9 octobre 2025",
+   "words": "French National Institute of Origin and Quality (INAO), list of communes in AOC and PDO areas",
+   "date": "9 October 2025",
    "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
-   "licence": "Licence Ouverte (Etalab, fr-lo)"
+   "licence": "Licence Ouverte / Open Licence (Etalab, fr-lo)"
   },
   {
-   "words": "INAO, aires et produits AOC, AOP et IGP",
-   "date": "10 mars 2025",
+   "words": "INAO, AOC, PDO and PGI areas and products",
+   "date": "10 March 2025",
    "link": "https://static.data.gouv.fr/resources/aires-et-produits-aoc-aop-et-igp/20251009-122906/2025-03-10-comagri-aires-produits.csv",
-   "licence": "Licence Ouverte (fr-lo)"
+   "licence": "Licence Ouverte / Open Licence (fr-lo)"
   },
   {
-   "words": "INAO, référentiel des produits sous signe officiel d’identification de la qualité et de l’origine",
-   "date": "31 décembre 2025",
+   "words": "INAO, register of products under an official quality and origin label",
+   "date": "31 December 2025",
    "link": "https://static.data.gouv.fr/resources/referentiel-des-produits-sous-signe-officiel-didentification-de-la-qualite-et-de-lorigine-siqo/20251231-153733/2025-12-31-inao-ref-produit-siqo.csv",
-   "licence": "Licence Ouverte 2.0"
+   "licence": "Licence Ouverte / Open Licence 2.0"
   },
   {
-   "words": "INAO, cahier des charges de l’appellation Saint-Nectaire, version homologuée",
-   "date": "6 novembre 2025",
+   "words": "INAO, specification of the Saint-Nectaire appellation, approved version",
+   "date": "6 November 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "acte administratif publié au Bulletin officiel ; réutilisation libre des informations publiques (code des relations entre le public et l’administration, art. L. 321-1)"
+   "licence": "administrative act published in the Bulletin officiel; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
   },
   {
-   "words": "IGN, contours des communes ADMIN EXPRESS",
+   "words": "IGN, ADMIN EXPRESS commune boundaries",
    "date": "2025",
    "link": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
-   "licence": "Licence Ouverte 2.0"
+   "licence": "Licence Ouverte / Open Licence 2.0"
   },
   {
-   "words": "Insee, code officiel géographique",
+   "words": "Insee, official geographic code",
    "date": "2025",
    "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
-   "licence": "Licence Ouverte (fr-lo)"
+   "licence": "Licence Ouverte / Open Licence (fr-lo)"
   }
  ],
  "table": {
@@ -144,7 +144,7 @@
     "44"
    ],
    [
-    "Fourme d’Ambert",
+    "Fourme d'Ambert",
     "58",
     "22",
     "88",
@@ -152,7 +152,7 @@
     "30"
    ],
    [
-    "Bleu d’Auvergne",
+    "Bleu d'Auvergne",
     "53",
     "13",
     "66",

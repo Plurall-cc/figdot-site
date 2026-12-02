@@ -28,7 +28,7 @@ export const LABELS = {
   },
   fr: {
     unit: "Unité", option: "Option", perimeter: "Périmètre", source: "Source", sources: "Sources",
-    as_of: "Données au {date}.", undated: "Date des données non relevée.",
+    as_of: "Données au {date}.", as_of_period: "Données de {date}.", undated: "Date des données non relevée.",
     some_undated: "Une partie de ce qui est montré n’est pas datée.", source_undated: "date non relevée",
     not_measured: "non mesuré", and: "et",
     unlabelled_one: "{n} étiquette non affichée", unlabelled_other: "{n} étiquettes non affichées",
@@ -104,7 +104,11 @@ export function makeLocale(conf) {
     return minus(fixed.get(decimals).format(Number(v)));
   };
   const fr = lang === "fr";
+  // la phrase de date d'une source ; une année ou un mois seuls ont leur propre tournure quand la langue en a une (« Données de 2025. »,
+  // jamais « Données au 2025. »)
+  const asOf = stamp => (labels.as_of_period && !/^\d{4}-\d{2}-\d{2}/.test(String(stamp)) ? labels.as_of_period : labels.as_of).replace("{date}", (fr ? dateFr : dateEn)(stamp));
   return Object.freeze({
+    asOf,
     lang, numbers, labels: Object.freeze(labels),
     formatNumber,
     formatDate: fr ? dateFr : dateEn,
