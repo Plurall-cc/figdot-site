@@ -1,0 +1,156 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "The cheeses of Auvergne",
+  "credit": "Public data from INAO, CNAOL, the French Ministry of Agriculture, Insee and IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 7,
+  "slug": "soixante-dix-ans-d-appellations"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fromages-auvergne/soixante-dix-ans-d-appellations/reconnaissances/",
+  "embed": "/fromages-auvergne/embed/soixante-dix-ans-d-appellations/reconnaissances/"
+ },
+ "framing": {
+  "title": "Seventy years of designations: how old are the rules?",
+  "subtitle": {
+   "html": "From Saint-Nectaire (1955) to Bleu d'Auvergne (1975), the five cheeses are recognised as designations of origin within <b>20</b> years.",
+   "text": "From Saint-Nectaire (1955) to Bleu d'Auvergne (1975), the five cheeses are recognised as designations of origin within 20 years."
+  }
+ },
+ "variables": {
+  "unit": "dates of recognition of the designation and of the texts that followed",
+  "option": {
+   "key": "reconnaissances",
+   "label": "Recognitions only",
+   "definition": "The date on which each cheese is recognised as a designation of origin.",
+   "text": "recognitions only",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "textes",
+    "label": "With the texts that followed",
+    "address": "/fromages-auvergne/soixante-dix-ans-d-appellations/"
+   },
+   {
+    "key": "reconnaissances",
+    "label": "Recognitions only",
+    "address": "/fromages-auvergne/soixante-dix-ans-d-appellations/reconnaissances/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "A date given by its year alone (1955, 1972, 2014) or its month alone (March 1975) is placed at the start of that year or month."
+  ],
+  "perimeter": "the five Auvergne cheeses with a designation of origin; the texts named by the specifications read and by the 2020 notice on Cantal"
+ },
+ "sources": [
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2025-47 of 20 November 2025 — Specification of the protected designation of origin “Saint-Nectaire”, approved by the order of 6 November 2025",
+   "date": "6 November 2025",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  },
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2019-03 — Specification of the designation of origin “Cantal” / “Fourme de Cantal”, approved by the order of 3 January 2019",
+   "date": "3 January 2019",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  },
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2021-30 — Specification of the designation of origin “Salers”, approved by the order of 7 July 2021",
+   "date": "7 July 2021",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  },
+  {
+   "words": "INAO — Product sheet “Fourme d'Ambert”",
+   "date": "2 December 2026",
+   "link": "https://www.inao.gouv.fr/node/4626/printable/pdf",
+   "licence": "Licence Ouverte / Open Licence 2.0 (etalab-2.0), general statement of inao.gouv.fr, unless otherwise stated"
+  },
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2016-53 — Specification of the designation of origin “Bleu d'Auvergne”, approved by the order of 16 December 2016",
+   "date": "16 December 2016",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  }
+ ],
+ "table": {
+  "headers": [
+   "year",
+   "date",
+   "cheese",
+   "step",
+   "text"
+  ],
+  "rows": [
+   [
+    "1955",
+    "1955",
+    "Saint-Nectaire",
+    "recognition",
+    "judgment of the Issoire court"
+   ],
+   [
+    "1956",
+    "1956-05-17",
+    "Cantal",
+    "recognition",
+    "judgment of the Saint-Flour civil court"
+   ],
+   [
+    "1961",
+    "1961-12-21",
+    "Salers",
+    "recognition",
+    "decree"
+   ],
+   [
+    "1972",
+    "1972",
+    "Fourme d'Ambert",
+    "recognition",
+    "recognition as a designation of origin"
+   ],
+   [
+    "1975",
+    "1975-03",
+    "Bleu d'Auvergne",
+    "recognition",
+    "recognition as a designation of origin"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_reconnaissances.dessin-288.svg",
+  "552": "/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_reconnaissances.dessin-552.svg",
+  "600": "/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_reconnaissances.dessin-600.svg",
+  "852": "/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_reconnaissances.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_reconnaissances.png",
+  "svg": "/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_reconnaissances.svg",
+  "csv": "/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_reconnaissances.csv"
+ }
+}

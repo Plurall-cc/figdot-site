@@ -1,0 +1,10727 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "The cheeses of Auvergne",
+  "credit": "Public data from INAO, CNAOL, the French Ministry of Agriculture, Insee and IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 9,
+  "slug": "fromage-et-altitude"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fromages-auvergne/fromage-et-altitude/",
+  "embed": "/fromages-auvergne/embed/fromage-et-altitude/"
+ },
+ "framing": {
+  "title": "Does cheese rise with altitude?",
+  "subtitle": {
+   "html": "A little, depending on the cheese: the median altitude of the main villages goes from <b>645</b> m in the Saint-Nectaire area to <b>839</b> m in the Salers area. But every area goes below <b>400</b> m.",
+   "text": "A little, depending on the cheese: the median altitude of the main villages goes from 645 m in the Saint-Nectaire area to 839 m in the Salers area. But every area goes below 400 m."
+  }
+ },
+ "variables": {
+  "unit": "altitude of the main village of each commune in the area, in metres",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Altitude of the main village: the value IGN's altitude service returns at the point of the commune's main village (ADMIN EXPRESS COG 2025), not the mean altitude of the commune nor that of the pastures.",
+   "The figure says where each cheese may be made, not where most of it is made."
+  ],
+  "perimeter": "the 892 communes of the five areas together, one row per area: a commune in several areas has a point in each"
+ },
+ "sources": [
+  {
+   "words": "INAO — Geographic areas of the designations of origin, list of communes by area",
+   "date": "9 October 2025",
+   "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
+   "licence": "Licence Ouverte / Open Licence (Etalab, fr-lo)"
+  },
+  {
+   "words": "Insee — Official geographic code on 1 January 2025, communes and changes to communes",
+   "date": "1 January 2025",
+   "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
+   "licence": "Licence Ouverte / Open Licence (fr-lo)"
+  },
+  {
+   "words": "IGN — ADMIN EXPRESS COG 2025, main villages of the communes of eight départements",
+   "date": "2025",
+   "link": null,
+   "links": [
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'12%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'15%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'19%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'42%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'43%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'46%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'48%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'63%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000"
+   ],
+   "licence": "Licence Ouverte / Open Licence 2.0"
+  },
+  {
+   "words": "IGN — Altitude service of the Géoplateforme, altitude at the main village's point",
+   "date": "26 November 2026",
+   "link": "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json",
+   "licence": "Licence Ouverte / Open Licence 2.0"
+  }
+ ],
+ "table": {
+  "headers": [
+   "altitude (m)",
+   "commune",
+   "area"
+  ],
+  "rows": [
+   [
+    "1,043.86",
+    "Albepierre-Bredons",
+    "Saint-Nectaire"
+   ],
+   [
+    "977.99",
+    "Allanche",
+    "Saint-Nectaire"
+   ],
+   [
+    "889.35",
+    "Alleuze",
+    "Saint-Nectaire"
+   ],
+   [
+    "717.46",
+    "Ally",
+    "Saint-Nectaire"
+   ],
+   [
+    "871.27",
+    "Andelat",
+    "Saint-Nectaire"
+   ],
+   [
+    "849.46",
+    "Anglards-de-Saint-Flour",
+    "Saint-Nectaire"
+   ],
+   [
+    "819.3",
+    "Anglards-de-Salers",
+    "Saint-Nectaire"
+   ],
+   [
+    "957.88",
+    "Anterrieux",
+    "Saint-Nectaire"
+   ],
+   [
+    "492.73",
+    "Antignac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,045.83",
+    "Apchon",
+    "Saint-Nectaire"
+   ],
+   [
+    "596.3",
+    "Arches",
+    "Saint-Nectaire"
+   ],
+   [
+    "627.23",
+    "Arnac",
+    "Saint-Nectaire"
+   ],
+   [
+    "607.23",
+    "Arpajon-sur-Cère",
+    "Saint-Nectaire"
+   ],
+   [
+    "605.5",
+    "Auriac-l'Église",
+    "Saint-Nectaire"
+   ],
+   [
+    "621.08",
+    "Aurillac",
+    "Saint-Nectaire"
+   ],
+   [
+    "758.24",
+    "Auzers",
+    "Saint-Nectaire"
+   ],
+   [
+    "615.18",
+    "Ayrens",
+    "Saint-Nectaire"
+   ],
+   [
+    "949.62",
+    "Badailhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "662.45",
+    "Barriac-les-Bosquets",
+    "Saint-Nectaire"
+   ],
+   [
+    "411.22",
+    "Bassignac",
+    "Saint-Nectaire"
+   ],
+   [
+    "655.71",
+    "Beaulieu",
+    "Saint-Nectaire"
+   ],
+   [
+    "726.27",
+    "Besse",
+    "Saint-Nectaire"
+   ],
+   [
+    "426.21",
+    "Boisset",
+    "Saint-Nectaire"
+   ],
+   [
+    "593.51",
+    "Bonnac",
+    "Saint-Nectaire"
+   ],
+   [
+    "603.92",
+    "Brageac",
+    "Saint-Nectaire"
+   ],
+   [
+    "838.39",
+    "Brezons",
+    "Saint-Nectaire"
+   ],
+   [
+    "559.46",
+    "Puycapel",
+    "Saint-Nectaire"
+   ],
+   [
+    "777.51",
+    "Carlat",
+    "Saint-Nectaire"
+   ],
+   [
+    "564.14",
+    "Cassaniouze",
+    "Saint-Nectaire"
+   ],
+   [
+    "573.95",
+    "Cayrols",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,009.65",
+    "Celles",
+    "Saint-Nectaire"
+   ],
+   [
+    "997.6",
+    "Celoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,128.36",
+    "Cézens",
+    "Saint-Nectaire"
+   ],
+   [
+    "784.21",
+    "Chaliers",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,058.6",
+    "Chalinargues",
+    "Saint-Nectaire"
+   ],
+   [
+    "518.14",
+    "Chalvignac",
+    "Saint-Nectaire"
+   ],
+   [
+    "620.23",
+    "Champagnac",
+    "Saint-Nectaire"
+   ],
+   [
+    "496.8",
+    "Champs-sur-Tarentaine-Marchal",
+    "Saint-Nectaire"
+   ],
+   [
+    "983.29",
+    "Chanterelle",
+    "Saint-Nectaire"
+   ],
+   [
+    "877.02",
+    "La Chapelle-d'Alagnon",
+    "Saint-Nectaire"
+   ],
+   [
+    "966.86",
+    "La Chapelle-Laurent",
+    "Saint-Nectaire"
+   ],
+   [
+    "925.77",
+    "Charmensac",
+    "Saint-Nectaire"
+   ],
+   [
+    "911.88",
+    "Murat",
+    "Saint-Nectaire"
+   ],
+   [
+    "754.43",
+    "Chaudes-Aigues",
+    "Saint-Nectaire"
+   ],
+   [
+    "681.94",
+    "Chaussenac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,095.26",
+    "Chavagnac",
+    "Saint-Nectaire"
+   ],
+   [
+    "976.25",
+    "Chazelles",
+    "Saint-Nectaire"
+   ],
+   [
+    "968.34",
+    "Cheylade",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,034.76",
+    "Le Claux",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,061.98",
+    "Clavières",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,078.66",
+    "Collandres",
+    "Saint-Nectaire"
+   ],
+   [
+    "955.73",
+    "Coltines",
+    "Saint-Nectaire"
+   ],
+   [
+    "734.33",
+    "Condat",
+    "Saint-Nectaire"
+   ],
+   [
+    "948.78",
+    "Coren",
+    "Saint-Nectaire"
+   ],
+   [
+    "682.41",
+    "Crandelles",
+    "Saint-Nectaire"
+   ],
+   [
+    "562.81",
+    "Cros-de-Montvert",
+    "Saint-Nectaire"
+   ],
+   [
+    "709.81",
+    "Cros-de-Ronesque",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,048.01",
+    "Cussac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,027.09",
+    "Deux-Verges",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,061.49",
+    "Dienne",
+    "Saint-Nectaire"
+   ],
+   [
+    "675.32",
+    "Drugeac",
+    "Saint-Nectaire"
+   ],
+   [
+    "713.26",
+    "Escorailles",
+    "Saint-Nectaire"
+   ],
+   [
+    "960.13",
+    "Espinasse",
+    "Saint-Nectaire"
+   ],
+   [
+    "911.82",
+    "Le Falgoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,013.53",
+    "Le Fau",
+    "Saint-Nectaire"
+   ],
+   [
+    "929.08",
+    "Val d'Arcomie",
+    "Saint-Nectaire"
+   ],
+   [
+    "665.12",
+    "Ferrières-Saint-Mary",
+    "Saint-Nectaire"
+   ],
+   [
+    "682.93",
+    "Fontanges",
+    "Saint-Nectaire"
+   ],
+   [
+    "258.91",
+    "Saint-Constant-Fournoulès",
+    "Saint-Nectaire"
+   ],
+   [
+    "784.83",
+    "Freix-Anglards",
+    "Saint-Nectaire"
+   ],
+   [
+    "915.22",
+    "Fridefont",
+    "Saint-Nectaire"
+   ],
+   [
+    "726.71",
+    "Giou-de-Mamou",
+    "Saint-Nectaire"
+   ],
+   [
+    "906.91",
+    "Girgols",
+    "Saint-Nectaire"
+   ],
+   [
+    "596.04",
+    "Glénat",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,075.53",
+    "Gourdièges",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,024.75",
+    "Jabrun",
+    "Saint-Nectaire"
+   ],
+   [
+    "487.84",
+    "Jaleyrac",
+    "Saint-Nectaire"
+   ],
+   [
+    "779.44",
+    "Jou-sous-Monjou",
+    "Saint-Nectaire"
+   ],
+   [
+    "884.1",
+    "Joursac",
+    "Saint-Nectaire"
+   ],
+   [
+    "517.56",
+    "Junhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "630.78",
+    "Jussac",
+    "Saint-Nectaire"
+   ],
+   [
+    "565.51",
+    "Labesserette",
+    "Saint-Nectaire"
+   ],
+   [
+    "792",
+    "Labrousse",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,001.59",
+    "Lacapelle-Barrès",
+    "Saint-Nectaire"
+   ],
+   [
+    "805.36",
+    "Lacapelle-del-Fraisse",
+    "Saint-Nectaire"
+   ],
+   [
+    "551.68",
+    "Lacapelle-Viescamp",
+    "Saint-Nectaire"
+   ],
+   [
+    "615.01",
+    "Ladinhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "751.26",
+    "Lafeuillade-en-Vézie",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,095.94",
+    "Landeyrat",
+    "Saint-Nectaire"
+   ],
+   [
+    "635.88",
+    "Lanobre",
+    "Saint-Nectaire"
+   ],
+   [
+    "591.24",
+    "Lapeyrugue",
+    "Saint-Nectaire"
+   ],
+   [
+    "441.28",
+    "Laroquebrou",
+    "Saint-Nectaire"
+   ],
+   [
+    "687.02",
+    "Laroquevieille",
+    "Saint-Nectaire"
+   ],
+   [
+    "746.57",
+    "Lascelle",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,114.09",
+    "Lastic",
+    "Saint-Nectaire"
+   ],
+   [
+    "885.17",
+    "Laurie",
+    "Saint-Nectaire"
+   ],
+   [
+    "935.87",
+    "Neuvéglise-sur-Truyère",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,103.92",
+    "Laveissenet",
+    "Saint-Nectaire"
+   ],
+   [
+    "930.94",
+    "Laveissière",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,105.75",
+    "Lavigerie",
+    "Saint-Nectaire"
+   ],
+   [
+    "622.35",
+    "Leucamp",
+    "Saint-Nectaire"
+   ],
+   [
+    "457.79",
+    "Leynhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "799.46",
+    "Leyvaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "935.58",
+    "Lieutadès",
+    "Saint-Nectaire"
+   ],
+   [
+    "835.15",
+    "Lorcières",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,013.82",
+    "Lugarde",
+    "Saint-Nectaire"
+   ],
+   [
+    "426.93",
+    "Madic",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,114.41",
+    "Malbo",
+    "Saint-Nectaire"
+   ],
+   [
+    "925.96",
+    "Mandailles-Saint-Julien",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,064.26",
+    "Marcenat",
+    "Saint-Nectaire"
+   ],
+   [
+    "904",
+    "Marchastel",
+    "Saint-Nectaire"
+   ],
+   [
+    "687.43",
+    "Marcolès",
+    "Saint-Nectaire"
+   ],
+   [
+    "654.21",
+    "Marmanhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "551.12",
+    "Massiac",
+    "Saint-Nectaire"
+   ],
+   [
+    "696.48",
+    "Mauriac",
+    "Saint-Nectaire"
+   ],
+   [
+    "972.05",
+    "Maurines",
+    "Saint-Nectaire"
+   ],
+   [
+    "286.99",
+    "Maurs",
+    "Saint-Nectaire"
+   ],
+   [
+    "692.23",
+    "Méallet",
+    "Saint-Nectaire"
+   ],
+   [
+    "703.52",
+    "Menet",
+    "Saint-Nectaire"
+   ],
+   [
+    "905.43",
+    "Mentières",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,080.95",
+    "Molèdes",
+    "Saint-Nectaire"
+   ],
+   [
+    "613.52",
+    "Molompize",
+    "Saint-Nectaire"
+   ],
+   [
+    "738.45",
+    "La Monselie",
+    "Saint-Nectaire"
+   ],
+   [
+    "955.29",
+    "Montboudif",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,081.48",
+    "Montchamp",
+    "Saint-Nectaire"
+   ],
+   [
+    "793.03",
+    "Le Monteil",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,224.64",
+    "Montgreleix",
+    "Saint-Nectaire"
+   ],
+   [
+    "402.41",
+    "Montmurat",
+    "Saint-Nectaire"
+   ],
+   [
+    "782.81",
+    "Montsalvy",
+    "Saint-Nectaire"
+   ],
+   [
+    "638.41",
+    "Montvert",
+    "Saint-Nectaire"
+   ],
+   [
+    "846.37",
+    "Moussages",
+    "Saint-Nectaire"
+   ],
+   [
+    "991.82",
+    "Narnhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "637.58",
+    "Naucelles",
+    "Saint-Nectaire"
+   ],
+   [
+    "805.83",
+    "Neussargues-Moissac",
+    "Saint-Nectaire"
+   ],
+   [
+    "602",
+    "Nieudan",
+    "Saint-Nectaire"
+   ],
+   [
+    "622.57",
+    "Omps",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,040.67",
+    "Pailherols",
+    "Saint-Nectaire"
+   ],
+   [
+    "582.25",
+    "Parlan",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,109.41",
+    "Paulhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "916.14",
+    "Paulhenc",
+    "Saint-Nectaire"
+   ],
+   [
+    "596.19",
+    "Le Rouget-Pers",
+    "Saint-Nectaire"
+   ],
+   [
+    "952.96",
+    "Peyrusse",
+    "Saint-Nectaire"
+   ],
+   [
+    "925.9",
+    "Pierrefort",
+    "Saint-Nectaire"
+   ],
+   [
+    "633.49",
+    "Pleaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "666.92",
+    "Polminhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,173.11",
+    "Pradiers",
+    "Saint-Nectaire"
+   ],
+   [
+    "742.37",
+    "Prunet",
+    "Saint-Nectaire"
+   ],
+   [
+    "474.45",
+    "Quézac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,036.02",
+    "Rageade",
+    "Saint-Nectaire"
+   ],
+   [
+    "750.2",
+    "Raulhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "661.62",
+    "Reilhac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,051.61",
+    "Rézentières",
+    "Saint-Nectaire"
+   ],
+   [
+    "839.63",
+    "Riom-ès-Montagnes",
+    "Saint-Nectaire"
+   ],
+   [
+    "616.19",
+    "Roannes-Saint-Mary",
+    "Saint-Nectaire"
+   ],
+   [
+    "833.39",
+    "Roffiac",
+    "Saint-Nectaire"
+   ],
+   [
+    "544.64",
+    "Rouffiac",
+    "Saint-Nectaire"
+   ],
+   [
+    "635.03",
+    "Roumégoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "542.79",
+    "Rouziers",
+    "Saint-Nectaire"
+   ],
+   [
+    "900.04",
+    "Ruynes-en-Margeride",
+    "Saint-Nectaire"
+   ],
+   [
+    "491.63",
+    "Saignes",
+    "Saint-Nectaire"
+   ],
+   [
+    "787.08",
+    "Saint-Amandin",
+    "Saint-Nectaire"
+   ],
+   [
+    "691.33",
+    "Saint-Antoine",
+    "Saint-Nectaire"
+   ],
+   [
+    "900.45",
+    "Saint-Bonnet-de-Condat",
+    "Saint-Nectaire"
+   ],
+   [
+    "882.32",
+    "Saint-Bonnet-de-Salers",
+    "Saint-Nectaire"
+   ],
+   [
+    "759.71",
+    "Saint-Cernin",
+    "Saint-Nectaire"
+   ],
+   [
+    "747.78",
+    "Saint-Chamant",
+    "Saint-Nectaire"
+   ],
+   [
+    "795.62",
+    "Saint-Cirgues-de-Jordanne",
+    "Saint-Nectaire"
+   ],
+   [
+    "762.35",
+    "Saint-Cirgues-de-Malbert",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,032.27",
+    "Saint-Clément",
+    "Saint-Nectaire"
+   ],
+   [
+    "546.04",
+    "Saint-Étienne-Cantalès",
+    "Saint-Nectaire"
+   ],
+   [
+    "780.88",
+    "Saint-Étienne-de-Carlat",
+    "Saint-Nectaire"
+   ],
+   [
+    "732.86",
+    "Saint-Étienne-de-Chomeil",
+    "Saint-Nectaire"
+   ],
+   [
+    "283.67",
+    "Saint-Étienne-de-Maurs",
+    "Saint-Nectaire"
+   ],
+   [
+    "880.61",
+    "Saint-Flour",
+    "Saint-Nectaire"
+   ],
+   [
+    "818.23",
+    "Saint-Georges",
+    "Saint-Nectaire"
+   ],
+   [
+    "508.83",
+    "Saint-Gérons",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,002.37",
+    "Saint-Hippolyte",
+    "Saint-Nectaire"
+   ],
+   [
+    "656.44",
+    "Saint-Illide",
+    "Saint-Nectaire"
+   ],
+   [
+    "985.3",
+    "Saint-Jacques-des-Blats",
+    "Saint-Nectaire"
+   ],
+   [
+    "495.62",
+    "Saint-Julien-de-Toursac",
+    "Saint-Nectaire"
+   ],
+   [
+    "737.6",
+    "Saint-Mamet-la-Salvetat",
+    "Saint-Nectaire"
+   ],
+   [
+    "911.06",
+    "Saint-Martial",
+    "Saint-Nectaire"
+   ],
+   [
+    "636.82",
+    "Saint-Martin-Cantalès",
+    "Saint-Nectaire"
+   ],
+   [
+    "766.82",
+    "Saint-Martin-sous-Vigouroux",
+    "Saint-Nectaire"
+   ],
+   [
+    "638.09",
+    "Saint-Martin-Valmeroux",
+    "Saint-Nectaire"
+   ],
+   [
+    "863.36",
+    "Saint-Mary-le-Plain",
+    "Saint-Nectaire"
+   ],
+   [
+    "779.37",
+    "Saint-Paul-de-Salers",
+    "Saint-Nectaire"
+   ],
+   [
+    "554.92",
+    "Saint-Paul-des-Landes",
+    "Saint-Nectaire"
+   ],
+   [
+    "594.91",
+    "Saint-Pierre",
+    "Saint-Nectaire"
+   ],
+   [
+    "812.74",
+    "Saint-Poncy",
+    "Saint-Nectaire"
+   ],
+   [
+    "807.45",
+    "Saint-Projet-de-Salers",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,082.22",
+    "Saint-Rémy-de-Chaudes-Aigues",
+    "Saint-Nectaire"
+   ],
+   [
+    "629.77",
+    "Saint-Santin-Cantalès",
+    "Saint-Nectaire"
+   ],
+   [
+    "342.18",
+    "Saint-Santin-de-Maurs",
+    "Saint-Nectaire"
+   ],
+   [
+    "951.43",
+    "Saint-Saturnin",
+    "Saint-Nectaire"
+   ],
+   [
+    "703.71",
+    "Saint-Saury",
+    "Saint-Nectaire"
+   ],
+   [
+    "675.08",
+    "Saint-Simon",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,117.49",
+    "Saint-Urcize",
+    "Saint-Nectaire"
+   ],
+   [
+    "575.73",
+    "Saint-Victor",
+    "Saint-Nectaire"
+   ],
+   [
+    "674.11",
+    "Saint-Vincent-de-Salers",
+    "Saint-Nectaire"
+   ],
+   [
+    "884.27",
+    "Sainte-Anastasie",
+    "Saint-Nectaire"
+   ],
+   [
+    "642.71",
+    "Sainte-Eulalie",
+    "Saint-Nectaire"
+   ],
+   [
+    "832.69",
+    "Sainte-Marie",
+    "Saint-Nectaire"
+   ],
+   [
+    "942.06",
+    "Salers",
+    "Saint-Nectaire"
+   ],
+   [
+    "685.16",
+    "Salins",
+    "Saint-Nectaire"
+   ],
+   [
+    "583.47",
+    "Sansac-de-Marmiesse",
+    "Saint-Nectaire"
+   ],
+   [
+    "576.48",
+    "Sansac-Veinazès",
+    "Saint-Nectaire"
+   ],
+   [
+    "540.9",
+    "Sauvat",
+    "Saint-Nectaire"
+   ],
+   [
+    "604.73",
+    "La Ségalassière",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,045.71",
+    "Ségur-les-Villas",
+    "Saint-Nectaire"
+   ],
+   [
+    "565.04",
+    "Sénezergues",
+    "Saint-Nectaire"
+   ],
+   [
+    "636.59",
+    "Siran",
+    "Saint-Nectaire"
+   ],
+   [
+    "985.9",
+    "Soulages",
+    "Saint-Nectaire"
+   ],
+   [
+    "686.23",
+    "Sourniac",
+    "Saint-Nectaire"
+   ],
+   [
+    "989.75",
+    "Talizat",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,089.01",
+    "Tanavelle",
+    "Saint-Nectaire"
+   ],
+   [
+    "645.2",
+    "Teissières-de-Cornet",
+    "Saint-Nectaire"
+   ],
+   [
+    "759.21",
+    "Teissières-lès-Bouliès",
+    "Saint-Nectaire"
+   ],
+   [
+    "950.43",
+    "Les Ternes",
+    "Saint-Nectaire"
+   ],
+   [
+    "804.49",
+    "Thiézac",
+    "Saint-Nectaire"
+   ],
+   [
+    "860.94",
+    "Tiviers",
+    "Saint-Nectaire"
+   ],
+   [
+    "797.09",
+    "Tournemire",
+    "Saint-Nectaire"
+   ],
+   [
+    "755.39",
+    "Trémouille",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,224.49",
+    "La Trinitat",
+    "Saint-Nectaire"
+   ],
+   [
+    "379.31",
+    "Le Trioulou",
+    "Saint-Nectaire"
+   ],
+   [
+    "966.87",
+    "Trizac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,021.49",
+    "Ussel",
+    "Saint-Nectaire"
+   ],
+   [
+    "888.27",
+    "Vabres",
+    "Saint-Nectaire"
+   ],
+   [
+    "886.65",
+    "Valette",
+    "Saint-Nectaire"
+   ],
+   [
+    "897.34",
+    "Valjouze",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,064.72",
+    "Valuéjols",
+    "Saint-Nectaire"
+   ],
+   [
+    "788.75",
+    "Le Vaulmier",
+    "Saint-Nectaire"
+   ],
+   [
+    "479.93",
+    "Vebret",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,010.53",
+    "Védrines-Saint-Loup",
+    "Saint-Nectaire"
+   ],
+   [
+    "713.39",
+    "Velzic",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,134.44",
+    "Vernols",
+    "Saint-Nectaire"
+   ],
+   [
+    "592.64",
+    "Veyrières",
+    "Saint-Nectaire"
+   ],
+   [
+    "666.98",
+    "Vézac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,093.62",
+    "Vèze",
+    "Saint-Nectaire"
+   ],
+   [
+    "723.57",
+    "Vezels-Roussy",
+    "Saint-Nectaire"
+   ],
+   [
+    "673.04",
+    "Vic-sur-Cère",
+    "Saint-Nectaire"
+   ],
+   [
+    "957.56",
+    "Vieillespesse",
+    "Saint-Nectaire"
+   ],
+   [
+    "237.46",
+    "Vieillevie",
+    "Saint-Nectaire"
+   ],
+   [
+    "722.2",
+    "Le Vigean",
+    "Saint-Nectaire"
+   ],
+   [
+    "933.64",
+    "Villedieu",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,030.37",
+    "Virargues",
+    "Saint-Nectaire"
+   ],
+   [
+    "586.59",
+    "Vitrac",
+    "Saint-Nectaire"
+   ],
+   [
+    "440.2",
+    "Ydes",
+    "Saint-Nectaire"
+   ],
+   [
+    "683.87",
+    "Yolet",
+    "Saint-Nectaire"
+   ],
+   [
+    "585.19",
+    "Ytrac",
+    "Saint-Nectaire"
+   ],
+   [
+    "352.5",
+    "Aigueperse",
+    "Saint-Nectaire"
+   ],
+   [
+    "937.96",
+    "Aix-la-Fayette",
+    "Saint-Nectaire"
+   ],
+   [
+    "539.63",
+    "Ambert",
+    "Saint-Nectaire"
+   ],
+   [
+    "699.3",
+    "Les Ancizes-Comps",
+    "Saint-Nectaire"
+   ],
+   [
+    "491.23",
+    "Antoingt",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,132.73",
+    "Anzat-le-Luguet",
+    "Saint-Nectaire"
+   ],
+   [
+    "706.09",
+    "Apchat",
+    "Saint-Nectaire"
+   ],
+   [
+    "790.35",
+    "Arconsat",
+    "Saint-Nectaire"
+   ],
+   [
+    "623.26",
+    "Ardes",
+    "Saint-Nectaire"
+   ],
+   [
+    "609.2",
+    "Arlanc",
+    "Saint-Nectaire"
+   ],
+   [
+    "581.33",
+    "Ars-les-Favets",
+    "Saint-Nectaire"
+   ],
+   [
+    "393.28",
+    "Artonne",
+    "Saint-Nectaire"
+   ],
+   [
+    "354.42",
+    "Aubiat",
+    "Saint-Nectaire"
+   ],
+   [
+    "378.51",
+    "Aubière",
+    "Saint-Nectaire"
+   ],
+   [
+    "439.66",
+    "Aubusson-d'Auvergne",
+    "Saint-Nectaire"
+   ],
+   [
+    "547.16",
+    "Augerolles",
+    "Saint-Nectaire"
+   ],
+   [
+    "583.44",
+    "Augnat",
+    "Saint-Nectaire"
+   ],
+   [
+    "453.99",
+    "Aulhat-Flat",
+    "Saint-Nectaire"
+   ],
+   [
+    "326.02",
+    "Aulnat",
+    "Saint-Nectaire"
+   ],
+   [
+    "989.8",
+    "Aurières",
+    "Saint-Nectaire"
+   ],
+   [
+    "386.83",
+    "Authezat",
+    "Saint-Nectaire"
+   ],
+   [
+    "403.81",
+    "Auzat-la-Combelle",
+    "Saint-Nectaire"
+   ],
+   [
+    "734.25",
+    "Auzelles",
+    "Saint-Nectaire"
+   ],
+   [
+    "811.31",
+    "Avèze",
+    "Saint-Nectaire"
+   ],
+   [
+    "555.96",
+    "Ayat-sur-Sioule",
+    "Saint-Nectaire"
+   ],
+   [
+    "849.33",
+    "Aydat",
+    "Saint-Nectaire"
+   ],
+   [
+    "891.17",
+    "Baffie",
+    "Saint-Nectaire"
+   ],
+   [
+    "868.33",
+    "Bagnols",
+    "Saint-Nectaire"
+   ],
+   [
+    "449.74",
+    "Bansat",
+    "Saint-Nectaire"
+   ],
+   [
+    "329.84",
+    "Bas-et-Lezat",
+    "Saint-Nectaire"
+   ],
+   [
+    "448.37",
+    "Beaulieu",
+    "Saint-Nectaire"
+   ],
+   [
+    "436.75",
+    "Beaumont",
+    "Saint-Nectaire"
+   ],
+   [
+    "336.83",
+    "Beaumont-lès-Randan",
+    "Saint-Nectaire"
+   ],
+   [
+    "370.25",
+    "Beauregard-l'Évêque",
+    "Saint-Nectaire"
+   ],
+   [
+    "360.78",
+    "Beauregard-Vendon",
+    "Saint-Nectaire"
+   ],
+   [
+    "556.36",
+    "Bergonne",
+    "Saint-Nectaire"
+   ],
+   [
+    "751.93",
+    "Bertignat",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,025.74",
+    "Besse-et-Saint-Anastaise",
+    "Saint-Nectaire"
+   ],
+   [
+    "609.52",
+    "Beurières",
+    "Saint-Nectaire"
+   ],
+   [
+    "352.86",
+    "Billom",
+    "Saint-Nectaire"
+   ],
+   [
+    "695.51",
+    "Biollet",
+    "Saint-Nectaire"
+   ],
+   [
+    "390.38",
+    "Blanzat",
+    "Saint-Nectaire"
+   ],
+   [
+    "641.75",
+    "Blot-l'Église",
+    "Saint-Nectaire"
+   ],
+   [
+    "460.18",
+    "Bongheat",
+    "Saint-Nectaire"
+   ],
+   [
+    "347.75",
+    "Bort-l'Étang",
+    "Saint-Nectaire"
+   ],
+   [
+    "469",
+    "Boudes",
+    "Saint-Nectaire"
+   ],
+   [
+    "857.2",
+    "La Bourboule",
+    "Saint-Nectaire"
+   ],
+   [
+    "765.7",
+    "Bourg-Lastic",
+    "Saint-Nectaire"
+   ],
+   [
+    "323.07",
+    "Bouzel",
+    "Saint-Nectaire"
+   ],
+   [
+    "407.41",
+    "Brassac-les-Mines",
+    "Saint-Nectaire"
+   ],
+   [
+    "386.59",
+    "Brenat",
+    "Saint-Nectaire"
+   ],
+   [
+    "392.6",
+    "Le Breuil-sur-Couze",
+    "Saint-Nectaire"
+   ],
+   [
+    "930.86",
+    "Briffons",
+    "Saint-Nectaire"
+   ],
+   [
+    "526.63",
+    "Le Broc",
+    "Saint-Nectaire"
+   ],
+   [
+    "763.73",
+    "Bromont-Lamothe",
+    "Saint-Nectaire"
+   ],
+   [
+    "627.75",
+    "Brousse",
+    "Saint-Nectaire"
+   ],
+   [
+    "850.36",
+    "Le Brugeron",
+    "Saint-Nectaire"
+   ],
+   [
+    "341.21",
+    "Bulhon",
+    "Saint-Nectaire"
+   ],
+   [
+    "555.44",
+    "Busséol",
+    "Saint-Nectaire"
+   ],
+   [
+    "578.73",
+    "Bussières",
+    "Saint-Nectaire"
+   ],
+   [
+    "337.95",
+    "Bussières-et-Pruns",
+    "Saint-Nectaire"
+   ],
+   [
+    "581.6",
+    "Buxières-sous-Montaigut",
+    "Saint-Nectaire"
+   ],
+   [
+    "350.1",
+    "Cébazat",
+    "Saint-Nectaire"
+   ],
+   [
+    "661.17",
+    "Ceilloux",
+    "Saint-Nectaire"
+   ],
+   [
+    "721.8",
+    "La Celle",
+    "Saint-Nectaire"
+   ],
+   [
+    "670.43",
+    "Celles-sur-Durolle",
+    "Saint-Nectaire"
+   ],
+   [
+    "577.36",
+    "La Cellette",
+    "Saint-Nectaire"
+   ],
+   [
+    "339.81",
+    "Chambaron sur Morge",
+    "Saint-Nectaire"
+   ],
+   [
+    "346.07",
+    "Le Cendre",
+    "Saint-Nectaire"
+   ],
+   [
+    "551.49",
+    "Ceyrat",
+    "Saint-Nectaire"
+   ],
+   [
+    "782.48",
+    "Ceyssat",
+    "Saint-Nectaire"
+   ],
+   [
+    "621.76",
+    "Chabreloche",
+    "Saint-Nectaire"
+   ],
+   [
+    "451.37",
+    "Chadeleuf",
+    "Saint-Nectaire"
+   ],
+   [
+    "557.5",
+    "Chalus",
+    "Saint-Nectaire"
+   ],
+   [
+    "415.07",
+    "Chamalières",
+    "Saint-Nectaire"
+   ],
+   [
+    "967.4",
+    "Chambon-sur-Dolore",
+    "Saint-Nectaire"
+   ],
+   [
+    "905.74",
+    "Chambon-sur-Lac",
+    "Saint-Nectaire"
+   ],
+   [
+    "816",
+    "Le Vernet-Chaméane",
+    "Saint-Nectaire"
+   ],
+   [
+    "706.64",
+    "Champagnat-le-Jeune",
+    "Saint-Nectaire"
+   ],
+   [
+    "459.23",
+    "Champeix",
+    "Saint-Nectaire"
+   ],
+   [
+    "693.64",
+    "Champétières",
+    "Saint-Nectaire"
+   ],
+   [
+    "548.99",
+    "Champs",
+    "Saint-Nectaire"
+   ],
+   [
+    "783.4",
+    "Chanat-la-Mouteyre",
+    "Saint-Nectaire"
+   ],
+   [
+    "509.38",
+    "Chanonat",
+    "Saint-Nectaire"
+   ],
+   [
+    "783.87",
+    "Chapdes-Beaufort",
+    "Saint-Nectaire"
+   ],
+   [
+    "717.24",
+    "La Chapelle-Agnon",
+    "Saint-Nectaire"
+   ],
+   [
+    "991.31",
+    "La Chapelle-Marcousse",
+    "Saint-Nectaire"
+   ],
+   [
+    "666.45",
+    "La Chapelle-sur-Usson",
+    "Saint-Nectaire"
+   ],
+   [
+    "312.66",
+    "Chappes",
+    "Saint-Nectaire"
+   ],
+   [
+    "376.39",
+    "Chaptuzat",
+    "Saint-Nectaire"
+   ],
+   [
+    "457.47",
+    "Charbonnier-les-Mines",
+    "Saint-Nectaire"
+   ],
+   [
+    "729.36",
+    "Charbonnières-les-Varennes",
+    "Saint-Nectaire"
+   ],
+   [
+    "613.63",
+    "Charbonnières-les-Vieilles",
+    "Saint-Nectaire"
+   ],
+   [
+    "680.9",
+    "Charensat",
+    "Saint-Nectaire"
+   ],
+   [
+    "286.22",
+    "Charnat",
+    "Saint-Nectaire"
+   ],
+   [
+    "371.2",
+    "Chas",
+    "Saint-Nectaire"
+   ],
+   [
+    "943.94",
+    "Chassagne",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,038.42",
+    "Chastreix",
+    "Saint-Nectaire"
+   ],
+   [
+    "470.19",
+    "Château-sur-Cher",
+    "Saint-Nectaire"
+   ],
+   [
+    "496.45",
+    "Châteaugay",
+    "Saint-Nectaire"
+   ],
+   [
+    "431.88",
+    "Châteauneuf-les-Bains",
+    "Saint-Nectaire"
+   ],
+   [
+    "424.16",
+    "Châtel-Guyon",
+    "Saint-Nectaire"
+   ],
+   [
+    "310.49",
+    "Châteldon",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,148.63",
+    "La Chaulme",
+    "Saint-Nectaire"
+   ],
+   [
+    "610.77",
+    "Chaumont-le-Bourg",
+    "Saint-Nectaire"
+   ],
+   [
+    "391.48",
+    "Chauriat",
+    "Saint-Nectaire"
+   ],
+   [
+    "335.34",
+    "Chavaroux",
+    "Saint-Nectaire"
+   ],
+   [
+    "340.03",
+    "Le Cheix-sur-Morge",
+    "Saint-Nectaire"
+   ],
+   [
+    "469.89",
+    "Les Deux-Rives",
+    "Saint-Nectaire"
+   ],
+   [
+    "826.67",
+    "Cisternes-la-Forêt",
+    "Saint-Nectaire"
+   ],
+   [
+    "586",
+    "Clémensat",
+    "Saint-Nectaire"
+   ],
+   [
+    "326.76",
+    "Clerlande",
+    "Saint-Nectaire"
+   ],
+   [
+    "404.08",
+    "Clermont-Ferrand",
+    "Saint-Nectaire"
+   ],
+   [
+    "470.02",
+    "Collanges",
+    "Saint-Nectaire"
+   ],
+   [
+    "673.85",
+    "Combrailles",
+    "Saint-Nectaire"
+   ],
+   [
+    "409.54",
+    "Combronde",
+    "Saint-Nectaire"
+   ],
+   [
+    "992.21",
+    "Compains",
+    "Saint-Nectaire"
+   ],
+   [
+    "670.05",
+    "Condat-en-Combraille",
+    "Saint-Nectaire"
+   ],
+   [
+    "792.07",
+    "Condat-lès-Montboissier",
+    "Saint-Nectaire"
+   ],
+   [
+    "493.98",
+    "Corent",
+    "Saint-Nectaire"
+   ],
+   [
+    "357.1",
+    "Coudes",
+    "Saint-Nectaire"
+   ],
+   [
+    "603.56",
+    "Courgoul",
+    "Saint-Nectaire"
+   ],
+   [
+    "779.76",
+    "Cournols",
+    "Saint-Nectaire"
+   ],
+   [
+    "403.89",
+    "Cournon-d'Auvergne",
+    "Saint-Nectaire"
+   ],
+   [
+    "329.99",
+    "Courpière",
+    "Saint-Nectaire"
+   ],
+   [
+    "570.97",
+    "Le Crest",
+    "Saint-Nectaire"
+   ],
+   [
+    "769.12",
+    "Saint-Diéry",
+    "Saint-Nectaire"
+   ],
+   [
+    "302.57",
+    "Crevant-Laveine",
+    "Saint-Nectaire"
+   ],
+   [
+    "795.59",
+    "Cros",
+    "Saint-Nectaire"
+   ],
+   [
+    "556.19",
+    "La Crouzille",
+    "Saint-Nectaire"
+   ],
+   [
+    "303.53",
+    "Culhat",
+    "Saint-Nectaire"
+   ],
+   [
+    "697.95",
+    "Cunlhat",
+    "Saint-Nectaire"
+   ],
+   [
+    "377.74",
+    "Mur-sur-Allier",
+    "Saint-Nectaire"
+   ],
+   [
+    "880.37",
+    "Dauzat-sur-Vodable",
+    "Saint-Nectaire"
+   ],
+   [
+    "345.11",
+    "Davayat",
+    "Saint-Nectaire"
+   ],
+   [
+    "549.87",
+    "Domaize",
+    "Saint-Nectaire"
+   ],
+   [
+    "967.09",
+    "Doranges",
+    "Saint-Nectaire"
+   ],
+   [
+    "291.82",
+    "Dorat",
+    "Saint-Nectaire"
+   ],
+   [
+    "617.6",
+    "Dore-l'Église",
+    "Saint-Nectaire"
+   ],
+   [
+    "485.98",
+    "Durmignat",
+    "Saint-Nectaire"
+   ],
+   [
+    "527.42",
+    "Durtol",
+    "Saint-Nectaire"
+   ],
+   [
+    "877.95",
+    "Échandelys",
+    "Saint-Nectaire"
+   ],
+   [
+    "347.86",
+    "Effiat",
+    "Saint-Nectaire"
+   ],
+   [
+    "959.21",
+    "Égliseneuve-d'Entraigues",
+    "Saint-Nectaire"
+   ],
+   [
+    "704.78",
+    "Égliseneuve-des-Liards",
+    "Saint-Nectaire"
+   ],
+   [
+    "507.61",
+    "Égliseneuve-près-Billom",
+    "Saint-Nectaire"
+   ],
+   [
+    "920.47",
+    "Églisolles",
+    "Saint-Nectaire"
+   ],
+   [
+    "320.18",
+    "Ennezat",
+    "Saint-Nectaire"
+   ],
+   [
+    "305.13",
+    "Entraigues",
+    "Saint-Nectaire"
+   ],
+   [
+    "435.92",
+    "Enval",
+    "Saint-Nectaire"
+   ],
+   [
+    "381.37",
+    "Escoutoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "681.19",
+    "Espinasse",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,055.48",
+    "Espinchal",
+    "Saint-Nectaire"
+   ],
+   [
+    "338.72",
+    "Espirat",
+    "Saint-Nectaire"
+   ],
+   [
+    "533.49",
+    "Estandeuil",
+    "Saint-Nectaire"
+   ],
+   [
+    "688.74",
+    "Esteil",
+    "Saint-Nectaire"
+   ],
+   [
+    "654.36",
+    "Fayet-le-Château",
+    "Saint-Nectaire"
+   ],
+   [
+    "970.98",
+    "Fayet-Ronaye",
+    "Saint-Nectaire"
+   ],
+   [
+    "801.06",
+    "Fernoël",
+    "Saint-Nectaire"
+   ],
+   [
+    "595.85",
+    "La Forie",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,011.43",
+    "Fournols",
+    "Saint-Nectaire"
+   ],
+   [
+    "859.77",
+    "Gelles",
+    "Saint-Nectaire"
+   ],
+   [
+    "328.89",
+    "Gerzat",
+    "Saint-Nectaire"
+   ],
+   [
+    "772.64",
+    "Giat",
+    "Saint-Nectaire"
+   ],
+   [
+    "427.88",
+    "Gignat",
+    "Saint-Nectaire"
+   ],
+   [
+    "373.06",
+    "Gimeaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "389.9",
+    "Glaine-Montaigut",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,209.59",
+    "La Godivelle",
+    "Saint-Nectaire"
+   ],
+   [
+    "768.42",
+    "La Goutelle",
+    "Saint-Nectaire"
+   ],
+   [
+    "657.47",
+    "Gouttières",
+    "Saint-Nectaire"
+   ],
+   [
+    "688.26",
+    "Grandeyrolles",
+    "Saint-Nectaire"
+   ],
+   [
+    "769.69",
+    "Grandrif",
+    "Saint-Nectaire"
+   ],
+   [
+    "784.36",
+    "Grandval",
+    "Saint-Nectaire"
+   ],
+   [
+    "816.35",
+    "Herment",
+    "Saint-Nectaire"
+   ],
+   [
+    "937.61",
+    "Heume-l'Église",
+    "Saint-Nectaire"
+   ],
+   [
+    "686.87",
+    "Isserteaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "387.29",
+    "Issoire",
+    "Saint-Nectaire"
+   ],
+   [
+    "636.53",
+    "Job",
+    "Saint-Nectaire"
+   ],
+   [
+    "314.48",
+    "Joze",
+    "Saint-Nectaire"
+   ],
+   [
+    "445.65",
+    "Jozerand",
+    "Saint-Nectaire"
+   ],
+   [
+    "402.1",
+    "Jumeaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "773.51",
+    "Labessette",
+    "Saint-Nectaire"
+   ],
+   [
+    "665.97",
+    "Lachaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "483.55",
+    "Lamontgie",
+    "Saint-Nectaire"
+   ],
+   [
+    "601.93",
+    "Landogne",
+    "Saint-Nectaire"
+   ],
+   [
+    "522.55",
+    "Lapeyrouse",
+    "Saint-Nectaire"
+   ],
+   [
+    "514.07",
+    "Laps",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,012.16",
+    "Laqueuille",
+    "Saint-Nectaire"
+   ],
+   [
+    "787.5",
+    "Larodde",
+    "Saint-Nectaire"
+   ],
+   [
+    "765.62",
+    "Lastic",
+    "Saint-Nectaire"
+   ],
+   [
+    "356.14",
+    "Lempdes",
+    "Saint-Nectaire"
+   ],
+   [
+    "320.62",
+    "Lempty",
+    "Saint-Nectaire"
+   ],
+   [
+    "352.81",
+    "Lezoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "296.22",
+    "Limons",
+    "Saint-Nectaire"
+   ],
+   [
+    "623.15",
+    "Lisseuil",
+    "Saint-Nectaire"
+   ],
+   [
+    "699.16",
+    "Loubeyrat",
+    "Saint-Nectaire"
+   ],
+   [
+    "585.56",
+    "Ludesse",
+    "Saint-Nectaire"
+   ],
+   [
+    "317.74",
+    "Lussat",
+    "Saint-Nectaire"
+   ],
+   [
+    "292.2",
+    "Luzillat",
+    "Saint-Nectaire"
+   ],
+   [
+    "465.27",
+    "Madriat",
+    "Saint-Nectaire"
+   ],
+   [
+    "501.31",
+    "Malauzat",
+    "Saint-Nectaire"
+   ],
+   [
+    "322.65",
+    "Malintrat",
+    "Saint-Nectaire"
+   ],
+   [
+    "426.93",
+    "Manglieu",
+    "Saint-Nectaire"
+   ],
+   [
+    "620.88",
+    "Manzat",
+    "Saint-Nectaire"
+   ],
+   [
+    "541.92",
+    "Marat",
+    "Saint-Nectaire"
+   ],
+   [
+    "478.51",
+    "Marcillat",
+    "Saint-Nectaire"
+   ],
+   [
+    "494.63",
+    "Mareugheol",
+    "Saint-Nectaire"
+   ],
+   [
+    "308.77",
+    "Maringues",
+    "Saint-Nectaire"
+   ],
+   [
+    "540.94",
+    "Marsac-en-Livradois",
+    "Saint-Nectaire"
+   ],
+   [
+    "384.55",
+    "Marsat",
+    "Saint-Nectaire"
+   ],
+   [
+    "326.71",
+    "Les Martres-d'Artière",
+    "Saint-Nectaire"
+   ],
+   [
+    "345.67",
+    "Les Martres-de-Veyre",
+    "Saint-Nectaire"
+   ],
+   [
+    "322.51",
+    "Martres-sur-Morge",
+    "Saint-Nectaire"
+   ],
+   [
+    "578.57",
+    "Mauzun",
+    "Saint-Nectaire"
+   ],
+   [
+    "800.02",
+    "Mayres",
+    "Saint-Nectaire"
+   ],
+   [
+    "740.32",
+    "Mazaye",
+    "Saint-Nectaire"
+   ],
+   [
+    "979.22",
+    "Mazoires",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,050.9",
+    "Medeyrolles",
+    "Saint-Nectaire"
+   ],
+   [
+    "448.58",
+    "Meilhaud",
+    "Saint-Nectaire"
+   ],
+   [
+    "412.48",
+    "Menat",
+    "Saint-Nectaire"
+   ],
+   [
+    "329.73",
+    "Ménétrol",
+    "Saint-Nectaire"
+   ],
+   [
+    "758.29",
+    "Messeix",
+    "Saint-Nectaire"
+   ],
+   [
+    "408.3",
+    "Mirefleurs",
+    "Saint-Nectaire"
+   ],
+   [
+    "512.31",
+    "Miremont",
+    "Saint-Nectaire"
+   ],
+   [
+    "344.21",
+    "Moissat",
+    "Saint-Nectaire"
+   ],
+   [
+    "947.66",
+    "Le Monestier",
+    "Saint-Nectaire"
+   ],
+   [
+    "552.63",
+    "La Monnerie-le-Montel",
+    "Saint-Nectaire"
+   ],
+   [
+    "328.81",
+    "Mons",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,043.47",
+    "Mont-Dore",
+    "Saint-Nectaire"
+   ],
+   [
+    "625.59",
+    "Montaigut-en-Combraille",
+    "Saint-Nectaire"
+   ],
+   [
+    "488.4",
+    "Montaigut-le-Blanc",
+    "Saint-Nectaire"
+   ],
+   [
+    "461.86",
+    "Montcel",
+    "Saint-Nectaire"
+   ],
+   [
+    "678.19",
+    "Montel-de-Gelat",
+    "Saint-Nectaire"
+   ],
+   [
+    "566.62",
+    "Montfermy",
+    "Saint-Nectaire"
+   ],
+   [
+    "526.78",
+    "Montmorin",
+    "Saint-Nectaire"
+   ],
+   [
+    "372.07",
+    "Montpensier",
+    "Saint-Nectaire"
+   ],
+   [
+    "476.44",
+    "Montpeyroux",
+    "Saint-Nectaire"
+   ],
+   [
+    "468.79",
+    "Moriat",
+    "Saint-Nectaire"
+   ],
+   [
+    "572.45",
+    "Moureuille",
+    "Saint-Nectaire"
+   ],
+   [
+    "357.88",
+    "Mozac",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,028.7",
+    "Murat-le-Quaire",
+    "Saint-Nectaire"
+   ],
+   [
+    "844.04",
+    "Murol",
+    "Saint-Nectaire"
+   ],
+   [
+    "879.05",
+    "Nébouzat",
+    "Saint-Nectaire"
+   ],
+   [
+    "304.39",
+    "Néronde-sur-Dore",
+    "Saint-Nectaire"
+   ],
+   [
+    "403.14",
+    "Neschers",
+    "Saint-Nectaire"
+   ],
+   [
+    "568.06",
+    "Neuf-Église",
+    "Saint-Nectaire"
+   ],
+   [
+    "423.99",
+    "Neuville",
+    "Saint-Nectaire"
+   ],
+   [
+    "283.39",
+    "Noalhat",
+    "Saint-Nectaire"
+   ],
+   [
+    "446.21",
+    "Nohanent",
+    "Saint-Nectaire"
+   ],
+   [
+    "484.09",
+    "Nonette-Orsonnette",
+    "Saint-Nectaire"
+   ],
+   [
+    "798.76",
+    "Novacelles",
+    "Saint-Nectaire"
+   ],
+   [
+    "759.64",
+    "Olby",
+    "Saint-Nectaire"
+   ],
+   [
+    "432.02",
+    "Olliergues",
+    "Saint-Nectaire"
+   ],
+   [
+    "837.34",
+    "Olloix",
+    "Saint-Nectaire"
+   ],
+   [
+    "636.99",
+    "Olmet",
+    "Saint-Nectaire"
+   ],
+   [
+    "416.16",
+    "Orbeil",
+    "Saint-Nectaire"
+   ],
+   [
+    "389.7",
+    "Orcet",
+    "Saint-Nectaire"
+   ],
+   [
+    "830.95",
+    "Orcines",
+    "Saint-Nectaire"
+   ],
+   [
+    "871.55",
+    "Orcival",
+    "Saint-Nectaire"
+   ],
+   [
+    "368.22",
+    "Orléat",
+    "Saint-Nectaire"
+   ],
+   [
+    "731.69",
+    "Palladuc",
+    "Saint-Nectaire"
+   ],
+   [
+    "583.73",
+    "Pardines",
+    "Saint-Nectaire"
+   ],
+   [
+    "449.47",
+    "Parent",
+    "Saint-Nectaire"
+   ],
+   [
+    "375.4",
+    "Parentignat",
+    "Saint-Nectaire"
+   ],
+   [
+    "384.62",
+    "Paslières",
+    "Saint-Nectaire"
+   ],
+   [
+    "377.45",
+    "Pérignat-lès-Sarliève",
+    "Saint-Nectaire"
+   ],
+   [
+    "337.8",
+    "Pérignat-sur-Allier",
+    "Saint-Nectaire"
+   ],
+   [
+    "909.62",
+    "Perpezat",
+    "Saint-Nectaire"
+   ],
+   [
+    "424.82",
+    "Perrier",
+    "Saint-Nectaire"
+   ],
+   [
+    "322.64",
+    "Peschadoires",
+    "Saint-Nectaire"
+   ],
+   [
+    "795.6",
+    "Peslières",
+    "Saint-Nectaire"
+   ],
+   [
+    "339.91",
+    "Pessat-Villeneuve",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,131.44",
+    "Picherande",
+    "Saint-Nectaire"
+   ],
+   [
+    "614.12",
+    "Pignols",
+    "Saint-Nectaire"
+   ],
+   [
+    "529.98",
+    "Pionsat",
+    "Saint-Nectaire"
+   ],
+   [
+    "421.39",
+    "Plauzat",
+    "Saint-Nectaire"
+   ],
+   [
+    "350.32",
+    "Pont-du-Château",
+    "Saint-Nectaire"
+   ],
+   [
+    "533.65",
+    "Pontaumur",
+    "Saint-Nectaire"
+   ],
+   [
+    "670.43",
+    "Pontgibaud",
+    "Saint-Nectaire"
+   ],
+   [
+    "616.01",
+    "Pouzol",
+    "Saint-Nectaire"
+   ],
+   [
+    "386.73",
+    "Les Pradeaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "415.24",
+    "Prompsat",
+    "Saint-Nectaire"
+   ],
+   [
+    "871.2",
+    "Prondines",
+    "Saint-Nectaire"
+   ],
+   [
+    "844.28",
+    "Pulvérières",
+    "Saint-Nectaire"
+   ],
+   [
+    "284.33",
+    "Puy-Guillaume",
+    "Saint-Nectaire"
+   ],
+   [
+    "814.07",
+    "Puy-Saint-Gulmier",
+    "Saint-Nectaire"
+   ],
+   [
+    "655.21",
+    "Le Quartier",
+    "Saint-Nectaire"
+   ],
+   [
+    "695.19",
+    "Queuille",
+    "Saint-Nectaire"
+   ],
+   [
+    "395.92",
+    "Randan",
+    "Saint-Nectaire"
+   ],
+   [
+    "338.03",
+    "Ravel",
+    "Saint-Nectaire"
+   ],
+   [
+    "381.01",
+    "Reignat",
+    "Saint-Nectaire"
+   ],
+   [
+    "953.12",
+    "La Renaudie",
+    "Saint-Nectaire"
+   ],
+   [
+    "732.61",
+    "Rentières",
+    "Saint-Nectaire"
+   ],
+   [
+    "350.72",
+    "Riom",
+    "Saint-Nectaire"
+   ],
+   [
+    "325.59",
+    "Ris",
+    "Saint-Nectaire"
+   ],
+   [
+    "465.07",
+    "La Roche-Blanche",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,091.93",
+    "Roche-Charles-la-Mayrand",
+    "Saint-Nectaire"
+   ],
+   [
+    "697.41",
+    "Roche-d'Agoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "450.01",
+    "La Roche-Noire",
+    "Saint-Nectaire"
+   ],
+   [
+    "858.86",
+    "Rochefort-Montagne",
+    "Saint-Nectaire"
+   ],
+   [
+    "465.56",
+    "Romagnat",
+    "Saint-Nectaire"
+   ],
+   [
+    "473.58",
+    "Royat",
+    "Saint-Nectaire"
+   ],
+   [
+    "920.67",
+    "Saillant",
+    "Saint-Nectaire"
+   ],
+   [
+    "498.44",
+    "Saint-Agoulin",
+    "Saint-Nectaire"
+   ],
+   [
+    "843.54",
+    "Saint-Alyre-d'Arlanc",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,116.76",
+    "Saint-Alyre-ès-Montagne",
+    "Saint-Nectaire"
+   ],
+   [
+    "905.79",
+    "Saint-Amant-Roche-Savine",
+    "Saint-Nectaire"
+   ],
+   [
+    "457.97",
+    "Saint-Amant-Tallende",
+    "Saint-Nectaire"
+   ],
+   [
+    "322.23",
+    "Saint-André-le-Coq",
+    "Saint-Nectaire"
+   ],
+   [
+    "660.06",
+    "Saint-Angel",
+    "Saint-Nectaire"
+   ],
+   [
+    "937.87",
+    "Saint-Anthème",
+    "Saint-Nectaire"
+   ],
+   [
+    "719.96",
+    "Saint-Avit",
+    "Saint-Nectaire"
+   ],
+   [
+    "541.35",
+    "Saint-Babel",
+    "Saint-Nectaire"
+   ],
+   [
+    "317.1",
+    "Saint-Beauzire",
+    "Saint-Nectaire"
+   ],
+   [
+    "978.4",
+    "Saint-Bonnet-le-Bourg",
+    "Saint-Nectaire"
+   ],
+   [
+    "866.27",
+    "Saint-Bonnet-le-Chastel",
+    "Saint-Nectaire"
+   ],
+   [
+    "370.85",
+    "Saint-Bonnet-lès-Allier",
+    "Saint-Nectaire"
+   ],
+   [
+    "836.56",
+    "Saint-Bonnet-près-Orcival",
+    "Saint-Nectaire"
+   ],
+   [
+    "364.21",
+    "Saint-Bonnet-près-Riom",
+    "Saint-Nectaire"
+   ],
+   [
+    "322.4",
+    "Saint-Clément-de-Régnat",
+    "Saint-Nectaire"
+   ],
+   [
+    "921.97",
+    "Saint-Clément-de-Valorgue",
+    "Saint-Nectaire"
+   ],
+   [
+    "325.46",
+    "Saint-Denis-Combarnazat",
+    "Saint-Nectaire"
+   ],
+   [
+    "441.03",
+    "Saint-Dier-d'Auvergne",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,044.3",
+    "Saint-Donat",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,043.1",
+    "Saint-Éloy-la-Glacière",
+    "Saint-Nectaire"
+   ],
+   [
+    "500.36",
+    "Saint-Éloy-les-Mines",
+    "Saint-Nectaire"
+   ],
+   [
+    "731.1",
+    "Saint-Étienne-des-Champs",
+    "Saint-Nectaire"
+   ],
+   [
+    "795.25",
+    "Saint-Étienne-sur-Usson",
+    "Saint-Nectaire"
+   ],
+   [
+    "731.91",
+    "Saint-Ferréol-des-Côtes",
+    "Saint-Nectaire"
+   ],
+   [
+    "504.5",
+    "Saint-Floret",
+    "Saint-Nectaire"
+   ],
+   [
+    "513.34",
+    "Saint-Flour-l'Étang",
+    "Saint-Nectaire"
+   ],
+   [
+    "343.51",
+    "Saint-Gal-sur-Sioule",
+    "Saint-Nectaire"
+   ],
+   [
+    "882.12",
+    "Saint-Genès-Champanelle",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,013.47",
+    "Saint-Genès-Champespe",
+    "Saint-Nectaire"
+   ],
+   [
+    "350.49",
+    "Saint-Genès-du-Retz",
+    "Saint-Nectaire"
+   ],
+   [
+    "780.57",
+    "Saint-Genès-la-Tourette",
+    "Saint-Nectaire"
+   ],
+   [
+    "734.98",
+    "Saint-Georges-de-Mons",
+    "Saint-Nectaire"
+   ],
+   [
+    "451.74",
+    "Saint-Georges-sur-Allier",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,024.2",
+    "Saint-Germain-l'Herm",
+    "Saint-Nectaire"
+   ],
+   [
+    "411.76",
+    "Saint-Germain-Lembron",
+    "Saint-Nectaire"
+   ],
+   [
+    "766.63",
+    "Saint-Germain-près-Herment",
+    "Saint-Nectaire"
+   ],
+   [
+    "724.27",
+    "Saint-Gervais-d'Auvergne",
+    "Saint-Nectaire"
+   ],
+   [
+    "409.6",
+    "Saint-Gervais-sous-Meymont",
+    "Saint-Nectaire"
+   ],
+   [
+    "497.4",
+    "Saint-Gervazy",
+    "Saint-Nectaire"
+   ],
+   [
+    "591.53",
+    "Saint-Hérent",
+    "Saint-Nectaire"
+   ],
+   [
+    "556.98",
+    "Saint-Hilaire",
+    "Saint-Nectaire"
+   ],
+   [
+    "551.31",
+    "Saint-Hilaire-la-Croix",
+    "Saint-Nectaire"
+   ],
+   [
+    "768.28",
+    "Saint-Hilaire-les-Monges",
+    "Saint-Nectaire"
+   ],
+   [
+    "312.79",
+    "Saint-Ignat",
+    "Saint-Nectaire"
+   ],
+   [
+    "686.23",
+    "Saint-Jacques-d'Ambur",
+    "Saint-Nectaire"
+   ],
+   [
+    "375.75",
+    "Saint-Jean-d'Heurs",
+    "Saint-Nectaire"
+   ],
+   [
+    "673.53",
+    "Saint-Jean-des-Ollières",
+    "Saint-Nectaire"
+   ],
+   [
+    "424.78",
+    "Saint-Jean-en-Val",
+    "Saint-Nectaire"
+   ],
+   [
+    "534.64",
+    "Saint-Jean-Saint-Gervais",
+    "Saint-Nectaire"
+   ],
+   [
+    "438.42",
+    "Saint-Julien-de-Coppel",
+    "Saint-Nectaire"
+   ],
+   [
+    "689.31",
+    "Saint-Julien-la-Geneste",
+    "Saint-Nectaire"
+   ],
+   [
+    "930.04",
+    "Saint-Julien-Puy-Lavèze",
+    "Saint-Nectaire"
+   ],
+   [
+    "839.39",
+    "Saint-Just",
+    "Saint-Nectaire"
+   ],
+   [
+    "303.5",
+    "Saint-Laure",
+    "Saint-Nectaire"
+   ],
+   [
+    "569.54",
+    "Saint-Maigner",
+    "Saint-Nectaire"
+   ],
+   [
+    "759.53",
+    "Saint-Martin-d'Ollières",
+    "Saint-Nectaire"
+   ],
+   [
+    "823.64",
+    "Saint-Martin-des-Olmes",
+    "Saint-Nectaire"
+   ],
+   [
+    "413.82",
+    "Saint-Martin-des-Plains",
+    "Saint-Nectaire"
+   ],
+   [
+    "485.58",
+    "Saint-Maurice",
+    "Saint-Nectaire"
+   ],
+   [
+    "615.67",
+    "Saint-Maurice-près-Pionsat",
+    "Saint-Nectaire"
+   ],
+   [
+    "360.69",
+    "Saint-Myon",
+    "Saint-Nectaire"
+   ],
+   [
+    "737.75",
+    "Saint-Nectaire",
+    "Saint-Nectaire"
+   ],
+   [
+    "815.26",
+    "Saint-Ours",
+    "Saint-Nectaire"
+   ],
+   [
+    "622.57",
+    "Saint-Pardoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "770.21",
+    "Saint-Pierre-Colamine",
+    "Saint-Nectaire"
+   ],
+   [
+    "966.57",
+    "Saint-Pierre-la-Bourlhonne",
+    "Saint-Nectaire"
+   ],
+   [
+    "715.71",
+    "Saint-Pierre-le-Chastel",
+    "Saint-Nectaire"
+   ],
+   [
+    "832.66",
+    "Saint-Pierre-Roche",
+    "Saint-Nectaire"
+   ],
+   [
+    "284.96",
+    "Saint-Priest-Bramefant",
+    "Saint-Nectaire"
+   ],
+   [
+    "656.66",
+    "Saint-Priest-des-Champs",
+    "Saint-Nectaire"
+   ],
+   [
+    "604.56",
+    "Saint-Quentin-sur-Sauxillanges",
+    "Saint-Nectaire"
+   ],
+   [
+    "361.15",
+    "Saint-Quintin-sur-Sioule",
+    "Saint-Nectaire"
+   ],
+   [
+    "534.14",
+    "Saint-Rémy-de-Blot",
+    "Saint-Nectaire"
+   ],
+   [
+    "385.89",
+    "Saint-Rémy-de-Chargnat",
+    "Saint-Nectaire"
+   ],
+   [
+    "683.91",
+    "Saint-Rémy-sur-Durolle",
+    "Saint-Nectaire"
+   ],
+   [
+    "957.6",
+    "Saint-Romain",
+    "Saint-Nectaire"
+   ],
+   [
+    "605.95",
+    "Saint-Sandoux",
+    "Saint-Nectaire"
+   ],
+   [
+    "507.99",
+    "Saint-Saturnin",
+    "Saint-Nectaire"
+   ],
+   [
+    "853.02",
+    "Saint-Sauves-d'Auvergne",
+    "Saint-Nectaire"
+   ],
+   [
+    "807.66",
+    "Saint-Sauveur-la-Sagne",
+    "Saint-Nectaire"
+   ],
+   [
+    "905.33",
+    "Saint-Sulpice",
+    "Saint-Nectaire"
+   ],
+   [
+    "362.27",
+    "Saint-Sylvestre-Pragoulin",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,022.75",
+    "Saint-Victor-la-Rivière",
+    "Saint-Nectaire"
+   ],
+   [
+    "691.44",
+    "Saint-Victor-Montvianeix",
+    "Saint-Nectaire"
+   ],
+   [
+    "471.39",
+    "Saint-Vincent",
+    "Saint-Nectaire"
+   ],
+   [
+    "482.06",
+    "Saint-Yvoine",
+    "Saint-Nectaire"
+   ],
+   [
+    "622.02",
+    "Sainte-Agathe",
+    "Saint-Nectaire"
+   ],
+   [
+    "876.65",
+    "Sainte-Catherine",
+    "Saint-Nectaire"
+   ],
+   [
+    "651.7",
+    "Sainte-Christine",
+    "Saint-Nectaire"
+   ],
+   [
+    "578.98",
+    "Sallèdes",
+    "Saint-Nectaire"
+   ],
+   [
+    "342.72",
+    "Sardon",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,041.18",
+    "Saulzet-le-Froid",
+    "Saint-Nectaire"
+   ],
+   [
+    "662.92",
+    "Sauret-Besserve",
+    "Saint-Nectaire"
+   ],
+   [
+    "553.51",
+    "Saurier",
+    "Saint-Nectaire"
+   ],
+   [
+    "722.58",
+    "Sauvagnat",
+    "Saint-Nectaire"
+   ],
+   [
+    "431.91",
+    "Sauvagnat-Sainte-Marthe",
+    "Saint-Nectaire"
+   ],
+   [
+    "905.98",
+    "Sauvessanges",
+    "Saint-Nectaire"
+   ],
+   [
+    "376.93",
+    "La Sauvetat",
+    "Saint-Nectaire"
+   ],
+   [
+    "429.06",
+    "Sauviat",
+    "Saint-Nectaire"
+   ],
+   [
+    "442.63",
+    "Sauxillanges",
+    "Saint-Nectaire"
+   ],
+   [
+    "753.02",
+    "Savennes",
+    "Saint-Nectaire"
+   ],
+   [
+    "453.67",
+    "Sayat",
+    "Saint-Nectaire"
+   ],
+   [
+    "451.39",
+    "Sermentizon",
+    "Saint-Nectaire"
+   ],
+   [
+    "603.67",
+    "Servant",
+    "Saint-Nectaire"
+   ],
+   [
+    "319.6",
+    "Seychalles",
+    "Saint-Nectaire"
+   ],
+   [
+    "738.73",
+    "Singles",
+    "Saint-Nectaire"
+   ],
+   [
+    "627.59",
+    "Solignat",
+    "Saint-Nectaire"
+   ],
+   [
+    "481.75",
+    "Sugères",
+    "Saint-Nectaire"
+   ],
+   [
+    "311.85",
+    "Surat",
+    "Saint-Nectaire"
+   ],
+   [
+    "404.56",
+    "Tallende",
+    "Saint-Nectaire"
+   ],
+   [
+    "841.82",
+    "Tauves",
+    "Saint-Nectaire"
+   ],
+   [
+    "452.14",
+    "Teilhède",
+    "Saint-Nectaire"
+   ],
+   [
+    "683.5",
+    "Teilhet",
+    "Saint-Nectaire"
+   ],
+   [
+    "682.97",
+    "Ternant-les-Eaux",
+    "Saint-Nectaire"
+   ],
+   [
+    "414.95",
+    "Thiers",
+    "Saint-Nectaire"
+   ],
+   [
+    "753.24",
+    "Thiolières",
+    "Saint-Nectaire"
+   ],
+   [
+    "321.07",
+    "Thuret",
+    "Saint-Nectaire"
+   ],
+   [
+    "897.6",
+    "Tortebesse",
+    "Saint-Nectaire"
+   ],
+   [
+    "980.07",
+    "La Tour-d'Auvergne",
+    "Saint-Nectaire"
+   ],
+   [
+    "625.79",
+    "Tours-sur-Meymont",
+    "Saint-Nectaire"
+   ],
+   [
+    "691.25",
+    "Tourzel-Ronzières",
+    "Saint-Nectaire"
+   ],
+   [
+    "654.54",
+    "Tralaigues",
+    "Saint-Nectaire"
+   ],
+   [
+    "763.32",
+    "Trémouille-Saint-Loup",
+    "Saint-Nectaire"
+   ],
+   [
+    "564.97",
+    "Trézioux",
+    "Saint-Nectaire"
+   ],
+   [
+    "569.51",
+    "Usson",
+    "Saint-Nectaire"
+   ],
+   [
+    "783.97",
+    "Valbeleix",
+    "Saint-Nectaire"
+   ],
+   [
+    "884.18",
+    "Valcivières",
+    "Saint-Nectaire"
+   ],
+   [
+    "553.62",
+    "Valz-sous-Châteauneuf",
+    "Saint-Nectaire"
+   ],
+   [
+    "329.34",
+    "Varennes-sur-Morge",
+    "Saint-Nectaire"
+   ],
+   [
+    "379.09",
+    "Varennes-sur-Usson",
+    "Saint-Nectaire"
+   ],
+   [
+    "327.66",
+    "Vassel",
+    "Saint-Nectaire"
+   ],
+   [
+    "394.82",
+    "Vensat",
+    "Saint-Nectaire"
+   ],
+   [
+    "587.15",
+    "Vergheas",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,023.2",
+    "Le Vernet-Sainte-Marguerite",
+    "Saint-Nectaire"
+   ],
+   [
+    "713.91",
+    "Verneugheol",
+    "Saint-Nectaire"
+   ],
+   [
+    "1,019.05",
+    "Vernines",
+    "Saint-Nectaire"
+   ],
+   [
+    "620.58",
+    "Verrières",
+    "Saint-Nectaire"
+   ],
+   [
+    "381.48",
+    "Vertaizon",
+    "Saint-Nectaire"
+   ],
+   [
+    "524.39",
+    "Vertolaye",
+    "Saint-Nectaire"
+   ],
+   [
+    "480.49",
+    "Veyre-Monton",
+    "Saint-Nectaire"
+   ],
+   [
+    "472.54",
+    "Vic-le-Comte",
+    "Saint-Nectaire"
+   ],
+   [
+    "562.54",
+    "Vichel",
+    "Saint-Nectaire"
+   ],
+   [
+    "531.03",
+    "Villeneuve",
+    "Saint-Nectaire"
+   ],
+   [
+    "326.86",
+    "Villeneuve-les-Cerfs",
+    "Saint-Nectaire"
+   ],
+   [
+    "636.26",
+    "Villossanges",
+    "Saint-Nectaire"
+   ],
+   [
+    "288.57",
+    "Vinzelles",
+    "Saint-Nectaire"
+   ],
+   [
+    "531.49",
+    "Virlet",
+    "Saint-Nectaire"
+   ],
+   [
+    "691.72",
+    "Viscomtat",
+    "Saint-Nectaire"
+   ],
+   [
+    "724.3",
+    "Vitrac",
+    "Saint-Nectaire"
+   ],
+   [
+    "865.03",
+    "Viverols",
+    "Saint-Nectaire"
+   ],
+   [
+    "707.69",
+    "Vodable",
+    "Saint-Nectaire"
+   ],
+   [
+    "751.65",
+    "Voingt",
+    "Saint-Nectaire"
+   ],
+   [
+    "860.74",
+    "Vollore-Montagne",
+    "Saint-Nectaire"
+   ],
+   [
+    "533.81",
+    "Vollore-Ville",
+    "Saint-Nectaire"
+   ],
+   [
+    "505.37",
+    "Volvic",
+    "Saint-Nectaire"
+   ],
+   [
+    "622.73",
+    "Youx",
+    "Saint-Nectaire"
+   ],
+   [
+    "562.48",
+    "Yronde-et-Buron",
+    "Saint-Nectaire"
+   ],
+   [
+    "381.41",
+    "Yssac-la-Tourette",
+    "Saint-Nectaire"
+   ],
+   [
+    "651.33",
+    "Brommat",
+    "Cantal"
+   ],
+   [
+    "771.99",
+    "Lacroix-Barrez",
+    "Cantal"
+   ],
+   [
+    "785.38",
+    "Mur-de-Barrez",
+    "Cantal"
+   ],
+   [
+    "729.31",
+    "Taussac",
+    "Cantal"
+   ],
+   [
+    "949.74",
+    "Thérondels",
+    "Cantal"
+   ],
+   [
+    "1,043.86",
+    "Albepierre-Bredons",
+    "Cantal"
+   ],
+   [
+    "977.99",
+    "Allanche",
+    "Cantal"
+   ],
+   [
+    "889.35",
+    "Alleuze",
+    "Cantal"
+   ],
+   [
+    "717.46",
+    "Ally",
+    "Cantal"
+   ],
+   [
+    "871.27",
+    "Andelat",
+    "Cantal"
+   ],
+   [
+    "849.46",
+    "Anglards-de-Saint-Flour",
+    "Cantal"
+   ],
+   [
+    "819.3",
+    "Anglards-de-Salers",
+    "Cantal"
+   ],
+   [
+    "492.73",
+    "Antignac",
+    "Cantal"
+   ],
+   [
+    "1,045.83",
+    "Apchon",
+    "Cantal"
+   ],
+   [
+    "596.3",
+    "Arches",
+    "Cantal"
+   ],
+   [
+    "627.23",
+    "Arnac",
+    "Cantal"
+   ],
+   [
+    "607.23",
+    "Arpajon-sur-Cère",
+    "Cantal"
+   ],
+   [
+    "605.5",
+    "Auriac-l'Église",
+    "Cantal"
+   ],
+   [
+    "621.08",
+    "Aurillac",
+    "Cantal"
+   ],
+   [
+    "758.24",
+    "Auzers",
+    "Cantal"
+   ],
+   [
+    "615.18",
+    "Ayrens",
+    "Cantal"
+   ],
+   [
+    "949.62",
+    "Badailhac",
+    "Cantal"
+   ],
+   [
+    "662.45",
+    "Barriac-les-Bosquets",
+    "Cantal"
+   ],
+   [
+    "411.22",
+    "Bassignac",
+    "Cantal"
+   ],
+   [
+    "655.71",
+    "Beaulieu",
+    "Cantal"
+   ],
+   [
+    "726.27",
+    "Besse",
+    "Cantal"
+   ],
+   [
+    "426.21",
+    "Boisset",
+    "Cantal"
+   ],
+   [
+    "593.51",
+    "Bonnac",
+    "Cantal"
+   ],
+   [
+    "603.92",
+    "Brageac",
+    "Cantal"
+   ],
+   [
+    "838.39",
+    "Brezons",
+    "Cantal"
+   ],
+   [
+    "559.46",
+    "Puycapel",
+    "Cantal"
+   ],
+   [
+    "777.51",
+    "Carlat",
+    "Cantal"
+   ],
+   [
+    "564.14",
+    "Cassaniouze",
+    "Cantal"
+   ],
+   [
+    "573.95",
+    "Cayrols",
+    "Cantal"
+   ],
+   [
+    "997.6",
+    "Celoux",
+    "Cantal"
+   ],
+   [
+    "1,128.36",
+    "Cézens",
+    "Cantal"
+   ],
+   [
+    "784.21",
+    "Chaliers",
+    "Cantal"
+   ],
+   [
+    "518.14",
+    "Chalvignac",
+    "Cantal"
+   ],
+   [
+    "620.23",
+    "Champagnac",
+    "Cantal"
+   ],
+   [
+    "496.8",
+    "Champs-sur-Tarentaine-Marchal",
+    "Cantal"
+   ],
+   [
+    "983.29",
+    "Chanterelle",
+    "Cantal"
+   ],
+   [
+    "877.02",
+    "La Chapelle-d'Alagnon",
+    "Cantal"
+   ],
+   [
+    "966.86",
+    "La Chapelle-Laurent",
+    "Cantal"
+   ],
+   [
+    "925.77",
+    "Charmensac",
+    "Cantal"
+   ],
+   [
+    "911.88",
+    "Murat",
+    "Cantal"
+   ],
+   [
+    "681.94",
+    "Chaussenac",
+    "Cantal"
+   ],
+   [
+    "1,095.26",
+    "Chavagnac",
+    "Cantal"
+   ],
+   [
+    "976.25",
+    "Chazelles",
+    "Cantal"
+   ],
+   [
+    "968.34",
+    "Cheylade",
+    "Cantal"
+   ],
+   [
+    "1,034.76",
+    "Le Claux",
+    "Cantal"
+   ],
+   [
+    "1,061.98",
+    "Clavières",
+    "Cantal"
+   ],
+   [
+    "1,078.66",
+    "Collandres",
+    "Cantal"
+   ],
+   [
+    "955.73",
+    "Coltines",
+    "Cantal"
+   ],
+   [
+    "734.33",
+    "Condat",
+    "Cantal"
+   ],
+   [
+    "948.78",
+    "Coren",
+    "Cantal"
+   ],
+   [
+    "682.41",
+    "Crandelles",
+    "Cantal"
+   ],
+   [
+    "562.81",
+    "Cros-de-Montvert",
+    "Cantal"
+   ],
+   [
+    "709.81",
+    "Cros-de-Ronesque",
+    "Cantal"
+   ],
+   [
+    "1,048.01",
+    "Cussac",
+    "Cantal"
+   ],
+   [
+    "1,061.49",
+    "Dienne",
+    "Cantal"
+   ],
+   [
+    "675.32",
+    "Drugeac",
+    "Cantal"
+   ],
+   [
+    "713.26",
+    "Escorailles",
+    "Cantal"
+   ],
+   [
+    "911.82",
+    "Le Falgoux",
+    "Cantal"
+   ],
+   [
+    "1,013.53",
+    "Le Fau",
+    "Cantal"
+   ],
+   [
+    "929.08",
+    "Val d'Arcomie",
+    "Cantal"
+   ],
+   [
+    "665.12",
+    "Ferrières-Saint-Mary",
+    "Cantal"
+   ],
+   [
+    "682.93",
+    "Fontanges",
+    "Cantal"
+   ],
+   [
+    "258.91",
+    "Saint-Constant-Fournoulès",
+    "Cantal"
+   ],
+   [
+    "784.83",
+    "Freix-Anglards",
+    "Cantal"
+   ],
+   [
+    "915.22",
+    "Fridefont",
+    "Cantal"
+   ],
+   [
+    "726.71",
+    "Giou-de-Mamou",
+    "Cantal"
+   ],
+   [
+    "906.91",
+    "Girgols",
+    "Cantal"
+   ],
+   [
+    "596.04",
+    "Glénat",
+    "Cantal"
+   ],
+   [
+    "1,075.53",
+    "Gourdièges",
+    "Cantal"
+   ],
+   [
+    "487.84",
+    "Jaleyrac",
+    "Cantal"
+   ],
+   [
+    "779.44",
+    "Jou-sous-Monjou",
+    "Cantal"
+   ],
+   [
+    "884.1",
+    "Joursac",
+    "Cantal"
+   ],
+   [
+    "517.56",
+    "Junhac",
+    "Cantal"
+   ],
+   [
+    "630.78",
+    "Jussac",
+    "Cantal"
+   ],
+   [
+    "565.51",
+    "Labesserette",
+    "Cantal"
+   ],
+   [
+    "792",
+    "Labrousse",
+    "Cantal"
+   ],
+   [
+    "1,001.59",
+    "Lacapelle-Barrès",
+    "Cantal"
+   ],
+   [
+    "805.36",
+    "Lacapelle-del-Fraisse",
+    "Cantal"
+   ],
+   [
+    "551.68",
+    "Lacapelle-Viescamp",
+    "Cantal"
+   ],
+   [
+    "615.01",
+    "Ladinhac",
+    "Cantal"
+   ],
+   [
+    "751.26",
+    "Lafeuillade-en-Vézie",
+    "Cantal"
+   ],
+   [
+    "1,095.94",
+    "Landeyrat",
+    "Cantal"
+   ],
+   [
+    "635.88",
+    "Lanobre",
+    "Cantal"
+   ],
+   [
+    "591.24",
+    "Lapeyrugue",
+    "Cantal"
+   ],
+   [
+    "441.28",
+    "Laroquebrou",
+    "Cantal"
+   ],
+   [
+    "687.02",
+    "Laroquevieille",
+    "Cantal"
+   ],
+   [
+    "746.57",
+    "Lascelle",
+    "Cantal"
+   ],
+   [
+    "1,114.09",
+    "Lastic",
+    "Cantal"
+   ],
+   [
+    "885.17",
+    "Laurie",
+    "Cantal"
+   ],
+   [
+    "935.87",
+    "Neuvéglise-sur-Truyère",
+    "Cantal"
+   ],
+   [
+    "1,103.92",
+    "Laveissenet",
+    "Cantal"
+   ],
+   [
+    "930.94",
+    "Laveissière",
+    "Cantal"
+   ],
+   [
+    "1,105.75",
+    "Lavigerie",
+    "Cantal"
+   ],
+   [
+    "622.35",
+    "Leucamp",
+    "Cantal"
+   ],
+   [
+    "457.79",
+    "Leynhac",
+    "Cantal"
+   ],
+   [
+    "799.46",
+    "Leyvaux",
+    "Cantal"
+   ],
+   [
+    "835.15",
+    "Lorcières",
+    "Cantal"
+   ],
+   [
+    "1,013.82",
+    "Lugarde",
+    "Cantal"
+   ],
+   [
+    "426.93",
+    "Madic",
+    "Cantal"
+   ],
+   [
+    "1,114.41",
+    "Malbo",
+    "Cantal"
+   ],
+   [
+    "925.96",
+    "Mandailles-Saint-Julien",
+    "Cantal"
+   ],
+   [
+    "1,064.26",
+    "Marcenat",
+    "Cantal"
+   ],
+   [
+    "904",
+    "Marchastel",
+    "Cantal"
+   ],
+   [
+    "687.43",
+    "Marcolès",
+    "Cantal"
+   ],
+   [
+    "654.21",
+    "Marmanhac",
+    "Cantal"
+   ],
+   [
+    "551.12",
+    "Massiac",
+    "Cantal"
+   ],
+   [
+    "696.48",
+    "Mauriac",
+    "Cantal"
+   ],
+   [
+    "972.05",
+    "Maurines",
+    "Cantal"
+   ],
+   [
+    "286.99",
+    "Maurs",
+    "Cantal"
+   ],
+   [
+    "692.23",
+    "Méallet",
+    "Cantal"
+   ],
+   [
+    "703.52",
+    "Menet",
+    "Cantal"
+   ],
+   [
+    "905.43",
+    "Mentières",
+    "Cantal"
+   ],
+   [
+    "1,080.95",
+    "Molèdes",
+    "Cantal"
+   ],
+   [
+    "613.52",
+    "Molompize",
+    "Cantal"
+   ],
+   [
+    "738.45",
+    "La Monselie",
+    "Cantal"
+   ],
+   [
+    "955.29",
+    "Montboudif",
+    "Cantal"
+   ],
+   [
+    "1,081.48",
+    "Montchamp",
+    "Cantal"
+   ],
+   [
+    "793.03",
+    "Le Monteil",
+    "Cantal"
+   ],
+   [
+    "1,224.64",
+    "Montgreleix",
+    "Cantal"
+   ],
+   [
+    "402.41",
+    "Montmurat",
+    "Cantal"
+   ],
+   [
+    "782.81",
+    "Montsalvy",
+    "Cantal"
+   ],
+   [
+    "638.41",
+    "Montvert",
+    "Cantal"
+   ],
+   [
+    "846.37",
+    "Moussages",
+    "Cantal"
+   ],
+   [
+    "991.82",
+    "Narnhac",
+    "Cantal"
+   ],
+   [
+    "637.58",
+    "Naucelles",
+    "Cantal"
+   ],
+   [
+    "805.83",
+    "Neussargues-Moissac",
+    "Cantal"
+   ],
+   [
+    "602",
+    "Nieudan",
+    "Cantal"
+   ],
+   [
+    "622.57",
+    "Omps",
+    "Cantal"
+   ],
+   [
+    "1,040.67",
+    "Pailherols",
+    "Cantal"
+   ],
+   [
+    "582.25",
+    "Parlan",
+    "Cantal"
+   ],
+   [
+    "1,109.41",
+    "Paulhac",
+    "Cantal"
+   ],
+   [
+    "916.14",
+    "Paulhenc",
+    "Cantal"
+   ],
+   [
+    "596.19",
+    "Le Rouget-Pers",
+    "Cantal"
+   ],
+   [
+    "952.96",
+    "Peyrusse",
+    "Cantal"
+   ],
+   [
+    "925.9",
+    "Pierrefort",
+    "Cantal"
+   ],
+   [
+    "633.49",
+    "Pleaux",
+    "Cantal"
+   ],
+   [
+    "666.92",
+    "Polminhac",
+    "Cantal"
+   ],
+   [
+    "1,173.11",
+    "Pradiers",
+    "Cantal"
+   ],
+   [
+    "742.37",
+    "Prunet",
+    "Cantal"
+   ],
+   [
+    "474.45",
+    "Quézac",
+    "Cantal"
+   ],
+   [
+    "1,036.02",
+    "Rageade",
+    "Cantal"
+   ],
+   [
+    "750.2",
+    "Raulhac",
+    "Cantal"
+   ],
+   [
+    "661.62",
+    "Reilhac",
+    "Cantal"
+   ],
+   [
+    "1,051.61",
+    "Rézentières",
+    "Cantal"
+   ],
+   [
+    "839.63",
+    "Riom-ès-Montagnes",
+    "Cantal"
+   ],
+   [
+    "616.19",
+    "Roannes-Saint-Mary",
+    "Cantal"
+   ],
+   [
+    "833.39",
+    "Roffiac",
+    "Cantal"
+   ],
+   [
+    "544.64",
+    "Rouffiac",
+    "Cantal"
+   ],
+   [
+    "635.03",
+    "Roumégoux",
+    "Cantal"
+   ],
+   [
+    "542.79",
+    "Rouziers",
+    "Cantal"
+   ],
+   [
+    "900.04",
+    "Ruynes-en-Margeride",
+    "Cantal"
+   ],
+   [
+    "491.63",
+    "Saignes",
+    "Cantal"
+   ],
+   [
+    "787.08",
+    "Saint-Amandin",
+    "Cantal"
+   ],
+   [
+    "691.33",
+    "Saint-Antoine",
+    "Cantal"
+   ],
+   [
+    "900.45",
+    "Saint-Bonnet-de-Condat",
+    "Cantal"
+   ],
+   [
+    "882.32",
+    "Saint-Bonnet-de-Salers",
+    "Cantal"
+   ],
+   [
+    "759.71",
+    "Saint-Cernin",
+    "Cantal"
+   ],
+   [
+    "747.78",
+    "Saint-Chamant",
+    "Cantal"
+   ],
+   [
+    "795.62",
+    "Saint-Cirgues-de-Jordanne",
+    "Cantal"
+   ],
+   [
+    "762.35",
+    "Saint-Cirgues-de-Malbert",
+    "Cantal"
+   ],
+   [
+    "1,032.27",
+    "Saint-Clément",
+    "Cantal"
+   ],
+   [
+    "546.04",
+    "Saint-Étienne-Cantalès",
+    "Cantal"
+   ],
+   [
+    "780.88",
+    "Saint-Étienne-de-Carlat",
+    "Cantal"
+   ],
+   [
+    "732.86",
+    "Saint-Étienne-de-Chomeil",
+    "Cantal"
+   ],
+   [
+    "283.67",
+    "Saint-Étienne-de-Maurs",
+    "Cantal"
+   ],
+   [
+    "880.61",
+    "Saint-Flour",
+    "Cantal"
+   ],
+   [
+    "818.23",
+    "Saint-Georges",
+    "Cantal"
+   ],
+   [
+    "508.83",
+    "Saint-Gérons",
+    "Cantal"
+   ],
+   [
+    "1,002.37",
+    "Saint-Hippolyte",
+    "Cantal"
+   ],
+   [
+    "656.44",
+    "Saint-Illide",
+    "Cantal"
+   ],
+   [
+    "985.3",
+    "Saint-Jacques-des-Blats",
+    "Cantal"
+   ],
+   [
+    "495.62",
+    "Saint-Julien-de-Toursac",
+    "Cantal"
+   ],
+   [
+    "737.6",
+    "Saint-Mamet-la-Salvetat",
+    "Cantal"
+   ],
+   [
+    "911.06",
+    "Saint-Martial",
+    "Cantal"
+   ],
+   [
+    "636.82",
+    "Saint-Martin-Cantalès",
+    "Cantal"
+   ],
+   [
+    "766.82",
+    "Saint-Martin-sous-Vigouroux",
+    "Cantal"
+   ],
+   [
+    "638.09",
+    "Saint-Martin-Valmeroux",
+    "Cantal"
+   ],
+   [
+    "863.36",
+    "Saint-Mary-le-Plain",
+    "Cantal"
+   ],
+   [
+    "779.37",
+    "Saint-Paul-de-Salers",
+    "Cantal"
+   ],
+   [
+    "554.92",
+    "Saint-Paul-des-Landes",
+    "Cantal"
+   ],
+   [
+    "594.91",
+    "Saint-Pierre",
+    "Cantal"
+   ],
+   [
+    "812.74",
+    "Saint-Poncy",
+    "Cantal"
+   ],
+   [
+    "807.45",
+    "Saint-Projet-de-Salers",
+    "Cantal"
+   ],
+   [
+    "629.77",
+    "Saint-Santin-Cantalès",
+    "Cantal"
+   ],
+   [
+    "342.18",
+    "Saint-Santin-de-Maurs",
+    "Cantal"
+   ],
+   [
+    "951.43",
+    "Saint-Saturnin",
+    "Cantal"
+   ],
+   [
+    "703.71",
+    "Saint-Saury",
+    "Cantal"
+   ],
+   [
+    "675.08",
+    "Saint-Simon",
+    "Cantal"
+   ],
+   [
+    "575.73",
+    "Saint-Victor",
+    "Cantal"
+   ],
+   [
+    "674.11",
+    "Saint-Vincent-de-Salers",
+    "Cantal"
+   ],
+   [
+    "642.71",
+    "Sainte-Eulalie",
+    "Cantal"
+   ],
+   [
+    "832.69",
+    "Sainte-Marie",
+    "Cantal"
+   ],
+   [
+    "942.06",
+    "Salers",
+    "Cantal"
+   ],
+   [
+    "685.16",
+    "Salins",
+    "Cantal"
+   ],
+   [
+    "583.47",
+    "Sansac-de-Marmiesse",
+    "Cantal"
+   ],
+   [
+    "576.48",
+    "Sansac-Veinazès",
+    "Cantal"
+   ],
+   [
+    "540.9",
+    "Sauvat",
+    "Cantal"
+   ],
+   [
+    "604.73",
+    "La Ségalassière",
+    "Cantal"
+   ],
+   [
+    "1,045.71",
+    "Ségur-les-Villas",
+    "Cantal"
+   ],
+   [
+    "565.04",
+    "Sénezergues",
+    "Cantal"
+   ],
+   [
+    "636.59",
+    "Siran",
+    "Cantal"
+   ],
+   [
+    "985.9",
+    "Soulages",
+    "Cantal"
+   ],
+   [
+    "686.23",
+    "Sourniac",
+    "Cantal"
+   ],
+   [
+    "989.75",
+    "Talizat",
+    "Cantal"
+   ],
+   [
+    "1,089.01",
+    "Tanavelle",
+    "Cantal"
+   ],
+   [
+    "645.2",
+    "Teissières-de-Cornet",
+    "Cantal"
+   ],
+   [
+    "759.21",
+    "Teissières-lès-Bouliès",
+    "Cantal"
+   ],
+   [
+    "950.43",
+    "Les Ternes",
+    "Cantal"
+   ],
+   [
+    "804.49",
+    "Thiézac",
+    "Cantal"
+   ],
+   [
+    "860.94",
+    "Tiviers",
+    "Cantal"
+   ],
+   [
+    "797.09",
+    "Tournemire",
+    "Cantal"
+   ],
+   [
+    "755.39",
+    "Trémouille",
+    "Cantal"
+   ],
+   [
+    "379.31",
+    "Le Trioulou",
+    "Cantal"
+   ],
+   [
+    "966.87",
+    "Trizac",
+    "Cantal"
+   ],
+   [
+    "1,021.49",
+    "Ussel",
+    "Cantal"
+   ],
+   [
+    "888.27",
+    "Vabres",
+    "Cantal"
+   ],
+   [
+    "886.65",
+    "Valette",
+    "Cantal"
+   ],
+   [
+    "897.34",
+    "Valjouze",
+    "Cantal"
+   ],
+   [
+    "1,064.72",
+    "Valuéjols",
+    "Cantal"
+   ],
+   [
+    "788.75",
+    "Le Vaulmier",
+    "Cantal"
+   ],
+   [
+    "479.93",
+    "Vebret",
+    "Cantal"
+   ],
+   [
+    "1,010.53",
+    "Védrines-Saint-Loup",
+    "Cantal"
+   ],
+   [
+    "713.39",
+    "Velzic",
+    "Cantal"
+   ],
+   [
+    "1,134.44",
+    "Vernols",
+    "Cantal"
+   ],
+   [
+    "592.64",
+    "Veyrières",
+    "Cantal"
+   ],
+   [
+    "666.98",
+    "Vézac",
+    "Cantal"
+   ],
+   [
+    "1,093.62",
+    "Vèze",
+    "Cantal"
+   ],
+   [
+    "723.57",
+    "Vezels-Roussy",
+    "Cantal"
+   ],
+   [
+    "673.04",
+    "Vic-sur-Cère",
+    "Cantal"
+   ],
+   [
+    "957.56",
+    "Vieillespesse",
+    "Cantal"
+   ],
+   [
+    "237.46",
+    "Vieillevie",
+    "Cantal"
+   ],
+   [
+    "722.2",
+    "Le Vigean",
+    "Cantal"
+   ],
+   [
+    "933.64",
+    "Villedieu",
+    "Cantal"
+   ],
+   [
+    "1,030.37",
+    "Virargues",
+    "Cantal"
+   ],
+   [
+    "586.59",
+    "Vitrac",
+    "Cantal"
+   ],
+   [
+    "440.2",
+    "Ydes",
+    "Cantal"
+   ],
+   [
+    "683.87",
+    "Yolet",
+    "Cantal"
+   ],
+   [
+    "585.19",
+    "Ytrac",
+    "Cantal"
+   ],
+   [
+    "606.85",
+    "Auriac",
+    "Cantal"
+   ],
+   [
+    "544.57",
+    "Latronche",
+    "Cantal"
+   ],
+   [
+    "633.93",
+    "Neuvic",
+    "Cantal"
+   ],
+   [
+    "359.45",
+    "Pandrignes",
+    "Cantal"
+   ],
+   [
+    "621.24",
+    "Rilhac-Xaintrie",
+    "Cantal"
+   ],
+   [
+    "568.87",
+    "Saint-Julien-aux-Bois",
+    "Cantal"
+   ],
+   [
+    "578.75",
+    "Saint-Privat",
+    "Cantal"
+   ],
+   [
+    "541.67",
+    "Soursac",
+    "Cantal"
+   ],
+   [
+    "982.55",
+    "Ally",
+    "Cantal"
+   ],
+   [
+    "830.04",
+    "Lubilhac",
+    "Cantal"
+   ],
+   [
+    "1,132.73",
+    "Anzat-le-Luguet",
+    "Cantal"
+   ],
+   [
+    "1,025.74",
+    "Besse-et-Saint-Anastaise",
+    "Cantal"
+   ],
+   [
+    "857.2",
+    "La Bourboule",
+    "Cantal"
+   ],
+   [
+    "905.74",
+    "Chambon-sur-Lac",
+    "Cantal"
+   ],
+   [
+    "1,038.42",
+    "Chastreix",
+    "Cantal"
+   ],
+   [
+    "992.21",
+    "Compains",
+    "Cantal"
+   ],
+   [
+    "959.21",
+    "Égliseneuve-d'Entraigues",
+    "Cantal"
+   ],
+   [
+    "1,055.48",
+    "Espinchal",
+    "Cantal"
+   ],
+   [
+    "1,209.59",
+    "La Godivelle",
+    "Cantal"
+   ],
+   [
+    "1,012.16",
+    "Laqueuille",
+    "Cantal"
+   ],
+   [
+    "979.22",
+    "Mazoires",
+    "Cantal"
+   ],
+   [
+    "1,043.47",
+    "Mont-Dore",
+    "Cantal"
+   ],
+   [
+    "1,028.7",
+    "Murat-le-Quaire",
+    "Cantal"
+   ],
+   [
+    "1,131.44",
+    "Picherande",
+    "Cantal"
+   ],
+   [
+    "1,091.93",
+    "Roche-Charles-la-Mayrand",
+    "Cantal"
+   ],
+   [
+    "1,116.76",
+    "Saint-Alyre-ès-Montagne",
+    "Cantal"
+   ],
+   [
+    "1,044.3",
+    "Saint-Donat",
+    "Cantal"
+   ],
+   [
+    "1,013.47",
+    "Saint-Genès-Champespe",
+    "Cantal"
+   ],
+   [
+    "770.21",
+    "Saint-Pierre-Colamine",
+    "Cantal"
+   ],
+   [
+    "853.02",
+    "Saint-Sauves-d'Auvergne",
+    "Cantal"
+   ],
+   [
+    "1,022.75",
+    "Saint-Victor-la-Rivière",
+    "Cantal"
+   ],
+   [
+    "453.67",
+    "Sayat",
+    "Cantal"
+   ],
+   [
+    "841.82",
+    "Tauves",
+    "Cantal"
+   ],
+   [
+    "980.07",
+    "La Tour-d'Auvergne",
+    "Cantal"
+   ],
+   [
+    "783.97",
+    "Valbeleix",
+    "Cantal"
+   ],
+   [
+    "1,043.86",
+    "Albepierre-Bredons",
+    "Fourme d'Ambert"
+   ],
+   [
+    "977.99",
+    "Allanche",
+    "Fourme d'Ambert"
+   ],
+   [
+    "889.35",
+    "Alleuze",
+    "Fourme d'Ambert"
+   ],
+   [
+    "871.27",
+    "Andelat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "849.46",
+    "Anglards-de-Saint-Flour",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,009.65",
+    "Celles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,058.6",
+    "Chalinargues",
+    "Fourme d'Ambert"
+   ],
+   [
+    "983.29",
+    "Chanterelle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "877.02",
+    "La Chapelle-d'Alagnon",
+    "Fourme d'Ambert"
+   ],
+   [
+    "925.77",
+    "Charmensac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "911.88",
+    "Murat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,095.26",
+    "Chavagnac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "968.34",
+    "Cheylade",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,034.76",
+    "Le Claux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "955.73",
+    "Coltines",
+    "Fourme d'Ambert"
+   ],
+   [
+    "734.33",
+    "Condat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "948.78",
+    "Coren",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,048.01",
+    "Cussac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,061.49",
+    "Dienne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "884.1",
+    "Joursac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,095.94",
+    "Landeyrat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,114.09",
+    "Lastic",
+    "Fourme d'Ambert"
+   ],
+   [
+    "935.87",
+    "Neuvéglise-sur-Truyère",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,103.92",
+    "Laveissenet",
+    "Fourme d'Ambert"
+   ],
+   [
+    "930.94",
+    "Laveissière",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,105.75",
+    "Lavigerie",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,013.82",
+    "Lugarde",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,064.26",
+    "Marcenat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "904",
+    "Marchastel",
+    "Fourme d'Ambert"
+   ],
+   [
+    "905.43",
+    "Mentières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "955.29",
+    "Montboudif",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,081.48",
+    "Montchamp",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,224.64",
+    "Montgreleix",
+    "Fourme d'Ambert"
+   ],
+   [
+    "805.83",
+    "Neussargues-Moissac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,109.41",
+    "Paulhac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "952.96",
+    "Peyrusse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,173.11",
+    "Pradiers",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,051.61",
+    "Rézentières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "833.39",
+    "Roffiac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "787.08",
+    "Saint-Amandin",
+    "Fourme d'Ambert"
+   ],
+   [
+    "900.45",
+    "Saint-Bonnet-de-Condat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "880.61",
+    "Saint-Flour",
+    "Fourme d'Ambert"
+   ],
+   [
+    "818.23",
+    "Saint-Georges",
+    "Fourme d'Ambert"
+   ],
+   [
+    "951.43",
+    "Saint-Saturnin",
+    "Fourme d'Ambert"
+   ],
+   [
+    "884.27",
+    "Sainte-Anastasie",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,045.71",
+    "Ségur-les-Villas",
+    "Fourme d'Ambert"
+   ],
+   [
+    "989.75",
+    "Talizat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,089.01",
+    "Tanavelle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "950.43",
+    "Les Ternes",
+    "Fourme d'Ambert"
+   ],
+   [
+    "860.94",
+    "Tiviers",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,021.49",
+    "Ussel",
+    "Fourme d'Ambert"
+   ],
+   [
+    "888.27",
+    "Vabres",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,064.72",
+    "Valuéjols",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,134.44",
+    "Vernols",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,093.62",
+    "Vèze",
+    "Fourme d'Ambert"
+   ],
+   [
+    "957.56",
+    "Vieillespesse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "933.64",
+    "Villedieu",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,030.37",
+    "Virargues",
+    "Fourme d'Ambert"
+   ],
+   [
+    "889.18",
+    "Chalmazel-Jeansagnière",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,094.54",
+    "La Chamba",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,026.91",
+    "La Chambonie",
+    "Fourme d'Ambert"
+   ],
+   [
+    "924.91",
+    "Lérigneux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "929.79",
+    "Roche-en-Forez",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,010.08",
+    "Saint-Bonnet-le-Courreau",
+    "Fourme d'Ambert"
+   ],
+   [
+    "895.14",
+    "Sauvain",
+    "Fourme d'Ambert"
+   ],
+   [
+    "937.96",
+    "Aix-la-Fayette",
+    "Fourme d'Ambert"
+   ],
+   [
+    "539.63",
+    "Ambert",
+    "Fourme d'Ambert"
+   ],
+   [
+    "699.3",
+    "Les Ancizes-Comps",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,132.73",
+    "Anzat-le-Luguet",
+    "Fourme d'Ambert"
+   ],
+   [
+    "706.09",
+    "Apchat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "790.35",
+    "Arconsat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "623.26",
+    "Ardes",
+    "Fourme d'Ambert"
+   ],
+   [
+    "609.2",
+    "Arlanc",
+    "Fourme d'Ambert"
+   ],
+   [
+    "581.33",
+    "Ars-les-Favets",
+    "Fourme d'Ambert"
+   ],
+   [
+    "439.66",
+    "Aubusson-d'Auvergne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "547.16",
+    "Augerolles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "583.44",
+    "Augnat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "989.8",
+    "Aurières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "734.25",
+    "Auzelles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "811.31",
+    "Avèze",
+    "Fourme d'Ambert"
+   ],
+   [
+    "555.96",
+    "Ayat-sur-Sioule",
+    "Fourme d'Ambert"
+   ],
+   [
+    "849.33",
+    "Aydat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "891.17",
+    "Baffie",
+    "Fourme d'Ambert"
+   ],
+   [
+    "868.33",
+    "Bagnols",
+    "Fourme d'Ambert"
+   ],
+   [
+    "449.74",
+    "Bansat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "751.93",
+    "Bertignat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,025.74",
+    "Besse-et-Saint-Anastaise",
+    "Fourme d'Ambert"
+   ],
+   [
+    "609.52",
+    "Beurières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "695.51",
+    "Biollet",
+    "Fourme d'Ambert"
+   ],
+   [
+    "641.75",
+    "Blot-l'Église",
+    "Fourme d'Ambert"
+   ],
+   [
+    "460.18",
+    "Bongheat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "857.2",
+    "La Bourboule",
+    "Fourme d'Ambert"
+   ],
+   [
+    "765.7",
+    "Bourg-Lastic",
+    "Fourme d'Ambert"
+   ],
+   [
+    "930.86",
+    "Briffons",
+    "Fourme d'Ambert"
+   ],
+   [
+    "763.73",
+    "Bromont-Lamothe",
+    "Fourme d'Ambert"
+   ],
+   [
+    "627.75",
+    "Brousse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "850.36",
+    "Le Brugeron",
+    "Fourme d'Ambert"
+   ],
+   [
+    "578.73",
+    "Bussières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "581.6",
+    "Buxières-sous-Montaigut",
+    "Fourme d'Ambert"
+   ],
+   [
+    "661.17",
+    "Ceilloux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "721.8",
+    "La Celle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "670.43",
+    "Celles-sur-Durolle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "577.36",
+    "La Cellette",
+    "Fourme d'Ambert"
+   ],
+   [
+    "782.48",
+    "Ceyssat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "621.76",
+    "Chabreloche",
+    "Fourme d'Ambert"
+   ],
+   [
+    "967.4",
+    "Chambon-sur-Dolore",
+    "Fourme d'Ambert"
+   ],
+   [
+    "905.74",
+    "Chambon-sur-Lac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "816",
+    "Le Vernet-Chaméane",
+    "Fourme d'Ambert"
+   ],
+   [
+    "706.64",
+    "Champagnat-le-Jeune",
+    "Fourme d'Ambert"
+   ],
+   [
+    "693.64",
+    "Champétières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "783.4",
+    "Chanat-la-Mouteyre",
+    "Fourme d'Ambert"
+   ],
+   [
+    "509.38",
+    "Chanonat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "783.87",
+    "Chapdes-Beaufort",
+    "Fourme d'Ambert"
+   ],
+   [
+    "717.24",
+    "La Chapelle-Agnon",
+    "Fourme d'Ambert"
+   ],
+   [
+    "991.31",
+    "La Chapelle-Marcousse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "666.45",
+    "La Chapelle-sur-Usson",
+    "Fourme d'Ambert"
+   ],
+   [
+    "729.36",
+    "Charbonnières-les-Varennes",
+    "Fourme d'Ambert"
+   ],
+   [
+    "613.63",
+    "Charbonnières-les-Vieilles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "680.9",
+    "Charensat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "943.94",
+    "Chassagne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,038.42",
+    "Chastreix",
+    "Fourme d'Ambert"
+   ],
+   [
+    "470.19",
+    "Château-sur-Cher",
+    "Fourme d'Ambert"
+   ],
+   [
+    "431.88",
+    "Châteauneuf-les-Bains",
+    "Fourme d'Ambert"
+   ],
+   [
+    "424.16",
+    "Châtel-Guyon",
+    "Fourme d'Ambert"
+   ],
+   [
+    "310.49",
+    "Châteldon",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,148.63",
+    "La Chaulme",
+    "Fourme d'Ambert"
+   ],
+   [
+    "610.77",
+    "Chaumont-le-Bourg",
+    "Fourme d'Ambert"
+   ],
+   [
+    "826.67",
+    "Cisternes-la-Forêt",
+    "Fourme d'Ambert"
+   ],
+   [
+    "586",
+    "Clémensat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "673.85",
+    "Combrailles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "409.54",
+    "Combronde",
+    "Fourme d'Ambert"
+   ],
+   [
+    "992.21",
+    "Compains",
+    "Fourme d'Ambert"
+   ],
+   [
+    "670.05",
+    "Condat-en-Combraille",
+    "Fourme d'Ambert"
+   ],
+   [
+    "792.07",
+    "Condat-lès-Montboissier",
+    "Fourme d'Ambert"
+   ],
+   [
+    "603.56",
+    "Courgoul",
+    "Fourme d'Ambert"
+   ],
+   [
+    "779.76",
+    "Cournols",
+    "Fourme d'Ambert"
+   ],
+   [
+    "329.99",
+    "Courpière",
+    "Fourme d'Ambert"
+   ],
+   [
+    "769.12",
+    "Saint-Diéry",
+    "Fourme d'Ambert"
+   ],
+   [
+    "795.59",
+    "Cros",
+    "Fourme d'Ambert"
+   ],
+   [
+    "556.19",
+    "La Crouzille",
+    "Fourme d'Ambert"
+   ],
+   [
+    "697.95",
+    "Cunlhat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "880.37",
+    "Dauzat-sur-Vodable",
+    "Fourme d'Ambert"
+   ],
+   [
+    "549.87",
+    "Domaize",
+    "Fourme d'Ambert"
+   ],
+   [
+    "967.09",
+    "Doranges",
+    "Fourme d'Ambert"
+   ],
+   [
+    "291.82",
+    "Dorat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "617.6",
+    "Dore-l'Église",
+    "Fourme d'Ambert"
+   ],
+   [
+    "485.98",
+    "Durmignat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "527.42",
+    "Durtol",
+    "Fourme d'Ambert"
+   ],
+   [
+    "877.95",
+    "Échandelys",
+    "Fourme d'Ambert"
+   ],
+   [
+    "959.21",
+    "Égliseneuve-d'Entraigues",
+    "Fourme d'Ambert"
+   ],
+   [
+    "704.78",
+    "Égliseneuve-des-Liards",
+    "Fourme d'Ambert"
+   ],
+   [
+    "920.47",
+    "Églisolles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "435.92",
+    "Enval",
+    "Fourme d'Ambert"
+   ],
+   [
+    "381.37",
+    "Escoutoux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "681.19",
+    "Espinasse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,055.48",
+    "Espinchal",
+    "Fourme d'Ambert"
+   ],
+   [
+    "533.49",
+    "Estandeuil",
+    "Fourme d'Ambert"
+   ],
+   [
+    "688.74",
+    "Esteil",
+    "Fourme d'Ambert"
+   ],
+   [
+    "654.36",
+    "Fayet-le-Château",
+    "Fourme d'Ambert"
+   ],
+   [
+    "970.98",
+    "Fayet-Ronaye",
+    "Fourme d'Ambert"
+   ],
+   [
+    "801.06",
+    "Fernoël",
+    "Fourme d'Ambert"
+   ],
+   [
+    "595.85",
+    "La Forie",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,011.43",
+    "Fournols",
+    "Fourme d'Ambert"
+   ],
+   [
+    "859.77",
+    "Gelles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "772.64",
+    "Giat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,209.59",
+    "La Godivelle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "768.42",
+    "La Goutelle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "657.47",
+    "Gouttières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "688.26",
+    "Grandeyrolles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "769.69",
+    "Grandrif",
+    "Fourme d'Ambert"
+   ],
+   [
+    "784.36",
+    "Grandval",
+    "Fourme d'Ambert"
+   ],
+   [
+    "816.35",
+    "Herment",
+    "Fourme d'Ambert"
+   ],
+   [
+    "937.61",
+    "Heume-l'Église",
+    "Fourme d'Ambert"
+   ],
+   [
+    "686.87",
+    "Isserteaux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "636.53",
+    "Job",
+    "Fourme d'Ambert"
+   ],
+   [
+    "773.51",
+    "Labessette",
+    "Fourme d'Ambert"
+   ],
+   [
+    "665.97",
+    "Lachaux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "601.93",
+    "Landogne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "522.55",
+    "Lapeyrouse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,012.16",
+    "Laqueuille",
+    "Fourme d'Ambert"
+   ],
+   [
+    "787.5",
+    "Larodde",
+    "Fourme d'Ambert"
+   ],
+   [
+    "765.62",
+    "Lastic",
+    "Fourme d'Ambert"
+   ],
+   [
+    "623.15",
+    "Lisseuil",
+    "Fourme d'Ambert"
+   ],
+   [
+    "699.16",
+    "Loubeyrat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "585.56",
+    "Ludesse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "465.27",
+    "Madriat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "426.93",
+    "Manglieu",
+    "Fourme d'Ambert"
+   ],
+   [
+    "620.88",
+    "Manzat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "541.92",
+    "Marat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "540.94",
+    "Marsac-en-Livradois",
+    "Fourme d'Ambert"
+   ],
+   [
+    "578.57",
+    "Mauzun",
+    "Fourme d'Ambert"
+   ],
+   [
+    "800.02",
+    "Mayres",
+    "Fourme d'Ambert"
+   ],
+   [
+    "740.32",
+    "Mazaye",
+    "Fourme d'Ambert"
+   ],
+   [
+    "979.22",
+    "Mazoires",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,050.9",
+    "Medeyrolles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "412.48",
+    "Menat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "758.29",
+    "Messeix",
+    "Fourme d'Ambert"
+   ],
+   [
+    "512.31",
+    "Miremont",
+    "Fourme d'Ambert"
+   ],
+   [
+    "947.66",
+    "Le Monestier",
+    "Fourme d'Ambert"
+   ],
+   [
+    "552.63",
+    "La Monnerie-le-Montel",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,043.47",
+    "Mont-Dore",
+    "Fourme d'Ambert"
+   ],
+   [
+    "625.59",
+    "Montaigut-en-Combraille",
+    "Fourme d'Ambert"
+   ],
+   [
+    "488.4",
+    "Montaigut-le-Blanc",
+    "Fourme d'Ambert"
+   ],
+   [
+    "678.19",
+    "Montel-de-Gelat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "566.62",
+    "Montfermy",
+    "Fourme d'Ambert"
+   ],
+   [
+    "526.78",
+    "Montmorin",
+    "Fourme d'Ambert"
+   ],
+   [
+    "572.45",
+    "Moureuille",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,028.7",
+    "Murat-le-Quaire",
+    "Fourme d'Ambert"
+   ],
+   [
+    "844.04",
+    "Murol",
+    "Fourme d'Ambert"
+   ],
+   [
+    "879.05",
+    "Nébouzat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "304.39",
+    "Néronde-sur-Dore",
+    "Fourme d'Ambert"
+   ],
+   [
+    "568.06",
+    "Neuf-Église",
+    "Fourme d'Ambert"
+   ],
+   [
+    "798.76",
+    "Novacelles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "759.64",
+    "Olby",
+    "Fourme d'Ambert"
+   ],
+   [
+    "432.02",
+    "Olliergues",
+    "Fourme d'Ambert"
+   ],
+   [
+    "837.34",
+    "Olloix",
+    "Fourme d'Ambert"
+   ],
+   [
+    "636.99",
+    "Olmet",
+    "Fourme d'Ambert"
+   ],
+   [
+    "830.95",
+    "Orcines",
+    "Fourme d'Ambert"
+   ],
+   [
+    "871.55",
+    "Orcival",
+    "Fourme d'Ambert"
+   ],
+   [
+    "368.22",
+    "Orléat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "731.69",
+    "Palladuc",
+    "Fourme d'Ambert"
+   ],
+   [
+    "384.62",
+    "Paslières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "909.62",
+    "Perpezat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "322.64",
+    "Peschadoires",
+    "Fourme d'Ambert"
+   ],
+   [
+    "795.6",
+    "Peslières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,131.44",
+    "Picherande",
+    "Fourme d'Ambert"
+   ],
+   [
+    "614.12",
+    "Pignols",
+    "Fourme d'Ambert"
+   ],
+   [
+    "529.98",
+    "Pionsat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "533.65",
+    "Pontaumur",
+    "Fourme d'Ambert"
+   ],
+   [
+    "670.43",
+    "Pontgibaud",
+    "Fourme d'Ambert"
+   ],
+   [
+    "616.01",
+    "Pouzol",
+    "Fourme d'Ambert"
+   ],
+   [
+    "871.2",
+    "Prondines",
+    "Fourme d'Ambert"
+   ],
+   [
+    "844.28",
+    "Pulvérières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "284.33",
+    "Puy-Guillaume",
+    "Fourme d'Ambert"
+   ],
+   [
+    "814.07",
+    "Puy-Saint-Gulmier",
+    "Fourme d'Ambert"
+   ],
+   [
+    "655.21",
+    "Le Quartier",
+    "Fourme d'Ambert"
+   ],
+   [
+    "695.19",
+    "Queuille",
+    "Fourme d'Ambert"
+   ],
+   [
+    "953.12",
+    "La Renaudie",
+    "Fourme d'Ambert"
+   ],
+   [
+    "732.61",
+    "Rentières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "325.59",
+    "Ris",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,091.93",
+    "Roche-Charles-la-Mayrand",
+    "Fourme d'Ambert"
+   ],
+   [
+    "697.41",
+    "Roche-d'Agoux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "858.86",
+    "Rochefort-Montagne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "465.56",
+    "Romagnat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "920.67",
+    "Saillant",
+    "Fourme d'Ambert"
+   ],
+   [
+    "843.54",
+    "Saint-Alyre-d'Arlanc",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,116.76",
+    "Saint-Alyre-ès-Montagne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "905.79",
+    "Saint-Amant-Roche-Savine",
+    "Fourme d'Ambert"
+   ],
+   [
+    "660.06",
+    "Saint-Angel",
+    "Fourme d'Ambert"
+   ],
+   [
+    "937.87",
+    "Saint-Anthème",
+    "Fourme d'Ambert"
+   ],
+   [
+    "719.96",
+    "Saint-Avit",
+    "Fourme d'Ambert"
+   ],
+   [
+    "978.4",
+    "Saint-Bonnet-le-Bourg",
+    "Fourme d'Ambert"
+   ],
+   [
+    "866.27",
+    "Saint-Bonnet-le-Chastel",
+    "Fourme d'Ambert"
+   ],
+   [
+    "836.56",
+    "Saint-Bonnet-près-Orcival",
+    "Fourme d'Ambert"
+   ],
+   [
+    "921.97",
+    "Saint-Clément-de-Valorgue",
+    "Fourme d'Ambert"
+   ],
+   [
+    "441.03",
+    "Saint-Dier-d'Auvergne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,044.3",
+    "Saint-Donat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,043.1",
+    "Saint-Éloy-la-Glacière",
+    "Fourme d'Ambert"
+   ],
+   [
+    "500.36",
+    "Saint-Éloy-les-Mines",
+    "Fourme d'Ambert"
+   ],
+   [
+    "731.1",
+    "Saint-Étienne-des-Champs",
+    "Fourme d'Ambert"
+   ],
+   [
+    "795.25",
+    "Saint-Étienne-sur-Usson",
+    "Fourme d'Ambert"
+   ],
+   [
+    "731.91",
+    "Saint-Ferréol-des-Côtes",
+    "Fourme d'Ambert"
+   ],
+   [
+    "504.5",
+    "Saint-Floret",
+    "Fourme d'Ambert"
+   ],
+   [
+    "513.34",
+    "Saint-Flour-l'Étang",
+    "Fourme d'Ambert"
+   ],
+   [
+    "343.51",
+    "Saint-Gal-sur-Sioule",
+    "Fourme d'Ambert"
+   ],
+   [
+    "882.12",
+    "Saint-Genès-Champanelle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,013.47",
+    "Saint-Genès-Champespe",
+    "Fourme d'Ambert"
+   ],
+   [
+    "780.57",
+    "Saint-Genès-la-Tourette",
+    "Fourme d'Ambert"
+   ],
+   [
+    "734.98",
+    "Saint-Georges-de-Mons",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,024.2",
+    "Saint-Germain-l'Herm",
+    "Fourme d'Ambert"
+   ],
+   [
+    "766.63",
+    "Saint-Germain-près-Herment",
+    "Fourme d'Ambert"
+   ],
+   [
+    "724.27",
+    "Saint-Gervais-d'Auvergne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "409.6",
+    "Saint-Gervais-sous-Meymont",
+    "Fourme d'Ambert"
+   ],
+   [
+    "497.4",
+    "Saint-Gervazy",
+    "Fourme d'Ambert"
+   ],
+   [
+    "591.53",
+    "Saint-Hérent",
+    "Fourme d'Ambert"
+   ],
+   [
+    "556.98",
+    "Saint-Hilaire",
+    "Fourme d'Ambert"
+   ],
+   [
+    "768.28",
+    "Saint-Hilaire-les-Monges",
+    "Fourme d'Ambert"
+   ],
+   [
+    "686.23",
+    "Saint-Jacques-d'Ambur",
+    "Fourme d'Ambert"
+   ],
+   [
+    "673.53",
+    "Saint-Jean-des-Ollières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "424.78",
+    "Saint-Jean-en-Val",
+    "Fourme d'Ambert"
+   ],
+   [
+    "534.64",
+    "Saint-Jean-Saint-Gervais",
+    "Fourme d'Ambert"
+   ],
+   [
+    "689.31",
+    "Saint-Julien-la-Geneste",
+    "Fourme d'Ambert"
+   ],
+   [
+    "930.04",
+    "Saint-Julien-Puy-Lavèze",
+    "Fourme d'Ambert"
+   ],
+   [
+    "839.39",
+    "Saint-Just",
+    "Fourme d'Ambert"
+   ],
+   [
+    "569.54",
+    "Saint-Maigner",
+    "Fourme d'Ambert"
+   ],
+   [
+    "759.53",
+    "Saint-Martin-d'Ollières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "823.64",
+    "Saint-Martin-des-Olmes",
+    "Fourme d'Ambert"
+   ],
+   [
+    "615.67",
+    "Saint-Maurice-près-Pionsat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "737.75",
+    "Saint-Nectaire",
+    "Fourme d'Ambert"
+   ],
+   [
+    "815.26",
+    "Saint-Ours",
+    "Fourme d'Ambert"
+   ],
+   [
+    "622.57",
+    "Saint-Pardoux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "770.21",
+    "Saint-Pierre-Colamine",
+    "Fourme d'Ambert"
+   ],
+   [
+    "966.57",
+    "Saint-Pierre-la-Bourlhonne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "715.71",
+    "Saint-Pierre-le-Chastel",
+    "Fourme d'Ambert"
+   ],
+   [
+    "832.66",
+    "Saint-Pierre-Roche",
+    "Fourme d'Ambert"
+   ],
+   [
+    "656.66",
+    "Saint-Priest-des-Champs",
+    "Fourme d'Ambert"
+   ],
+   [
+    "604.56",
+    "Saint-Quentin-sur-Sauxillanges",
+    "Fourme d'Ambert"
+   ],
+   [
+    "534.14",
+    "Saint-Rémy-de-Blot",
+    "Fourme d'Ambert"
+   ],
+   [
+    "683.91",
+    "Saint-Rémy-sur-Durolle",
+    "Fourme d'Ambert"
+   ],
+   [
+    "957.6",
+    "Saint-Romain",
+    "Fourme d'Ambert"
+   ],
+   [
+    "605.95",
+    "Saint-Sandoux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "507.99",
+    "Saint-Saturnin",
+    "Fourme d'Ambert"
+   ],
+   [
+    "853.02",
+    "Saint-Sauves-d'Auvergne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "807.66",
+    "Saint-Sauveur-la-Sagne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "905.33",
+    "Saint-Sulpice",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,022.75",
+    "Saint-Victor-la-Rivière",
+    "Fourme d'Ambert"
+   ],
+   [
+    "691.44",
+    "Saint-Victor-Montvianeix",
+    "Fourme d'Ambert"
+   ],
+   [
+    "471.39",
+    "Saint-Vincent",
+    "Fourme d'Ambert"
+   ],
+   [
+    "622.02",
+    "Sainte-Agathe",
+    "Fourme d'Ambert"
+   ],
+   [
+    "876.65",
+    "Sainte-Catherine",
+    "Fourme d'Ambert"
+   ],
+   [
+    "651.7",
+    "Sainte-Christine",
+    "Fourme d'Ambert"
+   ],
+   [
+    "578.98",
+    "Sallèdes",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,041.18",
+    "Saulzet-le-Froid",
+    "Fourme d'Ambert"
+   ],
+   [
+    "662.92",
+    "Sauret-Besserve",
+    "Fourme d'Ambert"
+   ],
+   [
+    "553.51",
+    "Saurier",
+    "Fourme d'Ambert"
+   ],
+   [
+    "722.58",
+    "Sauvagnat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "905.98",
+    "Sauvessanges",
+    "Fourme d'Ambert"
+   ],
+   [
+    "429.06",
+    "Sauviat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "442.63",
+    "Sauxillanges",
+    "Fourme d'Ambert"
+   ],
+   [
+    "753.02",
+    "Savennes",
+    "Fourme d'Ambert"
+   ],
+   [
+    "453.67",
+    "Sayat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "451.39",
+    "Sermentizon",
+    "Fourme d'Ambert"
+   ],
+   [
+    "603.67",
+    "Servant",
+    "Fourme d'Ambert"
+   ],
+   [
+    "738.73",
+    "Singles",
+    "Fourme d'Ambert"
+   ],
+   [
+    "481.75",
+    "Sugères",
+    "Fourme d'Ambert"
+   ],
+   [
+    "841.82",
+    "Tauves",
+    "Fourme d'Ambert"
+   ],
+   [
+    "683.5",
+    "Teilhet",
+    "Fourme d'Ambert"
+   ],
+   [
+    "682.97",
+    "Ternant-les-Eaux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "414.95",
+    "Thiers",
+    "Fourme d'Ambert"
+   ],
+   [
+    "753.24",
+    "Thiolières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "897.6",
+    "Tortebesse",
+    "Fourme d'Ambert"
+   ],
+   [
+    "980.07",
+    "La Tour-d'Auvergne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "625.79",
+    "Tours-sur-Meymont",
+    "Fourme d'Ambert"
+   ],
+   [
+    "691.25",
+    "Tourzel-Ronzières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "654.54",
+    "Tralaigues",
+    "Fourme d'Ambert"
+   ],
+   [
+    "763.32",
+    "Trémouille-Saint-Loup",
+    "Fourme d'Ambert"
+   ],
+   [
+    "564.97",
+    "Trézioux",
+    "Fourme d'Ambert"
+   ],
+   [
+    "783.97",
+    "Valbeleix",
+    "Fourme d'Ambert"
+   ],
+   [
+    "884.18",
+    "Valcivières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "553.62",
+    "Valz-sous-Châteauneuf",
+    "Fourme d'Ambert"
+   ],
+   [
+    "587.15",
+    "Vergheas",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,023.2",
+    "Le Vernet-Sainte-Marguerite",
+    "Fourme d'Ambert"
+   ],
+   [
+    "713.91",
+    "Verneugheol",
+    "Fourme d'Ambert"
+   ],
+   [
+    "1,019.05",
+    "Vernines",
+    "Fourme d'Ambert"
+   ],
+   [
+    "620.58",
+    "Verrières",
+    "Fourme d'Ambert"
+   ],
+   [
+    "524.39",
+    "Vertolaye",
+    "Fourme d'Ambert"
+   ],
+   [
+    "636.26",
+    "Villossanges",
+    "Fourme d'Ambert"
+   ],
+   [
+    "531.49",
+    "Virlet",
+    "Fourme d'Ambert"
+   ],
+   [
+    "691.72",
+    "Viscomtat",
+    "Fourme d'Ambert"
+   ],
+   [
+    "724.3",
+    "Vitrac",
+    "Fourme d'Ambert"
+   ],
+   [
+    "865.03",
+    "Viverols",
+    "Fourme d'Ambert"
+   ],
+   [
+    "707.69",
+    "Vodable",
+    "Fourme d'Ambert"
+   ],
+   [
+    "751.65",
+    "Voingt",
+    "Fourme d'Ambert"
+   ],
+   [
+    "860.74",
+    "Vollore-Montagne",
+    "Fourme d'Ambert"
+   ],
+   [
+    "533.81",
+    "Vollore-Ville",
+    "Fourme d'Ambert"
+   ],
+   [
+    "505.37",
+    "Volvic",
+    "Fourme d'Ambert"
+   ],
+   [
+    "622.73",
+    "Youx",
+    "Fourme d'Ambert"
+   ],
+   [
+    "651.33",
+    "Brommat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "771.99",
+    "Lacroix-Barrez",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "785.38",
+    "Mur-de-Barrez",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "605.07",
+    "Murols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "729.31",
+    "Taussac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "949.74",
+    "Thérondels",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,043.86",
+    "Albepierre-Bredons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "977.99",
+    "Allanche",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "889.35",
+    "Alleuze",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "717.46",
+    "Ally",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "871.27",
+    "Andelat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "849.46",
+    "Anglards-de-Saint-Flour",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "819.3",
+    "Anglards-de-Salers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "492.73",
+    "Antignac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,045.83",
+    "Apchon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "596.3",
+    "Arches",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "627.23",
+    "Arnac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "607.23",
+    "Arpajon-sur-Cère",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "605.5",
+    "Auriac-l'Église",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "621.08",
+    "Aurillac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "758.24",
+    "Auzers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "615.18",
+    "Ayrens",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "949.62",
+    "Badailhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "662.45",
+    "Barriac-les-Bosquets",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "411.22",
+    "Bassignac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "655.71",
+    "Beaulieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "726.27",
+    "Besse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "426.21",
+    "Boisset",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "593.51",
+    "Bonnac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "603.92",
+    "Brageac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "838.39",
+    "Brezons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "559.46",
+    "Puycapel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "777.51",
+    "Carlat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "564.14",
+    "Cassaniouze",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "573.95",
+    "Cayrols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "997.6",
+    "Celoux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,128.36",
+    "Cézens",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "784.21",
+    "Chaliers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "518.14",
+    "Chalvignac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "620.23",
+    "Champagnac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "496.8",
+    "Champs-sur-Tarentaine-Marchal",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "983.29",
+    "Chanterelle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "877.02",
+    "La Chapelle-d'Alagnon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "966.86",
+    "La Chapelle-Laurent",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "925.77",
+    "Charmensac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "911.88",
+    "Murat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "681.94",
+    "Chaussenac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "976.25",
+    "Chazelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "968.34",
+    "Cheylade",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,034.76",
+    "Le Claux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,061.98",
+    "Clavières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,078.66",
+    "Collandres",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "955.73",
+    "Coltines",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "734.33",
+    "Condat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "948.78",
+    "Coren",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "682.41",
+    "Crandelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "562.81",
+    "Cros-de-Montvert",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "709.81",
+    "Cros-de-Ronesque",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,048.01",
+    "Cussac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,061.49",
+    "Dienne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "675.32",
+    "Drugeac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "713.26",
+    "Escorailles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "911.82",
+    "Le Falgoux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,013.53",
+    "Le Fau",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "929.08",
+    "Val d'Arcomie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "665.12",
+    "Ferrières-Saint-Mary",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "682.93",
+    "Fontanges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "258.91",
+    "Saint-Constant-Fournoulès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "784.83",
+    "Freix-Anglards",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "726.71",
+    "Giou-de-Mamou",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "906.91",
+    "Girgols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "596.04",
+    "Glénat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,075.53",
+    "Gourdièges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "487.84",
+    "Jaleyrac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "779.44",
+    "Jou-sous-Monjou",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "884.1",
+    "Joursac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "517.56",
+    "Junhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "630.78",
+    "Jussac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "565.51",
+    "Labesserette",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "792",
+    "Labrousse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,001.59",
+    "Lacapelle-Barrès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "805.36",
+    "Lacapelle-del-Fraisse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "551.68",
+    "Lacapelle-Viescamp",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "615.01",
+    "Ladinhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "751.26",
+    "Lafeuillade-en-Vézie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,095.94",
+    "Landeyrat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "635.88",
+    "Lanobre",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "591.24",
+    "Lapeyrugue",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "441.28",
+    "Laroquebrou",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "687.02",
+    "Laroquevieille",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "746.57",
+    "Lascelle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,114.09",
+    "Lastic",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "885.17",
+    "Laurie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "935.87",
+    "Neuvéglise-sur-Truyère",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,103.92",
+    "Laveissenet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "930.94",
+    "Laveissière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,105.75",
+    "Lavigerie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "622.35",
+    "Leucamp",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "457.79",
+    "Leynhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "799.46",
+    "Leyvaux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "835.15",
+    "Lorcières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,013.82",
+    "Lugarde",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "426.93",
+    "Madic",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,114.41",
+    "Malbo",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "925.96",
+    "Mandailles-Saint-Julien",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,064.26",
+    "Marcenat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "904",
+    "Marchastel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "687.43",
+    "Marcolès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "654.21",
+    "Marmanhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "551.12",
+    "Massiac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "696.48",
+    "Mauriac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "286.99",
+    "Maurs",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "692.23",
+    "Méallet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "703.52",
+    "Menet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "905.43",
+    "Mentières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,080.95",
+    "Molèdes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "613.52",
+    "Molompize",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "738.45",
+    "La Monselie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "955.29",
+    "Montboudif",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,081.48",
+    "Montchamp",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "793.03",
+    "Le Monteil",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,224.64",
+    "Montgreleix",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "782.81",
+    "Montsalvy",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "638.41",
+    "Montvert",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "846.37",
+    "Moussages",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "991.82",
+    "Narnhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "637.58",
+    "Naucelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "805.83",
+    "Neussargues-Moissac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "602",
+    "Nieudan",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "622.57",
+    "Omps",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,040.67",
+    "Pailherols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "582.25",
+    "Parlan",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,109.41",
+    "Paulhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "916.14",
+    "Paulhenc",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "596.19",
+    "Le Rouget-Pers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "952.96",
+    "Peyrusse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "925.9",
+    "Pierrefort",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "633.49",
+    "Pleaux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "666.92",
+    "Polminhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,173.11",
+    "Pradiers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "742.37",
+    "Prunet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "474.45",
+    "Quézac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,036.02",
+    "Rageade",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "750.2",
+    "Raulhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "661.62",
+    "Reilhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,051.61",
+    "Rézentières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "839.63",
+    "Riom-ès-Montagnes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "616.19",
+    "Roannes-Saint-Mary",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "833.39",
+    "Roffiac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "544.64",
+    "Rouffiac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "635.03",
+    "Roumégoux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "542.79",
+    "Rouziers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "900.04",
+    "Ruynes-en-Margeride",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "491.63",
+    "Saignes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "787.08",
+    "Saint-Amandin",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "691.33",
+    "Saint-Antoine",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "900.45",
+    "Saint-Bonnet-de-Condat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "882.32",
+    "Saint-Bonnet-de-Salers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "759.71",
+    "Saint-Cernin",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "747.78",
+    "Saint-Chamant",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "795.62",
+    "Saint-Cirgues-de-Jordanne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "762.35",
+    "Saint-Cirgues-de-Malbert",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,032.27",
+    "Saint-Clément",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "546.04",
+    "Saint-Étienne-Cantalès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "780.88",
+    "Saint-Étienne-de-Carlat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "732.86",
+    "Saint-Étienne-de-Chomeil",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "283.67",
+    "Saint-Étienne-de-Maurs",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "880.61",
+    "Saint-Flour",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "818.23",
+    "Saint-Georges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "508.83",
+    "Saint-Gérons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,002.37",
+    "Saint-Hippolyte",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "656.44",
+    "Saint-Illide",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "985.3",
+    "Saint-Jacques-des-Blats",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "495.62",
+    "Saint-Julien-de-Toursac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "737.6",
+    "Saint-Mamet-la-Salvetat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "636.82",
+    "Saint-Martin-Cantalès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "766.82",
+    "Saint-Martin-sous-Vigouroux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "638.09",
+    "Saint-Martin-Valmeroux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "863.36",
+    "Saint-Mary-le-Plain",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "779.37",
+    "Saint-Paul-de-Salers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "554.92",
+    "Saint-Paul-des-Landes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "594.91",
+    "Saint-Pierre",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "812.74",
+    "Saint-Poncy",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "807.45",
+    "Saint-Projet-de-Salers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "629.77",
+    "Saint-Santin-Cantalès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "951.43",
+    "Saint-Saturnin",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "703.71",
+    "Saint-Saury",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "675.08",
+    "Saint-Simon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "575.73",
+    "Saint-Victor",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "674.11",
+    "Saint-Vincent-de-Salers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "642.71",
+    "Sainte-Eulalie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "832.69",
+    "Sainte-Marie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "942.06",
+    "Salers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "685.16",
+    "Salins",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "583.47",
+    "Sansac-de-Marmiesse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "576.48",
+    "Sansac-Veinazès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "540.9",
+    "Sauvat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "604.73",
+    "La Ségalassière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,045.71",
+    "Ségur-les-Villas",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "565.04",
+    "Sénezergues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "636.59",
+    "Siran",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "985.9",
+    "Soulages",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "686.23",
+    "Sourniac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "989.75",
+    "Talizat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,089.01",
+    "Tanavelle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "645.2",
+    "Teissières-de-Cornet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "759.21",
+    "Teissières-lès-Bouliès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "950.43",
+    "Les Ternes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "804.49",
+    "Thiézac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "860.94",
+    "Tiviers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "797.09",
+    "Tournemire",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "755.39",
+    "Trémouille",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "966.87",
+    "Trizac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,021.49",
+    "Ussel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "888.27",
+    "Vabres",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "886.65",
+    "Valette",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "897.34",
+    "Valjouze",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,064.72",
+    "Valuéjols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "788.75",
+    "Le Vaulmier",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "479.93",
+    "Vebret",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,010.53",
+    "Védrines-Saint-Loup",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "713.39",
+    "Velzic",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,134.44",
+    "Vernols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "592.64",
+    "Veyrières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "666.98",
+    "Vézac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,093.62",
+    "Vèze",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "723.57",
+    "Vezels-Roussy",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "673.04",
+    "Vic-sur-Cère",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "957.56",
+    "Vieillespesse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "237.46",
+    "Vieillevie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "722.2",
+    "Le Vigean",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "933.64",
+    "Villedieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,030.37",
+    "Virargues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "586.59",
+    "Vitrac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "440.2",
+    "Ydes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "683.87",
+    "Yolet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "585.19",
+    "Ytrac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "153.13",
+    "Altillac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "606.85",
+    "Auriac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "306.6",
+    "Bassignac-le-Bas",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "549.5",
+    "Bassignac-le-Haut",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "442.58",
+    "Bort-les-Orgues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "539.33",
+    "Camps-Saint-Mathurin-Léobazel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "550.64",
+    "La Chapelle-Saint-Géraud",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "776.98",
+    "Confolent-Port-Dieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "546.02",
+    "Darazac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "736.66",
+    "Eygurande",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "744.58",
+    "Feyt",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "550.69",
+    "Goulles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "465.67",
+    "Hautefage",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "609.99",
+    "Lafage-sur-Sombre",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "572.78",
+    "Lamazière-Basse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "526.87",
+    "Lapleau",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "759.17",
+    "Laroche-près-Feyt",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "544.57",
+    "Latronche",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "524.24",
+    "Laval-sur-Luzège",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "566.43",
+    "Liginiac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "672.47",
+    "Margerides",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "520.79",
+    "Mercœur",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "719.88",
+    "Merlines",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "685.99",
+    "Mestes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "759.87",
+    "Monestier-Merlines",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "709.64",
+    "Monestier-Port-Dieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "633.93",
+    "Neuvic",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "599.78",
+    "Palisse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "449.16",
+    "Reygade",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "621.24",
+    "Rilhac-Xaintrie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "476.58",
+    "Saint-Bonnet-les-Tours-de-Merle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "714.14",
+    "Saint-Bonnet-près-Bort",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "463.8",
+    "Saint-Cirgues-la-Loutre",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "771",
+    "Saint-Étienne-aux-Clos",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "727.63",
+    "Saint-Exupéry-les-Roches",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "691.96",
+    "Saint-Fréjoux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "521.27",
+    "Saint-Geniez-ô-Merle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "580.11",
+    "Saint-Hilaire-Foissac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "554.67",
+    "Saint-Hilaire-Luc",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "568.87",
+    "Saint-Julien-aux-Bois",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "525.52",
+    "Saint-Julien-le-Pèlerin",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "602.98",
+    "Saint-Pantaléon-de-Lapleau",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "578.75",
+    "Saint-Privat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "671.08",
+    "Saint-Victour",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "612.83",
+    "Sarroux - Saint Julien",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "598.77",
+    "Sérandon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "482.34",
+    "Servières-le-Château",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "471.95",
+    "Sexcles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "541.67",
+    "Soursac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "744.49",
+    "Thalamy",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "635.84",
+    "Ussel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "667.85",
+    "Veyrières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "982.55",
+    "Ally",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "597.74",
+    "Arlet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "815.23",
+    "Autrac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,188.18",
+    "Auvers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,109.33",
+    "La Besseyre-Saint-Mary",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "520.81",
+    "Blesle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "838.89",
+    "Bonneval",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,050.32",
+    "La Chaise-Dieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "997.62",
+    "La Chapelle-Geneste",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "895.39",
+    "Charraix",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "706.01",
+    "Chazelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,000.91",
+    "Cistrières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "678.31",
+    "Cronce",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "717.76",
+    "Desges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "632.66",
+    "Espalem",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "956.47",
+    "Ferrussac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "535.54",
+    "Grenier-Montgon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "830.04",
+    "Lubilhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "958.64",
+    "Malvières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "924.99",
+    "Mercœur",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "688.89",
+    "Pébrac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,016.93",
+    "Pinols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "615.27",
+    "Saint-Austremoine",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "466.69",
+    "Saint-Cirgues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "604.3",
+    "Saint-Étienne-sur-Blesle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,062.37",
+    "Sembadel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "784.95",
+    "Tailhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "401.25",
+    "Anglars",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "516.69",
+    "Bannes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "571.41",
+    "Bessonies",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "361.44",
+    "Le Bourg",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "388.38",
+    "Le Bouyssou",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "435.49",
+    "Cahus",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "358.03",
+    "Cardaillac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "161.83",
+    "Cornac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "487.62",
+    "Espeyroux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "342.03",
+    "Frayssinhes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "622.49",
+    "Gorses",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "752.14",
+    "Labastide-du-Haut-Mont",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "615.95",
+    "Labathude",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "376.48",
+    "Lacapelle-Marival",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "214.42",
+    "Latouille-Lentillac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "646.47",
+    "Latronquière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "605.5",
+    "Lauresses",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "188.16",
+    "Laval-de-Cère",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "471.97",
+    "Leyme",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "547.12",
+    "Molières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "595.19",
+    "Montet-et-Bouxal",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "481.83",
+    "Prendeignes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "571.69",
+    "Sabadel-Latronquière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "545.05",
+    "Saint-Bressou",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "543.89",
+    "Saint-Cirgues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "540.67",
+    "Saint-Hilaire",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "485.96",
+    "Saint-Maurice-en-Quercy",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "578.09",
+    "Saint-Médard-Nicourby",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "336.43",
+    "Saint-Perdoux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "241.02",
+    "Saint-Vincent-du-Pendit",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "543.6",
+    "Sainte-Colombe",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "561.66",
+    "Sénaillac-Latronquière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "560.99",
+    "Sousceyrac-en-Quercy",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "354.46",
+    "Terrou",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "424.34",
+    "Teyssieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "222.31",
+    "Viazac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,012.2",
+    "Albaret-le-Comtal",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,041.77",
+    "Albaret-Sainte-Marie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,030.3",
+    "Arzenc-d'Apcher",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,024.05",
+    "Auroux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,048.5",
+    "Les Bessons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "935.41",
+    "Blavignac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,125.79",
+    "Brion",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,014.92",
+    "Bel-Air-Val-d'Ance",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,080.34",
+    "Chastanier",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,021.36",
+    "Chauchailles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "906.06",
+    "Chaulhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,117.96",
+    "Cheylard-l'Évêque",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,132.87",
+    "Monts-de-Randon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,196.65",
+    "La Fage-Montivernoux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,087.24",
+    "La Fage-Saint-Julien",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,042.7",
+    "Fontans",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "962.59",
+    "Fournels",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,142.87",
+    "Grandrieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "984.76",
+    "Julianges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,063.22",
+    "Lachamp-Ribennes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,236.58",
+    "Lajo",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "913.69",
+    "Langogne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,054.16",
+    "Les Laubies",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "996.13",
+    "Luc",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "865.66",
+    "Le Malzieu-Forain",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "860.76",
+    "Le Malzieu-Ville",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,093.29",
+    "Les Monts-Verts",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "976.75",
+    "Naussac-Fontanes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,012.73",
+    "Noalhac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,263.8",
+    "La Panouse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,162.51",
+    "Paulhac-en-Margeride",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,040.71",
+    "Peyre en Aubrac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "998.91",
+    "Prunières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "942.61",
+    "Rimeize",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,113.77",
+    "Rocles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "861.62",
+    "Saint Bonnet-Laval",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "949.24",
+    "Saint-Alban-sur-Limagnole",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,000.49",
+    "Saint-Chély-d'Apcher",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,173",
+    "Saint-Denis-en-Margeride",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,046.12",
+    "Saint-Flour-de-Mercoire",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,089.72",
+    "Saint-Gal",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "934.49",
+    "Saint-Juéry",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,091.81",
+    "Saint-Laurent-de-Veyrès",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "831.46",
+    "Saint-Léger-du-Malzieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,208.67",
+    "Saint-Paul-le-Froid",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "953.43",
+    "Saint-Pierre-le-Vieux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,091.86",
+    "Saint-Privat-du-Fau",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,244.53",
+    "Sainte-Eulalie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "980.38",
+    "Serverette",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,146.5",
+    "Termes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "937.96",
+    "Aix-la-Fayette",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "539.63",
+    "Ambert",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "699.3",
+    "Les Ancizes-Comps",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,132.73",
+    "Anzat-le-Luguet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "706.09",
+    "Apchat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "609.2",
+    "Arlanc",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "547.16",
+    "Augerolles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "989.8",
+    "Aurières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "734.25",
+    "Auzelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "811.31",
+    "Avèze",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "891.17",
+    "Baffie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "868.33",
+    "Bagnols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "751.93",
+    "Bertignat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,025.74",
+    "Besse-et-Saint-Anastaise",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "609.52",
+    "Beurières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "460.18",
+    "Bongheat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "347.75",
+    "Bort-l'Étang",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "857.2",
+    "La Bourboule",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "765.7",
+    "Bourg-Lastic",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "930.86",
+    "Briffons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "763.73",
+    "Bromont-Lamothe",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "627.75",
+    "Brousse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "341.21",
+    "Bulhon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "661.17",
+    "Ceilloux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "721.8",
+    "La Celle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "782.48",
+    "Ceyssat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "967.4",
+    "Chambon-sur-Dolore",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "905.74",
+    "Chambon-sur-Lac",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "816",
+    "Le Vernet-Chaméane",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "706.64",
+    "Champagnat-le-Jeune",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "693.64",
+    "Champétières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "783.87",
+    "Chapdes-Beaufort",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "717.24",
+    "La Chapelle-Agnon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "666.45",
+    "La Chapelle-sur-Usson",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "613.63",
+    "Charbonnières-les-Vieilles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "680.9",
+    "Charensat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "286.22",
+    "Charnat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,038.42",
+    "Chastreix",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "610.77",
+    "Chaumont-le-Bourg",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "826.67",
+    "Cisternes-la-Forêt",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "673.85",
+    "Combrailles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "992.21",
+    "Compains",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "670.05",
+    "Condat-en-Combraille",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "792.07",
+    "Condat-lès-Montboissier",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "329.99",
+    "Courpière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "302.57",
+    "Crevant-Laveine",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "795.59",
+    "Cros",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "303.53",
+    "Culhat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "697.95",
+    "Cunlhat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "549.87",
+    "Domaize",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "967.09",
+    "Doranges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "291.82",
+    "Dorat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "617.6",
+    "Dore-l'Église",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "877.95",
+    "Échandelys",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "959.21",
+    "Égliseneuve-d'Entraigues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "704.78",
+    "Égliseneuve-des-Liards",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "920.47",
+    "Églisolles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "381.37",
+    "Escoutoux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,055.48",
+    "Espinchal",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "533.49",
+    "Estandeuil",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "688.74",
+    "Esteil",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "654.36",
+    "Fayet-le-Château",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "970.98",
+    "Fayet-Ronaye",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "801.06",
+    "Fernoël",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "595.85",
+    "La Forie",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,011.43",
+    "Fournols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "859.77",
+    "Gelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "772.64",
+    "Giat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,209.59",
+    "La Godivelle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "768.42",
+    "La Goutelle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "769.69",
+    "Grandrif",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "784.36",
+    "Grandval",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "816.35",
+    "Herment",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "937.61",
+    "Heume-l'Église",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "686.87",
+    "Isserteaux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "636.53",
+    "Job",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "402.1",
+    "Jumeaux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "773.51",
+    "Labessette",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "601.93",
+    "Landogne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,012.16",
+    "Laqueuille",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "787.5",
+    "Larodde",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "765.62",
+    "Lastic",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "296.22",
+    "Limons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "292.2",
+    "Luzillat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "426.93",
+    "Manglieu",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "620.88",
+    "Manzat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "540.94",
+    "Marsac-en-Livradois",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "578.57",
+    "Mauzun",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "800.02",
+    "Mayres",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "740.32",
+    "Mazaye",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "979.22",
+    "Mazoires",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,050.9",
+    "Medeyrolles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "758.29",
+    "Messeix",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "512.31",
+    "Miremont",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "947.66",
+    "Le Monestier",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "328.81",
+    "Mons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,043.47",
+    "Mont-Dore",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "678.19",
+    "Montel-de-Gelat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "566.62",
+    "Montfermy",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "526.78",
+    "Montmorin",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,028.7",
+    "Murat-le-Quaire",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "844.04",
+    "Murol",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "879.05",
+    "Nébouzat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "304.39",
+    "Néronde-sur-Dore",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "423.99",
+    "Neuville",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "283.39",
+    "Noalhat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "798.76",
+    "Novacelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "759.64",
+    "Olby",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "432.02",
+    "Olliergues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "636.99",
+    "Olmet",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "871.55",
+    "Orcival",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "368.22",
+    "Orléat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "384.62",
+    "Paslières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "909.62",
+    "Perpezat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "322.64",
+    "Peschadoires",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "795.6",
+    "Peslières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,131.44",
+    "Picherande",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "533.65",
+    "Pontaumur",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "670.43",
+    "Pontgibaud",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "871.2",
+    "Prondines",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "844.28",
+    "Pulvérières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "814.07",
+    "Puy-Saint-Gulmier",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "695.19",
+    "Queuille",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,091.93",
+    "Roche-Charles-la-Mayrand",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "858.86",
+    "Rochefort-Montagne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "920.67",
+    "Saillant",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "843.54",
+    "Saint-Alyre-d'Arlanc",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,116.76",
+    "Saint-Alyre-ès-Montagne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "905.79",
+    "Saint-Amant-Roche-Savine",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "937.87",
+    "Saint-Anthème",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "719.96",
+    "Saint-Avit",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "978.4",
+    "Saint-Bonnet-le-Bourg",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "866.27",
+    "Saint-Bonnet-le-Chastel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "836.56",
+    "Saint-Bonnet-près-Orcival",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "921.97",
+    "Saint-Clément-de-Valorgue",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "441.03",
+    "Saint-Dier-d'Auvergne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,044.3",
+    "Saint-Donat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,043.1",
+    "Saint-Éloy-la-Glacière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "731.1",
+    "Saint-Étienne-des-Champs",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "795.25",
+    "Saint-Étienne-sur-Usson",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "731.91",
+    "Saint-Ferréol-des-Côtes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "513.34",
+    "Saint-Flour-l'Étang",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "882.12",
+    "Saint-Genès-Champanelle",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,013.47",
+    "Saint-Genès-Champespe",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "780.57",
+    "Saint-Genès-la-Tourette",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "734.98",
+    "Saint-Georges-de-Mons",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,024.2",
+    "Saint-Germain-l'Herm",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "766.63",
+    "Saint-Germain-près-Herment",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "409.6",
+    "Saint-Gervais-sous-Meymont",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "768.28",
+    "Saint-Hilaire-les-Monges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "686.23",
+    "Saint-Jacques-d'Ambur",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "375.75",
+    "Saint-Jean-d'Heurs",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "673.53",
+    "Saint-Jean-des-Ollières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "424.78",
+    "Saint-Jean-en-Val",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "534.64",
+    "Saint-Jean-Saint-Gervais",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "930.04",
+    "Saint-Julien-Puy-Lavèze",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "839.39",
+    "Saint-Just",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "759.53",
+    "Saint-Martin-d'Ollières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "823.64",
+    "Saint-Martin-des-Olmes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "737.75",
+    "Saint-Nectaire",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "815.26",
+    "Saint-Ours",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "770.21",
+    "Saint-Pierre-Colamine",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "715.71",
+    "Saint-Pierre-le-Chastel",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "832.66",
+    "Saint-Pierre-Roche",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "656.66",
+    "Saint-Priest-des-Champs",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "604.56",
+    "Saint-Quentin-sur-Sauxillanges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "957.6",
+    "Saint-Romain",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "853.02",
+    "Saint-Sauves-d'Auvergne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "807.66",
+    "Saint-Sauveur-la-Sagne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "905.33",
+    "Saint-Sulpice",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,022.75",
+    "Saint-Victor-la-Rivière",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "622.02",
+    "Sainte-Agathe",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "876.65",
+    "Sainte-Catherine",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "578.98",
+    "Sallèdes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,041.18",
+    "Saulzet-le-Froid",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "722.58",
+    "Sauvagnat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "905.98",
+    "Sauvessanges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "429.06",
+    "Sauviat",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "442.63",
+    "Sauxillanges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "753.02",
+    "Savennes",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "451.39",
+    "Sermentizon",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "738.73",
+    "Singles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "481.75",
+    "Sugères",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "841.82",
+    "Tauves",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "414.95",
+    "Thiers",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "753.24",
+    "Thiolières",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "897.6",
+    "Tortebesse",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "980.07",
+    "La Tour-d'Auvergne",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "625.79",
+    "Tours-sur-Meymont",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "654.54",
+    "Tralaigues",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "763.32",
+    "Trémouille-Saint-Loup",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "564.97",
+    "Trézioux",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "783.97",
+    "Valbeleix",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "553.62",
+    "Valz-sous-Châteauneuf",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,023.2",
+    "Le Vernet-Sainte-Marguerite",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "713.91",
+    "Verneugheol",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "1,019.05",
+    "Vernines",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "524.39",
+    "Vertolaye",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "636.26",
+    "Villossanges",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "288.57",
+    "Vinzelles",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "865.03",
+    "Viverols",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "751.65",
+    "Voingt",
+    "Bleu d'Auvergne"
+   ],
+   [
+    "651.33",
+    "Brommat",
+    "Salers"
+   ],
+   [
+    "771.99",
+    "Lacroix-Barrez",
+    "Salers"
+   ],
+   [
+    "785.38",
+    "Mur-de-Barrez",
+    "Salers"
+   ],
+   [
+    "729.31",
+    "Taussac",
+    "Salers"
+   ],
+   [
+    "949.74",
+    "Thérondels",
+    "Salers"
+   ],
+   [
+    "1,043.86",
+    "Albepierre-Bredons",
+    "Salers"
+   ],
+   [
+    "977.99",
+    "Allanche",
+    "Salers"
+   ],
+   [
+    "717.46",
+    "Ally",
+    "Salers"
+   ],
+   [
+    "819.3",
+    "Anglards-de-Salers",
+    "Salers"
+   ],
+   [
+    "1,045.83",
+    "Apchon",
+    "Salers"
+   ],
+   [
+    "596.3",
+    "Arches",
+    "Salers"
+   ],
+   [
+    "627.23",
+    "Arnac",
+    "Salers"
+   ],
+   [
+    "607.23",
+    "Arpajon-sur-Cère",
+    "Salers"
+   ],
+   [
+    "621.08",
+    "Aurillac",
+    "Salers"
+   ],
+   [
+    "758.24",
+    "Auzers",
+    "Salers"
+   ],
+   [
+    "615.18",
+    "Ayrens",
+    "Salers"
+   ],
+   [
+    "949.62",
+    "Badailhac",
+    "Salers"
+   ],
+   [
+    "662.45",
+    "Barriac-les-Bosquets",
+    "Salers"
+   ],
+   [
+    "726.27",
+    "Besse",
+    "Salers"
+   ],
+   [
+    "603.92",
+    "Brageac",
+    "Salers"
+   ],
+   [
+    "838.39",
+    "Brezons",
+    "Salers"
+   ],
+   [
+    "777.51",
+    "Carlat",
+    "Salers"
+   ],
+   [
+    "1,009.65",
+    "Celles",
+    "Salers"
+   ],
+   [
+    "1,128.36",
+    "Cézens",
+    "Salers"
+   ],
+   [
+    "1,058.6",
+    "Chalinargues",
+    "Salers"
+   ],
+   [
+    "518.14",
+    "Chalvignac",
+    "Salers"
+   ],
+   [
+    "983.29",
+    "Chanterelle",
+    "Salers"
+   ],
+   [
+    "877.02",
+    "La Chapelle-d'Alagnon",
+    "Salers"
+   ],
+   [
+    "925.77",
+    "Charmensac",
+    "Salers"
+   ],
+   [
+    "911.88",
+    "Murat",
+    "Salers"
+   ],
+   [
+    "681.94",
+    "Chaussenac",
+    "Salers"
+   ],
+   [
+    "1,095.26",
+    "Chavagnac",
+    "Salers"
+   ],
+   [
+    "968.34",
+    "Cheylade",
+    "Salers"
+   ],
+   [
+    "1,034.76",
+    "Le Claux",
+    "Salers"
+   ],
+   [
+    "1,078.66",
+    "Collandres",
+    "Salers"
+   ],
+   [
+    "734.33",
+    "Condat",
+    "Salers"
+   ],
+   [
+    "682.41",
+    "Crandelles",
+    "Salers"
+   ],
+   [
+    "709.81",
+    "Cros-de-Ronesque",
+    "Salers"
+   ],
+   [
+    "1,048.01",
+    "Cussac",
+    "Salers"
+   ],
+   [
+    "1,061.49",
+    "Dienne",
+    "Salers"
+   ],
+   [
+    "675.32",
+    "Drugeac",
+    "Salers"
+   ],
+   [
+    "713.26",
+    "Escorailles",
+    "Salers"
+   ],
+   [
+    "911.82",
+    "Le Falgoux",
+    "Salers"
+   ],
+   [
+    "1,013.53",
+    "Le Fau",
+    "Salers"
+   ],
+   [
+    "665.12",
+    "Ferrières-Saint-Mary",
+    "Salers"
+   ],
+   [
+    "682.93",
+    "Fontanges",
+    "Salers"
+   ],
+   [
+    "784.83",
+    "Freix-Anglards",
+    "Salers"
+   ],
+   [
+    "726.71",
+    "Giou-de-Mamou",
+    "Salers"
+   ],
+   [
+    "906.91",
+    "Girgols",
+    "Salers"
+   ],
+   [
+    "1,075.53",
+    "Gourdièges",
+    "Salers"
+   ],
+   [
+    "487.84",
+    "Jaleyrac",
+    "Salers"
+   ],
+   [
+    "779.44",
+    "Jou-sous-Monjou",
+    "Salers"
+   ],
+   [
+    "884.1",
+    "Joursac",
+    "Salers"
+   ],
+   [
+    "630.78",
+    "Jussac",
+    "Salers"
+   ],
+   [
+    "1,001.59",
+    "Lacapelle-Barrès",
+    "Salers"
+   ],
+   [
+    "1,095.94",
+    "Landeyrat",
+    "Salers"
+   ],
+   [
+    "687.02",
+    "Laroquevieille",
+    "Salers"
+   ],
+   [
+    "746.57",
+    "Lascelle",
+    "Salers"
+   ],
+   [
+    "935.87",
+    "Neuvéglise-sur-Truyère",
+    "Salers"
+   ],
+   [
+    "1,103.92",
+    "Laveissenet",
+    "Salers"
+   ],
+   [
+    "930.94",
+    "Laveissière",
+    "Salers"
+   ],
+   [
+    "1,105.75",
+    "Lavigerie",
+    "Salers"
+   ],
+   [
+    "1,013.82",
+    "Lugarde",
+    "Salers"
+   ],
+   [
+    "1,114.41",
+    "Malbo",
+    "Salers"
+   ],
+   [
+    "925.96",
+    "Mandailles-Saint-Julien",
+    "Salers"
+   ],
+   [
+    "1,064.26",
+    "Marcenat",
+    "Salers"
+   ],
+   [
+    "904",
+    "Marchastel",
+    "Salers"
+   ],
+   [
+    "654.21",
+    "Marmanhac",
+    "Salers"
+   ],
+   [
+    "696.48",
+    "Mauriac",
+    "Salers"
+   ],
+   [
+    "692.23",
+    "Méallet",
+    "Salers"
+   ],
+   [
+    "703.52",
+    "Menet",
+    "Salers"
+   ],
+   [
+    "905.43",
+    "Mentières",
+    "Salers"
+   ],
+   [
+    "738.45",
+    "La Monselie",
+    "Salers"
+   ],
+   [
+    "955.29",
+    "Montboudif",
+    "Salers"
+   ],
+   [
+    "793.03",
+    "Le Monteil",
+    "Salers"
+   ],
+   [
+    "1,224.64",
+    "Montgreleix",
+    "Salers"
+   ],
+   [
+    "846.37",
+    "Moussages",
+    "Salers"
+   ],
+   [
+    "991.82",
+    "Narnhac",
+    "Salers"
+   ],
+   [
+    "637.58",
+    "Naucelles",
+    "Salers"
+   ],
+   [
+    "805.83",
+    "Neussargues-Moissac",
+    "Salers"
+   ],
+   [
+    "602",
+    "Nieudan",
+    "Salers"
+   ],
+   [
+    "1,040.67",
+    "Pailherols",
+    "Salers"
+   ],
+   [
+    "1,109.41",
+    "Paulhac",
+    "Salers"
+   ],
+   [
+    "916.14",
+    "Paulhenc",
+    "Salers"
+   ],
+   [
+    "952.96",
+    "Peyrusse",
+    "Salers"
+   ],
+   [
+    "925.9",
+    "Pierrefort",
+    "Salers"
+   ],
+   [
+    "633.49",
+    "Pleaux",
+    "Salers"
+   ],
+   [
+    "666.92",
+    "Polminhac",
+    "Salers"
+   ],
+   [
+    "1,173.11",
+    "Pradiers",
+    "Salers"
+   ],
+   [
+    "750.2",
+    "Raulhac",
+    "Salers"
+   ],
+   [
+    "661.62",
+    "Reilhac",
+    "Salers"
+   ],
+   [
+    "839.63",
+    "Riom-ès-Montagnes",
+    "Salers"
+   ],
+   [
+    "787.08",
+    "Saint-Amandin",
+    "Salers"
+   ],
+   [
+    "900.45",
+    "Saint-Bonnet-de-Condat",
+    "Salers"
+   ],
+   [
+    "882.32",
+    "Saint-Bonnet-de-Salers",
+    "Salers"
+   ],
+   [
+    "759.71",
+    "Saint-Cernin",
+    "Salers"
+   ],
+   [
+    "747.78",
+    "Saint-Chamant",
+    "Salers"
+   ],
+   [
+    "795.62",
+    "Saint-Cirgues-de-Jordanne",
+    "Salers"
+   ],
+   [
+    "762.35",
+    "Saint-Cirgues-de-Malbert",
+    "Salers"
+   ],
+   [
+    "1,032.27",
+    "Saint-Clément",
+    "Salers"
+   ],
+   [
+    "780.88",
+    "Saint-Étienne-de-Carlat",
+    "Salers"
+   ],
+   [
+    "732.86",
+    "Saint-Étienne-de-Chomeil",
+    "Salers"
+   ],
+   [
+    "880.61",
+    "Saint-Flour",
+    "Salers"
+   ],
+   [
+    "1,002.37",
+    "Saint-Hippolyte",
+    "Salers"
+   ],
+   [
+    "656.44",
+    "Saint-Illide",
+    "Salers"
+   ],
+   [
+    "985.3",
+    "Saint-Jacques-des-Blats",
+    "Salers"
+   ],
+   [
+    "737.6",
+    "Saint-Mamet-la-Salvetat",
+    "Salers"
+   ],
+   [
+    "636.82",
+    "Saint-Martin-Cantalès",
+    "Salers"
+   ],
+   [
+    "766.82",
+    "Saint-Martin-sous-Vigouroux",
+    "Salers"
+   ],
+   [
+    "638.09",
+    "Saint-Martin-Valmeroux",
+    "Salers"
+   ],
+   [
+    "779.37",
+    "Saint-Paul-de-Salers",
+    "Salers"
+   ],
+   [
+    "807.45",
+    "Saint-Projet-de-Salers",
+    "Salers"
+   ],
+   [
+    "629.77",
+    "Saint-Santin-Cantalès",
+    "Salers"
+   ],
+   [
+    "951.43",
+    "Saint-Saturnin",
+    "Salers"
+   ],
+   [
+    "675.08",
+    "Saint-Simon",
+    "Salers"
+   ],
+   [
+    "575.73",
+    "Saint-Victor",
+    "Salers"
+   ],
+   [
+    "674.11",
+    "Saint-Vincent-de-Salers",
+    "Salers"
+   ],
+   [
+    "884.27",
+    "Sainte-Anastasie",
+    "Salers"
+   ],
+   [
+    "642.71",
+    "Sainte-Eulalie",
+    "Salers"
+   ],
+   [
+    "832.69",
+    "Sainte-Marie",
+    "Salers"
+   ],
+   [
+    "942.06",
+    "Salers",
+    "Salers"
+   ],
+   [
+    "685.16",
+    "Salins",
+    "Salers"
+   ],
+   [
+    "1,045.71",
+    "Ségur-les-Villas",
+    "Salers"
+   ],
+   [
+    "686.23",
+    "Sourniac",
+    "Salers"
+   ],
+   [
+    "645.2",
+    "Teissières-de-Cornet",
+    "Salers"
+   ],
+   [
+    "804.49",
+    "Thiézac",
+    "Salers"
+   ],
+   [
+    "797.09",
+    "Tournemire",
+    "Salers"
+   ],
+   [
+    "966.87",
+    "Trizac",
+    "Salers"
+   ],
+   [
+    "1,021.49",
+    "Ussel",
+    "Salers"
+   ],
+   [
+    "886.65",
+    "Valette",
+    "Salers"
+   ],
+   [
+    "1,064.72",
+    "Valuéjols",
+    "Salers"
+   ],
+   [
+    "788.75",
+    "Le Vaulmier",
+    "Salers"
+   ],
+   [
+    "479.93",
+    "Vebret",
+    "Salers"
+   ],
+   [
+    "713.39",
+    "Velzic",
+    "Salers"
+   ],
+   [
+    "1,134.44",
+    "Vernols",
+    "Salers"
+   ],
+   [
+    "666.98",
+    "Vézac",
+    "Salers"
+   ],
+   [
+    "1,093.62",
+    "Vèze",
+    "Salers"
+   ],
+   [
+    "673.04",
+    "Vic-sur-Cère",
+    "Salers"
+   ],
+   [
+    "957.56",
+    "Vieillespesse",
+    "Salers"
+   ],
+   [
+    "722.2",
+    "Le Vigean",
+    "Salers"
+   ],
+   [
+    "1,030.37",
+    "Virargues",
+    "Salers"
+   ],
+   [
+    "440.2",
+    "Ydes",
+    "Salers"
+   ],
+   [
+    "683.87",
+    "Yolet",
+    "Salers"
+   ],
+   [
+    "585.19",
+    "Ytrac",
+    "Salers"
+   ],
+   [
+    "359.45",
+    "Pandrignes",
+    "Salers"
+   ],
+   [
+    "621.24",
+    "Rilhac-Xaintrie",
+    "Salers"
+   ],
+   [
+    "830.04",
+    "Lubilhac",
+    "Salers"
+   ],
+   [
+    "1,132.73",
+    "Anzat-le-Luguet",
+    "Salers"
+   ],
+   [
+    "1,025.74",
+    "Besse-et-Saint-Anastaise",
+    "Salers"
+   ],
+   [
+    "857.2",
+    "La Bourboule",
+    "Salers"
+   ],
+   [
+    "905.74",
+    "Chambon-sur-Lac",
+    "Salers"
+   ],
+   [
+    "1,038.42",
+    "Chastreix",
+    "Salers"
+   ],
+   [
+    "992.21",
+    "Compains",
+    "Salers"
+   ],
+   [
+    "959.21",
+    "Égliseneuve-d'Entraigues",
+    "Salers"
+   ],
+   [
+    "1,055.48",
+    "Espinchal",
+    "Salers"
+   ],
+   [
+    "1,209.59",
+    "La Godivelle",
+    "Salers"
+   ],
+   [
+    "1,012.16",
+    "Laqueuille",
+    "Salers"
+   ],
+   [
+    "979.22",
+    "Mazoires",
+    "Salers"
+   ],
+   [
+    "1,043.47",
+    "Mont-Dore",
+    "Salers"
+   ],
+   [
+    "1,028.7",
+    "Murat-le-Quaire",
+    "Salers"
+   ],
+   [
+    "1,131.44",
+    "Picherande",
+    "Salers"
+   ],
+   [
+    "1,091.93",
+    "Roche-Charles-la-Mayrand",
+    "Salers"
+   ],
+   [
+    "1,116.76",
+    "Saint-Alyre-ès-Montagne",
+    "Salers"
+   ],
+   [
+    "1,044.3",
+    "Saint-Donat",
+    "Salers"
+   ],
+   [
+    "1,013.47",
+    "Saint-Genès-Champespe",
+    "Salers"
+   ],
+   [
+    "770.21",
+    "Saint-Pierre-Colamine",
+    "Salers"
+   ],
+   [
+    "853.02",
+    "Saint-Sauves-d'Auvergne",
+    "Salers"
+   ],
+   [
+    "1,022.75",
+    "Saint-Victor-la-Rivière",
+    "Salers"
+   ],
+   [
+    "453.67",
+    "Sayat",
+    "Salers"
+   ],
+   [
+    "841.82",
+    "Tauves",
+    "Salers"
+   ],
+   [
+    "980.07",
+    "La Tour-d'Auvergne",
+    "Salers"
+   ],
+   [
+    "783.97",
+    "Valbeleix",
+    "Salers"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fromages-auvergne/fromage-et-altitude/fichiers/fromage-et-altitude.dessin-288.svg",
+  "552": "/fromages-auvergne/fromage-et-altitude/fichiers/fromage-et-altitude.dessin-552.svg",
+  "600": "/fromages-auvergne/fromage-et-altitude/fichiers/fromage-et-altitude.dessin-600.svg",
+  "852": "/fromages-auvergne/fromage-et-altitude/fichiers/fromage-et-altitude.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fromages-auvergne/fromage-et-altitude/fichiers/fromage-et-altitude.png",
+  "svg": "/fromages-auvergne/fromage-et-altitude/fichiers/fromage-et-altitude.svg",
+  "csv": "/fromages-auvergne/fromage-et-altitude/fichiers/fromage-et-altitude.csv"
+ }
+}

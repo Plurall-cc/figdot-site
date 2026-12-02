@@ -1,0 +1,298 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 4,
+  "slug": "cinq-cahiers-des-charges"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fourme-d-ambert/",
+  "embed": "/fr/fromages-auvergne/embed/cinq-cahiers-des-charges/fourme-d-ambert/"
+ },
+ "framing": {
+  "title": "Cinq cahiers des charges, cinq caractères ?",
+  "subtitle": {
+   "html": "Fourme d’Ambert : au moins <b>50</b> % d’herbe dans la ration de base des vaches, <b>150</b> jours de pâturage par an, un fromage de <b>2,5</b> kg au plus. Chaque axe a sa propre échelle, du centre au bord, écrite sous le dessin.",
+   "text": "Fourme d’Ambert : au moins 50 % d’herbe dans la ration de base des vaches, 150 jours de pâturage par an, un fromage de 2,5 kg au plus. Chaque axe a sa propre échelle, du centre au bord, écrite sous le dessin."
+  }
+ },
+ "variables": {
+  "unit": "cinq règles des cahiers des charges, chacune ramenée à sa propre échelle",
+  "option": {
+   "key": "fourme-d-ambert",
+   "label": "Fourme d’Ambert",
+   "definition": "La Fourme d’Ambert mise en avant.",
+   "text": "Fourme d’Ambert",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "saint-nectaire",
+    "label": "Saint-Nectaire",
+    "address": "/fr/fromages-auvergne/cinq-cahiers-des-charges/"
+   },
+   {
+    "key": "cantal",
+    "label": "Cantal",
+    "address": "/fr/fromages-auvergne/cinq-cahiers-des-charges/cantal/"
+   },
+   {
+    "key": "fourme-d-ambert",
+    "label": "Fourme d’Ambert",
+    "address": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fourme-d-ambert/"
+   },
+   {
+    "key": "bleu-d-auvergne",
+    "label": "Bleu d’Auvergne",
+    "address": "/fr/fromages-auvergne/cinq-cahiers-des-charges/bleu-d-auvergne/"
+   },
+   {
+    "key": "salers",
+    "label": "Salers",
+    "address": "/fr/fromages-auvergne/cinq-cahiers-des-charges/salers/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Saint-Nectaire",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   },
+   {
+    "label": "Cantal",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   },
+   {
+    "label": "Fourme d’Ambert",
+    "shape": "line",
+    "stroke": "#374AC8",
+    "width": 2
+   },
+   {
+    "label": "Bleu d’Auvergne",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   },
+   {
+    "label": "Salers",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   }
+  ],
+  "notes": [
+   "Herbe : en moyenne sur l’année pour le Bleu d’Auvergne et la Fourme d’Ambert, chaque jour pour le Cantal ; « exclusivement » pour le Saint-Nectaire et le Salers, compté 100 %.",
+   "Affinage : chacun depuis son propre point de départ (emprésurage, entrée en cave ou piquage).",
+   "Herbe dans la ration de base (%, au moins) : de 0 (centre) à 100 (bord)",
+   "Pâturage (jours par an, au moins) : de 0 (centre) à 365 (bord)",
+   "Affinage (jours, au moins) : de 0 (centre) à 60 (bord)",
+   "Poids (kg, au plus) : de 1 (centre) à 50 (bord), échelle logarithmique",
+   "Matière grasse (g pour 100 g sec, au moins) : de 0 (centre) à 100 (bord)",
+   "Salers : Pâturage (jours par an, au moins), durée non fixée, mais la fabrication est limitée à la période de pâturage",
+   "Salers : Affinage (jours, au moins), trois mois, durée en mois non convertie en jours"
+  ],
+  "perimeter": "les cinq cahiers des charges en vigueur trouvés, hors modifications temporaires (sécheresses) ; le grand format du Cantal, le format courant du Saint-Nectaire"
+ },
+ "sources": [
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025",
+   "date": "6 novembre 2025",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2019-03 — Cahier des charges de l’appellation d’origine « Cantal » / « Fourme de Cantal », homologué par l’arrêté du 3 janvier 2019",
+   "date": "3 janvier 2019",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 27-2014 — Cahier des charges de l’appellation d’origine « Fourme d’Ambert », associé à l’avis n° AGRT1413717V",
+   "date": "2014",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f539a44c-6486-49b1-a26e-65af495ee3ff/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2016-53 — Cahier des charges de l’appellation d’origine « Bleu d’Auvergne », homologué par l’arrêté du 16 décembre 2016",
+   "date": "16 décembre 2016",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2021-30 — Cahier des charges de l’appellation d’origine « Salers », homologué par l’arrêté du 7 juillet 2021",
+   "date": "7 juillet 2021",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  }
+ ],
+ "table": {
+  "headers": [
+   "règle",
+   "fromage",
+   "valeur"
+  ],
+  "rows": [
+   [
+    "Herbe dans la ration de base (%, au moins)",
+    "Saint-Nectaire",
+    "100"
+   ],
+   [
+    "Herbe dans la ration de base (%, au moins)",
+    "Cantal",
+    "70"
+   ],
+   [
+    "Herbe dans la ration de base (%, au moins)",
+    "Fourme d’Ambert",
+    "50"
+   ],
+   [
+    "Herbe dans la ration de base (%, au moins)",
+    "Bleu d’Auvergne",
+    "70"
+   ],
+   [
+    "Herbe dans la ration de base (%, au moins)",
+    "Salers",
+    "100"
+   ],
+   [
+    "Pâturage (jours par an, au moins)",
+    "Saint-Nectaire",
+    "160"
+   ],
+   [
+    "Pâturage (jours par an, au moins)",
+    "Cantal",
+    "120"
+   ],
+   [
+    "Pâturage (jours par an, au moins)",
+    "Fourme d’Ambert",
+    "150"
+   ],
+   [
+    "Pâturage (jours par an, au moins)",
+    "Bleu d’Auvergne",
+    "150"
+   ],
+   [
+    "Pâturage (jours par an, au moins)",
+    "Salers",
+    "durée non fixée, mais la fabrication est limitée à la période de pâturage"
+   ],
+   [
+    "Affinage (jours, au moins)",
+    "Saint-Nectaire",
+    "28"
+   ],
+   [
+    "Affinage (jours, au moins)",
+    "Cantal",
+    "30"
+   ],
+   [
+    "Affinage (jours, au moins)",
+    "Fourme d’Ambert",
+    "17"
+   ],
+   [
+    "Affinage (jours, au moins)",
+    "Bleu d’Auvergne",
+    "15"
+   ],
+   [
+    "Affinage (jours, au moins)",
+    "Salers",
+    "trois mois, durée en mois non convertie en jours"
+   ],
+   [
+    "Poids (kg, au plus)",
+    "Saint-Nectaire",
+    "1,95"
+   ],
+   [
+    "Poids (kg, au plus)",
+    "Cantal",
+    "45"
+   ],
+   [
+    "Poids (kg, au plus)",
+    "Fourme d’Ambert",
+    "2,5"
+   ],
+   [
+    "Poids (kg, au plus)",
+    "Bleu d’Auvergne",
+    "3"
+   ],
+   [
+    "Poids (kg, au plus)",
+    "Salers",
+    "50"
+   ],
+   [
+    "Matière grasse (g pour 100 g sec, au moins)",
+    "Saint-Nectaire",
+    "45"
+   ],
+   [
+    "Matière grasse (g pour 100 g sec, au moins)",
+    "Cantal",
+    "45"
+   ],
+   [
+    "Matière grasse (g pour 100 g sec, au moins)",
+    "Fourme d’Ambert",
+    "50"
+   ],
+   [
+    "Matière grasse (g pour 100 g sec, au moins)",
+    "Bleu d’Auvergne",
+    "50"
+   ],
+   [
+    "Matière grasse (g pour 100 g sec, au moins)",
+    "Salers",
+    "44"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_fourme-d-ambert.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_fourme-d-ambert.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_fourme-d-ambert.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_fourme-d-ambert.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_fourme-d-ambert.png",
+  "svg": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_fourme-d-ambert.svg",
+  "csv": "/fr/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_fourme-d-ambert.csv"
+ }
+}

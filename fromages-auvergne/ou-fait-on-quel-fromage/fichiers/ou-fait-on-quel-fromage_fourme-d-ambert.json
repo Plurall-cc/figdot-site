@@ -1,0 +1,161 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "The cheeses of Auvergne",
+  "credit": "Public data from INAO, CNAOL, the French Ministry of Agriculture, Insee and IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 1,
+  "slug": "ou-fait-on-quel-fromage"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fromages-auvergne/ou-fait-on-quel-fromage/fourme-d-ambert/",
+  "embed": "/fromages-auvergne/embed/ou-fait-on-quel-fromage/fourme-d-ambert/"
+ },
+ "framing": {
+  "title": "Which cheese is made where?",
+  "subtitle": {
+   "html": "The Fourme d'Ambert area has <b>357</b> communes, in <b>3</b> départements.",
+   "text": "The Fourme d'Ambert area has 357 communes, in 3 départements."
+  }
+ },
+ "variables": {
+  "unit": "communes of the 2025 official geographic code",
+  "option": {
+   "key": "fourme-d-ambert",
+   "label": "Fourme d'Ambert area",
+   "definition": "The communes of the Fourme d'Ambert area.",
+   "text": "Fourme d'Ambert area",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "nombre",
+    "label": "Number of designations",
+    "address": "/fromages-auvergne/ou-fait-on-quel-fromage/"
+   },
+   {
+    "key": "saint-nectaire",
+    "label": "Saint-Nectaire area",
+    "address": "/fromages-auvergne/ou-fait-on-quel-fromage/saint-nectaire/"
+   },
+   {
+    "key": "cantal",
+    "label": "Cantal area",
+    "address": "/fromages-auvergne/ou-fait-on-quel-fromage/cantal/"
+   },
+   {
+    "key": "fourme-d-ambert",
+    "label": "Fourme d'Ambert area",
+    "address": "/fromages-auvergne/ou-fait-on-quel-fromage/fourme-d-ambert/"
+   },
+   {
+    "key": "bleu-d-auvergne",
+    "label": "Bleu d'Auvergne area",
+    "address": "/fromages-auvergne/ou-fait-on-quel-fromage/bleu-d-auvergne/"
+   },
+   {
+    "key": "salers",
+    "label": "Salers area",
+    "address": "/fromages-auvergne/ou-fait-on-quel-fromage/salers/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "in the area",
+    "fill": "#4F63D0"
+   },
+   {
+    "label": "in another area only",
+    "fill": "#FFFFFF",
+    "stroke": "#7F8591"
+   },
+   {
+    "label": "boundary of the five areas together",
+    "shape": "line",
+    "stroke": "#0F1115",
+    "width": 1.5
+   }
+  ],
+  "notes": [
+   "INAO's own area outlines are published for information only: the map puts together the communes of the list, which is the official one.",
+   "The INAO list has 294 communes of Puy-de-Dôme in this area; the map shows 292, because Chaméane and Creste merged with their neighbours before 2025."
+  ],
+  "perimeter": "the 892 communes of the five areas together, across 8 départements; a former commune of the INAO list (24 codes) is counted in its 2025 commune"
+ },
+ "sources": [
+  {
+   "words": "INAO — Geographic areas of the designations of origin, list of communes by area",
+   "date": "9 October 2025",
+   "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
+   "licence": "Licence Ouverte / Open Licence (Etalab, fr-lo)"
+  },
+  {
+   "words": "Insee — Official geographic code on 1 January 2025, communes and changes to communes",
+   "date": "1 January 2025",
+   "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
+   "licence": "Licence Ouverte / Open Licence (fr-lo)"
+  },
+  {
+   "words": "IGN — ADMIN EXPRESS COG CARTO PE 2025, communes of eight départements",
+   "date": "2025",
+   "link": null,
+   "links": [
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='12'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='15'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='19'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='42'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='43'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='46'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='48'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000"
+   ],
+   "licence": "Licence Ouverte / Open Licence 2.0"
+  }
+ ],
+ "table": {
+  "headers": [
+   "communes",
+   "belonging to the area"
+  ],
+  "rows": [
+   [
+    "357",
+    "in the area"
+   ],
+   [
+    "535",
+    "in another area only"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_fourme-d-ambert.dessin-288.svg",
+  "552": "/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_fourme-d-ambert.dessin-552.svg",
+  "600": "/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_fourme-d-ambert.dessin-600.svg",
+  "852": "/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_fourme-d-ambert.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_fourme-d-ambert.png",
+  "svg": "/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_fourme-d-ambert.svg",
+  "csv": "/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_fourme-d-ambert.csv"
+ }
+}

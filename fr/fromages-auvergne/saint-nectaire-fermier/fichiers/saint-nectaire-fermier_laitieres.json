@@ -1,0 +1,416 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 8,
+  "slug": "saint-nectaire-fermier"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/saint-nectaire-fermier/laitieres/",
+  "embed": "/fr/fromages-auvergne/embed/saint-nectaire-fermier/laitieres/"
+ },
+ "framing": {
+  "title": "Du pré au fromage : où fait-on le Saint-Nectaire fermier ?",
+  "subtitle": {
+   "html": "Dans cette zone de <b>68</b> communes, <b>60</b> ont un nombre de fermes laitières publié : <b>482</b> fermes au total. Les <b>8</b> autres sont sous secret statistique.",
+   "text": "Dans cette zone de 68 communes, 60 ont un nombre de fermes laitières publié : 482 fermes au total. Les 8 autres sont sous secret statistique."
+  }
+ },
+ "variables": {
+  "unit": "producteurs fermiers ou exploitations laitières par commune, en classes",
+  "option": {
+   "key": "laitieres",
+   "label": "Les fermes qui ont des vaches laitières",
+   "definition": "Les exploitations avec des vaches laitières, que leur lait devienne un fromage ou non (recensement agricole 2020).",
+   "text": "les fermes qui ont des vaches laitières",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "fermiers",
+    "label": "Les fermes qui font le fromage",
+    "address": "/fr/fromages-auvergne/saint-nectaire-fermier/"
+   },
+   {
+    "key": "laitieres",
+    "label": "Les fermes qui ont des vaches laitières",
+    "address": "/fr/fromages-auvergne/saint-nectaire-fermier/laitieres/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "aucune",
+    "fill": "#FFFFFF",
+    "stroke": "#7F8591"
+   },
+   {
+    "label": "secret statistique",
+    "fill": "#E1E3E8",
+    "stroke": "#7F8591"
+   },
+   {
+    "label": "3 à 5 fermes laitières",
+    "fill": "#C8D2F4"
+   },
+   {
+    "label": "6 à 9",
+    "fill": "#8497E3"
+   },
+   {
+    "label": "10 à 19",
+    "fill": "#4F63D0"
+   },
+   {
+    "label": "20 ou plus",
+    "fill": "#2638A8"
+   },
+   {
+    "label": "limite de la zone de fabrication",
+    "shape": "line",
+    "stroke": "#0F1115",
+    "width": 1.5
+   }
+  ],
+  "notes": [
+   "Secret statistique : l’effectif d’une commune n’est pas publié quand il désignerait une exploitation ; il n’est jamais estimé ici, ni compté pour zéro.",
+   "Les caves d’affineurs et les points de vente ne sont pas montrés : aucun fichier ouvert ne les donne par commune."
+  ],
+  "perimeter": "les 68 communes de la zone de production du lait et de fabrication du Saint-Nectaire, 49 dans le Puy-de-Dôme et 19 dans le Cantal ; l’aire d’affinage est plus large"
+ },
+ "sources": [
+  {
+   "words": "Agreste, ministère de l’Agriculture — Recensement agricole 2020, nombre d’exploitations avec des vaches laitières par commune (Cartostat)",
+   "date": "2020",
+   "link": "https://stats.agriculture.gouv.fr/cartostat/#c=indicator&i=elev_2020_2.explvaclait20&t=A02&view=map11",
+   "licence": "Licence Ouverte (fr-lo)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025, page 2",
+   "date": "6 novembre 2025",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "IGN — ADMIN EXPRESS COG CARTO PE 2025, communes du Cantal et du Puy-de-Dôme",
+   "date": "2025",
+   "link": null,
+   "links": [
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='15'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000"
+   ],
+   "licence": "Licence Ouverte 2.0"
+  }
+ ],
+ "table": {
+  "headers": [
+   "exploitations avec des vaches laitières",
+   "commune"
+  ],
+  "rows": [
+   [
+    "12",
+    "Allanche"
+   ],
+   [
+    "5",
+    "Beaulieu"
+   ],
+   [
+    "5",
+    "Champs-sur-Tarentaine-Marchal"
+   ],
+   [
+    "10",
+    "Chanterelle"
+   ],
+   [
+    "11",
+    "Condat"
+   ],
+   [
+    "5",
+    "Landeyrat"
+   ],
+   [
+    "7",
+    "Lanobre"
+   ],
+   [
+    "8",
+    "Lugarde"
+   ],
+   [
+    "17",
+    "Marcenat"
+   ],
+   [
+    "11",
+    "Marchastel"
+   ],
+   [
+    "5",
+    "Montboudif"
+   ],
+   [
+    "4",
+    "Montgreleix"
+   ],
+   [
+    "secret statistique",
+    "Pradiers"
+   ],
+   [
+    "3",
+    "Saint-Amandin"
+   ],
+   [
+    "4",
+    "Saint-Bonnet-de-Condat"
+   ],
+   [
+    "11",
+    "Saint-Saturnin"
+   ],
+   [
+    "7",
+    "Ségur-les-Villas"
+   ],
+   [
+    "5",
+    "Trémouille"
+   ],
+   [
+    "6",
+    "Vernols"
+   ],
+   [
+    "11",
+    "Anzat-le-Luguet"
+   ],
+   [
+    "secret statistique",
+    "Ardes"
+   ],
+   [
+    "5",
+    "Aurières"
+   ],
+   [
+    "8",
+    "Aydat"
+   ],
+   [
+    "11",
+    "Bagnols"
+   ],
+   [
+    "20",
+    "Besse-et-Saint-Anastaise"
+   ],
+   [
+    "0",
+    "La Bourboule"
+   ],
+   [
+    "7",
+    "Chambon-sur-Lac"
+   ],
+   [
+    "7",
+    "La Chapelle-Marcousse"
+   ],
+   [
+    "4",
+    "Chassagne"
+   ],
+   [
+    "13",
+    "Chastreix"
+   ],
+   [
+    "12",
+    "Compains"
+   ],
+   [
+    "3",
+    "Courgoul"
+   ],
+   [
+    "6",
+    "Cournols"
+   ],
+   [
+    "4",
+    "Cros"
+   ],
+   [
+    "3",
+    "Dauzat-sur-Vodable"
+   ],
+   [
+    "16",
+    "Égliseneuve-d’Entraigues"
+   ],
+   [
+    "3",
+    "Espinchal"
+   ],
+   [
+    "secret statistique",
+    "La Godivelle"
+   ],
+   [
+    "0",
+    "Grandeyrolles"
+   ],
+   [
+    "3",
+    "Labessette"
+   ],
+   [
+    "3",
+    "Larodde"
+   ],
+   [
+    "9",
+    "La Tour-d’Auvergne"
+   ],
+   [
+    "9",
+    "Mazoires"
+   ],
+   [
+    "secret statistique",
+    "Montaigut-le-Blanc"
+   ],
+   [
+    "secret statistique",
+    "Mont-Dore"
+   ],
+   [
+    "secret statistique",
+    "Murat-le-Quaire"
+   ],
+   [
+    "8",
+    "Murol"
+   ],
+   [
+    "secret statistique",
+    "Olloix"
+   ],
+   [
+    "8",
+    "Orcival"
+   ],
+   [
+    "23",
+    "Picherande"
+   ],
+   [
+    "3",
+    "Rentières"
+   ],
+   [
+    "4",
+    "Roche-Charles-la-Mayrand"
+   ],
+   [
+    "secret statistique",
+    "Saint-Alyre-ès-Montagne"
+   ],
+   [
+    "10",
+    "Saint-Diéry"
+   ],
+   [
+    "20",
+    "Saint-Donat"
+   ],
+   [
+    "10",
+    "Saint-Genès-Champespe"
+   ],
+   [
+    "9",
+    "Saint-Nectaire"
+   ],
+   [
+    "7",
+    "Saint-Pierre-Colamine"
+   ],
+   [
+    "5",
+    "Saint-Victor-la-Rivière"
+   ],
+   [
+    "7",
+    "Saulzet-le-Froid"
+   ],
+   [
+    "0",
+    "Saurier"
+   ],
+   [
+    "5",
+    "Singles"
+   ],
+   [
+    "24",
+    "Tauves"
+   ],
+   [
+    "8",
+    "Trémouille-Saint-Loup"
+   ],
+   [
+    "14",
+    "Valbeleix"
+   ],
+   [
+    "15",
+    "Le Vernet-Sainte-Marguerite"
+   ],
+   [
+    "9",
+    "Vernines"
+   ],
+   [
+    "0",
+    "Verrières"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.png",
+  "svg": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.svg",
+  "csv": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.csv"
+ }
+}

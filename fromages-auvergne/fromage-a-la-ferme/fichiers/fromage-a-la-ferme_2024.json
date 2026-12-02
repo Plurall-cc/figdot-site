@@ -1,0 +1,133 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "The cheeses of Auvergne",
+  "credit": "Public data from INAO, CNAOL, the French Ministry of Agriculture, Insee and IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 3,
+  "slug": "fromage-a-la-ferme"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fromages-auvergne/fromage-a-la-ferme/",
+  "embed": "/fromages-auvergne/embed/fromage-a-la-ferme/"
+ },
+ "framing": {
+  "title": "Who still makes cheese on the farm?",
+  "subtitle": {
+   "html": "In 2024, <b>10,150</b> of the <b>36,555</b> tonnes of the five cheeses are farm-made (<b>28</b>%): all of Salers, <b>59</b>% of Saint-Nectaire, and at most <b>5.7</b>% of each of the other three.",
+   "text": "In 2024, 10,150 of the 36,555 tonnes of the five cheeses are farm-made (28%): all of Salers, 59% of Saint-Nectaire, and at most 5.7% of each of the other three."
+  }
+ },
+ "variables": {
+  "unit": "tonnes sold under the designation, in the year",
+  "option": {
+   "key": "2024",
+   "label": "2024",
+   "definition": "2024 edition of the key figures.",
+   "text": "2024",
+   "default": true
+  },
+  "options": [
+   {
+    "key": "2024",
+    "label": "2024",
+    "address": "/fromages-auvergne/fromage-a-la-ferme/"
+   },
+   {
+    "key": "2014",
+    "label": "2014",
+    "address": "/fromages-auvergne/fromage-a-la-ferme/2014/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Farm: the line “dont fermier” (of which farm-made) of the key figures table; dairy: the total minus the farm-made volume (calculation).",
+   "Salers is made on farms only (note to the table): its whole volume is farm-made."
+  ],
+  "perimeter": "the five Auvergne cheeses with a designation of origin, over their whole areas, including their overlaps (Aveyron, Corrèze, Loire, Haute-Loire, Lot, Lozère)"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO, dairy producer groups — 2024 key figures for dairy products with official signs of quality and origin, PDO and PGI, page 3",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": "Licence Ouverte / Open Licence 2.0 (etalab-2.0), general statement of inao.gouv.fr, unless otherwise stated"
+  }
+ ],
+ "table": {
+  "headers": [
+   "year",
+   "cheese",
+   "total (tonnes)",
+   "farm",
+   "dairy"
+  ],
+  "rows": [
+   [
+    "2024",
+    "Saint-Nectaire",
+    "13,803",
+    "8,178",
+    "5,625"
+   ],
+   [
+    "2024",
+    "Cantal",
+    "10,840",
+    "616",
+    "10,224"
+   ],
+   [
+    "2024",
+    "Fourme d'Ambert",
+    "5,464",
+    "169",
+    "5,295"
+   ],
+   [
+    "2024",
+    "Bleu d'Auvergne",
+    "5,398",
+    "137",
+    "5,261"
+   ],
+   [
+    "2024",
+    "Salers",
+    "1,050",
+    "1,050",
+    "0"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-288.svg",
+  "552": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-552.svg",
+  "600": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-600.svg",
+  "852": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.png",
+  "svg": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.svg",
+  "csv": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.csv"
+ }
+}

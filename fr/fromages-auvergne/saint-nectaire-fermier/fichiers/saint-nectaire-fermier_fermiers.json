@@ -1,0 +1,412 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 8,
+  "slug": "saint-nectaire-fermier"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/saint-nectaire-fermier/",
+  "embed": "/fr/fromages-auvergne/embed/saint-nectaire-fermier/"
+ },
+ "framing": {
+  "title": "Du pré au fromage : où fait-on le Saint-Nectaire fermier ?",
+  "subtitle": {
+   "html": "<b>207</b> producteurs fermiers se partagent <b>51</b> des <b>68</b> communes où l’on a le droit de faire le Saint-Nectaire ; <b>106</b> sont dans le massif du Sancy. Au moins dix chacune dans <b>5</b> communes : Marcenat, Besse-et-Saint-Anastaise, Chastreix, Égliseneuve-d’Entraigues et Picherande.",
+   "text": "207 producteurs fermiers se partagent 51 des 68 communes où l’on a le droit de faire le Saint-Nectaire ; 106 sont dans le massif du Sancy. Au moins dix chacune dans 5 communes : Marcenat, Besse-et-Saint-Anastaise, Chastreix, Égliseneuve-d’Entraigues et Picherande."
+  }
+ },
+ "variables": {
+  "unit": "producteurs fermiers ou exploitations laitières par commune, en classes",
+  "option": {
+   "key": "fermiers",
+   "label": "Les fermes qui font le fromage",
+   "definition": "Les producteurs fermiers habilités pour le Saint-Nectaire, au 10 janvier 2024.",
+   "text": "les fermes qui font le fromage",
+   "default": true
+  },
+  "options": [
+   {
+    "key": "fermiers",
+    "label": "Les fermes qui font le fromage",
+    "address": "/fr/fromages-auvergne/saint-nectaire-fermier/"
+   },
+   {
+    "key": "laitieres",
+    "label": "Les fermes qui ont des vaches laitières",
+    "address": "/fr/fromages-auvergne/saint-nectaire-fermier/laitieres/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "aucun",
+    "fill": "#FFFFFF",
+    "stroke": "#7F8591"
+   },
+   {
+    "label": "1 ou 2 producteurs fermiers",
+    "fill": "#C8D2F4"
+   },
+   {
+    "label": "3 à 5",
+    "fill": "#8497E3"
+   },
+   {
+    "label": "6 à 9",
+    "fill": "#4F63D0"
+   },
+   {
+    "label": "10 à 13",
+    "fill": "#2638A8"
+   },
+   {
+    "label": "limite de la zone de fabrication",
+    "shape": "line",
+    "stroke": "#0F1115",
+    "width": 1.5
+   }
+  ],
+  "notes": [
+   "Producteur fermier : une exploitation qui transforme le lait de son troupeau et vend son fromage, habilitée par l’INAO pour l’appellation.",
+   "Les classes sont lues sur la carte de la DRAAF, dont les cercles sont proportionnels au nombre de producteurs ; aucune ferme n’est placée ni nommée.",
+   "Les caves d’affineurs et les points de vente ne sont pas montrés : aucun fichier ouvert ne les donne par commune."
+  ],
+  "perimeter": "les 68 communes de la zone de production du lait et de fabrication du Saint-Nectaire, 49 dans le Puy-de-Dôme et 19 dans le Cantal ; l’aire d’affinage est plus large"
+ },
+ "sources": [
+  {
+   "words": "DRAAF AuRA (direction régionale de l’agriculture) — Panorama et situation sanitaire 2023, producteurs fermiers de Saint-Nectaire (AOP), Cantal et Puy-de-Dôme, page 1",
+   "date": "10 janvier 2024",
+   "link": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/saint-nectaire_2023.pdf",
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site de la DRAAF, sauf mention contraire"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025, page 2",
+   "date": "6 novembre 2025",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "IGN — ADMIN EXPRESS COG CARTO PE 2025, communes du Cantal et du Puy-de-Dôme",
+   "date": "2025",
+   "link": null,
+   "links": [
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='15'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000"
+   ],
+   "licence": "Licence Ouverte 2.0"
+  }
+ ],
+ "table": {
+  "headers": [
+   "producteurs fermiers habilités (classe)",
+   "commune"
+  ],
+  "rows": [
+   [
+    "1 ou 2",
+    "Allanche"
+   ],
+   [
+    "1 ou 2",
+    "Beaulieu"
+   ],
+   [
+    "1 ou 2",
+    "Champs-sur-Tarentaine-Marchal"
+   ],
+   [
+    "6 à 9",
+    "Chanterelle"
+   ],
+   [
+    "1 ou 2",
+    "Condat"
+   ],
+   [
+    "1 ou 2",
+    "Landeyrat"
+   ],
+   [
+    "aucun",
+    "Lanobre"
+   ],
+   [
+    "3 à 5",
+    "Lugarde"
+   ],
+   [
+    "10 à 13",
+    "Marcenat"
+   ],
+   [
+    "3 à 5",
+    "Marchastel"
+   ],
+   [
+    "1 ou 2",
+    "Montboudif"
+   ],
+   [
+    "1 ou 2",
+    "Montgreleix"
+   ],
+   [
+    "aucun",
+    "Pradiers"
+   ],
+   [
+    "aucun",
+    "Saint-Amandin"
+   ],
+   [
+    "1 ou 2",
+    "Saint-Bonnet-de-Condat"
+   ],
+   [
+    "3 à 5",
+    "Saint-Saturnin"
+   ],
+   [
+    "1 ou 2",
+    "Ségur-les-Villas"
+   ],
+   [
+    "1 ou 2",
+    "Trémouille"
+   ],
+   [
+    "1 ou 2",
+    "Vernols"
+   ],
+   [
+    "3 à 5",
+    "Anzat-le-Luguet"
+   ],
+   [
+    "aucun",
+    "Ardes"
+   ],
+   [
+    "3 à 5",
+    "Aurières"
+   ],
+   [
+    "3 à 5",
+    "Aydat"
+   ],
+   [
+    "3 à 5",
+    "Bagnols"
+   ],
+   [
+    "10 à 13",
+    "Besse-et-Saint-Anastaise"
+   ],
+   [
+    "aucun",
+    "La Bourboule"
+   ],
+   [
+    "6 à 9",
+    "Chambon-sur-Lac"
+   ],
+   [
+    "1 ou 2",
+    "La Chapelle-Marcousse"
+   ],
+   [
+    "aucun",
+    "Chassagne"
+   ],
+   [
+    "10 à 13",
+    "Chastreix"
+   ],
+   [
+    "6 à 9",
+    "Compains"
+   ],
+   [
+    "aucun",
+    "Courgoul"
+   ],
+   [
+    "1 ou 2",
+    "Cournols"
+   ],
+   [
+    "1 ou 2",
+    "Cros"
+   ],
+   [
+    "aucun",
+    "Dauzat-sur-Vodable"
+   ],
+   [
+    "10 à 13",
+    "Égliseneuve-d’Entraigues"
+   ],
+   [
+    "1 ou 2",
+    "Espinchal"
+   ],
+   [
+    "1 ou 2",
+    "La Godivelle"
+   ],
+   [
+    "aucun",
+    "Grandeyrolles"
+   ],
+   [
+    "1 ou 2",
+    "Labessette"
+   ],
+   [
+    "1 ou 2",
+    "Larodde"
+   ],
+   [
+    "6 à 9",
+    "La Tour-d’Auvergne"
+   ],
+   [
+    "1 ou 2",
+    "Mazoires"
+   ],
+   [
+    "1 ou 2",
+    "Montaigut-le-Blanc"
+   ],
+   [
+    "aucun",
+    "Mont-Dore"
+   ],
+   [
+    "1 ou 2",
+    "Murat-le-Quaire"
+   ],
+   [
+    "6 à 9",
+    "Murol"
+   ],
+   [
+    "aucun",
+    "Olloix"
+   ],
+   [
+    "1 ou 2",
+    "Orcival"
+   ],
+   [
+    "10 à 13",
+    "Picherande"
+   ],
+   [
+    "aucun",
+    "Rentières"
+   ],
+   [
+    "1 ou 2",
+    "Roche-Charles-la-Mayrand"
+   ],
+   [
+    "aucun",
+    "Saint-Alyre-ès-Montagne"
+   ],
+   [
+    "6 à 9",
+    "Saint-Diéry"
+   ],
+   [
+    "6 à 9",
+    "Saint-Donat"
+   ],
+   [
+    "3 à 5",
+    "Saint-Genès-Champespe"
+   ],
+   [
+    "6 à 9",
+    "Saint-Nectaire"
+   ],
+   [
+    "6 à 9",
+    "Saint-Pierre-Colamine"
+   ],
+   [
+    "1 ou 2",
+    "Saint-Victor-la-Rivière"
+   ],
+   [
+    "3 à 5",
+    "Saulzet-le-Froid"
+   ],
+   [
+    "aucun",
+    "Saurier"
+   ],
+   [
+    "aucun",
+    "Singles"
+   ],
+   [
+    "3 à 5",
+    "Tauves"
+   ],
+   [
+    "aucun",
+    "Trémouille-Saint-Loup"
+   ],
+   [
+    "6 à 9",
+    "Valbeleix"
+   ],
+   [
+    "6 à 9",
+    "Le Vernet-Sainte-Marguerite"
+   ],
+   [
+    "1 ou 2",
+    "Vernines"
+   ],
+   [
+    "aucun",
+    "Verrières"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_fermiers.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_fermiers.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_fermiers.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_fermiers.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_fermiers.png",
+  "svg": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_fermiers.svg",
+  "csv": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_fermiers.csv"
+ }
+}

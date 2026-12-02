@@ -1,0 +1,4570 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 6,
+  "slug": "vaches-et-habitants"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/vaches-et-habitants/laitieres/",
+  "embed": "/fr/fromages-auvergne/embed/vaches-et-habitants/laitieres/"
+ },
+ "framing": {
+  "title": "Plus de vaches que d’habitants ?",
+  "subtitle": {
+   "html": "Avec les laitières seules, le dicton tient moins : <b>167</b> communes sur les <b>633</b> dont l’effectif est connu ont plus de vaches laitières que d’habitants.",
+   "text": "Avec les laitières seules, le dicton tient moins : 167 communes sur les 633 dont l’effectif est connu ont plus de vaches laitières que d’habitants."
+  }
+ },
+ "variables": {
+  "unit": "vaches et habitants de chaque commune, en 2020",
+  "option": {
+   "key": "laitieres",
+   "label": "Les laitières seules",
+   "definition": "Les vaches dont le lait est vendu ou transformé.",
+   "text": "les laitières seules",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "toutes",
+    "label": "Toutes les vaches",
+    "address": "/fr/fromages-auvergne/vaches-et-habitants/"
+   },
+   {
+    "key": "laitieres",
+    "label": "Les laitières seules",
+    "address": "/fr/fromages-auvergne/vaches-et-habitants/laitieres/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "plus de vaches que d’habitants",
+    "fill": "#374AC8"
+   },
+   {
+    "label": "pas plus de vaches que d’habitants",
+    "fill": "#7F8591"
+   }
+  ],
+  "notes": [
+   "Vache nourrice, ou allaitante : élevée pour produire des veaux, son lait n’est vendu qu’accessoirement. Habitants : population municipale.",
+   "Secret statistique : 256 communes ne sont pas dessinées, leur effectif n’est pas publié ; il n’est jamais estimé ici.",
+   "228 communes sans vache sont dessinées sur la ligne du zéro, hors de l’échelle.",
+   "8 effectifs sont signalés comme estimés par la source."
+  ],
+  "perimeter": "les 889 communes de 2020 dont le territoire relève d’une des cinq aires, sur huit départements ; Neussargues en Pinatelle compte pour une, elle s’est séparée en 5 communes depuis"
+ },
+ "sources": [
+  {
+   "words": "Agreste, ministère de l’Agriculture — Recensement agricole 2020, nombre de vaches laitières et de vaches nourrices par commune (Cartostat)",
+   "date": "2020",
+   "link": "https://stats.agriculture.gouv.fr/cartostat/#c=indicator&i=elev_2020_2.vaclait20&t=A02&view=map11",
+   "licence": "Licence Ouverte (fr-lo)"
+  },
+  {
+   "words": "Insee — Populations légales 2020, population municipale des communes",
+   "date": "1er janvier 2020",
+   "link": "https://www.insee.fr/fr/statistiques/6683035?sommaire=6683037",
+   "licence": "Licence Ouverte 2.0 (Etalab)"
+  },
+  {
+   "words": "INAO — Aires géographiques des appellations d’origine, liste des communes par aire",
+   "date": "9 octobre 2025",
+   "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
+   "licence": "Licence Ouverte (Etalab, fr-lo)"
+  },
+  {
+   "words": "Insee — Code officiel géographique au 1er janvier 2025, communes et événements sur les communes",
+   "date": "1er janvier 2025",
+   "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
+   "licence": "Licence Ouverte (fr-lo)"
+  }
+ ],
+ "table": {
+  "headers": [
+   "habitants",
+   "commune",
+   "vaches laitières"
+  ],
+  "rows": [
+   [
+    "637",
+    "Brommat",
+    "164"
+   ],
+   [
+    "525",
+    "Lacroix-Barrez",
+    "302"
+   ],
+   [
+    "696",
+    "Mur-de-Barrez",
+    "424"
+   ],
+   [
+    "113",
+    "Murols",
+    "108"
+   ],
+   [
+    "523",
+    "Taussac",
+    "200"
+   ],
+   [
+    "391",
+    "Thérondels",
+    "194"
+   ],
+   [
+    "796",
+    "Allanche",
+    "423"
+   ],
+   [
+    "223",
+    "Alleuze",
+    "533"
+   ],
+   [
+    "599",
+    "Ally",
+    "366"
+   ],
+   [
+    "474",
+    "Andelat",
+    "478"
+   ],
+   [
+    "369",
+    "Anglards-de-Saint-Flour",
+    "128"
+   ],
+   [
+    "708",
+    "Anglards-de-Salers",
+    "484"
+   ],
+   [
+    "122",
+    "Anterrieux",
+    "secret statistique"
+   ],
+   [
+    "284",
+    "Antignac",
+    "secret statistique"
+   ],
+   [
+    "186",
+    "Apchon",
+    "159"
+   ],
+   [
+    "196",
+    "Arches",
+    "183"
+   ],
+   [
+    "182",
+    "Arnac",
+    "196"
+   ],
+   [
+    "6 313",
+    "Arpajon-sur-Cère",
+    "651"
+   ],
+   [
+    "145",
+    "Auriac-l’Église",
+    "311"
+   ],
+   [
+    "25 703",
+    "Aurillac",
+    "153"
+   ],
+   [
+    "166",
+    "Auzers",
+    "154"
+   ],
+   [
+    "625",
+    "Ayrens",
+    "34"
+   ],
+   [
+    "140",
+    "Badailhac",
+    "85"
+   ],
+   [
+    "136",
+    "Barriac-les-Bosquets",
+    "269"
+   ],
+   [
+    "225",
+    "Bassignac",
+    "secret statistique"
+   ],
+   [
+    "93",
+    "Beaulieu",
+    "163"
+   ],
+   [
+    "644",
+    "Boisset",
+    "530"
+   ],
+   [
+    "162",
+    "Bonnac",
+    "163"
+   ],
+   [
+    "76",
+    "Brageac",
+    "secret statistique"
+   ],
+   [
+    "237",
+    "Albepierre-Bredons",
+    "230"
+   ],
+   [
+    "183",
+    "Brezons",
+    "secret statistique"
+   ],
+   [
+    "739",
+    "Puycapel",
+    "308"
+   ],
+   [
+    "367",
+    "Carlat",
+    "137"
+   ],
+   [
+    "505",
+    "Cassaniouze",
+    "404"
+   ],
+   [
+    "295",
+    "Cayrols",
+    "secret statistique"
+   ],
+   [
+    "58",
+    "Celoux",
+    "302"
+   ],
+   [
+    "214",
+    "Cézens",
+    "137"
+   ],
+   [
+    "143",
+    "Chaliers",
+    "303"
+   ],
+   [
+    "471",
+    "Chalvignac",
+    "307"
+   ],
+   [
+    "1 040",
+    "Champagnac",
+    "117"
+   ],
+   [
+    "1 015",
+    "Champs-sur-Tarentaine-Marchal",
+    "135"
+   ],
+   [
+    "99",
+    "Chanterelle",
+    "602"
+   ],
+   [
+    "254",
+    "La Chapelle-d’Alagnon",
+    "171"
+   ],
+   [
+    "249",
+    "La Chapelle-Laurent",
+    "415"
+   ],
+   [
+    "82",
+    "Charmensac",
+    "398"
+   ],
+   [
+    "818",
+    "Chaudes-Aigues",
+    "secret statistique"
+   ],
+   [
+    "219",
+    "Chaussenac",
+    "275"
+   ],
+   [
+    "30",
+    "Chazelles",
+    "secret statistique"
+   ],
+   [
+    "222",
+    "Cheylade",
+    "369"
+   ],
+   [
+    "166",
+    "Le Claux",
+    "306"
+   ],
+   [
+    "210",
+    "Clavières",
+    "479"
+   ],
+   [
+    "157",
+    "Collandres",
+    "secret statistique"
+   ],
+   [
+    "433",
+    "Coltines",
+    "584"
+   ],
+   [
+    "985",
+    "Condat",
+    "314"
+   ],
+   [
+    "444",
+    "Coren",
+    "242"
+   ],
+   [
+    "861",
+    "Crandelles",
+    "221"
+   ],
+   [
+    "187",
+    "Cros-de-Montvert",
+    "secret statistique"
+   ],
+   [
+    "146",
+    "Cros-de-Ronesque",
+    "129"
+   ],
+   [
+    "122",
+    "Cussac",
+    "474"
+   ],
+   [
+    "52",
+    "Deux-Verges",
+    "secret statistique"
+   ],
+   [
+    "261",
+    "Dienne",
+    "298"
+   ],
+   [
+    "323",
+    "Drugeac",
+    "165"
+   ],
+   [
+    "84",
+    "Escorailles",
+    "secret statistique"
+   ],
+   [
+    "77",
+    "Espinasse",
+    "secret statistique"
+   ],
+   [
+    "118",
+    "Le Falgoux",
+    "secret statistique"
+   ],
+   [
+    "28",
+    "Le Fau",
+    "secret statistique"
+   ],
+   [
+    "244",
+    "Ferrières-Saint-Mary",
+    "444"
+   ],
+   [
+    "201",
+    "Fontanges",
+    "149"
+   ],
+   [
+    "220",
+    "Freix-Anglards",
+    "secret statistique"
+   ],
+   [
+    "93",
+    "Fridefont",
+    "266"
+   ],
+   [
+    "752",
+    "Giou-de-Mamou",
+    "0"
+   ],
+   [
+    "73",
+    "Girgols",
+    "secret statistique"
+   ],
+   [
+    "170",
+    "Glénat",
+    "142"
+   ],
+   [
+    "63",
+    "Gourdièges",
+    "secret statistique"
+   ],
+   [
+    "158",
+    "Jabrun",
+    "secret statistique"
+   ],
+   [
+    "368",
+    "Jaleyrac",
+    "220"
+   ],
+   [
+    "146",
+    "Joursac",
+    "264"
+   ],
+   [
+    "96",
+    "Jou-sous-Monjou",
+    "secret statistique"
+   ],
+   [
+    "293",
+    "Junhac",
+    "393"
+   ],
+   [
+    "2 027",
+    "Jussac",
+    "109"
+   ],
+   [
+    "291",
+    "Labesserette",
+    "375"
+   ],
+   [
+    "488",
+    "Labrousse",
+    "143"
+   ],
+   [
+    "58",
+    "Lacapelle-Barrès",
+    "0"
+   ],
+   [
+    "368",
+    "Lacapelle-del-Fraisse",
+    "315"
+   ],
+   [
+    "508",
+    "Lacapelle-Viescamp",
+    "162"
+   ],
+   [
+    "444",
+    "Ladinhac",
+    "545"
+   ],
+   [
+    "592",
+    "Lafeuillade-en-Vézie",
+    "348"
+   ],
+   [
+    "91",
+    "Landeyrat",
+    "260"
+   ],
+   [
+    "1 386",
+    "Lanobre",
+    "113"
+   ],
+   [
+    "100",
+    "Lapeyrugue",
+    "secret statistique"
+   ],
+   [
+    "804",
+    "Laroquebrou",
+    "secret statistique"
+   ],
+   [
+    "352",
+    "Laroquevieille",
+    "secret statistique"
+   ],
+   [
+    "279",
+    "Lascelle",
+    "66"
+   ],
+   [
+    "110",
+    "Lastic",
+    "351"
+   ],
+   [
+    "90",
+    "Laurie",
+    "412"
+   ],
+   [
+    "131",
+    "Laveissenet",
+    "172"
+   ],
+   [
+    "517",
+    "Laveissière",
+    "101"
+   ],
+   [
+    "108",
+    "Lavigerie",
+    "secret statistique"
+   ],
+   [
+    "239",
+    "Leucamp",
+    "201"
+   ],
+   [
+    "351",
+    "Leynhac",
+    "744"
+   ],
+   [
+    "34",
+    "Leyvaux",
+    "secret statistique"
+   ],
+   [
+    "161",
+    "Lieutadès",
+    "secret statistique"
+   ],
+   [
+    "170",
+    "Lorcières",
+    "493"
+   ],
+   [
+    "994",
+    "Val d’Arcomie",
+    "1 140"
+   ],
+   [
+    "122",
+    "Lugarde",
+    "322"
+   ],
+   [
+    "209",
+    "Madic",
+    "secret statistique"
+   ],
+   [
+    "90",
+    "Malbo",
+    "secret statistique"
+   ],
+   [
+    "180",
+    "Mandailles-Saint-Julien",
+    "76"
+   ],
+   [
+    "514",
+    "Marcenat",
+    "829"
+   ],
+   [
+    "147",
+    "Marchastel",
+    "532"
+   ],
+   [
+    "585",
+    "Marcolès",
+    "869"
+   ],
+   [
+    "722",
+    "Marmanhac",
+    "135"
+   ],
+   [
+    "1 801",
+    "Massiac",
+    "151"
+   ],
+   [
+    "3 489",
+    "Mauriac",
+    "128"
+   ],
+   [
+    "108",
+    "Maurines",
+    "secret statistique"
+   ],
+   [
+    "2 107",
+    "Maurs",
+    "519"
+   ],
+   [
+    "161",
+    "Méallet",
+    "secret statistique"
+   ],
+   [
+    "531",
+    "Menet",
+    "145"
+   ],
+   [
+    "130",
+    "Mentières",
+    "281"
+   ],
+   [
+    "80",
+    "Molèdes",
+    "345"
+   ],
+   [
+    "278",
+    "Molompize",
+    "secret statistique"
+   ],
+   [
+    "122",
+    "La Monselie",
+    "0"
+   ],
+   [
+    "166",
+    "Montboudif",
+    "149"
+   ],
+   [
+    "143",
+    "Montchamp",
+    "414"
+   ],
+   [
+    "284",
+    "Le Monteil",
+    "174"
+   ],
+   [
+    "41",
+    "Montgreleix",
+    "154"
+   ],
+   [
+    "134",
+    "Montmurat",
+    "secret statistique"
+   ],
+   [
+    "812",
+    "Montsalvy",
+    "secret statistique"
+   ],
+   [
+    "114",
+    "Montvert",
+    "secret statistique"
+   ],
+   [
+    "262",
+    "Moussages",
+    "229"
+   ],
+   [
+    "1 815",
+    "Murat",
+    "secret statistique"
+   ],
+   [
+    "68",
+    "Narnhac",
+    "secret statistique"
+   ],
+   [
+    "2 116",
+    "Naucelles",
+    "0"
+   ],
+   [
+    "1 728",
+    "Neussargues en Pinatelle",
+    "1 469"
+   ],
+   [
+    "1 720",
+    "Neuvéglise-sur-Truyère",
+    "1 483"
+   ],
+   [
+    "101",
+    "Nieudan",
+    "secret statistique"
+   ],
+   [
+    "325",
+    "Omps",
+    "289"
+   ],
+   [
+    "124",
+    "Pailherols",
+    "secret statistique"
+   ],
+   [
+    "457",
+    "Parlan",
+    "607"
+   ],
+   [
+    "430",
+    "Paulhac",
+    "1 035"
+   ],
+   [
+    "258",
+    "Paulhenc",
+    "secret statistique"
+   ],
+   [
+    "148",
+    "Peyrusse",
+    "528"
+   ],
+   [
+    "905",
+    "Pierrefort",
+    "102"
+   ],
+   [
+    "1 454",
+    "Pleaux",
+    "971"
+   ],
+   [
+    "1 195",
+    "Polminhac",
+    "312"
+   ],
+   [
+    "85",
+    "Pradiers",
+    "secret statistique"
+   ],
+   [
+    "685",
+    "Prunet",
+    "802"
+   ],
+   [
+    "355",
+    "Quézac",
+    "secret statistique"
+   ],
+   [
+    "103",
+    "Rageade",
+    "562"
+   ],
+   [
+    "269",
+    "Raulhac",
+    "105"
+   ],
+   [
+    "1 089",
+    "Reilhac",
+    "secret statistique"
+   ],
+   [
+    "108",
+    "Rézentières",
+    "490"
+   ],
+   [
+    "2 454",
+    "Riom-ès-Montagnes",
+    "779"
+   ],
+   [
+    "1 109",
+    "Roannes-Saint-Mary",
+    "813"
+   ],
+   [
+    "605",
+    "Roffiac",
+    "380"
+   ],
+   [
+    "203",
+    "Rouffiac",
+    "112"
+   ],
+   [
+    "316",
+    "Roumégoux",
+    "285"
+   ],
+   [
+    "115",
+    "Rouziers",
+    "177"
+   ],
+   [
+    "712",
+    "Ruynes-en-Margeride",
+    "324"
+   ],
+   [
+    "821",
+    "Saignes",
+    "96"
+   ],
+   [
+    "232",
+    "Saint-Amandin",
+    "95"
+   ],
+   [
+    "91",
+    "Saint-Antoine",
+    "167"
+   ],
+   [
+    "115",
+    "Saint-Bonnet-de-Condat",
+    "217"
+   ],
+   [
+    "270",
+    "Saint-Bonnet-de-Salers",
+    "537"
+   ],
+   [
+    "1 062",
+    "Saint-Cernin",
+    "679"
+   ],
+   [
+    "239",
+    "Saint-Chamant",
+    "180"
+   ],
+   [
+    "143",
+    "Saint-Cirgues-de-Jordanne",
+    "secret statistique"
+   ],
+   [
+    "249",
+    "Saint-Cirgues-de-Malbert",
+    "88"
+   ],
+   [
+    "75",
+    "Saint-Clément",
+    "secret statistique"
+   ],
+   [
+    "574",
+    "Saint-Constant-Fournoulès",
+    "679"
+   ],
+   [
+    "130",
+    "Saint-Étienne-Cantalès",
+    "secret statistique"
+   ],
+   [
+    "135",
+    "Saint-Étienne-de-Carlat",
+    "secret statistique"
+   ],
+   [
+    "782",
+    "Saint-Étienne-de-Maurs",
+    "134"
+   ],
+   [
+    "246",
+    "Saint-Étienne-de-Chomeil",
+    "334"
+   ],
+   [
+    "231",
+    "Sainte-Eulalie",
+    "103"
+   ],
+   [
+    "6 451",
+    "Saint-Flour",
+    "306"
+   ],
+   [
+    "1 190",
+    "Saint-Georges",
+    "968"
+   ],
+   [
+    "224",
+    "Saint-Gérons",
+    "123"
+   ],
+   [
+    "98",
+    "Saint-Hippolyte",
+    "296"
+   ],
+   [
+    "635",
+    "Saint-Illide",
+    "95"
+   ],
+   [
+    "291",
+    "Saint-Jacques-des-Blats",
+    "69"
+   ],
+   [
+    "103",
+    "Saint-Julien-de-Toursac",
+    "122"
+   ],
+   [
+    "1 546",
+    "Saint-Mamet-la-Salvetat",
+    "856"
+   ],
+   [
+    "109",
+    "Sainte-Marie",
+    "92"
+   ],
+   [
+    "72",
+    "Saint-Martial",
+    "105"
+   ],
+   [
+    "147",
+    "Saint-Martin-Cantalès",
+    "88"
+   ],
+   [
+    "223",
+    "Saint-Martin-sous-Vigouroux",
+    "302"
+   ],
+   [
+    "708",
+    "Saint-Martin-Valmeroux",
+    "159"
+   ],
+   [
+    "182",
+    "Saint-Mary-le-Plain",
+    "442"
+   ],
+   [
+    "1 536",
+    "Saint-Paul-des-Landes",
+    "secret statistique"
+   ],
+   [
+    "105",
+    "Saint-Paul-de-Salers",
+    "secret statistique"
+   ],
+   [
+    "143",
+    "Saint-Pierre",
+    "292"
+   ],
+   [
+    "354",
+    "Saint-Poncy",
+    "876"
+   ],
+   [
+    "133",
+    "Saint-Projet-de-Salers",
+    "0"
+   ],
+   [
+    "123",
+    "Saint-Rémy-de-Chaudes-Aigues",
+    "secret statistique"
+   ],
+   [
+    "294",
+    "Saint-Santin-Cantalès",
+    "196"
+   ],
+   [
+    "361",
+    "Saint-Santin-de-Maurs",
+    "secret statistique"
+   ],
+   [
+    "202",
+    "Saint-Saturnin",
+    "731"
+   ],
+   [
+    "174",
+    "Saint-Saury",
+    "385"
+   ],
+   [
+    "1 127",
+    "Saint-Simon",
+    "50"
+   ],
+   [
+    "398",
+    "Saint-Urcize",
+    "175"
+   ],
+   [
+    "106",
+    "Saint-Victor",
+    "0"
+   ],
+   [
+    "69",
+    "Saint-Vincent-de-Salers",
+    "0"
+   ],
+   [
+    "321",
+    "Salers",
+    "0"
+   ],
+   [
+    "143",
+    "Salins",
+    "210"
+   ],
+   [
+    "1 352",
+    "Sansac-de-Marmiesse",
+    "299"
+   ],
+   [
+    "212",
+    "Sansac-Veinazès",
+    "372"
+   ],
+   [
+    "214",
+    "Sauvat",
+    "106"
+   ],
+   [
+    "129",
+    "La Ségalassière",
+    "secret statistique"
+   ],
+   [
+    "217",
+    "Ségur-les-Villas",
+    "209"
+   ],
+   [
+    "209",
+    "Sénezergues",
+    "205"
+   ],
+   [
+    "460",
+    "Siran",
+    "577"
+   ],
+   [
+    "81",
+    "Soulages",
+    "683"
+   ],
+   [
+    "197",
+    "Sourniac",
+    "91"
+   ],
+   [
+    "602",
+    "Talizat",
+    "1 404"
+   ],
+   [
+    "225",
+    "Tanavelle",
+    "400"
+   ],
+   [
+    "304",
+    "Teissières-de-Cornet",
+    "0"
+   ],
+   [
+    "330",
+    "Teissières-lès-Bouliès",
+    "188"
+   ],
+   [
+    "568",
+    "Les Ternes",
+    "553"
+   ],
+   [
+    "602",
+    "Thiézac",
+    "180"
+   ],
+   [
+    "170",
+    "Tiviers",
+    "245"
+   ],
+   [
+    "127",
+    "Tournemire",
+    "secret statistique"
+   ],
+   [
+    "172",
+    "Trémouille",
+    "122"
+   ],
+   [
+    "48",
+    "La Trinitat",
+    "19"
+   ],
+   [
+    "101",
+    "Le Trioulou",
+    "secret statistique"
+   ],
+   [
+    "482",
+    "Trizac",
+    "653"
+   ],
+   [
+    "468",
+    "Ussel",
+    "189"
+   ],
+   [
+    "250",
+    "Vabres",
+    "398"
+   ],
+   [
+    "239",
+    "Valette",
+    "288"
+   ],
+   [
+    "23",
+    "Valjouze",
+    "0"
+   ],
+   [
+    "563",
+    "Valuéjols",
+    "810"
+   ],
+   [
+    "60",
+    "Le Vaulmier",
+    "secret statistique"
+   ],
+   [
+    "511",
+    "Vebret",
+    "245"
+   ],
+   [
+    "134",
+    "Védrines-Saint-Loup",
+    "195"
+   ],
+   [
+    "404",
+    "Velzic",
+    "0"
+   ],
+   [
+    "65",
+    "Vernols",
+    "241"
+   ],
+   [
+    "120",
+    "Veyrières",
+    "secret statistique"
+   ],
+   [
+    "1 269",
+    "Vézac",
+    "177"
+   ],
+   [
+    "56",
+    "Vèze",
+    "secret statistique"
+   ],
+   [
+    "127",
+    "Vezels-Roussy",
+    "secret statistique"
+   ],
+   [
+    "1 862",
+    "Vic-sur-Cère",
+    "129"
+   ],
+   [
+    "241",
+    "Vieillespesse",
+    "778"
+   ],
+   [
+    "107",
+    "Vieillevie",
+    "0"
+   ],
+   [
+    "827",
+    "Le Vigean",
+    "499"
+   ],
+   [
+    "563",
+    "Villedieu",
+    "649"
+   ],
+   [
+    "119",
+    "Virargues",
+    "secret statistique"
+   ],
+   [
+    "268",
+    "Vitrac",
+    "496"
+   ],
+   [
+    "1 632",
+    "Ydes",
+    "67"
+   ],
+   [
+    "565",
+    "Yolet",
+    "secret statistique"
+   ],
+   [
+    "4 329",
+    "Ytrac",
+    "542"
+   ],
+   [
+    "1 268",
+    "Le Rouget-Pers",
+    "311"
+   ],
+   [
+    "129",
+    "Besse",
+    "0"
+   ],
+   [
+    "829",
+    "Altillac",
+    "secret statistique"
+   ],
+   [
+    "224",
+    "Auriac",
+    "secret statistique"
+   ],
+   [
+    "85",
+    "Bassignac-le-Bas",
+    "45"
+   ],
+   [
+    "156",
+    "Bassignac-le-Haut",
+    "secret statistique"
+   ],
+   [
+    "2 595",
+    "Bort-les-Orgues",
+    "0"
+   ],
+   [
+    "212",
+    "Camps-Saint-Mathurin-Léobazel",
+    "secret statistique"
+   ],
+   [
+    "197",
+    "La Chapelle-Saint-Géraud",
+    "123"
+   ],
+   [
+    "141",
+    "Darazac",
+    "secret statistique"
+   ],
+   [
+    "691",
+    "Eygurande",
+    "126"
+   ],
+   [
+    "127",
+    "Feyt",
+    "147"
+   ],
+   [
+    "334",
+    "Goulles",
+    "0"
+   ],
+   [
+    "316",
+    "Hautefage",
+    "secret statistique"
+   ],
+   [
+    "135",
+    "Lafage-sur-Sombre",
+    "secret statistique"
+   ],
+   [
+    "291",
+    "Lamazière-Basse",
+    "0"
+   ],
+   [
+    "373",
+    "Lapleau",
+    "0"
+   ],
+   [
+    "66",
+    "Laroche-près-Feyt",
+    "200"
+   ],
+   [
+    "126",
+    "Latronche",
+    "secret statistique"
+   ],
+   [
+    "102",
+    "Laval-sur-Luzège",
+    "secret statistique"
+   ],
+   [
+    "648",
+    "Liginiac",
+    "secret statistique"
+   ],
+   [
+    "309",
+    "Margerides",
+    "secret statistique"
+   ],
+   [
+    "241",
+    "Mercœur",
+    "secret statistique"
+   ],
+   [
+    "697",
+    "Merlines",
+    "secret statistique"
+   ],
+   [
+    "345",
+    "Mestes",
+    "secret statistique"
+   ],
+   [
+    "282",
+    "Monestier-Merlines",
+    "secret statistique"
+   ],
+   [
+    "111",
+    "Monestier-Port-Dieu",
+    "0"
+   ],
+   [
+    "1 664",
+    "Neuvic",
+    "124"
+   ],
+   [
+    "221",
+    "Palisse",
+    "30"
+   ],
+   [
+    "166",
+    "Pandrignes",
+    "secret statistique"
+   ],
+   [
+    "42",
+    "Confolent-Port-Dieu",
+    "0"
+   ],
+   [
+    "187",
+    "Reygade",
+    "secret statistique"
+   ],
+   [
+    "307",
+    "Rilhac-Xaintrie",
+    "351"
+   ],
+   [
+    "41",
+    "Saint-Bonnet-les-Tours-de-Merle",
+    "0"
+   ],
+   [
+    "189",
+    "Saint-Bonnet-près-Bort",
+    "0"
+   ],
+   [
+    "172",
+    "Saint-Cirgues-la-Loutre",
+    "91"
+   ],
+   [
+    "245",
+    "Saint-Étienne-aux-Clos",
+    "0"
+   ],
+   [
+    "593",
+    "Saint-Exupéry-les-Roches",
+    "secret statistique"
+   ],
+   [
+    "266",
+    "Saint-Fréjoux",
+    "185"
+   ],
+   [
+    "89",
+    "Saint-Geniez-ô-Merle",
+    "secret statistique"
+   ],
+   [
+    "182",
+    "Saint-Hilaire-Foissac",
+    "secret statistique"
+   ],
+   [
+    "65",
+    "Saint-Hilaire-Luc",
+    "secret statistique"
+   ],
+   [
+    "445",
+    "Saint-Julien-aux-Bois",
+    "140"
+   ],
+   [
+    "119",
+    "Saint-Julien-le-Pèlerin",
+    "93"
+   ],
+   [
+    "66",
+    "Saint-Pantaléon-de-Lapleau",
+    "secret statistique"
+   ],
+   [
+    "1 047",
+    "Saint-Privat",
+    "219"
+   ],
+   [
+    "194",
+    "Saint-Victour",
+    "secret statistique"
+   ],
+   [
+    "853",
+    "Sarroux - Saint Julien",
+    "209"
+   ],
+   [
+    "345",
+    "Sérandon",
+    "secret statistique"
+   ],
+   [
+    "595",
+    "Servières-le-Château",
+    "198"
+   ],
+   [
+    "232",
+    "Sexcles",
+    "secret statistique"
+   ],
+   [
+    "508",
+    "Soursac",
+    "157"
+   ],
+   [
+    "103",
+    "Thalamy",
+    "secret statistique"
+   ],
+   [
+    "9 162",
+    "Ussel",
+    "secret statistique"
+   ],
+   [
+    "77",
+    "Veyrières",
+    "0"
+   ],
+   [
+    "453",
+    "Chalmazel-Jeansagnière",
+    "240"
+   ],
+   [
+    "46",
+    "La Chamba",
+    "secret statistique"
+   ],
+   [
+    "39",
+    "La Chambonie",
+    "0"
+   ],
+   [
+    "163",
+    "Lérigneux",
+    "198"
+   ],
+   [
+    "253",
+    "Roche",
+    "266"
+   ],
+   [
+    "689",
+    "Saint-Bonnet-le-Courreau",
+    "666"
+   ],
+   [
+    "373",
+    "Sauvain",
+    "529"
+   ],
+   [
+    "128",
+    "Ally",
+    "501"
+   ],
+   [
+    "23",
+    "Arlet",
+    "0"
+   ],
+   [
+    "53",
+    "Autrac",
+    "173"
+   ],
+   [
+    "49",
+    "Auvers",
+    "53"
+   ],
+   [
+    "99",
+    "La Besseyre-Saint-Mary",
+    "97"
+   ],
+   [
+    "634",
+    "Blesle",
+    "secret statistique"
+   ],
+   [
+    "76",
+    "Bonneval",
+    "secret statistique"
+   ],
+   [
+    "608",
+    "La Chaise-Dieu",
+    "secret statistique"
+   ],
+   [
+    "110",
+    "La Chapelle-Geneste",
+    "secret statistique"
+   ],
+   [
+    "67",
+    "Charraix",
+    "203"
+   ],
+   [
+    "32",
+    "Chazelles",
+    "0"
+   ],
+   [
+    "132",
+    "Cistrières",
+    "secret statistique"
+   ],
+   [
+    "69",
+    "Cronce",
+    "164"
+   ],
+   [
+    "55",
+    "Desges",
+    "176"
+   ],
+   [
+    "331",
+    "Espalem",
+    "199"
+   ],
+   [
+    "80",
+    "Ferrussac",
+    "231"
+   ],
+   [
+    "112",
+    "Grenier-Montgon",
+    "secret statistique"
+   ],
+   [
+    "88",
+    "Lubilhac",
+    "136"
+   ],
+   [
+    "137",
+    "Malvières",
+    "secret statistique"
+   ],
+   [
+    "142",
+    "Mercœur",
+    "816"
+   ],
+   [
+    "117",
+    "Pébrac",
+    "207"
+   ],
+   [
+    "189",
+    "Pinols",
+    "293"
+   ],
+   [
+    "51",
+    "Saint-Austremoine",
+    "secret statistique"
+   ],
+   [
+    "165",
+    "Saint-Cirgues",
+    "110"
+   ],
+   [
+    "53",
+    "Saint-Étienne-sur-Blesle",
+    "0"
+   ],
+   [
+    "227",
+    "Sembadel",
+    "0"
+   ],
+   [
+    "72",
+    "Tailhac",
+    "secret statistique"
+   ],
+   [
+    "227",
+    "Anglars",
+    "secret statistique"
+   ],
+   [
+    "144",
+    "Bannes",
+    "90"
+   ],
+   [
+    "306",
+    "Le Bourg",
+    "secret statistique"
+   ],
+   [
+    "125",
+    "Le Bouyssou",
+    "0"
+   ],
+   [
+    "199",
+    "Cahus",
+    "0"
+   ],
+   [
+    "622",
+    "Cardaillac",
+    "secret statistique"
+   ],
+   [
+    "347",
+    "Cornac",
+    "secret statistique"
+   ],
+   [
+    "96",
+    "Espeyroux",
+    "secret statistique"
+   ],
+   [
+    "161",
+    "Frayssinhes",
+    "secret statistique"
+   ],
+   [
+    "329",
+    "Gorses",
+    "512"
+   ],
+   [
+    "48",
+    "Labastide-du-Haut-Mont",
+    "203"
+   ],
+   [
+    "201",
+    "Labathude",
+    "209"
+   ],
+   [
+    "1 285",
+    "Lacapelle-Marival",
+    "secret statistique"
+   ],
+   [
+    "228",
+    "Latouille-Lentillac",
+    "119"
+   ],
+   [
+    "419",
+    "Latronquière",
+    "secret statistique"
+   ],
+   [
+    "246",
+    "Lauresses",
+    "94"
+   ],
+   [
+    "285",
+    "Laval-de-Cère",
+    "0"
+   ],
+   [
+    "924",
+    "Leyme",
+    "0"
+   ],
+   [
+    "358",
+    "Molières",
+    "203"
+   ],
+   [
+    "213",
+    "Montet-et-Bouxal",
+    "195"
+   ],
+   [
+    "230",
+    "Prendeignes",
+    "secret statistique"
+   ],
+   [
+    "93",
+    "Sabadel-Latronquière",
+    "secret statistique"
+   ],
+   [
+    "123",
+    "Saint-Bressou",
+    "0"
+   ],
+   [
+    "330",
+    "Saint-Cirgues",
+    "517"
+   ],
+   [
+    "227",
+    "Sainte-Colombe",
+    "244"
+   ],
+   [
+    "60",
+    "Saint-Hilaire",
+    "75"
+   ],
+   [
+    "206",
+    "Saint-Maurice-en-Quercy",
+    "751"
+   ],
+   [
+    "95",
+    "Saint-Médard-Nicourby",
+    "396"
+   ],
+   [
+    "215",
+    "Saint-Perdoux",
+    "secret statistique"
+   ],
+   [
+    "222",
+    "Saint-Vincent-du-Pendit",
+    "secret statistique"
+   ],
+   [
+    "132",
+    "Sénaillac-Latronquière",
+    "secret statistique"
+   ],
+   [
+    "1 334",
+    "Sousceyrac-en-Quercy",
+    "491"
+   ],
+   [
+    "176",
+    "Terrou",
+    "secret statistique"
+   ],
+   [
+    "166",
+    "Teyssieu",
+    "0"
+   ],
+   [
+    "336",
+    "Viazac",
+    "202"
+   ],
+   [
+    "75",
+    "Bessonies",
+    "288"
+   ],
+   [
+    "164",
+    "Albaret-le-Comtal",
+    "36"
+   ],
+   [
+    "557",
+    "Albaret-Sainte-Marie",
+    "secret statistique"
+   ],
+   [
+    "50",
+    "Arzenc-d’Apcher",
+    "secret statistique"
+   ],
+   [
+    "2 295",
+    "Peyre en Aubrac",
+    "468"
+   ],
+   [
+    "365",
+    "Auroux",
+    "231"
+   ],
+   [
+    "342",
+    "Les Monts-Verts",
+    "306"
+   ],
+   [
+    "420",
+    "Les Bessons",
+    "65"
+   ],
+   [
+    "266",
+    "Blavignac",
+    "secret statistique"
+   ],
+   [
+    "80",
+    "Brion",
+    "secret statistique"
+   ],
+   [
+    "545",
+    "Bel-Air-Val-d’Ance",
+    "284"
+   ],
+   [
+    "77",
+    "Chastanier",
+    "179"
+   ],
+   [
+    "85",
+    "Chauchailles",
+    "secret statistique"
+   ],
+   [
+    "64",
+    "Chaulhac",
+    "200"
+   ],
+   [
+    "63",
+    "Cheylard-l’Évêque",
+    "secret statistique"
+   ],
+   [
+    "148",
+    "La Fage-Montivernoux",
+    "88"
+   ],
+   [
+    "306",
+    "La Fage-Saint-Julien",
+    "136"
+   ],
+   [
+    "231",
+    "Fontans",
+    "67"
+   ],
+   [
+    "369",
+    "Fournels",
+    "secret statistique"
+   ],
+   [
+    "751",
+    "Grandrieu",
+    "738"
+   ],
+   [
+    "47",
+    "Julianges",
+    "129"
+   ],
+   [
+    "116",
+    "Lajo",
+    "83"
+   ],
+   [
+    "2 875",
+    "Langogne",
+    "132"
+   ],
+   [
+    "151",
+    "Les Laubies",
+    "secret statistique"
+   ],
+   [
+    "206",
+    "Luc",
+    "260"
+   ],
+   [
+    "497",
+    "Le Malzieu-Forain",
+    "369"
+   ],
+   [
+    "735",
+    "Le Malzieu-Ville",
+    "133"
+   ],
+   [
+    "373",
+    "Naussac-Fontanes",
+    "secret statistique"
+   ],
+   [
+    "95",
+    "Noalhac",
+    "secret statistique"
+   ],
+   [
+    "76",
+    "La Panouse",
+    "180"
+   ],
+   [
+    "102",
+    "Paulhac-en-Margeride",
+    "262"
+   ],
+   [
+    "231",
+    "Prunières",
+    "secret statistique"
+   ],
+   [
+    "363",
+    "Lachamp-Ribennes",
+    "335"
+   ],
+   [
+    "1 264",
+    "Monts-de-Randon",
+    "332"
+   ],
+   [
+    "597",
+    "Rimeize",
+    "124"
+   ],
+   [
+    "227",
+    "Rocles",
+    "121"
+   ],
+   [
+    "1 378",
+    "Saint-Alban-sur-Limagnole",
+    "187"
+   ],
+   [
+    "253",
+    "Saint Bonnet-Laval",
+    "115"
+   ],
+   [
+    "4 220",
+    "Saint-Chély-d’Apcher",
+    "175"
+   ],
+   [
+    "153",
+    "Saint-Denis-en-Margeride",
+    "50"
+   ],
+   [
+    "35",
+    "Sainte-Eulalie",
+    "0"
+   ],
+   [
+    "186",
+    "Saint-Flour-de-Mercoire",
+    "secret statistique"
+   ],
+   [
+    "88",
+    "Saint-Gal",
+    "secret statistique"
+   ],
+   [
+    "64",
+    "Saint-Juéry",
+    "secret statistique"
+   ],
+   [
+    "37",
+    "Saint-Laurent-de-Veyrès",
+    "0"
+   ],
+   [
+    "207",
+    "Saint-Léger-du-Malzieu",
+    "311"
+   ],
+   [
+    "139",
+    "Saint-Paul-le-Froid",
+    "143"
+   ],
+   [
+    "319",
+    "Saint-Pierre-le-Vieux",
+    "255"
+   ],
+   [
+    "109",
+    "Saint-Privat-du-Fau",
+    "216"
+   ],
+   [
+    "246",
+    "Serverette",
+    "secret statistique"
+   ],
+   [
+    "217",
+    "Termes",
+    "secret statistique"
+   ],
+   [
+    "2 770",
+    "Aigueperse",
+    "secret statistique"
+   ],
+   [
+    "96",
+    "Aix-la-Fayette",
+    "0"
+   ],
+   [
+    "6 636",
+    "Ambert",
+    "469"
+   ],
+   [
+    "1 705",
+    "Les Ancizes-Comps",
+    "secret statistique"
+   ],
+   [
+    "411",
+    "Antoingt",
+    "0"
+   ],
+   [
+    "173",
+    "Anzat-le-Luguet",
+    "432"
+   ],
+   [
+    "161",
+    "Apchat",
+    "secret statistique"
+   ],
+   [
+    "585",
+    "Arconsat",
+    "0"
+   ],
+   [
+    "598",
+    "Ardes",
+    "secret statistique"
+   ],
+   [
+    "1 803",
+    "Arlanc",
+    "758"
+   ],
+   [
+    "219",
+    "Ars-les-Favets",
+    "0"
+   ],
+   [
+    "918",
+    "Artonne",
+    "0"
+   ],
+   [
+    "955",
+    "Aubiat",
+    "0"
+   ],
+   [
+    "10 581",
+    "Aubière",
+    "0"
+   ],
+   [
+    "223",
+    "Aubusson-d’Auvergne",
+    "secret statistique"
+   ],
+   [
+    "879",
+    "Augerolles",
+    "174"
+   ],
+   [
+    "193",
+    "Augnat",
+    "0"
+   ],
+   [
+    "4 103",
+    "Aulnat",
+    "0"
+   ],
+   [
+    "369",
+    "Aurières",
+    "296"
+   ],
+   [
+    "680",
+    "Authezat",
+    "0"
+   ],
+   [
+    "1 985",
+    "Auzat-la-Combelle",
+    "0"
+   ],
+   [
+    "381",
+    "Auzelles",
+    "100"
+   ],
+   [
+    "174",
+    "Avèze",
+    "816"
+   ],
+   [
+    "137",
+    "Ayat-sur-Sioule",
+    "123"
+   ],
+   [
+    "2 511",
+    "Aydat",
+    "501"
+   ],
+   [
+    "111",
+    "Baffie",
+    "secret statistique"
+   ],
+   [
+    "405",
+    "Bagnols",
+    "410"
+   ],
+   [
+    "261",
+    "Bansat",
+    "0"
+   ],
+   [
+    "342",
+    "Bas-et-Lezat",
+    "0"
+   ],
+   [
+    "477",
+    "Beaulieu",
+    "0"
+   ],
+   [
+    "10 630",
+    "Beaumont",
+    "0"
+   ],
+   [
+    "310",
+    "Beaumont-lès-Randan",
+    "0"
+   ],
+   [
+    "1 547",
+    "Beauregard-l’Évêque",
+    "0"
+   ],
+   [
+    "1 269",
+    "Beauregard-Vendon",
+    "secret statistique"
+   ],
+   [
+    "320",
+    "Bergonne",
+    "0"
+   ],
+   [
+    "455",
+    "Bertignat",
+    "213"
+   ],
+   [
+    "1 476",
+    "Besse-et-Saint-Anastaise",
+    "891"
+   ],
+   [
+    "285",
+    "Beurières",
+    "286"
+   ],
+   [
+    "4 790",
+    "Billom",
+    "0"
+   ],
+   [
+    "319",
+    "Biollet",
+    "6"
+   ],
+   [
+    "3 795",
+    "Blanzat",
+    "0"
+   ],
+   [
+    "445",
+    "Blot-l’Église",
+    "secret statistique"
+   ],
+   [
+    "427",
+    "Bongheat",
+    "secret statistique"
+   ],
+   [
+    "705",
+    "Bort-l’Étang",
+    "secret statistique"
+   ],
+   [
+    "282",
+    "Boudes",
+    "0"
+   ],
+   [
+    "1 757",
+    "La Bourboule",
+    "0"
+   ],
+   [
+    "867",
+    "Bourg-Lastic",
+    "416"
+   ],
+   [
+    "730",
+    "Bouzel",
+    "0"
+   ],
+   [
+    "3 373",
+    "Brassac-les-Mines",
+    "0"
+   ],
+   [
+    "629",
+    "Brenat",
+    "0"
+   ],
+   [
+    "1 046",
+    "Le Breuil-sur-Couze",
+    "0"
+   ],
+   [
+    "262",
+    "Briffons",
+    "539"
+   ],
+   [
+    "661",
+    "Le Broc",
+    "secret statistique"
+   ],
+   [
+    "994",
+    "Bromont-Lamothe",
+    "226"
+   ],
+   [
+    "330",
+    "Brousse",
+    "133"
+   ],
+   [
+    "243",
+    "Le Brugeron",
+    "0"
+   ],
+   [
+    "550",
+    "Bulhon",
+    "0"
+   ],
+   [
+    "218",
+    "Busséol",
+    "secret statistique"
+   ],
+   [
+    "96",
+    "Bussières",
+    "0"
+   ],
+   [
+    "481",
+    "Bussières-et-Pruns",
+    "0"
+   ],
+   [
+    "235",
+    "Buxières-sous-Montaigut",
+    "0"
+   ],
+   [
+    "8 951",
+    "Cébazat",
+    "0"
+   ],
+   [
+    "79",
+    "La Celle",
+    "secret statistique"
+   ],
+   [
+    "172",
+    "Ceilloux",
+    "97"
+   ],
+   [
+    "1 646",
+    "Celles-sur-Durolle",
+    "493"
+   ],
+   [
+    "162",
+    "La Cellette",
+    "90"
+   ],
+   [
+    "5 525",
+    "Le Cendre",
+    "0"
+   ],
+   [
+    "6 338",
+    "Ceyrat",
+    "0"
+   ],
+   [
+    "691",
+    "Ceyssat",
+    "534"
+   ],
+   [
+    "1 189",
+    "Chabreloche",
+    "24"
+   ],
+   [
+    "434",
+    "Chadeleuf",
+    "0"
+   ],
+   [
+    "182",
+    "Chalus",
+    "0"
+   ],
+   [
+    "17 196",
+    "Chamalières",
+    "0"
+   ],
+   [
+    "143",
+    "Chambon-sur-Dolore",
+    "secret statistique"
+   ],
+   [
+    "418",
+    "Chambon-sur-Lac",
+    "484"
+   ],
+   [
+    "151",
+    "Champagnat-le-Jeune",
+    "secret statistique"
+   ],
+   [
+    "1 424",
+    "Champeix",
+    "0"
+   ],
+   [
+    "275",
+    "Champétières",
+    "secret statistique"
+   ],
+   [
+    "403",
+    "Champs",
+    "0"
+   ],
+   [
+    "932",
+    "Chanat-la-Mouteyre",
+    "secret statistique"
+   ],
+   [
+    "1 712",
+    "Chanonat",
+    "0"
+   ],
+   [
+    "1 136",
+    "Chapdes-Beaufort",
+    "48"
+   ],
+   [
+    "332",
+    "La Chapelle-Agnon",
+    "213"
+   ],
+   [
+    "68",
+    "La Chapelle-Marcousse",
+    "304"
+   ],
+   [
+    "84",
+    "La Chapelle-sur-Usson",
+    "secret statistique"
+   ],
+   [
+    "1 632",
+    "Chappes",
+    "0"
+   ],
+   [
+    "509",
+    "Chaptuzat",
+    "secret statistique"
+   ],
+   [
+    "919",
+    "Charbonnier-les-Mines",
+    "0"
+   ],
+   [
+    "1 840",
+    "Charbonnières-les-Varennes",
+    "secret statistique"
+   ],
+   [
+    "1 145",
+    "Charbonnières-les-Vieilles",
+    "17"
+   ],
+   [
+    "480",
+    "Charensat",
+    "secret statistique"
+   ],
+   [
+    "206",
+    "Charnat",
+    "secret statistique"
+   ],
+   [
+    "381",
+    "Chas",
+    "0"
+   ],
+   [
+    "80",
+    "Chassagne",
+    "160"
+   ],
+   [
+    "227",
+    "Chastreix",
+    "722"
+   ],
+   [
+    "3 104",
+    "Châteaugay",
+    "0"
+   ],
+   [
+    "328",
+    "Châteauneuf-les-Bains",
+    "97"
+   ],
+   [
+    "68",
+    "Château-sur-Cher",
+    "0"
+   ],
+   [
+    "776",
+    "Châteldon",
+    "0"
+   ],
+   [
+    "6 283",
+    "Châtel-Guyon",
+    "0"
+   ],
+   [
+    "113",
+    "La Chaulme",
+    "secret statistique"
+   ],
+   [
+    "228",
+    "Chaumont-le-Bourg",
+    "secret statistique"
+   ],
+   [
+    "1 731",
+    "Chauriat",
+    "0"
+   ],
+   [
+    "516",
+    "Chavaroux",
+    "0"
+   ],
+   [
+    "681",
+    "Le Cheix",
+    "0"
+   ],
+   [
+    "531",
+    "Chidrac",
+    "0"
+   ],
+   [
+    "464",
+    "Cisternes-la-Forêt",
+    "842"
+   ],
+   [
+    "120",
+    "Clémensat",
+    "0"
+   ],
+   [
+    "627",
+    "Clerlande",
+    "0"
+   ],
+   [
+    "147 284",
+    "Clermont-Ferrand",
+    "0"
+   ],
+   [
+    "157",
+    "Collanges",
+    "0"
+   ],
+   [
+    "218",
+    "Combrailles",
+    "120"
+   ],
+   [
+    "2 143",
+    "Combronde",
+    "secret statistique"
+   ],
+   [
+    "127",
+    "Compains",
+    "740"
+   ],
+   [
+    "410",
+    "Condat-en-Combraille",
+    "136"
+   ],
+   [
+    "228",
+    "Condat-lès-Montboissier",
+    "secret statistique"
+   ],
+   [
+    "766",
+    "Corent",
+    "0"
+   ],
+   [
+    "1 273",
+    "Coudes",
+    "0"
+   ],
+   [
+    "61",
+    "Courgoul",
+    "139"
+   ],
+   [
+    "233",
+    "Cournols",
+    "355"
+   ],
+   [
+    "20 356",
+    "Cournon-d’Auvergne",
+    "0"
+   ],
+   [
+    "4 005",
+    "Courpière",
+    "203"
+   ],
+   [
+    "1 279",
+    "Le Crest",
+    "0"
+   ],
+   [
+    "968",
+    "Crevant-Laveine",
+    "249"
+   ],
+   [
+    "167",
+    "Cros",
+    "126"
+   ],
+   [
+    "259",
+    "La Crouzille",
+    "secret statistique"
+   ],
+   [
+    "1 139",
+    "Culhat",
+    "141"
+   ],
+   [
+    "1 319",
+    "Cunlhat",
+    "260"
+   ],
+   [
+    "68",
+    "Dauzat-sur-Vodable",
+    "91"
+   ],
+   [
+    "606",
+    "Davayat",
+    "0"
+   ],
+   [
+    "382",
+    "Domaize",
+    "83"
+   ],
+   [
+    "174",
+    "Doranges",
+    "89"
+   ],
+   [
+    "725",
+    "Dorat",
+    "secret statistique"
+   ],
+   [
+    "660",
+    "Dore-l’Église",
+    "252"
+   ],
+   [
+    "213",
+    "Durmignat",
+    "secret statistique"
+   ],
+   [
+    "2 065",
+    "Durtol",
+    "0"
+   ],
+   [
+    "249",
+    "Échandelys",
+    "secret statistique"
+   ],
+   [
+    "1 134",
+    "Effiat",
+    "0"
+   ],
+   [
+    "338",
+    "Égliseneuve-d’Entraigues",
+    "807"
+   ],
+   [
+    "153",
+    "Égliseneuve-des-Liards",
+    "secret statistique"
+   ],
+   [
+    "808",
+    "Égliseneuve-près-Billom",
+    "0"
+   ],
+   [
+    "272",
+    "Églisolles",
+    "94"
+   ],
+   [
+    "2 532",
+    "Ennezat",
+    "secret statistique"
+   ],
+   [
+    "697",
+    "Entraigues",
+    "secret statistique"
+   ],
+   [
+    "1 556",
+    "Enval",
+    "0"
+   ],
+   [
+    "1 348",
+    "Escoutoux",
+    "secret statistique"
+   ],
+   [
+    "286",
+    "Espinasse",
+    "secret statistique"
+   ],
+   [
+    "95",
+    "Espinchal",
+    "127"
+   ],
+   [
+    "436",
+    "Espirat",
+    "0"
+   ],
+   [
+    "491",
+    "Estandeuil",
+    "0"
+   ],
+   [
+    "57",
+    "Esteil",
+    "secret statistique"
+   ],
+   [
+    "372",
+    "Fayet-le-Château",
+    "secret statistique"
+   ],
+   [
+    "107",
+    "Fayet-Ronaye",
+    "0"
+   ],
+   [
+    "135",
+    "Fernoël",
+    "74"
+   ],
+   [
+    "930",
+    "Aulhat-Flat",
+    "0"
+   ],
+   [
+    "319",
+    "La Forie",
+    "0"
+   ],
+   [
+    "315",
+    "Fournols",
+    "secret statistique"
+   ],
+   [
+    "940",
+    "Gelles",
+    "1 384"
+   ],
+   [
+    "10 395",
+    "Gerzat",
+    "0"
+   ],
+   [
+    "796",
+    "Giat",
+    "322"
+   ],
+   [
+    "249",
+    "Gignat",
+    "0"
+   ],
+   [
+    "398",
+    "Gimeaux",
+    "0"
+   ],
+   [
+    "589",
+    "Glaine-Montaigut",
+    "0"
+   ],
+   [
+    "16",
+    "La Godivelle",
+    "secret statistique"
+   ],
+   [
+    "622",
+    "La Goutelle",
+    "303"
+   ],
+   [
+    "326",
+    "Gouttières",
+    "0"
+   ],
+   [
+    "53",
+    "Grandeyrolles",
+    "0"
+   ],
+   [
+    "201",
+    "Grandrif",
+    "0"
+   ],
+   [
+    "119",
+    "Grandval",
+    "0"
+   ],
+   [
+    "230",
+    "Herment",
+    "252"
+   ],
+   [
+    "108",
+    "Heume-l’Église",
+    "683"
+   ],
+   [
+    "412",
+    "Isserteaux",
+    "226"
+   ],
+   [
+    "15 297",
+    "Issoire",
+    "0"
+   ],
+   [
+    "1 013",
+    "Job",
+    "87"
+   ],
+   [
+    "1 145",
+    "Joze",
+    "0"
+   ],
+   [
+    "549",
+    "Jozerand",
+    "secret statistique"
+   ],
+   [
+    "566",
+    "Jumeaux",
+    "0"
+   ],
+   [
+    "67",
+    "Labessette",
+    "170"
+   ],
+   [
+    "278",
+    "Lachaux",
+    "0"
+   ],
+   [
+    "641",
+    "Lamontgie",
+    "0"
+   ],
+   [
+    "223",
+    "Landogne",
+    "secret statistique"
+   ],
+   [
+    "520",
+    "Lapeyrouse",
+    "0"
+   ],
+   [
+    "586",
+    "Laps",
+    "0"
+   ],
+   [
+    "364",
+    "Laqueuille",
+    "632"
+   ],
+   [
+    "284",
+    "Larodde",
+    "81"
+   ],
+   [
+    "102",
+    "Lastic",
+    "206"
+   ],
+   [
+    "629",
+    "La Tour-d’Auvergne",
+    "431"
+   ],
+   [
+    "8 669",
+    "Lempdes",
+    "secret statistique"
+   ],
+   [
+    "398",
+    "Lempty",
+    "0"
+   ],
+   [
+    "6 287",
+    "Lezoux",
+    "secret statistique"
+   ],
+   [
+    "747",
+    "Limons",
+    "secret statistique"
+   ],
+   [
+    "121",
+    "Lisseuil",
+    "secret statistique"
+   ],
+   [
+    "1 418",
+    "Loubeyrat",
+    "secret statistique"
+   ],
+   [
+    "509",
+    "Ludesse",
+    "secret statistique"
+   ],
+   [
+    "925",
+    "Lussat",
+    "0"
+   ],
+   [
+    "1 145",
+    "Luzillat",
+    "secret statistique"
+   ],
+   [
+    "117",
+    "Madriat",
+    "secret statistique"
+   ],
+   [
+    "1 160",
+    "Malauzat",
+    "0"
+   ],
+   [
+    "1 134",
+    "Malintrat",
+    "0"
+   ],
+   [
+    "469",
+    "Manglieu",
+    "420"
+   ],
+   [
+    "1 395",
+    "Manzat",
+    "400"
+   ],
+   [
+    "814",
+    "Marat",
+    "secret statistique"
+   ],
+   [
+    "309",
+    "Marcillat",
+    "secret statistique"
+   ],
+   [
+    "215",
+    "Mareugheol",
+    "0"
+   ],
+   [
+    "3 112",
+    "Maringues",
+    "0"
+   ],
+   [
+    "1 434",
+    "Marsac-en-Livradois",
+    "234"
+   ],
+   [
+    "1 456",
+    "Marsat",
+    "0"
+   ],
+   [
+    "2 185",
+    "Les Martres-d’Artière",
+    "0"
+   ],
+   [
+    "3 941",
+    "Les Martres-de-Veyre",
+    "0"
+   ],
+   [
+    "680",
+    "Martres-sur-Morge",
+    "0"
+   ],
+   [
+    "116",
+    "Mauzun",
+    "0"
+   ],
+   [
+    "197",
+    "Mayres",
+    "0"
+   ],
+   [
+    "707",
+    "Mazaye",
+    "323"
+   ],
+   [
+    "96",
+    "Mazoires",
+    "389"
+   ],
+   [
+    "125",
+    "Medeyrolles",
+    "226"
+   ],
+   [
+    "485",
+    "Meilhaud",
+    "0"
+   ],
+   [
+    "536",
+    "Menat",
+    "secret statistique"
+   ],
+   [
+    "1 643",
+    "Ménétrol",
+    "0"
+   ],
+   [
+    "1 034",
+    "Messeix",
+    "181"
+   ],
+   [
+    "3 313",
+    "Mur-sur-Allier",
+    "0"
+   ],
+   [
+    "2 353",
+    "Mirefleurs",
+    "0"
+   ],
+   [
+    "292",
+    "Miremont",
+    "153"
+   ],
+   [
+    "1 245",
+    "Moissat",
+    "0"
+   ],
+   [
+    "236",
+    "Le Monestier",
+    "secret statistique"
+   ],
+   [
+    "1 669",
+    "La Monnerie-le-Montel",
+    "0"
+   ],
+   [
+    "553",
+    "Mons",
+    "secret statistique"
+   ],
+   [
+    "985",
+    "Montaigut",
+    "0"
+   ],
+   [
+    "891",
+    "Montaigut-le-Blanc",
+    "secret statistique"
+   ],
+   [
+    "546",
+    "Montcel",
+    "0"
+   ],
+   [
+    "1 274",
+    "Mont-Dore",
+    "secret statistique"
+   ],
+   [
+    "422",
+    "Montel-de-Gelat",
+    "secret statistique"
+   ],
+   [
+    "229",
+    "Montfermy",
+    "155"
+   ],
+   [
+    "727",
+    "Montmorin",
+    "secret statistique"
+   ],
+   [
+    "466",
+    "Montpensier",
+    "0"
+   ],
+   [
+    "324",
+    "Montpeyroux",
+    "secret statistique"
+   ],
+   [
+    "387",
+    "Moriat",
+    "214"
+   ],
+   [
+    "385",
+    "Moureuille",
+    "secret statistique"
+   ],
+   [
+    "1 805",
+    "Chambaron sur Morge",
+    "0"
+   ],
+   [
+    "3 874",
+    "Mozac",
+    "0"
+   ],
+   [
+    "488",
+    "Murat-le-Quaire",
+    "secret statistique"
+   ],
+   [
+    "610",
+    "Murol",
+    "411"
+   ],
+   [
+    "853",
+    "Nébouzat",
+    "151"
+   ],
+   [
+    "510",
+    "Néronde-sur-Dore",
+    "secret statistique"
+   ],
+   [
+    "855",
+    "Neschers",
+    "0"
+   ],
+   [
+    "297",
+    "Neuf-Église",
+    "0"
+   ],
+   [
+    "378",
+    "Neuville",
+    "9"
+   ],
+   [
+    "235",
+    "Noalhat",
+    "0"
+   ],
+   [
+    "2 223",
+    "Nohanent",
+    "0"
+   ],
+   [
+    "599",
+    "Nonette-Orsonnette",
+    "0"
+   ],
+   [
+    "151",
+    "Novacelles",
+    "308"
+   ],
+   [
+    "840",
+    "Olby",
+    "465"
+   ],
+   [
+    "750",
+    "Olliergues",
+    "secret statistique"
+   ],
+   [
+    "312",
+    "Olloix",
+    "secret statistique"
+   ],
+   [
+    "156",
+    "Olmet",
+    "0"
+   ],
+   [
+    "859",
+    "Orbeil",
+    "secret statistique"
+   ],
+   [
+    "2 781",
+    "Orcet",
+    "0"
+   ],
+   [
+    "3 545",
+    "Orcines",
+    "180"
+   ],
+   [
+    "247",
+    "Orcival",
+    "644"
+   ],
+   [
+    "2 218",
+    "Orléat",
+    "secret statistique"
+   ],
+   [
+    "524",
+    "Palladuc",
+    "secret statistique"
+   ],
+   [
+    "296",
+    "Pardines",
+    "secret statistique"
+   ],
+   [
+    "887",
+    "Parent",
+    "0"
+   ],
+   [
+    "488",
+    "Parentignat",
+    "0"
+   ],
+   [
+    "1 478",
+    "Paslières",
+    "secret statistique"
+   ],
+   [
+    "2 718",
+    "Pérignat-lès-Sarliève",
+    "0"
+   ],
+   [
+    "1 504",
+    "Pérignat-sur-Allier",
+    "0"
+   ],
+   [
+    "426",
+    "Perpezat",
+    "1 397"
+   ],
+   [
+    "890",
+    "Perrier",
+    "0"
+   ],
+   [
+    "2 115",
+    "Peschadoires",
+    "0"
+   ],
+   [
+    "61",
+    "Peslières",
+    "secret statistique"
+   ],
+   [
+    "719",
+    "Pessat-Villeneuve",
+    "0"
+   ],
+   [
+    "318",
+    "Picherande",
+    "1 036"
+   ],
+   [
+    "346",
+    "Pignols",
+    "secret statistique"
+   ],
+   [
+    "1 057",
+    "Pionsat",
+    "5"
+   ],
+   [
+    "1 758",
+    "Plauzat",
+    "0"
+   ],
+   [
+    "632",
+    "Pontaumur",
+    "139"
+   ],
+   [
+    "12 324",
+    "Pont-du-Château",
+    "0"
+   ],
+   [
+    "746",
+    "Pontgibaud",
+    "0"
+   ],
+   [
+    "267",
+    "Pouzol",
+    "0"
+   ],
+   [
+    "345",
+    "Les Pradeaux",
+    "0"
+   ],
+   [
+    "458",
+    "Prompsat",
+    "0"
+   ],
+   [
+    "265",
+    "Prondines",
+    "421"
+   ],
+   [
+    "402",
+    "Pulvérières",
+    "247"
+   ],
+   [
+    "2 735",
+    "Puy-Guillaume",
+    "secret statistique"
+   ],
+   [
+    "145",
+    "Puy-Saint-Gulmier",
+    "547"
+   ],
+   [
+    "215",
+    "Le Quartier",
+    "secret statistique"
+   ],
+   [
+    "288",
+    "Queuille",
+    "secret statistique"
+   ],
+   [
+    "1 618",
+    "Randan",
+    "0"
+   ],
+   [
+    "783",
+    "Ravel",
+    "0"
+   ],
+   [
+    "379",
+    "Reignat",
+    "secret statistique"
+   ],
+   [
+    "128",
+    "La Renaudie",
+    "12"
+   ],
+   [
+    "102",
+    "Rentières",
+    "142"
+   ],
+   [
+    "18 733",
+    "Riom",
+    "0"
+   ],
+   [
+    "739",
+    "Ris",
+    "0"
+   ],
+   [
+    "3 498",
+    "La Roche-Blanche",
+    "0"
+   ],
+   [
+    "42",
+    "Roche-Charles-la-Mayrand",
+    "356"
+   ],
+   [
+    "110",
+    "Roche-d’Agoux",
+    "secret statistique"
+   ],
+   [
+    "850",
+    "Rochefort-Montagne",
+    "243"
+   ],
+   [
+    "624",
+    "La Roche-Noire",
+    "0"
+   ],
+   [
+    "7 833",
+    "Romagnat",
+    "0"
+   ],
+   [
+    "4 395",
+    "Royat",
+    "0"
+   ],
+   [
+    "306",
+    "Saillant",
+    "422"
+   ],
+   [
+    "170",
+    "Sainte-Agathe",
+    "secret statistique"
+   ],
+   [
+    "330",
+    "Saint-Agoulin",
+    "0"
+   ],
+   [
+    "141",
+    "Saint-Alyre-d’Arlanc",
+    "secret statistique"
+   ],
+   [
+    "107",
+    "Saint-Alyre-ès-Montagne",
+    "secret statistique"
+   ],
+   [
+    "513",
+    "Saint-Amant-Roche-Savine",
+    "secret statistique"
+   ],
+   [
+    "1 752",
+    "Saint-Amant-Tallende",
+    "0"
+   ],
+   [
+    "535",
+    "Saint-André-le-Coq",
+    "secret statistique"
+   ],
+   [
+    "464",
+    "Saint-Angel",
+    "159"
+   ],
+   [
+    "707",
+    "Saint-Anthème",
+    "86"
+   ],
+   [
+    "213",
+    "Saint-Avit",
+    "secret statistique"
+   ],
+   [
+    "933",
+    "Saint-Babel",
+    "0"
+   ],
+   [
+    "2 214",
+    "Saint-Beauzire",
+    "0"
+   ],
+   [
+    "169",
+    "Saint-Bonnet-le-Bourg",
+    "secret statistique"
+   ],
+   [
+    "204",
+    "Saint-Bonnet-le-Chastel",
+    "secret statistique"
+   ],
+   [
+    "420",
+    "Saint-Bonnet-lès-Allier",
+    "0"
+   ],
+   [
+    "533",
+    "Saint-Bonnet-près-Orcival",
+    "378"
+   ],
+   [
+    "2 033",
+    "Saint-Bonnet-près-Riom",
+    "0"
+   ],
+   [
+    "51",
+    "Sainte-Catherine",
+    "0"
+   ],
+   [
+    "127",
+    "Sainte-Christine",
+    "secret statistique"
+   ],
+   [
+    "351",
+    "Saint-Cirgues-sur-Couze",
+    "0"
+   ],
+   [
+    "233",
+    "Saint-Clément-de-Valorgue",
+    "secret statistique"
+   ],
+   [
+    "530",
+    "Saint-Clément-de-Régnat",
+    "0"
+   ],
+   [
+    "236",
+    "Saint-Denis-Combarnazat",
+    "0"
+   ],
+   [
+    "544",
+    "Saint-Dier-d’Auvergne",
+    "256"
+   ],
+   [
+    "530",
+    "Saint-Diéry",
+    "478"
+   ],
+   [
+    "200",
+    "Saint-Donat",
+    "978"
+   ],
+   [
+    "64",
+    "Saint-Éloy-la-Glacière",
+    "0"
+   ],
+   [
+    "3 492",
+    "Saint-Éloy-les-Mines",
+    "0"
+   ],
+   [
+    "130",
+    "Saint-Étienne-des-Champs",
+    "210"
+   ],
+   [
+    "257",
+    "Saint-Étienne-sur-Usson",
+    "secret statistique"
+   ],
+   [
+    "549",
+    "Saint-Ferréol-des-Côtes",
+    "secret statistique"
+   ],
+   [
+    "246",
+    "Saint-Floret",
+    "56"
+   ],
+   [
+    "277",
+    "Saint-Flour",
+    "secret statistique"
+   ],
+   [
+    "149",
+    "Saint-Gal-sur-Sioule",
+    "secret statistique"
+   ],
+   [
+    "3 791",
+    "Saint-Genès-Champanelle",
+    "315"
+   ],
+   [
+    "216",
+    "Saint-Genès-Champespe",
+    "454"
+   ],
+   [
+    "461",
+    "Saint-Genès-du-Retz",
+    "0"
+   ],
+   [
+    "182",
+    "Saint-Genès-la-Tourette",
+    "336"
+   ],
+   [
+    "1 914",
+    "Saint-Georges-de-Mons",
+    "158"
+   ],
+   [
+    "1 307",
+    "Saint-Georges-sur-Allier",
+    "0"
+   ],
+   [
+    "66",
+    "Saint-Germain-près-Herment",
+    "secret statistique"
+   ],
+   [
+    "2 012",
+    "Saint-Germain-Lembron",
+    "secret statistique"
+   ],
+   [
+    "485",
+    "Saint-Germain-l’Herm",
+    "0"
+   ],
+   [
+    "1 239",
+    "Saint-Gervais-d’Auvergne",
+    "127"
+   ],
+   [
+    "218",
+    "Saint-Gervais-sous-Meymont",
+    "secret statistique"
+   ],
+   [
+    "335",
+    "Saint-Gervazy",
+    "192"
+   ],
+   [
+    "114",
+    "Saint-Hérent",
+    "secret statistique"
+   ],
+   [
+    "364",
+    "Saint-Hilaire-la-Croix",
+    "secret statistique"
+   ],
+   [
+    "86",
+    "Saint-Hilaire-les-Monges",
+    "221"
+   ],
+   [
+    "150",
+    "Saint-Hilaire",
+    "0"
+   ],
+   [
+    "921",
+    "Saint-Ignat",
+    "0"
+   ],
+   [
+    "282",
+    "Saint-Jacques-d’Ambur",
+    "secret statistique"
+   ],
+   [
+    "675",
+    "Saint-Jean-d’Heurs",
+    "secret statistique"
+   ],
+   [
+    "423",
+    "Saint-Jean-des-Ollières",
+    "secret statistique"
+   ],
+   [
+    "352",
+    "Saint-Jean-en-Val",
+    "162"
+   ],
+   [
+    "125",
+    "Saint-Jean-Saint-Gervais",
+    "secret statistique"
+   ],
+   [
+    "1 309",
+    "Saint-Julien-de-Coppel",
+    "secret statistique"
+   ],
+   [
+    "120",
+    "Saint-Julien-la-Geneste",
+    "0"
+   ],
+   [
+    "368",
+    "Saint-Julien-Puy-Lavèze",
+    "1 110"
+   ],
+   [
+    "152",
+    "Saint-Just",
+    "secret statistique"
+   ],
+   [
+    "667",
+    "Saint-Laure",
+    "0"
+   ],
+   [
+    "189",
+    "Saint-Maigner",
+    "secret statistique"
+   ],
+   [
+    "295",
+    "Saint-Martin-des-Olmes",
+    "secret statistique"
+   ],
+   [
+    "170",
+    "Saint-Martin-des-Plains",
+    "0"
+   ],
+   [
+    "147",
+    "Saint-Martin-d’Ollières",
+    "0"
+   ],
+   [
+    "372",
+    "Saint-Maurice-près-Pionsat",
+    "secret statistique"
+   ],
+   [
+    "963",
+    "Saint-Maurice",
+    "0"
+   ],
+   [
+    "528",
+    "Saint-Myon",
+    "0"
+   ],
+   [
+    "765",
+    "Saint-Nectaire",
+    "550"
+   ],
+   [
+    "1 665",
+    "Saint-Ours",
+    "216"
+   ],
+   [
+    "406",
+    "Saint-Pardoux",
+    "0"
+   ],
+   [
+    "250",
+    "Saint-Pierre-Colamine",
+    "475"
+   ],
+   [
+    "134",
+    "Saint-Pierre-la-Bourlhonne",
+    "0"
+   ],
+   [
+    "442",
+    "Saint-Pierre-le-Chastel",
+    "481"
+   ],
+   [
+    "494",
+    "Saint-Pierre-Roche",
+    "236"
+   ],
+   [
+    "866",
+    "Saint-Priest-Bramefant",
+    "0"
+   ],
+   [
+    "703",
+    "Saint-Priest-des-Champs",
+    "134"
+   ],
+   [
+    "110",
+    "Saint-Quentin-sur-Sauxillanges",
+    "secret statistique"
+   ],
+   [
+    "386",
+    "Saint-Quintin-sur-Sioule",
+    "secret statistique"
+   ],
+   [
+    "242",
+    "Saint-Rémy-de-Blot",
+    "secret statistique"
+   ],
+   [
+    "595",
+    "Saint-Rémy-de-Chargnat",
+    "secret statistique"
+   ],
+   [
+    "1 753",
+    "Saint-Rémy-sur-Durolle",
+    "secret statistique"
+   ],
+   [
+    "204",
+    "Saint-Romain",
+    "109"
+   ],
+   [
+    "980",
+    "Saint-Sandoux",
+    "0"
+   ],
+   [
+    "1 160",
+    "Saint-Saturnin",
+    "secret statistique"
+   ],
+   [
+    "1 127",
+    "Saint-Sauves-d’Auvergne",
+    "879"
+   ],
+   [
+    "85",
+    "Saint-Sauveur-la-Sagne",
+    "secret statistique"
+   ],
+   [
+    "84",
+    "Saint-Sulpice",
+    "373"
+   ],
+   [
+    "1 069",
+    "Saint-Sylvestre-Pragoulin",
+    "0"
+   ],
+   [
+    "249",
+    "Saint-Victor-la-Rivière",
+    "272"
+   ],
+   [
+    "255",
+    "Saint-Victor-Montvianeix",
+    "0"
+   ],
+   [
+    "416",
+    "Saint-Vincent",
+    "0"
+   ],
+   [
+    "590",
+    "Saint-Yvoine",
+    "secret statistique"
+   ],
+   [
+    "582",
+    "Sallèdes",
+    "495"
+   ],
+   [
+    "297",
+    "Sardon",
+    "0"
+   ],
+   [
+    "284",
+    "Saulzet-le-Froid",
+    "746"
+   ],
+   [
+    "167",
+    "Sauret-Besserve",
+    "secret statistique"
+   ],
+   [
+    "269",
+    "Saurier",
+    "0"
+   ],
+   [
+    "143",
+    "Sauvagnat",
+    "334"
+   ],
+   [
+    "472",
+    "Sauvagnat-Sainte-Marthe",
+    "0"
+   ],
+   [
+    "530",
+    "Sauvessanges",
+    "905"
+   ],
+   [
+    "706",
+    "La Sauvetat",
+    "0"
+   ],
+   [
+    "563",
+    "Sauviat",
+    "141"
+   ],
+   [
+    "1 311",
+    "Sauxillanges",
+    "268"
+   ],
+   [
+    "93",
+    "Savennes",
+    "secret statistique"
+   ],
+   [
+    "2 472",
+    "Sayat",
+    "secret statistique"
+   ],
+   [
+    "576",
+    "Sermentizon",
+    "secret statistique"
+   ],
+   [
+    "557",
+    "Servant",
+    "124"
+   ],
+   [
+    "791",
+    "Seychalles",
+    "secret statistique"
+   ],
+   [
+    "157",
+    "Singles",
+    "310"
+   ],
+   [
+    "518",
+    "Solignat",
+    "secret statistique"
+   ],
+   [
+    "601",
+    "Sugères",
+    "272"
+   ],
+   [
+    "591",
+    "Surat",
+    "0"
+   ],
+   [
+    "1 502",
+    "Tallende",
+    "0"
+   ],
+   [
+    "719",
+    "Tauves",
+    "1 120"
+   ],
+   [
+    "493",
+    "Teilhède",
+    "0"
+   ],
+   [
+    "282",
+    "Teilhet",
+    "secret statistique"
+   ],
+   [
+    "29",
+    "Ternant-les-Eaux",
+    "0"
+   ],
+   [
+    "11 470",
+    "Thiers",
+    "266"
+   ],
+   [
+    "162",
+    "Thiolières",
+    "0"
+   ],
+   [
+    "920",
+    "Thuret",
+    "0"
+   ],
+   [
+    "76",
+    "Tortebesse",
+    "246"
+   ],
+   [
+    "522",
+    "Tours-sur-Meymont",
+    "375"
+   ],
+   [
+    "200",
+    "Tourzel-Ronzières",
+    "83"
+   ],
+   [
+    "72",
+    "Tralaigues",
+    "0"
+   ],
+   [
+    "153",
+    "Trémouille-Saint-Loup",
+    "318"
+   ],
+   [
+    "489",
+    "Trézioux",
+    "0"
+   ],
+   [
+    "301",
+    "Usson",
+    "0"
+   ],
+   [
+    "132",
+    "Valbeleix",
+    "920"
+   ],
+   [
+    "215",
+    "Valcivières",
+    "secret statistique"
+   ],
+   [
+    "53",
+    "Valz-sous-Châteauneuf",
+    "secret statistique"
+   ],
+   [
+    "424",
+    "Varennes-sur-Morge",
+    "0"
+   ],
+   [
+    "308",
+    "Varennes-sur-Usson",
+    "secret statistique"
+   ],
+   [
+    "300",
+    "Vassel",
+    "0"
+   ],
+   [
+    "528",
+    "Vensat",
+    "secret statistique"
+   ],
+   [
+    "66",
+    "Vergheas",
+    "0"
+   ],
+   [
+    "792",
+    "Le Vernet-Chaméane",
+    "419"
+   ],
+   [
+    "311",
+    "Le Vernet-Sainte-Marguerite",
+    "1 045"
+   ],
+   [
+    "233",
+    "Verneugheol",
+    "519"
+   ],
+   [
+    "417",
+    "Vernines",
+    "449"
+   ],
+   [
+    "72",
+    "Verrières",
+    "0"
+   ],
+   [
+    "3 301",
+    "Vertaizon",
+    "0"
+   ],
+   [
+    "540",
+    "Vertolaye",
+    "0"
+   ],
+   [
+    "3 664",
+    "Veyre-Monton",
+    "0"
+   ],
+   [
+    "338",
+    "Vichel",
+    "secret statistique"
+   ],
+   [
+    "5 188",
+    "Vic-le-Comte",
+    "0"
+   ],
+   [
+    "146",
+    "Villeneuve",
+    "secret statistique"
+   ],
+   [
+    "519",
+    "Villeneuve-les-Cerfs",
+    "0"
+   ],
+   [
+    "369",
+    "Villosanges",
+    "60"
+   ],
+   [
+    "363",
+    "Vinzelles",
+    "0"
+   ],
+   [
+    "266",
+    "Virlet",
+    "0"
+   ],
+   [
+    "511",
+    "Viscomtat",
+    "secret statistique"
+   ],
+   [
+    "343",
+    "Vitrac",
+    "secret statistique"
+   ],
+   [
+    "418",
+    "Viverols",
+    "165"
+   ],
+   [
+    "193",
+    "Vodable",
+    "secret statistique"
+   ],
+   [
+    "39",
+    "Voingt",
+    "81"
+   ],
+   [
+    "304",
+    "Vollore-Montagne",
+    "secret statistique"
+   ],
+   [
+    "715",
+    "Vollore-Ville",
+    "35"
+   ],
+   [
+    "4 702",
+    "Volvic",
+    "0"
+   ],
+   [
+    "895",
+    "Youx",
+    "0"
+   ],
+   [
+    "649",
+    "Yronde-et-Buron",
+    "secret statistique"
+   ],
+   [
+    "393",
+    "Yssac-la-Tourette",
+    "0"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.png",
+  "svg": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.svg",
+  "csv": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.csv"
+ }
+}

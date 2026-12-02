@@ -1,0 +1,147 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "The cheeses of Auvergne",
+  "credit": "Public data from INAO, CNAOL, the French Ministry of Agriculture, Insee and IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 2,
+  "slug": "le-cantal-perd-il-du-terrain"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fromages-auvergne/le-cantal-perd-il-du-terrain/dix-ans/",
+  "embed": "/fromages-auvergne/embed/le-cantal-perd-il-du-terrain/dix-ans/"
+ },
+ "framing": {
+  "title": "Is Cantal losing ground?",
+  "subtitle": {
+   "html": "From 2014 to 2024, Cantal goes from <b>13,870</b> to <b>10,840</b> tonnes (<b>−22</b>%), the largest drop of the five in tonnes; Saint-Nectaire, <b>13,803</b> tonnes in 2024, has become the leading one.",
+   "text": "From 2014 to 2024, Cantal goes from 13,870 to 10,840 tonnes (−22%), the largest drop of the five in tonnes; Saint-Nectaire, 13,803 tonnes in 2024, has become the leading one."
+  }
+ },
+ "variables": {
+  "unit": "tonnes sold under the designation, in the year",
+  "option": {
+   "key": "dix-ans",
+   "label": "Ten years, from 2014 to 2024",
+   "definition": "The two years of the 2024 edition of the key figures.",
+   "text": "ten years, from 2014 to 2024",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "depuis-2010",
+    "label": "Since 2010",
+    "address": "/fromages-auvergne/le-cantal-perd-il-du-terrain/"
+   },
+   {
+    "key": "dix-ans",
+    "label": "Ten years, from 2014 to 2024",
+    "address": "/fromages-auvergne/le-cantal-perd-il-du-terrain/dix-ans/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "In proportion, Salers drops the most: −30% between 2014 and 2024.",
+   "Volumes sold under the designation, from INAO's yearly survey of the producer groups, processed by CNAOL and INAO.",
+   "The 2025 edition of the key figures, published in September 2026, gives the same volumes for 2024."
+  ],
+  "perimeter": "the five Auvergne cheeses with a designation of origin, over their whole areas, including their overlaps (Aveyron, Corrèze, Loire, Haute-Loire, Lot, Lozère)"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO, dairy producer groups — 2024 key figures for dairy products with official signs of quality and origin, PDO and PGI, page 3",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": "Licence Ouverte / Open Licence 2.0 (etalab-2.0), general statement of inao.gouv.fr, unless otherwise stated"
+  }
+ ],
+ "table": {
+  "headers": [
+   "year",
+   "cheese",
+   "tonnes"
+  ],
+  "rows": [
+   [
+    "2014",
+    "Saint-Nectaire",
+    "13,858"
+   ],
+   [
+    "2014",
+    "Cantal",
+    "13,870"
+   ],
+   [
+    "2014",
+    "Fourme d'Ambert",
+    "5,118"
+   ],
+   [
+    "2014",
+    "Bleu d'Auvergne",
+    "5,146"
+   ],
+   [
+    "2014",
+    "Salers",
+    "1,491"
+   ],
+   [
+    "2024",
+    "Saint-Nectaire",
+    "13,803"
+   ],
+   [
+    "2024",
+    "Cantal",
+    "10,840"
+   ],
+   [
+    "2024",
+    "Fourme d'Ambert",
+    "5,464"
+   ],
+   [
+    "2024",
+    "Bleu d'Auvergne",
+    "5,398"
+   ],
+   [
+    "2024",
+    "Salers",
+    "1,050"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_dix-ans.dessin-288.svg",
+  "552": "/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_dix-ans.dessin-552.svg",
+  "600": "/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_dix-ans.dessin-600.svg",
+  "852": "/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_dix-ans.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_dix-ans.png",
+  "svg": "/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_dix-ans.svg",
+  "csv": "/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_dix-ans.csv"
+ }
+}

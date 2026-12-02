@@ -1,0 +1,133 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 3,
+  "slug": "fromage-a-la-ferme"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/fromage-a-la-ferme/",
+  "embed": "/fr/fromages-auvergne/embed/fromage-a-la-ferme/"
+ },
+ "framing": {
+  "title": "Qui fait encore son fromage à la ferme ?",
+  "subtitle": {
+   "html": "En 2024, <b>10 150</b> des <b>36 555</b> tonnes des cinq fromages sont fermières (<b>28</b> %) : tout le Salers, <b>59</b> % du Saint-Nectaire, et au plus <b>5,7</b> % de chacun des trois autres.",
+   "text": "En 2024, 10 150 des 36 555 tonnes des cinq fromages sont fermières (28 %) : tout le Salers, 59 % du Saint-Nectaire, et au plus 5,7 % de chacun des trois autres."
+  }
+ },
+ "variables": {
+  "unit": "tonnes commercialisées sous l’appellation, dans l’année",
+  "option": {
+   "key": "2024",
+   "label": "2024",
+   "definition": "Édition 2024 des Chiffres clés.",
+   "text": "2024",
+   "default": true
+  },
+  "options": [
+   {
+    "key": "2024",
+    "label": "2024",
+    "address": "/fr/fromages-auvergne/fromage-a-la-ferme/"
+   },
+   {
+    "key": "2014",
+    "label": "2014",
+    "address": "/fr/fromages-auvergne/fromage-a-la-ferme/2014/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Fermier : la ligne « dont fermier » du tableau des Chiffres clés ; laitier : le total moins le fermier (calcul).",
+   "Le Salers est fait à la ferme seulement (« fabrications fermières uniquement », note du tableau) : tout son tonnage est fermier."
+  ],
+  "perimeter": "les cinq fromages d’appellation d’Auvergne, sur leurs aires entières, débordements compris (Aveyron, Corrèze, Loire, Haute-Loire, Lot, Lozère)"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO, ODG laitiers — Chiffres clés 2024 des produits sous signes officiels d’identification de la qualité et de l’origine, produits laitiers AOP et IGP, page 3",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+  }
+ ],
+ "table": {
+  "headers": [
+   "année",
+   "fromage",
+   "total (tonnes)",
+   "fermier",
+   "laitier"
+  ],
+  "rows": [
+   [
+    "2024",
+    "Saint-Nectaire",
+    "13 803",
+    "8 178",
+    "5 625"
+   ],
+   [
+    "2024",
+    "Cantal",
+    "10 840",
+    "616",
+    "10 224"
+   ],
+   [
+    "2024",
+    "Fourme d’Ambert",
+    "5 464",
+    "169",
+    "5 295"
+   ],
+   [
+    "2024",
+    "Bleu d’Auvergne",
+    "5 398",
+    "137",
+    "5 261"
+   ],
+   [
+    "2024",
+    "Salers",
+    "1 050",
+    "1 050",
+    "0"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.png",
+  "svg": "/fr/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.svg",
+  "csv": "/fr/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.csv"
+ }
+}

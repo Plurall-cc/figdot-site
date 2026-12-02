@@ -1,0 +1,161 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 1,
+  "slug": "ou-fait-on-quel-fromage"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/salers/",
+  "embed": "/fr/fromages-auvergne/embed/ou-fait-on-quel-fromage/salers/"
+ },
+ "framing": {
+  "title": "Où fait-on quel fromage ?",
+  "subtitle": {
+   "html": "L’aire du Salers compte <b>172</b> communes, dans <b>5</b> départements.",
+   "text": "L’aire du Salers compte 172 communes, dans 5 départements."
+  }
+ },
+ "variables": {
+  "unit": "communes du code officiel géographique 2025",
+  "option": {
+   "key": "salers",
+   "label": "Aire du Salers",
+   "definition": "Les communes de l’aire du Salers.",
+   "text": "aire du Salers",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "nombre",
+    "label": "Nombre d’appellations",
+    "address": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/"
+   },
+   {
+    "key": "saint-nectaire",
+    "label": "Aire du Saint-Nectaire",
+    "address": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/saint-nectaire/"
+   },
+   {
+    "key": "cantal",
+    "label": "Aire du Cantal",
+    "address": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/cantal/"
+   },
+   {
+    "key": "fourme-d-ambert",
+    "label": "Aire de la Fourme d’Ambert",
+    "address": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fourme-d-ambert/"
+   },
+   {
+    "key": "bleu-d-auvergne",
+    "label": "Aire du Bleu d’Auvergne",
+    "address": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/bleu-d-auvergne/"
+   },
+   {
+    "key": "salers",
+    "label": "Aire du Salers",
+    "address": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/salers/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "dans l’aire",
+    "fill": "#4F63D0"
+   },
+   {
+    "label": "dans une autre aire seulement",
+    "fill": "#FFFFFF",
+    "stroke": "#7F8591"
+   },
+   {
+    "label": "limite des cinq aires réunies",
+    "shape": "line",
+    "stroke": "#0F1115",
+    "width": 1.5
+   }
+  ],
+  "notes": [
+   "Une commune comprise en partie dans une aire (Sayat, pour le Cantal et le Salers) compte comme une commune entière, comme dans la liste de l’INAO.",
+   "Les contours d’aire de l’INAO ne sont publiés qu’à titre informatif : la carte réunit les communes de la liste, qui fait foi."
+  ],
+  "perimeter": "les 892 communes des cinq aires réunies, sur 8 départements ; une ancienne commune de la liste de l’INAO (24 codes) est rapportée à sa commune de 2025"
+ },
+ "sources": [
+  {
+   "words": "INAO — Aires géographiques des appellations d’origine, liste des communes par aire",
+   "date": "9 octobre 2025",
+   "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
+   "licence": "Licence Ouverte (Etalab, fr-lo)"
+  },
+  {
+   "words": "Insee — Code officiel géographique au 1er janvier 2025, communes et événements sur les communes",
+   "date": "1er janvier 2025",
+   "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
+   "licence": "Licence Ouverte (fr-lo)"
+  },
+  {
+   "words": "IGN — ADMIN EXPRESS COG CARTO PE 2025, communes de huit départements",
+   "date": "2025",
+   "link": null,
+   "links": [
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='12'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='15'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='19'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='42'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='43'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='46'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='48'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
+    "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000"
+   ],
+   "licence": "Licence Ouverte 2.0"
+  }
+ ],
+ "table": {
+  "headers": [
+   "communes",
+   "appartenance à l’aire"
+  ],
+  "rows": [
+   [
+    "172",
+    "dans l’aire"
+   ],
+   [
+    "720",
+    "dans une autre aire seulement"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_salers.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_salers.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_salers.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_salers.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_salers.png",
+  "svg": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_salers.svg",
+  "csv": "/fr/fromages-auvergne/ou-fait-on-quel-fromage/fichiers/ou-fait-on-quel-fromage_salers.csv"
+ }
+}

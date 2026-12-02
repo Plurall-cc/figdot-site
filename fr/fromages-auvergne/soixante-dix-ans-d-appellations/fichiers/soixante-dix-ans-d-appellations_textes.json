@@ -1,0 +1,225 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 7,
+  "slug": "soixante-dix-ans-d-appellations"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/",
+  "embed": "/fr/fromages-auvergne/embed/soixante-dix-ans-d-appellations/"
+ },
+ "framing": {
+  "title": "Soixante-dix ans d’appellations : de quand datent les règles ?",
+  "subtitle": {
+   "html": "Du Saint-Nectaire (1955) au Bleu d’Auvergne (1975), les cinq fromages sont reconnus en <b>20</b> ans ; leurs cahiers des charges en vigueur datent de 2014 (Fourme d’Ambert) à 2025 (Saint-Nectaire).",
+   "text": "Du Saint-Nectaire (1955) au Bleu d’Auvergne (1975), les cinq fromages sont reconnus en 20 ans ; leurs cahiers des charges en vigueur datent de 2014 (Fourme d’Ambert) à 2025 (Saint-Nectaire)."
+  }
+ },
+ "variables": {
+  "unit": "dates de reconnaissance de l’appellation et des textes suivants",
+  "option": {
+   "key": "textes",
+   "label": "Avec les textes suivants",
+   "definition": "La reconnaissance, puis chaque texte officiel que nomment les documents lus.",
+   "text": "avec les textes suivants",
+   "default": true
+  },
+  "options": [
+   {
+    "key": "textes",
+    "label": "Avec les textes suivants",
+    "address": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/"
+   },
+   {
+    "key": "reconnaissances",
+    "label": "Reconnaissances seules",
+    "address": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/reconnaissances/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Seuls les textes que nomment les documents lus sont portés : d’autres révisions ont pu avoir lieu ; leur nombre ne se compare pas d’un fromage à l’autre.",
+   "Une date donnée par l’année seule (1955, 1972, 2014) ou le mois seul (mars 1975) est placée au début de cette année ou de ce mois."
+  ],
+  "perimeter": "les cinq fromages d’appellation d’Auvergne ; les textes nommés par les cahiers des charges lus et par l’avis de 2020 sur le Cantal"
+ },
+ "sources": [
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025",
+   "date": "6 novembre 2025",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2019-03 — Cahier des charges de l’appellation d’origine « Cantal » / « Fourme de Cantal », homologué par l’arrêté du 3 janvier 2019",
+   "date": "3 janvier 2019",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2020-29 — Avis relatif à l’approbation par la Commission européenne de la modification du cahier des charges de l’appellation d’origine protégée « Cantal »",
+   "date": "2020",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-820ee4d1-d6a5-49ac-ad77-26b4bcee90a0/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2021-30 — Cahier des charges de l’appellation d’origine « Salers », homologué par l’arrêté du 7 juillet 2021",
+   "date": "7 juillet 2021",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "INAO — Fiche produit « Fourme d’Ambert »",
+   "date": "2 décembre 2026",
+   "link": "https://www.inao.gouv.fr/node/4626/printable/pdf",
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 27-2014 — Cahier des charges de l’appellation d’origine « Fourme d’Ambert », associé à l’avis n° AGRT1413717V",
+   "date": "2014",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f539a44c-6486-49b1-a26e-65af495ee3ff/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  },
+  {
+   "words": "Ministère de l’agriculture, Bulletin officiel n° 2016-53 — Cahier des charges de l’appellation d’origine « Bleu d’Auvergne », homologué par l’arrêté du 16 décembre 2016",
+   "date": "16 décembre 2016",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+  }
+ ],
+ "table": {
+  "headers": [
+   "année",
+   "date",
+   "fromage",
+   "étape",
+   "texte"
+  ],
+  "rows": [
+   [
+    "1955",
+    "1955",
+    "Saint-Nectaire",
+    "reconnaissance",
+    "jugement du tribunal d’Issoire"
+   ],
+   [
+    "2025",
+    "2025-11-06",
+    "Saint-Nectaire",
+    "texte suivant",
+    "arrêté d’homologation du cahier des charges"
+   ],
+   [
+    "1956",
+    "1956-05-17",
+    "Cantal",
+    "reconnaissance",
+    "jugement du tribunal civil de Saint-Flour"
+   ],
+   [
+    "1980",
+    "1980-02-19",
+    "Cantal",
+    "texte suivant",
+    "décret : appellation d’origine contrôlée"
+   ],
+   [
+    "2019",
+    "2019-01-03",
+    "Cantal",
+    "texte suivant",
+    "arrêté d’homologation du cahier des charges"
+   ],
+   [
+    "2020",
+    "2020-06-22",
+    "Cantal",
+    "texte suivant",
+    "modification approuvée par la Commission européenne"
+   ],
+   [
+    "1961",
+    "1961-12-21",
+    "Salers",
+    "reconnaissance",
+    "décret"
+   ],
+   [
+    "2021",
+    "2021-07-07",
+    "Salers",
+    "texte suivant",
+    "arrêté d’homologation du cahier des charges"
+   ],
+   [
+    "1972",
+    "1972",
+    "Fourme d’Ambert",
+    "reconnaissance",
+    "reconnaissance en appellation d’origine"
+   ],
+   [
+    "2012",
+    "2012-04-23",
+    "Fourme d’Ambert",
+    "texte suivant",
+    "décret n° 2012-549"
+   ],
+   [
+    "2014",
+    "2014",
+    "Fourme d’Ambert",
+    "texte suivant",
+    "version associée à l’avis n° AGRT1413717V"
+   ],
+   [
+    "1975",
+    "1975-03",
+    "Bleu d’Auvergne",
+    "reconnaissance",
+    "reconnaissance en appellation d’origine"
+   ],
+   [
+    "2016",
+    "2016-12-16",
+    "Bleu d’Auvergne",
+    "texte suivant",
+    "arrêté d’homologation du cahier des charges"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_textes.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_textes.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_textes.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_textes.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_textes.png",
+  "svg": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_textes.svg",
+  "csv": "/fr/fromages-auvergne/soixante-dix-ans-d-appellations/fichiers/soixante-dix-ans-d-appellations_textes.csv"
+ }
+}

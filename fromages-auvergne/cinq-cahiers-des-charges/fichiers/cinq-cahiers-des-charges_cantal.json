@@ -1,0 +1,298 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "The cheeses of Auvergne",
+  "credit": "Public data from INAO, CNAOL, the French Ministry of Agriculture, Insee and IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 4,
+  "slug": "cinq-cahiers-des-charges"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fromages-auvergne/cinq-cahiers-des-charges/cantal/",
+  "embed": "/fromages-auvergne/embed/cinq-cahiers-des-charges/cantal/"
+ },
+ "framing": {
+  "title": "Five specifications, five characters?",
+  "subtitle": {
+   "html": "Cantal: at least <b>70</b>% grass in the cows' basic ration, <b>120</b> days of grazing a year, a cheese of <b>45</b> kg at most. Each axis has its own scale, from the centre to the edge, written under the drawing.",
+   "text": "Cantal: at least 70% grass in the cows' basic ration, 120 days of grazing a year, a cheese of 45 kg at most. Each axis has its own scale, from the centre to the edge, written under the drawing."
+  }
+ },
+ "variables": {
+  "unit": "five rules of the specifications, each on its own scale",
+  "option": {
+   "key": "cantal",
+   "label": "Cantal",
+   "definition": "Cantal brought forward.",
+   "text": "Cantal",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "saint-nectaire",
+    "label": "Saint-Nectaire",
+    "address": "/fromages-auvergne/cinq-cahiers-des-charges/"
+   },
+   {
+    "key": "cantal",
+    "label": "Cantal",
+    "address": "/fromages-auvergne/cinq-cahiers-des-charges/cantal/"
+   },
+   {
+    "key": "fourme-d-ambert",
+    "label": "Fourme d'Ambert",
+    "address": "/fromages-auvergne/cinq-cahiers-des-charges/fourme-d-ambert/"
+   },
+   {
+    "key": "bleu-d-auvergne",
+    "label": "Bleu d'Auvergne",
+    "address": "/fromages-auvergne/cinq-cahiers-des-charges/bleu-d-auvergne/"
+   },
+   {
+    "key": "salers",
+    "label": "Salers",
+    "address": "/fromages-auvergne/cinq-cahiers-des-charges/salers/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Saint-Nectaire",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   },
+   {
+    "label": "Cantal",
+    "shape": "line",
+    "stroke": "#374AC8",
+    "width": 2
+   },
+   {
+    "label": "Fourme d'Ambert",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   },
+   {
+    "label": "Bleu d'Auvergne",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   },
+   {
+    "label": "Salers",
+    "shape": "line",
+    "stroke": "#7F8591",
+    "width": 1
+   }
+  ],
+  "notes": [
+   "Grass: on average over the year for Bleu d'Auvergne and Fourme d'Ambert, every day for Cantal; “exclusively” for Saint-Nectaire and Salers, counted as 100%.",
+   "Ripening: each from its own starting point (renneting, entry into the cellar or piercing).",
+   "Grass in the basic ration (%, at least): from 0 (centre) to 100 (edge)",
+   "Grazing (days a year, at least): from 0 (centre) to 365 (edge)",
+   "Ripening (days, at least): from 0 (centre) to 60 (edge)",
+   "Weight (kg, at most): from 1 (centre) to 50 (edge), logarithmic scale",
+   "Fat (g per 100 g dry, at least): from 0 (centre) to 100 (edge)",
+   "Salers: Grazing (days a year, at least), length not set, but cheese-making is limited to the grazing season",
+   "Salers: Ripening (days, at least), three months, a length in months not converted to days"
+  ],
+  "perimeter": "the five specifications in force that were found, temporary changes (droughts) left out; the large format of Cantal, the standard format of Saint-Nectaire"
+ },
+ "sources": [
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2025-47 of 20 November 2025 — Specification of the protected designation of origin “Saint-Nectaire”, approved by the order of 6 November 2025",
+   "date": "6 November 2025",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  },
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2019-03 — Specification of the designation of origin “Cantal” / “Fourme de Cantal”, approved by the order of 3 January 2019",
+   "date": "3 January 2019",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  },
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 27-2014 — Specification of the designation of origin “Fourme d'Ambert”, attached to notice no. AGRT1413717V",
+   "date": "2014",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f539a44c-6486-49b1-a26e-65af495ee3ff/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  },
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2016-53 — Specification of the designation of origin “Bleu d'Auvergne”, approved by the order of 16 December 2016",
+   "date": "16 December 2016",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  },
+  {
+   "words": "French Ministry of Agriculture, Official Bulletin no. 2021-30 — Specification of the designation of origin “Salers”, approved by the order of 7 July 2021",
+   "date": "7 July 2021",
+   "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+  }
+ ],
+ "table": {
+  "headers": [
+   "rule",
+   "cheese",
+   "value"
+  ],
+  "rows": [
+   [
+    "Grass in the basic ration (%, at least)",
+    "Saint-Nectaire",
+    "100"
+   ],
+   [
+    "Grass in the basic ration (%, at least)",
+    "Cantal",
+    "70"
+   ],
+   [
+    "Grass in the basic ration (%, at least)",
+    "Fourme d'Ambert",
+    "50"
+   ],
+   [
+    "Grass in the basic ration (%, at least)",
+    "Bleu d'Auvergne",
+    "70"
+   ],
+   [
+    "Grass in the basic ration (%, at least)",
+    "Salers",
+    "100"
+   ],
+   [
+    "Grazing (days a year, at least)",
+    "Saint-Nectaire",
+    "160"
+   ],
+   [
+    "Grazing (days a year, at least)",
+    "Cantal",
+    "120"
+   ],
+   [
+    "Grazing (days a year, at least)",
+    "Fourme d'Ambert",
+    "150"
+   ],
+   [
+    "Grazing (days a year, at least)",
+    "Bleu d'Auvergne",
+    "150"
+   ],
+   [
+    "Grazing (days a year, at least)",
+    "Salers",
+    "length not set, but cheese-making is limited to the grazing season"
+   ],
+   [
+    "Ripening (days, at least)",
+    "Saint-Nectaire",
+    "28"
+   ],
+   [
+    "Ripening (days, at least)",
+    "Cantal",
+    "30"
+   ],
+   [
+    "Ripening (days, at least)",
+    "Fourme d'Ambert",
+    "17"
+   ],
+   [
+    "Ripening (days, at least)",
+    "Bleu d'Auvergne",
+    "15"
+   ],
+   [
+    "Ripening (days, at least)",
+    "Salers",
+    "three months, a length in months not converted to days"
+   ],
+   [
+    "Weight (kg, at most)",
+    "Saint-Nectaire",
+    "1.95"
+   ],
+   [
+    "Weight (kg, at most)",
+    "Cantal",
+    "45"
+   ],
+   [
+    "Weight (kg, at most)",
+    "Fourme d'Ambert",
+    "2.5"
+   ],
+   [
+    "Weight (kg, at most)",
+    "Bleu d'Auvergne",
+    "3"
+   ],
+   [
+    "Weight (kg, at most)",
+    "Salers",
+    "50"
+   ],
+   [
+    "Fat (g per 100 g dry, at least)",
+    "Saint-Nectaire",
+    "45"
+   ],
+   [
+    "Fat (g per 100 g dry, at least)",
+    "Cantal",
+    "45"
+   ],
+   [
+    "Fat (g per 100 g dry, at least)",
+    "Fourme d'Ambert",
+    "50"
+   ],
+   [
+    "Fat (g per 100 g dry, at least)",
+    "Bleu d'Auvergne",
+    "50"
+   ],
+   [
+    "Fat (g per 100 g dry, at least)",
+    "Salers",
+    "44"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_cantal.dessin-288.svg",
+  "552": "/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_cantal.dessin-552.svg",
+  "600": "/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_cantal.dessin-600.svg",
+  "852": "/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_cantal.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_cantal.png",
+  "svg": "/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_cantal.svg",
+  "csv": "/fromages-auvergne/cinq-cahiers-des-charges/fichiers/cinq-cahiers-des-charges_cantal.csv"
+ }
+}

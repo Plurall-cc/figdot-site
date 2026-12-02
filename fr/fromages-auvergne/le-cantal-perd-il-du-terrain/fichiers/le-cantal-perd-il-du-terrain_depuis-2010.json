@@ -1,0 +1,153 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "fromages-auvergne",
+  "title": "Les fromages d’Auvergne",
+  "credit": "Données publiques de l’INAO, du CNAOL, du ministère de l’Agriculture, de l’Insee et de l’IGN.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": 2,
+  "slug": "le-cantal-perd-il-du-terrain"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/",
+  "embed": "/fr/fromages-auvergne/embed/le-cantal-perd-il-du-terrain/"
+ },
+ "framing": {
+  "title": "Le Cantal perd-il du terrain ?",
+  "subtitle": {
+   "html": "De 2010 à 2024, le Cantal passe de <b>14 161</b> à <b>10 840</b> tonnes (<b>−23</b> %), la plus forte baisse des cinq en tonnes ; le Saint-Nectaire, <b>13 803</b> tonnes en 2024, est devenu le premier.",
+   "text": "De 2010 à 2024, le Cantal passe de 14 161 à 10 840 tonnes (−23 %), la plus forte baisse des cinq en tonnes ; le Saint-Nectaire, 13 803 tonnes en 2024, est devenu le premier."
+  }
+ },
+ "variables": {
+  "unit": "tonnes commercialisées sous l’appellation, dans l’année",
+  "option": {
+   "key": "depuis-2010",
+   "label": "Depuis 2010",
+   "definition": "2010 d’après l’édition 2020 des Chiffres clés, 2024 d’après l’édition 2024.",
+   "text": "depuis 2010",
+   "default": true
+  },
+  "options": [
+   {
+    "key": "depuis-2010",
+    "label": "Depuis 2010",
+    "address": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/"
+   },
+   {
+    "key": "dix-ans",
+    "label": "Dix ans, de 2014 à 2024",
+    "address": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/dix-ans/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "En proportion, c’est le Salers qui baisse le plus : −27 % entre 2010 et 2024.",
+   "Volumes commercialisés sous l’appellation, d’après l’enquête annuelle de l’INAO auprès des organismes de défense et de gestion, traitée par le CNAOL et l’INAO.",
+   "L’édition 2025 des Chiffres clés, parue en septembre 2026, redonne les mêmes volumes pour 2024."
+  ],
+  "perimeter": "les cinq fromages d’appellation d’Auvergne, sur leurs aires entières, débordements compris (Aveyron, Corrèze, Loire, Haute-Loire, Lot, Lozère)"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO, ODG laitiers — Chiffres clés 2020 des produits laitiers AOP et IGP, page 4",
+   "date": "2020",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2024-11/Chiffres-cl%C3%A9s-laitiers-AOP-IGP-2020.pdf",
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+  },
+  {
+   "words": "CNAOL, INAO, ODG laitiers — Chiffres clés 2024 des produits sous signes officiels d’identification de la qualité et de l’origine, produits laitiers AOP et IGP, page 3",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+  }
+ ],
+ "table": {
+  "headers": [
+   "année",
+   "fromage",
+   "tonnes"
+  ],
+  "rows": [
+   [
+    "2010",
+    "Saint-Nectaire",
+    "13 072"
+   ],
+   [
+    "2010",
+    "Cantal",
+    "14 161"
+   ],
+   [
+    "2010",
+    "Fourme d’Ambert",
+    "5 332"
+   ],
+   [
+    "2010",
+    "Bleu d’Auvergne",
+    "5 780"
+   ],
+   [
+    "2010",
+    "Salers",
+    "1 437"
+   ],
+   [
+    "2024",
+    "Saint-Nectaire",
+    "13 803"
+   ],
+   [
+    "2024",
+    "Cantal",
+    "10 840"
+   ],
+   [
+    "2024",
+    "Fourme d’Ambert",
+    "5 464"
+   ],
+   [
+    "2024",
+    "Bleu d’Auvergne",
+    "5 398"
+   ],
+   [
+    "2024",
+    "Salers",
+    "1 050"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_depuis-2010.dessin-288.svg",
+  "552": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_depuis-2010.dessin-552.svg",
+  "600": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_depuis-2010.dessin-600.svg",
+  "852": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_depuis-2010.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_depuis-2010.png",
+  "svg": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_depuis-2010.svg",
+  "csv": "/fr/fromages-auvergne/le-cantal-perd-il-du-terrain/fichiers/le-cantal-perd-il-du-terrain_depuis-2010.csv"
+ }
+}
