@@ -1,0 +1,115 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "sustaining-dpgs-2026",
+  "title": "Sustaining digital public goods for digital public infrastructure: interim findings",
+  "credit": "",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": null,
+  "slug": "where-companies-are-based"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-01",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/",
+  "embed": "/sustaining-dpgs-2026/theme/dpga-style/embed/where-companies-are-based/"
+ },
+ "framing": {
+  "title": "Where are the companies that deploy a DPG based?",
+  "subtitle": {
+   "html": "Of the <b>36</b> companies named on a deployment, <b>10</b> have their headquarters in the country of deployment and <b>18</b> in another country; for <b>8</b> it is not on record.",
+   "text": "Of the 36 companies named on a deployment, 10 have their headquarters in the country of deployment and 18 in another country; for 8 it is not on record."
+  }
+ },
+ "variables": {
+  "unit": "companies",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "in the country of deployment",
+    "fill": "#2AA8A8"
+   },
+   {
+    "label": "in another country",
+    "fill": "#3333AB"
+   },
+   {
+    "label": "headquarters not on record",
+    "fill": "#E3E3EC"
+   }
+  ],
+  "notes": [
+   "One bar for all the companies, split by where their headquarters are."
+  ],
+  "definitions": [
+   "41 deployment and company pairs, over 24 deployments of 9 DPGs in 21 countries. A company is counted when a deployment record names it; only code contributions traced to a company are counted, so the figure is a floor.",
+   "Each company is counted once, 36 in all.",
+   "Headquarters is not presence: a company based in one country may staff a deployment in another.",
+   "Three further pairs name organisations whose legal form could not be established; they are not counted."
+  ],
+  "perimeter": "41 deployment and company pairs, over 24 deployments of 9 DPGs in 21 countries"
+ },
+ "sources": [
+  {
+   "words": "DPG Sustainability and Business Models Knowledge Product — Study's upstream-contribution records and its company register",
+   "date": "23 October 2026",
+   "link": null,
+   "no_link": "study records, not published",
+   "licence": null
+  }
+ ],
+ "table": {
+  "headers": [
+   "bar",
+   "in_the_country_of_deployment",
+   "in_another_country",
+   "headquarters_not_on_record",
+   "companies"
+  ],
+  "rows": [
+   [
+    "All companies",
+    "10",
+    "18",
+    "8",
+    "36"
+   ]
+  ]
+ },
+ "counts": [
+  {
+   "key": "firms_named",
+   "value": "36",
+   "unit": "companies",
+   "label": "Companies named on a deployment, each counted once"
+  }
+ ],
+ "theme": {
+  "name": "dpga-style",
+  "family": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/fichiers/where-companies-are-based.dessin-288.svg",
+  "552": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/fichiers/where-companies-are-based.dessin-552.svg",
+  "600": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/fichiers/where-companies-are-based.dessin-600.svg",
+  "852": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/fichiers/where-companies-are-based.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/fichiers/where-companies-are-based.png",
+  "svg": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/fichiers/where-companies-are-based.svg",
+  "csv": "/sustaining-dpgs-2026/theme/dpga-style/where-companies-are-based/fichiers/where-companies-are-based.csv"
+ }
+}

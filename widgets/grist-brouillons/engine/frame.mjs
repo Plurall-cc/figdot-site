@@ -5,7 +5,8 @@
 // their dates), and the collection's credit line. Every colour, size, stroke and spacing is a
 // theme token; every label comes from the collection's locale.
 import { textWidth, wrapRuns, wrapText, htmlToRuns } from "./text.mjs";
-import { familyFor } from "./theme-core.mjs";
+import { familyFor, rolesOf } from "./theme-core.mjs";
+import { readableOn } from "./color.mjs";
 import { esc, n1, rect, line } from "./svg.mjs";
 import { EN } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
@@ -33,6 +34,16 @@ export function parseModules(list) {
   const bad = ids.filter(x => !MODULES.includes(x));
   if (bad.length) throw new Error(`module inconnu : ${bad.join(", ")} (modules : ${MODULES.join(", ")} ; aucun : la visualisation seule)`);
   return new Set(ids);
+}
+
+// Une adresse plus large que sa place se coupe après une barre, jamais ailleurs, et sans trait d'union ; celle qui tient n'est pas touchée.
+function breakAddress(T, lines, room, fs, weight) {
+  return lines.flatMap(l => {
+    if (textWidth(T, l, fs, weight) <= room + 1e-6 || !l.includes("/")) return [l];
+    const out = [""];
+    for (const part of l.split(/(?<=\/)/)) { if (out.at(-1) && textWidth(T, out.at(-1) + part, fs, weight) > room) out.push(""); out[out.length - 1] += part; }
+    return out;
+  });
 }
 
 // Une source sur sa ligne : émetteur, titre, date en lettres, puis le nombre d'adresses ou de fichiers s'il y en a. Le titre ne répète
@@ -77,9 +88,13 @@ function runsSvg(lines, x, y0, size, lead, fill, weights) {
     + `</text>`).join("");
 }
 
+// L'étiquette au-dessus du titre (« Figure 3 »), quand la collection la demande (collection.json : number_above_title) : en capitales,
+// dans l'accent de la charte, assombri juste ce qu'il faut pour se lire sur le papier. La même encre dans l'image et sur les pages.
+export const eyebrowInk = T => readableOn(rolesOf(T).accent, T.color.paper);
+
 // show: a Set of MODULES, or null for the four frame modules (and the link and the mention when `link` is given).
 // link: the address of the full figure, for the readable link and the mention.
-export function composeExport({ meta, result, drawings, theme, width, target = "internal", credit, locale = EN, show = null, link = null, legendPosition = "bottom" }) {
+export function composeExport({ meta, result, drawings, theme, width, target = "internal", credit, locale = EN, show = null, link = null, legendPosition = "bottom", eyebrow = null }) {
   const has = m => !show || show.has(m);
   if (show && PAGE_ONLY.some(m => show.has(m)) && !link) throw new Error("le lien et la mention demandent l'adresse de la figure complète : donnez-la (--site)");
   const showLink = !!link && (!show || show.has("link")), showBadge = !!link && (!show || show.has("badge"));
@@ -99,6 +114,10 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
 
   if (has("cadrage")) {
     const titleLead = Math.round(Z.title * L.title);
+    if (eyebrow) {
+      lineBlock([[{ text: typo(eyebrow).toLocaleUpperCase(locale.lang), bold: true }]], Z.label, Math.round(Z.label * L.text), eyebrowInk(T), W);
+      y += S.inline / 4;
+    }
     lineBlock(wrapRuns(T, [{ text: title, bold: true }], inner, Z.title, W), Z.title, titleLead, C.title,
       { regular: W.bold, bold: W.bold });
     y += S.inline;
@@ -187,7 +206,7 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
     const tooWide = ls => ls.some(t => textWidth(T, t, Z.small, W.regular) > (inner - badgeW - S.block) + 1e-6);
     const beside = showBadge && showLink && !tooWide(wrapText(T, linkText, inner - badgeW - S.block, Z.small, W.regular));
     const room = showBadge && showLink && beside ? inner - badgeW - S.block : inner;
-    const lines = showLink ? wrapText(T, linkText, room, Z.small, W.regular) : [];
+    const lines = showLink ? breakAddress(T, wrapText(T, linkText, room, Z.small, W.regular), room, Z.small, W.regular) : [];
     const linkH = lines.length ? Z.small + (lines.length - 1) * smallLead : 0;
     const stacked = showBadge && showLink && !beside;
     const rowH = stacked ? linkH + S.inline / 2 + markH : Math.max(markH, linkH);

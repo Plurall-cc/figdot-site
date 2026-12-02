@@ -24,7 +24,7 @@ export const LABELS = {
     source_files_one: "{n} file", source_files_other: "{n} files", definitions: "Definitions", source_addresses_one: "{n} address", source_addresses_other: "{n} addresses", source_reading_undated: "reading date not recorded",
     stacked_band: "The last bar shares out the same total, {total}, by {criterion}; it is drawn at its own scale, not at the scale of the bars above.",
     source_access_undated: "Date of access not recorded.", no_public_address: "no public address", source_links: "Links: {n} addresses, listed on the figure page.", source_links_one: "Links: {n} address, listed on the figure page.",
-    full_figure: "Full figure, data and sources:", badge: "See in FigDot",
+    full_figure: "Full figure, data and sources:", badge: "See in FigDot", figure_number: "Figure {n}",
   },
   fr: {
     unit: "Unité", option: "Option", perimeter: "Périmètre", source: "Source", sources: "Sources",
@@ -41,7 +41,7 @@ export const LABELS = {
     source_files_one: "{n} fichier", source_files_other: "{n} fichiers", definitions: "Définitions", source_addresses_one: "{n} adresse", source_addresses_other: "{n} adresses", source_reading_undated: "date de lecture non relevée",
     stacked_band: "La dernière barre répartit le même total, {total}, selon {criterion} ; elle est dessinée à sa propre échelle, pas à celle des barres du dessus.",
     source_access_undated: "Date de consultation non conservée.", no_public_address: "sans adresse publique", source_links: "Liens : {n} adresses, listées sur la page de la figure.", source_links_one: "Liens : {n} adresse, listée sur la page de la figure.",
-    full_figure: "Figure complète, données et sources :", badge: "Voir dans FigDot",
+    full_figure: "Figure complète, données et sources :", badge: "Voir dans FigDot", figure_number: "Figure {n}",
   },
 };
 const NUMBERS = { en: "en-US", fr: "fr-FR" };

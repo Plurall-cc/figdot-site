@@ -14,6 +14,7 @@
 // before chart-family profiles existed). compileProfile turns tokens + profile into that object; the
 // former theme.json files are read through the same table (legacyToProfile).
 
+import { mix } from "./color.mjs";
 export const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
 const set = (obj, path, v) => {
   const ks = path.split("."); let o = obj;
@@ -273,6 +274,10 @@ export function completeRoles(t) {
 }
 // les rôles d'une charte, même construite à la main (tests) : ceux qu'elle porte, sinon complétés sans la toucher
 export const rolesOf = T => T.data.roles?.hollow ? T.data.roles : completeRoles({ data: { ...T.data } }).data.roles;
+
+// L'accent éclairci (le fond jaune pâle d'une tuile) : le rôle `accent_light` quand la charte le déclare ; sinon la couleur de son soulignement
+// d'accent ; sinon l'accent mêlé de papier. Facultatif : une charte qui ne le déclare pas n'a pas d'avertissement.
+export const accentLight = T => T.data.roles?.accent_light ?? T.data.accent_underline?.color ?? mix(rolesOf(T).accent, T.color.paper, 0.6);
 
 // A colour reference from a collection: "theme:<path>" or a declared hex the
 // collection owns. Anything else is an error, never a silent default.

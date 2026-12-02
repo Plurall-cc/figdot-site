@@ -46,3 +46,14 @@ export const fromOklab = ([L_, a, b]) => {
 };
 // t = 0 : a ; t = 1 : b
 export const mix = (a, b, t) => { const p = toOklab(a), q = toOklab(b); return fromOklab(p.map((v, i) => v + (q[i] - v) * t)); };
+
+// Une encre lisible sur un fond : la couleur elle-même si elle atteint `target` ; sinon assombrie (ou éclaircie, sur un fond sombre) juste assez
+// pour l'atteindre, en OKLab, sans changer de teinte : un accent reste de sa couleur. Déterminée, rien n'est écrit en dur.
+export function readableOn(hex, bg, target = 4.5) {
+  if (contrast(hex, bg) >= target) return hex;
+  const [l, a, b] = toOklab(hex), at = (t, end) => fromOklab([l + (end - l) * t, a * (1 - t), b * (1 - t)]);
+  const end = contrast(at(1, 1), bg) > contrast(at(1, 0), bg) ? 1 : 0;
+  let lo = 0, hi = 1;
+  for (let k = 0; k < 24; k++) { const t = (lo + hi) / 2; if (contrast(at(t, end), bg) >= target) hi = t; else lo = t; }
+  return at(hi, end);
+}

@@ -1,0 +1,92 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "sustaining-dpgs-2026",
+  "title": "Sustaining digital public goods for digital public infrastructure: interim findings",
+  "credit": "",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": "8",
+  "slug": "figure-8"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-01",
+  "updated": "2026-11-24"
+ },
+ "address": {
+  "page": "/sustaining-dpgs-2026/figure-8/",
+  "embed": "/sustaining-dpgs-2026/embed/figure-8/"
+ },
+ "framing": {
+  "title": "What would change if a DPG's core were funded differently?",
+  "subtitle": {
+   "html": "Three models, each with one change to test",
+   "text": "Three models, each with one change to test"
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "Each model is composed from several of the nineteen DPGs. Identifying details are removed."
+ },
+ "sources": [
+  {
+   "words": "DPG Sustainability and Business Models Knowledge Product — Annual Members Meeting workshop sheets",
+   "date": "18 November 2026",
+   "link": null,
+   "no_link": "workshop material, not published",
+   "licence": null
+  }
+ ],
+ "table": {
+  "headers": [
+   "model",
+   "how_the_core_is_funded_today",
+   "the_change_tested"
+  ],
+  "rows": [
+   [
+    "Direct service & subscription",
+    "Customers and grants pay for the core. The company implements part of the deployments itself.",
+    "DPGs coordinate their offer, and governments pay a recurring subscription"
+   ],
+   [
+    "Ecosystem contribution",
+    "Grants pay for the core. Accredited firms deploy, under contracts the product owner does not see.",
+    "Integrators pay the product owner a fee on each implementation contract"
+   ],
+   [
+    "Government membership",
+    "Member fees or a fee per instance pay for the core. The host does not implement.",
+    "More governments pay the membership fee, so that the cost is shared more widely"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/sustaining-dpgs-2026/figure-8/fichiers/figure-8.dessin-288.svg",
+  "552": "/sustaining-dpgs-2026/figure-8/fichiers/figure-8.dessin-552.svg",
+  "600": "/sustaining-dpgs-2026/figure-8/fichiers/figure-8.dessin-600.svg",
+  "852": "/sustaining-dpgs-2026/figure-8/fichiers/figure-8.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/sustaining-dpgs-2026/figure-8/fichiers/figure-8.png",
+  "svg": "/sustaining-dpgs-2026/figure-8/fichiers/figure-8.svg",
+  "csv": "/sustaining-dpgs-2026/figure-8/fichiers/figure-8.csv"
+ }
+}

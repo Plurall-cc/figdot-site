@@ -9,6 +9,25 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^(.*)$ https://figdot.plurall.cc/$1 [R=301,L]
 </IfModule>
 
+# ---- Anciennes adresses des figures ----
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-15a/fichiers/fig-15a([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-1/fichiers/figure-1$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-15a(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-1/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-7a/fichiers/fig-7a([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-2/fichiers/figure-2$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-7a(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-2/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-22/fichiers/fig-22([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-3/fichiers/figure-3$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-22(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-3/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-8/fichiers/fig-8([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-4/fichiers/figure-4$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-8(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-4/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-12a/fichiers/fig-12a([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-5/fichiers/figure-5$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-12a(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-5/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-12b/fichiers/fig-12b([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1where-companies-are-based/fichiers/where-companies-are-based$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-12b(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1where-companies-are-based/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-100/fichiers/fig-100([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-8/fichiers/figure-8$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-100(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-8/$2 [R=301,L]
+</IfModule>
+
 # ---- Fichiers cachés refusés, dossiers jamais listés, barre finale sur l'adresse du site ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
