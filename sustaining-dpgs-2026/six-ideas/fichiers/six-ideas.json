@@ -1,0 +1,100 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "sustaining-dpgs-2026",
+  "title": "Sustaining digital public goods for digital public infrastructure: interim findings",
+  "credit": "",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": null,
+  "slug": "six-ideas"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-02",
+  "updated": "2026-12-02"
+ },
+ "address": {
+  "page": "/sustaining-dpgs-2026/six-ideas/",
+  "embed": "/sustaining-dpgs-2026/embed/six-ideas/"
+ },
+ "framing": {
+  "title": "How do product owners describe a sustainable DPG?",
+  "subtitle": {
+   "html": "What is a sustainable DPG? Six ideas from product owners",
+   "text": "What is a sustainable DPG? Six ideas from product owners"
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "Ideas are paraphrased and not attributed."
+ },
+ "sources": [
+  {
+   "words": "DPG Sustainability and Business Models Knowledge Product — Product owner interviews, September and October 2026",
+   "date": "Date of access not recorded.",
+   "link": null,
+   "no_link": "interview notes, not published",
+   "licence": null
+  }
+ ],
+ "table": {
+  "headers": [
+   "idea",
+   "sentence"
+  ],
+  "rows": [
+   [
+    "Those who depend on it contribute",
+    "Members, adopters or donors share the cost of the core and get a voice in return."
+   ],
+   [
+    "A public utility",
+    "A price set by an independent committee, countries as members, no profit-seeking owner."
+   ],
+   [
+    "Public funding, for good",
+    "Public and philanthropic co-funding stays part of the model, alongside other revenue; commercial self-sufficiency is a goal set by donor cycles."
+   ],
+   [
+    "A local market that carries it",
+    "Governments tender; local firms win, deploy and maintain; the product owner stays out of the contract."
+   ],
+   [
+    "DPGs together",
+    "Several DPGs offered as a collective, sharing the cost of reaching governments while keeping their independence."
+   ],
+   [
+    "A leaner core",
+    "A small team by design, with AI lowering the cost of maintaining the code."
+   ]
+  ]
+ },
+ "theme": {
+  "name": "plurall",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/sustaining-dpgs-2026/six-ideas/fichiers/six-ideas.dessin-288.svg",
+  "552": "/sustaining-dpgs-2026/six-ideas/fichiers/six-ideas.dessin-552.svg",
+  "600": "/sustaining-dpgs-2026/six-ideas/fichiers/six-ideas.dessin-600.svg",
+  "852": "/sustaining-dpgs-2026/six-ideas/fichiers/six-ideas.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/sustaining-dpgs-2026/six-ideas/fichiers/six-ideas.png",
+  "svg": "/sustaining-dpgs-2026/six-ideas/fichiers/six-ideas.svg",
+  "csv": "/sustaining-dpgs-2026/six-ideas/fichiers/six-ideas.csv"
+ }
+}

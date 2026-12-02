@@ -279,6 +279,10 @@ export const rolesOf = T => T.data.roles?.hollow ? T.data.roles : completeRoles(
 // d'accent ; sinon l'accent mêlé de papier. Facultatif : une charte qui ne le déclare pas n'a pas d'avertissement.
 export const accentLight = T => T.data.roles?.accent_light ?? T.data.accent_underline?.color ?? mix(rolesOf(T).accent, T.color.paper, 0.6);
 
+// Le fond très pâle de la couleur principale, où du texte ou d'autres marques se posent (une tuile « main_light », la première couche de barres
+// superposées) : le rôle `main_pale` quand la charte le déclare, sinon `main_light`. Facultatif, sans avertissement.
+export const paleOf = T => T.data.roles?.main_pale ?? rolesOf(T).main_light;
+
 // A colour reference from a collection: "theme:<path>" or a declared hex the
 // collection owns. Anything else is an error, never a silent default.
 export function resolveColor(theme, ref) {

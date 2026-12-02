@@ -175,7 +175,10 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
         const u = e.underline, boxH = Z.label * L.text, centre = y + sw - 1 - Z.label * 0.35, pad2 = S.inline / 4;
         bits.push(rect(lx + sw + gapAfter - pad2, centre - boxH / 2 + u.start * boxH, textWidth(T, label, Z.label, W.regular) + 2 * pad2, (u.end - u.start) * boxH, { fill: u.color }));
       }
-      bits.push(`<text x="${n1(lx + sw + gapAfter)}" y="${n1(y + sw - 1)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(label)}</text>`);
+      // un libellé qui sortirait de l'image passe à la ligne sous lui-même ; les autres s'écrivent comme avant
+      const room = inner - sw - gapAfter, ls = w <= inner + pad - 1 ? [label] : wrapText(T, label, room, Z.label, W.regular), lead = Math.round(Z.label * L.text);
+      ls.forEach((l, k) => bits.push(`<text x="${n1(lx + sw + gapAfter)}" y="${n1(y + sw - 1 + k * lead)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(l)}</text>`));
+      y += (ls.length - 1) * lead;
       lx += w + gapItem;
     }
     y += lineH + S.inline;

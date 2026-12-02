@@ -18,17 +18,17 @@
  "publicity": {
   "state": "public",
   "since": "2026-12-01",
-  "updated": "2026-11-24"
+  "updated": "2026-12-02"
  },
  "address": {
   "page": "/sustaining-dpgs-2026/theme/dpga-style/figure-1/",
   "embed": "/sustaining-dpgs-2026/theme/dpga-style/embed/figure-1/"
  },
  "framing": {
-  "title": "How many people write the code of a DPG used in dozens of countries?",
+  "title": "Do the DPGs used in the most countries have the largest teams?",
   "subtitle": {
-   "html": "Half the code of each of the <b>19</b> DPGs is written by <b>2</b> to <b>29</b> people. The <b>5</b> DPGs on record in <b>40</b> countries or more have <b>2</b> to <b>15</b>.",
-   "text": "Half the code of each of the 19 DPGs is written by 2 to 29 people. The 5 DPGs on record in 40 countries or more have 2 to 15."
+   "html": "Half the code of a DPG is written by <b>2</b> to <b>29</b> people. A DPG present in dozens of countries can rest on fewer developers than one present in a handful.",
+   "text": "Half the code of a DPG is written by 2 to 29 people. A DPG present in dozens of countries can rest on fewer developers than one present in a handful."
   }
  },
  "variables": {
@@ -39,27 +39,46 @@
  "legend": {
   "entries": [
    {
-    "label": "countries on record",
+    "label": "On record (declared or confirmed)",
+    "fill": "#BCBCE6",
+    "stroke": "#3333AB"
+   },
+   {
+    "label": "Confirmed by a source other than the product owner",
     "fill": "#3333AB"
+   },
+   {
+    "label": "Counted under the DPGA's DPG for DPI definition, live",
+    "fill": "#FF952A"
    }
   ],
   "notes": [
-   "One row per DPG."
+   "Where each DPG is on record, what confirms it, and what the DPGA counts as live, against the people who write half its code.",
+   "Three layers, never added together."
   ],
   "definitions": [
-   "On record: the countries where a deployment record or the product owner's own declaration places the DPG, each counted once.",
-   "People who write half its code: the fewest contributors whose code changes make up half of all the changes ever made to the DPG's own repositories.",
-   "Madagascar is kept under X-Road while the identity of its system is being verified.",
-   "The DPGA's own count of live deployments is in its report Understanding Where DPGs Are Deployed (2026)."
+   "On record: countries where a deployment record or the product owner's own declaration places the DPG.",
+   "Confirmed: those that a source other than the product owner establishes.",
+   "Counted under the DPGA's DPG for DPI definition, live: countries where the DPGA's deployment census (version of 2 Nov 2026) counts a deployment as Live or Live at scale. That census rests mostly on product owner declarations, so this layer is not a subset of the confirmed one. Seven DPGs are not in the census.",
+   "The three layers are never added together.",
+   "People who write half its code: the fewest contributors whose commits make up half of all commits (data as of 22 Sep 2026).",
+   "Madagascar is kept under X-Road while the identity of its system is being verified."
   ],
   "perimeter": "19 DPGs"
  },
  "sources": [
   {
-   "words": "DPG Sustainability and Business Models Knowledge Product — Study's country records and its repository profile",
-   "date": "22 October 2026",
+   "words": "DPG Sustainability and Business Models Knowledge Product — Country records and commit harvest",
+   "date": "16 November 2026",
    "link": null,
    "no_link": "study records, not published",
+   "licence": null
+  },
+  {
+   "words": "Digital Public Goods Alliance — Deployment census, version of 2 November 2026",
+   "date": "17 October 2026",
+   "link": null,
+   "no_link": "working file of the DPGA, not published",
    "licence": null
   }
  ],
@@ -67,118 +86,176 @@
   "headers": [
    "dpg",
    "countries_on_record",
+   "countries_confirmed",
+   "countries_counted_live_by_the_dpga",
    "people_writing_half_of_the_code"
   ],
   "rows": [
    [
-    "DHIS2",
-    "85",
-    "15"
-   ],
-   [
     "OpenFn",
     "44",
+    "0",
+    "8",
     "3"
-   ],
-   [
-    "Apache Fineract",
-    "41",
-    "7"
    ],
    [
     "Mifos X",
     "41",
+    "1",
+    "1",
     "15"
+   ],
+   [
+    "Apache Fineract",
+    "41",
+    "0",
+    "",
+    "7"
    ],
    [
     "Janssen Project",
     "40",
+    "0",
+    "",
     "2"
    ],
    [
     "MOSIP",
     "32",
+    "10",
+    "6",
     "20"
    ],
    [
     "X-Road",
     "21",
+    "3",
+    "8",
     "7"
    ],
    [
     "OpenCRVS",
     "13",
+    "4",
+    "7",
     "6"
-   ],
-   [
-    "DIGIT",
-    "11",
-    "27"
    ],
    [
     "Mojaloop",
     "11",
+    "4",
+    "4",
     "9"
+   ],
+   [
+    "DIGIT",
+    "11",
+    "3",
+    "7",
+    "27"
    ],
    [
     "OpenG2P",
     "10",
+    "2",
+    "3",
     "3"
    ],
    [
     "Mifos Payment Hub EE",
     "7",
+    "0",
+    "",
     "6"
+   ],
+   [
+    "WSO2 Identity Server",
+    "6",
+    "3",
+    "",
+    "22"
    ],
    [
     "OpenSPP",
     "6",
+    "0",
+    "1",
     "3"
    ],
    [
     "Sunbird",
     "6",
+    "0",
+    "1",
     "29"
-   ],
-   [
-    "WSO2 Identity Server",
-    "6",
-    "22"
    ],
    [
     "Inji",
     "5",
+    "0",
+    "3",
     "11"
    ],
    [
     "CREDEBL",
     "3",
+    "0",
+    "",
     "5"
    ],
    [
     "Tazama",
     "3",
+    "0",
+    "",
     "6"
    ],
    [
     "Rafiki",
     "0",
+    "0",
+    "",
     "9"
+   ],
+   [
+    "DHIS2",
+    "85",
+    "12",
+    "73",
+    "15"
    ]
   ]
  },
  "counts": [
   {
-   "key": "country_threshold",
-   "value": "40",
-   "unit": "countries",
-   "label": "Number of countries on record from which a DPG counts as widely deployed in the second sentence"
+   "key": "people_min",
+   "value": "2",
+   "unit": "people",
+   "label": "Fewest people who write half the code of a DPG"
   },
   {
-   "key": "dpgs_at_or_above_threshold",
-   "value": "5",
+   "key": "people_max",
+   "value": "29",
+   "unit": "people",
+   "label": "Most people who write half the code of a DPG"
+  },
+  {
+   "key": "countries_live_set_apart",
+   "value": "73",
+   "unit": "countries",
+   "label": "Countries where the DPGA's census counts a deployment of the DPG shown apart as Live or Live at scale"
+  },
+  {
+   "key": "census_records_set_apart",
+   "value": "80",
+   "unit": "records",
+   "label": "Records of the DPG shown apart in the DPGA's census"
+  },
+  {
+   "key": "dpgs_not_in_the_census",
+   "value": "7",
    "unit": "DPGs",
-   "label": "DPGs on record in at least that many countries"
+   "label": "DPGs of the figure that are not in the DPGA's census"
   }
  ],
  "theme": {
