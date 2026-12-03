@@ -91,6 +91,7 @@ SetEnvIf Request_URI "(/|\.html)$" FIGDOT_C_HTML
 SetEnvIf Request_URI "\.woff2$" FIGDOT_C_FONT
 SetEnvIf Request_URI "^/_svc/service\.[0-9a-f]{8}\.css$" FIGDOT_C_HASHED
 SetEnvIf Request_URI "^/widgets/" FIGDOT_C_WIDGET
+SetEnvIf Request_URI "^/(?:fr/fromages-auvergne|fromages-auvergne)/(?!(?:theme/[^/]+/)?embed/)" FIGDOT_INDEXED
 </IfModule>
 
 # ---- En-têtes : cadre, indexation, cache ----
@@ -100,8 +101,8 @@ Header always set Content-Security-Policy "frame-ancestors *" env=FIGDOT_EMBED
 Header always set Content-Security-Policy "frame-ancestors 'self'" env=!FIGDOT_EMBED
 Header always set X-Frame-Options "SAMEORIGIN" env=!FIGDOT_EMBED
 Header always set X-Content-Type-Options "nosniff"
-# indexation : fermée partout (mode « closed »)
-Header always set X-Robots-Tag "noindex, nofollow"
+# indexation : fermée (mode « closed »), sauf /fr/fromages-auvergne/ et /fromages-auvergne/, intégrations exceptées
+Header always set X-Robots-Tag "noindex, nofollow" env=!FIGDOT_INDEXED
 # cache : la dernière règle qui s'applique l'emporte
 Header set Cache-Control "public, max-age=86400"
 Header set Cache-Control "public, max-age=3600" env=FIGDOT_C_EMBEDJS
