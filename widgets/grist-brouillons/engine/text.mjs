@@ -35,8 +35,10 @@ export function textWidth(theme, s, size, weight = 400, { numeric = false } = {}
 export function ellipsis(theme, s, room, size, weight = 400) {
   let t = String(s ?? "");
   if (textWidth(theme, t, size, weight) <= room) return t;
-  while (t.length > 1 && textWidth(theme, t + "…", size, weight) > room) t = t.slice(0, -1);
-  return t + "…";
+  // la plus longue coupe qui tient, par moitiés : un texte très long ne se mesure pas à chaque signe
+  let lo = 1, hi = t.length;
+  while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (textWidth(theme, t.slice(0, mid) + "…", size, weight) > room) hi = mid - 1; else lo = mid; }
+  return t.slice(0, lo) + "…";
 }
 
 // Runs: [{ text, bold }]. Greedy wrap on spaces, by measured width. Returns lines

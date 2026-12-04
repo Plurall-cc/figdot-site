@@ -18,6 +18,8 @@ import { mix } from "./color.mjs";
 export const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
 const set = (obj, path, v) => {
   const ks = path.split("."); let o = obj;
+  // un chemin vient d'une charte : il ne sort jamais de l'objet (le prototype est commun à tout le programme)
+  if (ks.some(k => k === "__proto__" || k === "prototype" || k === "constructor")) throw new Error(`« ${path} » n'est pas un chemin de charte`);
   for (const k of ks.slice(0, -1)) o = (o[k] ??= {});
   const k = ks[ks.length - 1];
   // two places may fill the same group (data.categorical and the rest of data): merged, never overwritten
