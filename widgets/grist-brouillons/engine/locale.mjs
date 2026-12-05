@@ -28,6 +28,8 @@ export const LABELS = {
     source_access_undated: "Date of access not recorded.", no_public_address: "no public address", source_links: "Links: {n} addresses, listed on the figure page.", source_links_one: "Links: {n} address, listed on the figure page.",
     full_figure: "Full figure, data and sources:", badge: "See in FigDot", figure_number: "Figure {n}",
     frozen: "Data frozen", frozen_on: "Frozen {date}.",
+    total: "Total", seats_total: "seats", wf_level: "Level", wf_up: "Rise", wf_down: "Fall", ts_missing: "No value for {list}.", ts_missing_of: "{label}: no value for {list}.", ts_missing_stack: "No stack for {list}: a part was not measured.", ts_more: "{n} more",
+    ts_column_day: "One column per day.", ts_column_month: "One column per month.", ts_column_quarter: "One column per quarter.", ts_column_year: "One column per year.",
   },
   fr: {
     unit: "Unité", option: "Option", perimeter: "Périmètre", source: "Source", sources: "Sources",
@@ -46,6 +48,8 @@ export const LABELS = {
     source_access_undated: "Date de consultation non conservée.", no_public_address: "sans adresse publique", source_links: "Liens : {n} adresses, listées sur la page de la figure.", source_links_one: "Liens : {n} adresse, listée sur la page de la figure.",
     full_figure: "Figure complète, données et sources :", badge: "Voir dans FigDot", figure_number: "Figure {n}",
     frozen: "Données figées le", frozen_on: "Figées le {date}.",
+    total: "Total", seats_total: "sièges", wf_level: "Niveau", wf_up: "Hausse", wf_down: "Baisse", ts_missing: "Pas de valeur pour {list}.", ts_missing_of: "{label} : pas de valeur pour {list}.", ts_missing_stack: "Pas de pile pour {list} : une part n’a pas été mesurée.", ts_more: "{n} de plus",
+    ts_column_day: "Une colonne par jour.", ts_column_month: "Une colonne par mois.", ts_column_quarter: "Une colonne par trimestre.", ts_column_year: "Une colonne par année.",
   },
 };
 const NUMBERS = { en: "en-US", fr: "fr-FR" };

@@ -234,6 +234,11 @@ export function capabilities(theme, { tokens, lang = "fr" } = {}) {
     traced("essaim", "carries.swarm"),
     traced("radar", "carries.radar"),
     traced("chaîne", "carries.chain"),
+    traced("série temporelle", "carries.timeseries"),
+    traced("camembert", "carries.pie"),
+    traced("hémicycle", "carries.seats"),
+    traced("cascade", "carries.waterfall"),
+    traced("double axe", "carries.dual_axis"),
     traced("flux", "carries.flow"),
     // les barres empilées demandent ce que demandent les barres ; la classe inconnue prend le style « non mesuré » de la charte
     { form: "barres empilées", engine: true, status: status(barsWhy), why: barsWhy, causes: barsCauses, carries: S("carries.stacked"), cannot: S("cannot.stacked") },
@@ -258,7 +263,7 @@ export function capabilities(theme, { tokens, lang = "fr" } = {}) {
 // déclare, si elle veut être contrôlée, par `"capability"` dans figure.json (« carte », « figure sur
 // mesure »…). Sans déclaration, le moteur n'en sait rien : la figure reste refusée par son propre
 // dessin quand la charte lui manque (palette trop courte), jamais par ce verdict.
-export const CAPABILITIES = ["barres", "matrice", "carte", "pentes", "étendue", "nuage", "frise", "essaim", "flux", "radar", "barres empilées", "tableau", "chaîne", "figure sur mesure"];
+export const CAPABILITIES = ["barres", "matrice", "carte", "pentes", "étendue", "nuage", "frise", "essaim", "flux", "radar", "barres empilées", "tableau", "chaîne", "série temporelle", "camembert", "hémicycle", "cascade", "double axe", "figure sur mesure"];
 
 // La capacité que demande une forme déclarative, d'après son spec. Une matrice peint ses classes avec la rampe
 // séquentielle de la charte, sauf si son spec nomme la palette divergente : elle ne dépend alors pas de la rampe.
