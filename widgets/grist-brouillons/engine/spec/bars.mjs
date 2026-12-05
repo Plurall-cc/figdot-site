@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Spec form "bars": one horizontal bar per row, coloured by a class the
 // collection names, an optional reference mark, a value column with its header,
 // and rows that were not measured shown as words, never as a zero-length bar.
@@ -27,7 +29,9 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   // la graisse des valeurs en bout de barre vient de la charte (figure.value_weight), gras par défaut
   const VW = T.figure.value_weight === "regular" ? W.regular : W.bold;
   const F = T.figure, ink = role => C[role], NARROW = T.frame.narrow, share = F.bars.label_share;
-  const fmt = v => locale.formatNumber(v);
+  // les nombres d'une colonne ont les mêmes décimales, celles du plus précis (jusqu'à deux : au-delà, chacun garde les siennes)
+  const same = vs => { const d = Math.max(0, ...vs.filter(v => v != null).map(v => (/[.,](\d+)$/.exec(locale.formatNumber(v % 1)) ?? ["", ""])[1].length)); return d > 0 && d <= 2 ? { decimals: d } : {}; };
+  const asValue = same((encoded.rows || []).map(r => r.value)), fmt = v => locale.formatNumber(v, asValue);
   // numbers in a column: the theme's numeric variant (tabular figures), and its widths
   const num = T.type.numeric ? { style: `font-variant-numeric:${T.type.numeric}` } : {};
   const rows = (encoded.rows || []).map(r => ({ ...r, label: locale.typo(r.label),
@@ -39,11 +43,9 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
     return resolveColor(T, classes[cls].color);
   };
 
-  // Narrow (answer 4): at 640 px or less, when a label would be cut,
-  // each label goes on its own line(s) above its bar and is never cut. Wider, the
-  // layout is the original one, unchanged to the byte.
+  // A label that would be cut goes on its own line(s) above its bar, at any width: it is never cut.
   const longest = Math.max(...rows.map(r => textWidth(T, r.label, fs, W.regular)));
-  let stacked = width <= NARROW && longest > width * share;
+  let stacked = longest > width * share;
   let labelRoom = stacked ? width : Math.min(Math.max(longest, 40), width * share);
   let labelW = stacked ? 0 : labelRoom + S.inline;
   const tailTexts = rows.filter(r => r.value != null).map(r => fmt(r.value));
@@ -51,8 +53,8 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
                             ...tailTexts.map(s => textWidth(T, s, fs, VW, { numeric: true })), 10);
   const tailW = tailRoom + S.inline * 2;
   // la seconde colonne, son en-tête et son unité (sur une seconde ligne d'en-tête)
-  const X = spec.extra || null, xdec = X?.decimals;
-  const extraText = r => (r.extra == null ? null : locale.formatNumber(r.extra, xdec == null ? {} : { decimals: xdec }));
+  const X = spec.extra ? { ...spec.extra, unit: spec.extra.unit?.toLowerCase() === spec.extra.header.toLowerCase() ? undefined : spec.extra.unit } : null, xdec = X?.decimals, asExtra = xdec == null ? same((encoded.rows || []).map(r => r.extra)) : { decimals: xdec };   // une unité qui répète l'en-tête ne s'écrit pas deux fois
+  const extraText = r => (r.extra == null ? null : locale.formatNumber(r.extra, asExtra));
   if (X) for (const r of rows) if (r.extra !== undefined && r.extra !== null && !Number.isFinite(r.extra)) throw new Error(`bars: row "${r.label}": extra is not a number (null when it is not measured)`);
   const extraRoom = X ? Math.max(textWidth(T, X.header, fsSmall, W.regular), X.unit ? textWidth(T, X.unit, fsSmall, W.regular) : 0,
     ...rows.map(r => (r.extra == null ? textWidth(T, locale.labels.not_measured, fsSmall, W.regular) : textWidth(T, extraText(r), fs, W.regular, { numeric: true }))), 10) : 0;
@@ -64,7 +66,7 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   // à la largeur étroite, quand les en-têtes des colonnes de nombres prennent la place des barres, les en-têtes passent à la ligne dans la
   // place que leurs nombres demandent (jamais plus étroite que leur mot le plus long) ; les figures qui tenaient avant n'y passent pas
   let headLines = null;
-  if (barW < 60 && width <= NARROW) {
+  if (barW < Math.max(60, width * 0.4) && width <= NARROW) {
     const word = s => Math.max(0, ...String(s || "").split(/\s+/).map(w => textWidth(T, w, fsSmall, W.regular)));
     const valT = Math.max(...tailTexts.map(s => textWidth(T, s, fs, VW, { numeric: true })), 10);
     tailRoomU = Math.max(valT, word(spec.tail_header));
@@ -75,7 +77,7 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
       const w = String(locale.typo(spec.tail_header)).split(/\s+/), tw = s => textWidth(T, s, fsSmall, W.regular);
       const two = Math.min(...w.slice(1).map((_, i) => Math.max(tw(w.slice(0, i + 1).join(" ")), tw(w.slice(i + 1).join(" ")))));
       const room = two + 0.5, barLeft = width - labelW - (room + S.inline * 2) - (X ? extraRoomU + S.inline * 2 : 0);
-      if (barLeft >= 60 && wrapText(T, locale.typo(spec.tail_header), room, fsSmall, W.regular).length <= 2) tailRoomU = room;
+      if (barLeft >= Math.max(60, width * 0.4) && wrapText(T, locale.typo(spec.tail_header), room, fsSmall, W.regular).length <= 2) tailRoomU = room;
     }
     tailW2 = tailRoomU + S.inline * 2; extraW2 = X ? extraRoomU + S.inline * 2 : 0;
     barW = width - labelW - tailW2 - extraW2;
@@ -89,10 +91,12 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   if (mark && mark.at == null) throw new Error("bars: a mark needs a position");
   // un axe de valeurs (spec.axis : { domain?, ticks?, title? }) ; son domaine fixe l'échelle, qu'aucune barre ne dépasse
   const ax = spec.axis || null;
-  const dataMax = Math.max(...rows.map(r => r.value ?? 0), mark ? mark.at : 0, 1);
+  const dataMax = Math.max(...rows.map(r => r.value ?? 0), mark ? mark.at : 0) || (rows.some(r => r.value < 0) ? 0 : 1), dataMin = Math.min(0, ...rows.map(r => r.value ?? 0), mark ? mark.at : 0);
   if (ax?.domain && ax.domain[1] < dataMax) throw new Error(`bars: le domaine de l'axe s'arrête à ${ax.domain[1]}, une barre ou le repère va à ${dataMax}`);
   const max = ax?.domain ? ax.domain[1] : dataMax;
-  const x = v => labelW + (v / max) * barW;
+  // des valeurs négatives : la barre part du zéro vers la gauche, et le zéro a son trait
+  if (ax?.domain && ax.domain[0] > dataMin) throw new Error(`bars: le domaine de l'axe commence à ${ax.domain[0]}, une barre ou le repère va à ${dataMin}`);
+  const min = dataMin < 0 ? (ax?.domain ? ax.domain[0] : dataMin) : 0, x = v => labelW + ((v - min) / (max - min)) * barW;
   const markItems = [];   // la fin de chaque barre, pour le test de sens
   const rowH = Math.max(S.row, S.bar + S.inline);
   const headH = Math.ceil(fsSmall * T.type.line_height.text) * (headLines ? Math.max(1, headLines.tail.length, headLines.extra.length) : X?.unit ? 2 : 1) + S.inline;
@@ -146,14 +150,15 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
         { "font-size": fsSmall, fill: ink3 }));
       return;
     }
-    parts.push(rect(labelW, cy - S.bar / 2, x(r.value) - labelW, S.bar, { fill: colourOf(r.cls) }));
+    parts.push(min < 0 ? rect(Math.min(x(0), x(r.value)), cy - S.bar / 2, Math.abs(x(r.value) - x(0)), S.bar, { fill: colourOf(r.cls) }) : rect(labelW, cy - S.bar / 2, x(r.value) - labelW, S.bar, { fill: colourOf(r.cls) }));
     markItems.push({ value: r.value, pos: x(r.value) });
     parts.push(text(labelW + barW + S.inline, cy + fs * 0.35, fmt(r.value),
       { "font-size": fs, "font-weight": VW, fill: ink(F.text.value), "data-fit": n1(tailRoomU), ...num }));
   });
+  if (min < 0) for (const { y0, y1, band0 } of geo) parts.push(line(x(0), band0 ?? y0, x(0), y1, { stroke: C.ink_4 ?? ink3, "stroke-width": T.stroke.regular }));   // jamais à travers un libellé
   if (ax) {
     parts.push(line(labelW, bodyEnd, labelW + barW, bodyEnd, { stroke: C.line, "stroke-width": T.stroke.hairline }));
-    const kept = (ax.ticks || []).filter(t => t >= 0 && t <= max);
+    const kept = (ax.ticks || []).filter(t => t >= min && t <= max);
     // une graduation au bord ne sort pas du dessin (le « 0 » coupé à 320 px) : collée au bord, ancrée au début ou à la fin ;
     // deux graduations qui se toucheraient : la seconde est retirée (la première et la dernière restent)
     const placed = [];
@@ -184,7 +189,7 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
     // avec une seconde colonne (les barres sont plus étroites), le libellé du repère reste dans la zone des barres.
     // Sans elle, rien ne change : aucun SVG existant ne bouge (une collection qui n'est pas lue ici comprise).
     const mw = mark.label ? textWidth(T, locale.typo(mark.label), fsSmall, W.regular) : 0;
-    const lx = X && mw <= barW ? Math.min(Math.max(mx, labelW + mw / 2), labelW + barW - mw / 2) : mx;
+    const lx = (X || (spec.tail_header && mx + mw / 2 > labelW + barW)) && mw <= barW ? Math.min(Math.max(mx, labelW + mw / 2), labelW + barW - mw / 2) : mx;
     if (mark.label) parts.push(text(lx, headH - S.inline, locale.typo(mark.label),
       { "font-size": fsSmall, fill: ink3, "text-anchor": "middle" }));
   }

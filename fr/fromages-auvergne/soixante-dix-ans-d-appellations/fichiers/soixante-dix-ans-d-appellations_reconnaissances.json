@@ -65,31 +65,76 @@
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025",
    "date": "6 novembre 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2019-03 — Cahier des charges de l’appellation d’origine « Cantal » / « Fourme de Cantal », homologué par l’arrêté du 3 janvier 2019",
    "date": "3 janvier 2019",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2021-30 — Cahier des charges de l’appellation d’origine « Salers », homologué par l’arrêté du 7 juillet 2021",
    "date": "7 juillet 2021",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "INAO — Fiche produit « Fourme d’Ambert »",
    "date": "2 décembre 2026",
    "link": "https://www.inao.gouv.fr/node/4626/printable/pdf",
-   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2016-53 — Cahier des charges de l’appellation d’origine « Bleu d’Auvergne », homologué par l’arrêté du 16 décembre 2016",
    "date": "16 décembre 2016",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   }
  ],
  "table": {

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Les messages du validateur des chartes, une table par langue (en, fr), à clés stables.
 // Aucun message du validateur n'est écrit ailleurs : un test le vérifie.
 // Une entrée est un gabarit (« {nom} » remplacé) ou une fonction des paramètres, pour les accords.
@@ -45,7 +47,7 @@ const fr = {
   "check.fact_grey_absent": "absent",
   "check.fact_grey_value": "{hex}, {ratio}:1",
   "check.fact_palette": "palette catégorielle : {cat} couleurs ; divergente : {div}",
-  "check.fact_roles_derived": "rôles de couleur du dessin : {n} déclarés sur {total} ; avertissement, complétés par FigDot (D63) pour les barres, les barres empilées et l'essaim : {list}",
+  "check.fact_roles_derived": "rôles de couleur du dessin : {n} déclarés sur {total} ; avertissement, complétés par FigDot pour les barres, les barres empilées et l'essaim : {list}",
   "check.fact_roles_declared": "rôles de couleur du dessin : les {total} déclarés ({list})",
   // ce que chaque forme porte, et ne porte pas
   "carries.bars": ["mise en avant, retrait, couleurs des classes", "encres des libellés, des valeurs et des textes secondaires", "repère en pointillé", "part des libellés", "largeur d'empilement des libellés", "seconde colonne de nombres, non dessinée"],
@@ -67,7 +69,7 @@ const fr = {
   "cannot.table": ["une cellule chiffrée mise en forme : les cellules sont du texte", "une cellule fusionnée, une couleur de fond par cellule"],
   "carries.custom": ["tout jeton que le contrat nomme (couleurs, palettes, tailles, graisses, traits, espaces, trace)"],
   "cannot.custom": ["ce que le code de la figure fixerait lui-même : interdit, et vérifié par tests/literals.test.mjs"],
-  // ---- verdict d'une charte pour une forme (D60)
+  // ---- verdict d'une charte pour une forme
   "verdict.unknown_capability": "capability « {cap} » : une de {list}",
   "verdict.what_titled": "la figure « {title} » ({cap})",
   "verdict.what_plain": "une figure « {cap} »",
@@ -77,6 +79,24 @@ const fr = {
   "verdict.completed": "La charte « {name} » est complétée par FigDot pour {what} : {list}.",
   "verdict.notes": "Sous la charte « {name} », {list}.",
   // ---- rapport (profile-validate.mjs)
+  // ---- l'impression et le fond sombre (output/check.mjs)
+  "print.columns": "impression : composition.print.columns est une liste croissante d'une à quatre largeurs, de 35 à 420 mm",
+  "print.text": "impression : le plus petit texte, {v} points, n'est pas entre {min} et 12",
+  "cmyk.value": "impression : style.cmyk.{path} ({v}) n'est pas une couleur en quatre pourcentages de 0 à 100",
+  "cmyk.total": "impression : style.cmyk.{path} fait {v} % d'encre ; au-dessus de 320 %, bien des presses ne sèchent pas",
+  "dark.text": "fond sombre : « {role} » ({color}) sur {paper} est à {c}:1 ; il faut 4,5:1",
+  "dark.highlight": "fond sombre : la mise en avant ({color}) sur {paper} est à {c}:1 ; il faut 3:1",
+  // ---- les titres et les rôles (title.mjs)
+  "title.case": "titres : la casse « {v} » n'est pas une de celles-ci : {list}",
+  "title.weight": "titres : la graisse {v} n'est pas mesurée pour {family} ; celles qui le sont : {list}",
+  "title.spacing": "titres : l'interlettrage {v} n'est pas entre -0,05 et 0,3 (en parts du corps)",
+  "title.scale": "titres : la taille relative {v} n'est pas entre 0,7 et 2",
+  "title.contrast": "titres : leur couleur {color} sur le papier {paper} est à {c}:1 ; il faut 3:1",
+  "title.mark_position": "titres : la place du soulignement « {v} » n'est pas une de celles-ci : {list}",
+  "title.mark_thickness": "titres : l'épaisseur du soulignement {v} n'est pas entre 0,03 et 1,2 (en parts du corps)",
+  "title.mark_contrast": "titres : leur couleur {color} sur le surligneur {mark} est à {c}:1 ; il faut 3:1",
+  "title.eyebrow_contrast": "surtitre : sa couleur {color} sur le papier {paper} est à {c}:1 ; il faut 4,5:1",
+  "role.unseen": "« {role} » ({color}) est déclaré et rien ne le dessine : le donner aux titres, au surtitre ou au filet du bas (composition.title, composition.rule_bar), ou à une couleur du dessin",
   "report.first_format": " (premier format des chartes : à migrer par tools/migrate-theme.mjs)",
   "report.font_note": "Le droit de servir la police d'un tiers n'est pas établi par le profil : public_font_ok est une déclaration, pas une preuve (question ouverte).",
   "report.title": "Charte « {name} » : {state}",
@@ -157,6 +177,24 @@ const en = {
   "verdict.blocked_draft": "{head}: {why}. It cannot be published under this design system.",
   "verdict.completed": "The design system « {name} » is completed by FigDot for {what}: {list}.",
   "verdict.notes": "Under the design system « {name} », {list}.",
+  // ---- print and dark ground (output/check.mjs)
+  "print.columns": "print: composition.print.columns is an increasing list of one to four widths, from 35 to 420 mm",
+  "print.text": "print: the smallest text, {v} points, is not between {min} and 12",
+  "cmyk.value": "print: style.cmyk.{path} ({v}) is not a colour in four percentages from 0 to 100",
+  "cmyk.total": "print: style.cmyk.{path} is {v} % of ink; above 320 %, many presses do not dry it",
+  "dark.text": "dark ground: « {role} » ({color}) on {paper} is at {c}:1; 4.5:1 is needed",
+  "dark.highlight": "dark ground: the highlight ({color}) on {paper} is at {c}:1; 3:1 is needed",
+  // ---- titles and roles (title.mjs)
+  "title.case": "titles: the case « {v} » is not one of: {list}",
+  "title.weight": "titles: the weight {v} is not measured for {family}; these are: {list}",
+  "title.spacing": "titles: the letter-spacing {v} is not between -0.05 and 0.3 (in parts of the size)",
+  "title.scale": "titles: the relative size {v} is not between 0.7 and 2",
+  "title.contrast": "titles: their colour {color} on the paper {paper} is at {c}:1; 3:1 is needed",
+  "title.mark_position": "titles: the place of the mark « {v} » is not one of: {list}",
+  "title.mark_thickness": "titles: the thickness of the mark {v} is not between 0.03 and 1.2 (in parts of the size)",
+  "title.mark_contrast": "titles: their colour {color} on the highlighter {mark} is at {c}:1; 3:1 is needed",
+  "title.eyebrow_contrast": "line above the title: its colour {color} on the paper {paper} is at {c}:1; 4.5:1 is needed",
+  "role.unseen": "« {role} » ({color}) is declared and nothing draws it: give it to the titles, to the line above them or to the rule at the foot (composition.title, composition.rule_bar), or to a colour of the drawing",
   "report.first_format": " (first format of design systems: to migrate with tools/migrate-theme.mjs)",
   "report.font_note": "The right to serve a third party's font is not established by the profile: public_font_ok is a declaration, not a proof (open question).",
   "report.title": "Design system « {name} »: {state}",

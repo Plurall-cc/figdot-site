@@ -59,6 +59,9 @@
    "Seuls les textes que nomment les documents lus sont portés : d’autres révisions ont pu avoir lieu ; leur nombre ne se compare pas d’un fromage à l’autre.",
    "Une date donnée par l’année seule (1955, 1972, 2014) ou le mois seul (mars 1975) est placée au début de cette année ou de ce mois."
   ],
+  "essential": [
+   "Seuls les textes que nomment les documents lus sont portés : d’autres révisions ont pu avoir lieu ; leur nombre ne se compare pas d’un fromage à l’autre."
+  ],
   "perimeter": "les cinq fromages d’appellation d’Auvergne ; les textes nommés par les cahiers des charges lus et par l’avis de 2020 sur le Cantal"
  },
  "sources": [
@@ -66,43 +69,106 @@
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025",
    "date": "6 novembre 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2019-03 — Cahier des charges de l’appellation d’origine « Cantal » / « Fourme de Cantal », homologué par l’arrêté du 3 janvier 2019",
    "date": "3 janvier 2019",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2020-29 — Avis relatif à l’approbation par la Commission européenne de la modification du cahier des charges de l’appellation d’origine protégée « Cantal »",
    "date": "2020",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-820ee4d1-d6a5-49ac-ad77-26b4bcee90a0/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2021-30 — Cahier des charges de l’appellation d’origine « Salers », homologué par l’arrêté du 7 juillet 2021",
    "date": "7 juillet 2021",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "INAO — Fiche produit « Fourme d’Ambert »",
    "date": "2 décembre 2026",
    "link": "https://www.inao.gouv.fr/node/4626/printable/pdf",
-   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 27-2014 — Cahier des charges de l’appellation d’origine « Fourme d’Ambert », associé à l’avis n° AGRT1413717V",
    "date": "2014",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f539a44c-6486-49b1-a26e-65af495ee3ff/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2016-53 — Cahier des charges de l’appellation d’origine « Bleu d’Auvergne », homologué par l’arrêté du 16 décembre 2016",
    "date": "16 décembre 2016",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "934ae30ccac765a3cd563b97ccd78c365cb30b3b06330a1c67458c2abadea49b"
+    }
+   ]
   }
  ],
  "table": {

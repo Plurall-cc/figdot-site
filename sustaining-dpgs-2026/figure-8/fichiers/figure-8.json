@@ -47,7 +47,19 @@
    "date": "18 November 2026",
    "link": null,
    "no_link": "workshop material, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "3e6aea5900da0bbb5dc53383ca43dfff19d13ecffce0f722a832e3424ab82aef"
+    },
+    {
+     "sha256": "7c7aea6a3337eb50753dee858b861e5384c775ffc59d0718c719568a48d85ada"
+    },
+    {
+     "sha256": "a189686b3bdb7190913f4a066ddaba0c624efe877fae1946662e07a51b12ade0"
+    }
+   ]
   }
  ],
  "table": {

@@ -1,4 +1,6 @@
-// The logic of the widget "FigDot — brouillons" (FD04, D23), with no browser and
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// The logic of the widget "FigDot — brouillons", with no browser and
 // no Grist in it: tested out of a browser (tests/widget.test.mjs). The engine and
 // the draft module are handed in, so that the same file runs in the widget (copies
 // served next to it) and in Node (the repository's own files).
@@ -14,7 +16,7 @@ export function columnarToRows(t) {
 }
 
 // The charters (chartes.json) are the one file the widget fetches, from its own address. Online, a slow
-// or missing answer must be said, not left as a blank widget (FD07, B4): a timeout, and a message that
+// or missing answer must be said, not left as a blank widget: a timeout, and a message that
 // names what to do. `fetchFn` and the delay are handed in, so that Node tests them without a browser.
 export const CHARTES_TIMEOUT_MS = 10000;
 export async function loadChartes(fetchFn, { url = "./chartes.json", timeoutMs = CHARTES_TIMEOUT_MS } = {}) {
@@ -36,29 +38,29 @@ const today = () => new Date().toISOString().slice(0, 10);
 export function makePreview({ engine, draft }) {
   const { prepareResult, drawSpec, composeExport, forTarget, makeLocale, makeFormat, verdict, capabilityOfSpec, completeTheme, sourcesWithoutLink, linkMessage } = engine;
   // the preview of one row: the SVG the build would write for the same inputs
-  return function preview({ row, rows, chartes, width = 720, asOf = today(), lang = "fr", credit = null }) {
+  return function preview({ row, rows, chartes, width = 720, asOf = today(), lang = "fr" }) {
     const d = draft.readDraft(row);
     const theme = chartes[d.charte];
     if (!theme) throw new Error(`la charte « ${d.charte} » n'est pas dans le widget (il connaît ${Object.keys(chartes).join(", ")})`);
-    // l'aperçu est la figure telle qu'elle serait publiée ; `publishable` n'est qu'une information (D62)
+    // l'aperçu est la figure telle qu'elle serait publiée ; `publishable` n'est qu'une information
     const target = "public";
     const locale = makeLocale(lang);
-    // D60 : le verdict de la charte pour cette forme. Un brouillon se construit avec un avertissement ; une figure
+    // le verdict de la charte pour cette forme. Un brouillon se construit avec un avertissement ; une figure
     // qu'aucun dessin ne peut porter (rampe trop courte) est dite en clair, avec la raison du validateur, pas celle du moteur
     const capability = capabilityOfSpec(draft.engineSpec(d));
     const v = verdict(theme, capability, { state: "draft", title: d.title });
     const meta = draft.figureMeta(d);
     const raw = draft.default({ source: { tables: { [d.table]: { rows, as_of: asOf } } }, figure: meta, option: null, figdot: makeFormat(locale) });
     const result = prepareResult(d.figure, meta, raw, locale);
-    // D42 (FD06) : un brouillon dont la source n'a pas de lien se construit, avec un avertissement ; publié, il serait refusé
+    // un brouillon dont la source n'a pas de lien se construit, avec un avertissement ; publié, il serait refusé
     const missing = sourcesWithoutLink(result);
     const linkWarnings = missing.length ? [`${linkMessage(d.title, missing, result.sources?.length ?? 1)} : la figure sera refusée à la publication tant que les colonnes « lien_source » et « sans_adresse » sont vides.`] : [];
-    // D63 : la charte complétée de ce que FigDot sait dériver pour cette forme, comme le fait la construction
+    // la charte complétée de ce que FigDot sait dériver pour cette forme, comme le fait la construction
     const T = forTarget(completeTheme(theme, capability).theme, target);
     let drawing;
     try { drawing = drawSpec(d.figure, result.encoded, draft.engineSpec(d), T, { width: width - 2 * T.space.pad, target, locale, palettes: {} }); }
     catch (e) { throw v.message ? new Error(v.message) : e; }
-    const svg = composeExport({ meta, result, drawings: [drawing], theme: T, width, target, credit, locale });
+    const svg = composeExport({ meta, result, drawings: [drawing], theme: T, width, target, locale });
     return { svg, target, draft: d, result, warnings: [...v.warnings, ...linkWarnings] };
   };
 }

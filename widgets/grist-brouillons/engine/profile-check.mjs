@@ -1,4 +1,6 @@
-// The validator of a chart-family profile (D21), pure: it takes the files
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// The validator of a chart-family profile, pure: it takes the files
 // already read and returns a report. Three parts:
 //   1. each profile.json against the published schema (engine/schema/), and the
 //      keys a composition may never set, named in clear;
@@ -152,10 +154,10 @@ function classedChecks(T, tokens, lang = "fr") {
   const rampL = ramp.map(c => lab(c)[0]);
   const monotone = rampL.every((v, i) => i === 0 || v < rampL[i - 1]);
   const first = contrast(ramp[0], paper);
-  const neighbours = [];
+  const neighbours = [], close = [];
   for (let i = 1; i < ramp.length; i++) {
     const worst = Math.min(...VISIONS.map(k => dE(simulate(ramp[i - 1], k), simulate(ramp[i], k))));
-    if (worst < th.step_difference) neighbours.push(msg(lang, "check.neighbours_item", { i, j: i + 1, a: ramp[i - 1], b: ramp[i], gap: fmtNum(worst, lang, 1) }));
+    if (worst < th.step_difference) { close.push([i, i + 1]); neighbours.push(msg(lang, "check.neighbours_item", { i, j: i + 1, a: ramp[i - 1], b: ramp[i], gap: fmtNum(worst, lang, 1) })); }
   }
   const g = C.ink_4 ? contrast(C.ink_4, paper) : null;
   const greyOk = g != null && g >= th.grey[0] && g < th.grey[1];
@@ -174,13 +176,16 @@ function classedChecks(T, tokens, lang = "fr") {
   if (ramp.length < th.ramp_steps) rampWhy.push(msg(lang, "check.ramp_short", { n: ramp.length, need: th.ramp_steps }));
   if (!monotone) rampWhy.push(msg(lang, "check.ramp_unordered", { lum: rampL.map(v => v.toFixed(0)).join(", ") }));
   if (first < th.first_step) rampWhy.push(msg(lang, "check.ramp_first", { hex: ramp[0], ratio: r(first), need: d1(th.first_step, lang) }));
-  return { ramp, monotone, first, g, why: [...rampWhy, ...(greyWhy ? [greyWhy] : [])],
+  const causes = [...(ramp.length < th.ramp_steps ? [{ code: "ramp_short" }] : []), ...(monotone ? [] : [{ code: "ramp_order", ramp }]), ...(first < th.first_step ? [{ code: "ramp_first" }] : []), ...(greyOk ? [] : [{ code: "grey" }])];
+  return { ramp, monotone, first, g, causes, close, why: [...rampWhy, ...(greyWhy ? [greyWhy] : [])],
     warnings: neighbours.length ? [msg(lang, "check.neighbours", { list: neighbours.join(msg(lang, "derive.list_sep")) })] : [] };
 }
 
 // Le rapport de capacités d'une charte. Pour les formes classées (matrice, carte), la charte est d'abord COMPLÉTÉE de ce
-// que FigDot sait dériver (D63) : rampe trop courte ou à première marche invisible, gris intermédiaire absent ou hors
+// que FigDot sait dériver : rampe trop courte ou à première marche invisible, gris intermédiaire absent ou hors
 // intervalle. La forme ne « ne se construit pas » que pour ce qui ne se dérive pas (rampe non ordonnée du clair au foncé).
+// Chaque forme porte aussi ses causes en données (`causes`, une par phrase de `why`), ce que FigDot a complété (`completed`) et les marches trop
+// proches (`close`) : de quoi regrouper les formes par cause sans relire les phrases.
 export function capabilities(theme, { tokens, lang = "fr" } = {}) {
   const r2l = x => r2(x, lang), S = (k, p) => msg(lang, k, p);
   const T = theme, C = T.color, D = T.data, paper = C.paper, th = THRESHOLDS;
@@ -190,32 +195,37 @@ export function capabilities(theme, { tokens, lang = "fr" } = {}) {
 
   const text = Object.entries(T.figure.text).map(([k, role]) => [k, role, contrast(C[role], paper)]).filter(([, , c]) => c < th.text);
   const hi = contrast(D.highlight, paper);
-  const barsWhy = [];
-  if (hi < th.graphic) barsWhy.push(S("check.highlight", { hex: D.highlight, ratio: r2l(hi), need: th.graphic }));
+  const barsWhy = [], barsCauses = [];
+  if (hi < th.graphic) { barsWhy.push(S("check.highlight", { hex: D.highlight, ratio: r2l(hi), need: th.graphic })); barsCauses.push({ code: "highlight", hex: D.highlight, ratio: hi, need: th.graphic }); }
   const kindLabel = k => S(k === "label" ? "check.kind_label" : k === "value" ? "check.kind_value" : "check.kind_small");
   const textLine = ([k, role, c]) => S("check.text_ink", { kind: kindLabel(k), role, ratio: r2l(c), need: d1(th.text, lang) });
   const textWhy = text.map(textLine);
   for (const t of text) barsWhy.push(textLine(t));
+  const textCauses = text.map(([kind, role, ratio]) => ({ code: "text", kind, role, hex: C[role], ratio, need: th.text }));
+  barsCauses.push(...textCauses);
 
   const status = (why, warn = [], derived = []) => S(why.length ? "check.status_blocked" : warn.length || derived.length ? "check.status_warn" : "check.status_builds");
   const classed = form => {
     const done = completeTheme(T, form, lang), c = classedChecks(done.theme, tokens, lang);
+    for (const x of c.causes) if (x.code === "ramp_order") Object.assign(x, { ramp: D.sequential, hidden: monotone });
     return { classed: c, derived: done.derived, theme: done.theme };
   };
+  // ce que la charte complétée a de plus que la charte : le gris intermédiaire, la rampe
+  const completed = t => [...(t.color.ink_4 !== C.ink_4 ? [{ code: "grey", hex: t.color.ink_4 }] : []), ...(t.data.sequential.join() !== D.sequential.join() ? [{ code: "ramp", colors: t.data.sequential }] : [])];
   const mat = classed("matrice"), car = classed("carte");
   // les formes à traits du catalogue (pentes, étendue, nuage, frise). Elles demandent ce que demandent les
-  // barres (mise en avant, encres) et un gris intermédiaire pour leurs traits secondaires, que FigDot dérive (D63).
+  // barres (mise en avant, encres) et un gris intermédiaire pour leurs traits secondaires, que FigDot dérive.
   const traced = (form, key) => {
     const carries = S(key);
     const done = completeTheme(T, form, lang), g2 = done.theme.color.ink_4 ? contrast(done.theme.color.ink_4, paper) : null;
     const why = [...barsWhy, ...(g2 == null || g2 < th.grey[0] || g2 >= th.grey[1] ? [S("check.grey_missing_short")] : [])];
-    return { form, engine: true, status: status(why, [], done.derived), why, derived: done.derived, carries, cannot: [] };
+    return { form, engine: true, status: status(why, [], done.derived), why, causes: [...barsCauses, ...(why.length > barsWhy.length ? [{ code: "grey" }] : [])], derived: done.derived, completed: completed(done.theme), carries, cannot: [] };
   };
   const forms = [
-    { form: "barres", engine: true, status: status(barsWhy), why: barsWhy, carries: S("carries.bars"), cannot: S("cannot.bars") },
-    { form: "matrice", engine: true, status: status(mat.classed.why, mat.classed.warnings, mat.derived), why: mat.classed.why, warnings: mat.classed.warnings, derived: mat.derived,
+    { form: "barres", engine: true, status: status(barsWhy), why: barsWhy, causes: barsCauses, carries: S("carries.bars"), cannot: S("cannot.bars") },
+    { form: "matrice", engine: true, status: status(mat.classed.why, mat.classed.warnings, mat.derived), why: mat.classed.why, causes: mat.classed.causes, close: mat.classed.close, completed: completed(mat.theme), warnings: mat.classed.warnings, derived: mat.derived,
       carries: S("carries.matrix", { n: mat.theme.data.sequential.length, derived: mat.derived.length > 0, div: D.diverging.length }), cannot: [] },
-    { form: "carte", engine: true, status: status(car.classed.why, car.classed.warnings, car.derived), why: car.classed.why, warnings: car.classed.warnings, derived: car.derived,
+    { form: "carte", engine: true, status: status(car.classed.why, car.classed.warnings, car.derived), why: car.classed.why, causes: car.classed.causes, close: car.classed.close, completed: completed(car.theme), warnings: car.classed.warnings, derived: car.derived,
       carries: S("carries.map", { n: car.theme.data.sequential.length, derived: car.derived.length > 0 }), cannot: S("cannot.map") },
     traced("pentes", "carries.slopes"),
     traced("étendue", "carries.range"),
@@ -226,9 +236,9 @@ export function capabilities(theme, { tokens, lang = "fr" } = {}) {
     traced("chaîne", "carries.chain"),
     traced("flux", "carries.flow"),
     // les barres empilées demandent ce que demandent les barres ; la classe inconnue prend le style « non mesuré » de la charte
-    { form: "barres empilées", engine: true, status: status(barsWhy), why: barsWhy, carries: S("carries.stacked"), cannot: S("cannot.stacked") },
+    { form: "barres empilées", engine: true, status: status(barsWhy), why: barsWhy, causes: barsCauses, carries: S("carries.stacked"), cannot: S("cannot.stacked") },
     // le tableau de texte ne demande que les encres des textes
-    { form: "tableau", engine: true, status: status(textWhy), why: textWhy, carries: S("carries.table"), cannot: S("cannot.table") },
+    { form: "tableau", engine: true, status: status(textWhy), why: textWhy, causes: textCauses, carries: S("carries.table"), cannot: S("cannot.table") },
     { form: "figure sur mesure", engine: false, status: S("check.status_builds"), why: [], carries: S("carries.custom"), cannot: S("cannot.custom") },
   ];
   facts.push(S("check.fact_ramp", { n: ramp.length, first: r2l(first), unordered: monotone ? "" : S("check.fact_unordered") }));
@@ -240,10 +250,10 @@ export function capabilities(theme, { tokens, lang = "fr" } = {}) {
   facts.push(rolesDerived.length
     ? S("check.fact_roles_derived", { n: DRAWING_ROLES.length - rolesDerived.length, total: DRAWING_ROLES.length, list: rolesDerived.join(S("derive.list_sep")) })
     : S("check.fact_roles_declared", { total: DRAWING_ROLES.length, list: DRAWING_ROLES.map(r => `${r} ${r === "hollow" ? `${D.roles.hollow.fill}/${D.roles.hollow.stroke}` : D.roles[r]}`).join(", ") }));
-  return { forms, facts, thresholds: th, roles_derived: rolesDerived };
+  return { forms, facts, paper, thresholds: th, roles_derived: rolesDerived };
 }
 
-// ---------- D60 : une figure ne se publie pas sous une charte qui ne peut pas la porter ----------
+// ---------- une figure ne se publie pas sous une charte qui ne peut pas la porter ----------
 // Une figure déclarative a la capacité de sa forme (barres, matrice) ; une figure sur mesure la
 // déclare, si elle veut être contrôlée, par `"capability"` dans figure.json (« carte », « figure sur
 // mesure »…). Sans déclaration, le moteur n'en sait rien : la figure reste refusée par son propre
@@ -278,7 +288,7 @@ export function verdict(theme, capability, { state = "draft", title = null, toke
     message: blocked ? S("verdict.blocked", { head, why: joined }) : null,
     warnings: [
       ...(blocked && !refuse ? [S("verdict.blocked_draft", { head, why: joined })] : []),
-      // D63 : ce que FigDot a dérivé pour que la forme se construise, dit à chaque fois
+      // ce que FigDot a dérivé pour que la forme se construise, dit à chaque fois
       ...(derived.length ? [S("verdict.completed", { name: theme.name, what, list: derived.join(sep) })] : []),
       ...(notes.length ? [S("verdict.notes", { name: theme.name, list: notes.join(sep) })] : []),
     ],

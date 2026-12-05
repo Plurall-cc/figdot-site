@@ -55,6 +55,9 @@
   "notes": [
    "One point per widely shared component. Horizontal: how many DPGs declare it, a measure of how much of this sample leans on it. Vertical: how many warning signs it raises. Points sharing a position are spread apart in a fixed order. A hollow point is a component on which no sign could be read."
   ],
+  "essential": [
+   "One point per widely shared component. Horizontal: how many DPGs declare it, a measure of how much of this sample leans on it. Vertical: how many warning signs it raises. Points sharing a position are spread apart in a fixed order. A hollow point is a component on which no sign could be read."
+  ],
   "definitions": [
    "The signs: one person, or no one, writes the code (83 components — 63 on the commit reading alone, 2 on the account reading alone, 18 on both); gone quiet, or archived (6, of which 4 quiet and 2 archived); its own maintenance check fails, the OpenSSF Scorecard \"Maintained\" check scoring 0 (17, and 24 components with no card read).",
    "The unmaintained sign is adapted from Miller et al. 2025, on 28,100 widely used npm packages. Maintainer activity means commits, issue comments and issue closures; regular maintenance means ten or more such events a year. We read the rule as a state — is this component maintained today — rather than as the event that study detects. Applied as written, with abandonment dated from the last commit, the rule flags none of the 144 components.",
@@ -72,26 +75,92 @@
    "date": "3 October 2026",
    "link": null,
    "no_link": "working document of the study, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-11-28T18:09:15.728Z",
+   "fingerprints": [
+    {
+     "sha256": "c58f3af4b8210212ff62afa82b93b1a7a28ab9eaec1d238d45b0850fc8d7b009"
+    },
+    {
+     "sha256": "d483f8590a93e26a05c221284641bd5ed2665f2c536f44d007250d502f75892e"
+    },
+    {
+     "sha256": "77c700634928cfb7e2d3f727c5d7beb3de6cb00d1f8bcc55761eadf1de883941"
+    },
+    {
+     "sha256": "c69dd6bdd06c35e1b50b49c85c35894342b1aed1da835f80f31580157d509f0c"
+    }
+   ]
   },
   {
    "words": "OpenSSF — Scorecard, Maintained check",
    "date": "Date of access not recorded.",
    "link": "https://github.com/ossf/scorecard/blob/main/docs/checks.md#maintained",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-11-28T18:09:15.728Z",
+   "fingerprints": [
+    {
+     "sha256": "c58f3af4b8210212ff62afa82b93b1a7a28ab9eaec1d238d45b0850fc8d7b009"
+    },
+    {
+     "sha256": "d483f8590a93e26a05c221284641bd5ed2665f2c536f44d007250d502f75892e"
+    },
+    {
+     "sha256": "77c700634928cfb7e2d3f727c5d7beb3de6cb00d1f8bcc55761eadf1de883941"
+    },
+    {
+     "sha256": "c69dd6bdd06c35e1b50b49c85c35894342b1aed1da835f80f31580157d509f0c"
+    }
+   ]
   },
   {
    "words": "Google Open Source Insights — Deps.dev, link between each package and its source repository",
    "date": "Date of access not recorded.",
    "link": "https://deps.dev",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-11-28T18:09:15.728Z",
+   "fingerprints": [
+    {
+     "sha256": "c58f3af4b8210212ff62afa82b93b1a7a28ab9eaec1d238d45b0850fc8d7b009"
+    },
+    {
+     "sha256": "d483f8590a93e26a05c221284641bd5ed2665f2c536f44d007250d502f75892e"
+    },
+    {
+     "sha256": "77c700634928cfb7e2d3f727c5d7beb3de6cb00d1f8bcc55761eadf1de883941"
+    },
+    {
+     "sha256": "c69dd6bdd06c35e1b50b49c85c35894342b1aed1da835f80f31580157d509f0c"
+    }
+   ]
   },
   {
    "words": "Public code repositories of the components — Commit history and repository metadata",
    "date": "3 October 2026",
    "link": null,
    "links_count": 120,
-   "licence": null
+   "licence": null,
+   "frozen": "2026-11-28T18:09:15.728Z",
+   "fingerprints": [
+    {
+     "sha256": "c58f3af4b8210212ff62afa82b93b1a7a28ab9eaec1d238d45b0850fc8d7b009"
+    },
+    {
+     "sha256": "d483f8590a93e26a05c221284641bd5ed2665f2c536f44d007250d502f75892e"
+    },
+    {
+     "sha256": "77c700634928cfb7e2d3f727c5d7beb3de6cb00d1f8bcc55761eadf1de883941"
+    },
+    {
+     "sha256": "c69dd6bdd06c35e1b50b49c85c35894342b1aed1da835f80f31580157d509f0c"
+    },
+    {
+     "sha256": "b930c09f8bcb3167ad7fc1796b6878d38755022f4c2c7068246fc4ac2d509079"
+    },
+    {
+     "sha256": "72e0b38b7f1943a363dd1b48dcd9c6f7c87045fbf9b152432171034f4e6801ba"
+    }
+   ]
   }
  ],
  "table": {

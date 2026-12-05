@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Colour measures, pure (no Node module): WCAG 2.x contrast, CIE76 colour
 // difference in CIELAB, and colour-vision simulation (Machado, Oliveira and
 // Fernandes 2009, severity 1.0). Moved from tools/theme-report.mjs, for
@@ -29,7 +31,7 @@ export const lab = h => {
 export const dE = (a, b) => { const p = lab(a), q = lab(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
 
 
-// ---------- OKLab (Björn Ottosson, 2020), pour dériver des couleurs (D63) ----------
+// ---------- OKLab (Björn Ottosson, 2020), pour dériver des couleurs ----------
 // Un mélange en OKLab garde une teinte et une clarté qui varient régulièrement : c'est ce qu'il faut pour
 // intercaler une marche dans une rampe ou un gris entre l'encre et le papier.
 export const toOklab = h => {
@@ -45,7 +47,25 @@ export const fromOklab = ([L_, a, b]) => {
   return "#" + rgb.map(v => Math.round(Math.min(1, Math.max(0, unlin(Math.min(1, Math.max(0, v))))) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
 };
 // t = 0 : a ; t = 1 : b
+export const BLACK = fromOklab([0, 0, 0]), WHITE = fromOklab([1, 0, 0]);
 export const mix = (a, b, t) => { const p = toOklab(a), q = toOklab(b); return fromOklab(p.map((v, i) => v + (q[i] - v) * t)); };
+
+// La couleur la plus proche (OKLab) qui atteint `target` sur un fond, dans la même teinte : on change la clarté d'abord, la saturation si cela rapproche.
+export function nearestAt(hex, bg, target) {
+  if (contrast(hex, bg) >= target) return hex.toUpperCase();
+  const p = toOklab(hex), far = q => Math.hypot(...toOklab(q).map((v, i) => v - p[i]));
+  let best = null;
+  for (const end of [0, 1]) for (let s = 1; s >= 0; s -= 0.05) {
+    const at = l => fromOklab([l, p[1] * s, p[2] * s]);
+    if (contrast(at(end), bg) < target) continue;
+    let lo = p[0], hi = end;
+    for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (contrast(at(m), bg) >= target) hi = m; else lo = m; }
+    const c = at(hi), d = far(c);
+    if (contrast(c, bg) >= target && (!best || d < best.d)) best = { c, d };
+  }
+  const black = BLACK, white = WHITE;
+  return best?.c ?? (contrast(black, bg) > contrast(white, bg) ? black : white);
+}
 
 // Une encre lisible sur un fond : la couleur elle-même si elle atteint `target` ; sinon assombrie (ou éclaircie, sur un fond sombre) juste assez
 // pour l'atteindre, en OKLab, sans changer de teinte : un accent reste de sa couleur. Déterminée, rien n'est écrit en dur.

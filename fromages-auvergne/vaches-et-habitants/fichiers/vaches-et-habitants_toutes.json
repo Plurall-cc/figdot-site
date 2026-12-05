@@ -70,6 +70,10 @@
    "80 communes without a cow are drawn on the zero line, off the scale.",
    "7 herds are flagged as estimated by the source."
   ],
+  "essential": [
+   "Statistical confidentiality: 351 communes are not drawn, their herd is not published; it is never estimated here. In 116 of them, the only category published (dairy or suckler) already exceeds the number of inhabitants.",
+   "80 communes without a cow are drawn on the zero line, off the scale."
+  ],
   "perimeter": "the 889 communes of 2020 whose territory belongs to one of the five areas, across eight départements; Neussargues en Pinatelle counts as one, it has split into 5 communes since"
  },
  "sources": [
@@ -77,25 +81,76 @@
    "words": "Agreste, French Ministry of Agriculture — 2020 agricultural census, number of dairy cows and suckler cows by commune (Cartostat)",
    "date": "2020",
    "link": "https://stats.agriculture.gouv.fr/cartostat/#c=indicator&i=elev_2020_2.vaclait20&t=A02&view=map11",
-   "licence": "Licence Ouverte / Open Licence (fr-lo)"
+   "licence": "Licence Ouverte / Open Licence (fr-lo)",
+   "frozen": "2026-12-02T19:35Z",
+   "fingerprints": [
+    {
+     "sha256": "2aa17fc6cb08905e038ddde411ce5f15dbd08f4799c2387b4a5bec705d212619"
+    }
+   ]
   },
   {
    "words": "Insee — 2020 legal populations, municipal population of communes",
    "date": "1 January 2020",
    "link": "https://www.insee.fr/fr/statistiques/6683035?sommaire=6683037",
-   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)"
+   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "frozen": "2026-12-02T19:37Z",
+   "fingerprints": [
+    {
+     "sha256": "5d9c745ad4c0f9194ec6f99e0d0c5998dd6cc0c5b99b62faa5e787b6a47580f6"
+    }
+   ]
   },
   {
    "words": "INAO — Geographic areas of the designations of origin, list of communes by area",
    "date": "9 October 2025",
    "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
-   "licence": "Licence Ouverte / Open Licence (Etalab, fr-lo)"
+   "licence": "Licence Ouverte / Open Licence (Etalab, fr-lo)",
+   "frozen": "2026-11-23T14:32:52Z",
+   "fingerprints": [
+    {
+     "sha256": "7e2472ab7550d8cc3426816040310952365148b5483d0b6cb9a7e70c33fa9cbe"
+    }
+   ]
   },
   {
    "words": "Insee — Official geographic code on 1 January 2025, communes and changes to communes",
    "date": "1 January 2025",
    "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
-   "licence": "Licence Ouverte / Open Licence (fr-lo)"
+   "licence": "Licence Ouverte / Open Licence (fr-lo)",
+   "frozen": "2026-11-24T12:32:08Z",
+   "fingerprints": [
+    {
+     "sha256": "3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e"
+    },
+    {
+     "sha256": "731fca6b9d330b70d654c3c019f43048df376a90dcb93414641526adc21d8c84"
+    },
+    {
+     "sha256": "71c9c31b32577a346ae33d411b244a86940ca8bf5678b07314e6d31fcec02b9b"
+    },
+    {
+     "sha256": "1262a74dc88e0664800e002b524866f558fc95cd8cd84943a9db9d718a307f3e"
+    },
+    {
+     "sha256": "c4ff73be84b864afe1ace76b33430b8fbfce05a520519f404b306c54b026bce5"
+    },
+    {
+     "sha256": "30d87896d0ecf3a10d733bea8d9966ff75522c07f6f18dea91d05f6004d62289"
+    },
+    {
+     "sha256": "997f9103b4beae02c22fb587c35661e5724790e06635f924b3bdc76aa85f3d79"
+    },
+    {
+     "sha256": "09ac54033498c9c456b06727e95ce708528197c96bba9018a2204d758a36db67"
+    },
+    {
+     "sha256": "c0e5cd7d7a9211c495485121744c0a91c3ca1798dac3b4f2505f037b4916a52b"
+    },
+    {
+     "sha256": "436cd0f269c316d7b987c2ad10bd0f2883a05cb4150d7c996baff96abc5df40c"
+    }
+   ]
   }
  ],
  "table": {

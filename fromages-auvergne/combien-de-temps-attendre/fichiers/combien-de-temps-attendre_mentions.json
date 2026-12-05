@@ -58,6 +58,9 @@
   "notes": [
    "Each length runs from the starting point its specification sets, written next to the name: they do not compare day for day."
   ],
+  "essential": [
+   "Each length runs from the starting point its specification sets, written next to the name: they do not compare day for day."
+  ],
   "perimeter": "the five specifications in force that were found, temporary changes (droughts) left out; the standard format of Saint-Nectaire (21 days for the small format)"
  },
  "sources": [
@@ -65,31 +68,76 @@
    "words": "French Ministry of Agriculture, Official Bulletin no. 2025-47 of 20 November 2025 — Specification of the protected designation of origin “Saint-Nectaire”, approved by the order of 6 November 2025",
    "date": "6 November 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "French Ministry of Agriculture, Official Bulletin no. 2019-03 — Specification of the designation of origin “Cantal” / “Fourme de Cantal”, approved by the order of 3 January 2019",
    "date": "3 January 2019",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
-   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "French Ministry of Agriculture, Official Bulletin no. 27-2014 — Specification of the designation of origin “Fourme d'Ambert”, attached to notice no. AGRT1413717V",
    "date": "2014",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f539a44c-6486-49b1-a26e-65af495ee3ff/telechargement",
-   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "French Ministry of Agriculture, Official Bulletin no. 2016-53 — Specification of the designation of origin “Bleu d'Auvergne”, approved by the order of 16 December 2016",
    "date": "16 December 2016",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
-   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "French Ministry of Agriculture, Official Bulletin no. 2021-30 — Specification of the designation of origin “Salers”, approved by the order of 7 July 2021",
    "date": "7 July 2021",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
-   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   }
  ],
  "table": {

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Formatting only: no function here counts, filters or divides.
 //
 // Every function is bound to a locale (locale.mjs). The functions exported by

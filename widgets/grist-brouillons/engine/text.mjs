@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Text width from the advance widths a theme carries (measured on its own font
 // when the theme was built). No DOM is needed to lay out a figure; the overflow
 // check in a real browser is what proves the estimate held.
@@ -34,7 +36,7 @@ export function textWidth(theme, s, size, weight = 400, { numeric = false } = {}
 
 export function ellipsis(theme, s, room, size, weight = 400) {
   let t = String(s ?? "");
-  if (textWidth(theme, t, size, weight) <= room) return t;
+  if (textWidth(theme, t, size, weight) <= room + 1e-6) return t;   // une place mesurée sur le texte lui-même ne le coupe pas pour un arrondi
   // la plus longue coupe qui tient, par moitiés : un texte très long ne se mesure pas à chaque signe
   let lo = 1, hi = t.length;
   while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (textWidth(theme, t.slice(0, mid) + "…", size, weight) > room) hi = mid - 1; else lo = mid; }
@@ -51,14 +53,16 @@ export function wrapRuns(theme, runs, room, size, weights = { regular: 400, bold
     const parts = String(r.text).split(/([ \t\n\r]+)/);
     for (const p of parts) if (p !== "") words.push({ text: p, bold: !!r.bold, space: /^[ \t\n\r]+$/.test(p) });
   }
+  // un mot va jusqu'à l'espace suivante, même quand sa graisse change en route : « 59 % », « (−23 %) » ne se coupent pas après le nombre en gras
+  const glued = words.map((x, i) => !x.space && i > 0 && !words[i - 1].space);
   const lines = [];
   let line = [], width = 0;
   const w = x => textWidth(theme, x.space ? " " : x.text, size, x.bold ? weights.bold : weights.regular);
-  for (const x of words) {
+  for (const [i, x] of words.entries()) {
     if (x.space) { if (line.length) { line.push({ text: " ", bold: x.bold, space: true }); width += w(x); } continue; }
-    const ww = w(x);
+    const ww = w(x); let whole = ww; for (let k = i + 1; glued[k]; k++) whole += w(words[k]);
     // une tolérance d'arrondi : un texte dont la colonne a été mesurée sur lui-même (barres empilées) ne passe plus à la ligne pour un millième de pixel
-    if (line.length && width + ww > room + 1e-6) {
+    if (line.length && !glued[i] && width + whole > room + 1e-6) {
       while (line.length && line[line.length - 1].space) line.pop();
       lines.push(line); line = []; width = 0;
     }

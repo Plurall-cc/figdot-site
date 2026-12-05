@@ -56,6 +56,10 @@
    "Where each DPG is on record, what confirms it, and what the DPGA counts as live, against the people who write half its code.",
    "Three layers, never added together."
   ],
+  "essential": [
+   "Where each DPG is on record, what confirms it, and what the DPGA counts as live, against the people who write half its code.",
+   "Three layers, never added together."
+  ],
   "definitions": [
    "On record: countries where a deployment record or the product owner's own declaration places the DPG.",
    "Confirmed: those that a source other than the product owner establishes.",
@@ -72,14 +76,44 @@
    "date": "16 November 2026",
    "link": null,
    "no_link": "study records, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "6d190149c1bd9292df9835f29f6078808bdb06646e41780b2a7265b8b0c402e0"
+    },
+    {
+     "sha256": "92aaac6d3b7e4806dd2f57f26db7cec7b32a8d44965cf2a1cb0f53cb86fec3e0"
+    },
+    {
+     "sha256": "e9e6281d7a0181efe66ed6c96249b03252a33b4f40d0b9761ada7c251614e92c"
+    },
+    {
+     "sha256": "79bfcfd09392eed97ea8e468e204954f901be829e4e9f813112ddae1adcd0b9c"
+    }
+   ]
   },
   {
    "words": "Digital Public Goods Alliance — Deployment census, version of 2 November 2026",
    "date": "17 October 2026",
    "link": null,
    "no_link": "working file of the DPGA, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "6d190149c1bd9292df9835f29f6078808bdb06646e41780b2a7265b8b0c402e0"
+    },
+    {
+     "sha256": "92aaac6d3b7e4806dd2f57f26db7cec7b32a8d44965cf2a1cb0f53cb86fec3e0"
+    },
+    {
+     "sha256": "e9e6281d7a0181efe66ed6c96249b03252a33b4f40d0b9761ada7c251614e92c"
+    },
+    {
+     "sha256": "79bfcfd09392eed97ea8e468e204954f901be829e4e9f813112ddae1adcd0b9c"
+    }
+   ]
   }
  ],
  "table": {

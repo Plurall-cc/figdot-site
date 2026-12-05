@@ -47,7 +47,19 @@
    "date": "Date of access not recorded.",
    "link": null,
    "no_link": "interview notes, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "1df73fa1b51f7a347accc81592d2b1beac895ac45b15662131c9037849883949"
+    },
+    {
+     "sha256": "2ac961a63a71813af5ce6c08c8012351f0a1bbf3c55d7c2c357d91688b2335f0"
+    },
+    {
+     "sha256": "d924bea4528b62ebde1500ea7de8186ff13da760319ead9eb9c5241caa0523ac"
+    }
+   ]
   }
  ],
  "table": {

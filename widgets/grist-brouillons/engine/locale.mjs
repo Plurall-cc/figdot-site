@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The language of a collection. A collection declares its locale in
 // collection.json ("locale": "fr", or { "lang": "fr", "labels": { ... } }); the
 // engine then writes every frame label, every number and every date in it.
@@ -21,10 +23,11 @@ export const LABELS = {
     stacked_moved_one: "{n} segment too narrow for its label: {list}.", stacked_moved_other: "{n} segments too narrow for their label: {list}.",
     stacked_rounded: "Shares are rounded: those of a bar may not add up to exactly 100%.",
     chain_empty: "no public source",
-    source_files_one: "{n} file", source_files_other: "{n} files", definitions: "Definitions", source_addresses_one: "{n} address", source_addresses_other: "{n} addresses", source_reading_undated: "reading date not recorded",
+    source_files_one: "{n} file", source_files_other: "{n} files", definitions: "Definitions", details: "Details", source_addresses_one: "{n} address", source_addresses_other: "{n} addresses", source_reading_undated: "reading date not recorded",
     stacked_band: "The last bar shares out the same total, {total}, by {criterion}; it is drawn at its own scale, not at the scale of the bars above.",
     source_access_undated: "Date of access not recorded.", no_public_address: "no public address", source_links: "Links: {n} addresses, listed on the figure page.", source_links_one: "Links: {n} address, listed on the figure page.",
     full_figure: "Full figure, data and sources:", badge: "See in FigDot", figure_number: "Figure {n}",
+    frozen: "Data frozen", frozen_on: "Frozen {date}.",
   },
   fr: {
     unit: "Unité", option: "Option", perimeter: "Périmètre", source: "Source", sources: "Sources",
@@ -38,10 +41,11 @@ export const LABELS = {
     stacked_moved_one: "{n} segment trop étroit pour son étiquette : {list}.", stacked_moved_other: "{n} segments trop étroits pour leur étiquette : {list}.",
     stacked_rounded: "Les parts sont arrondies : celles d'une barre peuvent ne pas faire exactement 100 %.",
     chain_empty: "aucune source publique",
-    source_files_one: "{n} fichier", source_files_other: "{n} fichiers", definitions: "Définitions", source_addresses_one: "{n} adresse", source_addresses_other: "{n} adresses", source_reading_undated: "date de lecture non relevée",
+    source_files_one: "{n} fichier", source_files_other: "{n} fichiers", definitions: "Définitions", details: "Détails", source_addresses_one: "{n} adresse", source_addresses_other: "{n} adresses", source_reading_undated: "date de lecture non relevée",
     stacked_band: "La dernière barre répartit le même total, {total}, selon {criterion} ; elle est dessinée à sa propre échelle, pas à celle des barres du dessus.",
     source_access_undated: "Date de consultation non conservée.", no_public_address: "sans adresse publique", source_links: "Liens : {n} adresses, listées sur la page de la figure.", source_links_one: "Liens : {n} adresse, listée sur la page de la figure.",
     full_figure: "Figure complète, données et sources :", badge: "Voir dans FigDot", figure_number: "Figure {n}",
+    frozen: "Données figées le", frozen_on: "Figées le {date}.",
   },
 };
 const NUMBERS = { en: "en-US", fr: "fr-FR" };
@@ -71,6 +75,13 @@ function dateFr(stamp) {
   if (!d) return `${month} ${y}`;
   const day = Number(d);
   return `${day === 1 ? "1er" : day} ${month} ${y}`;
+}
+// la date courte d'une ligne compacte, ses espaces insécables : « 2 déc. 2026 », « 2 Dec 2026 » ; elle passe à la ligne entière, jamais coupée
+const SHORT_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."], SHORT_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function dateShort(stamp, months) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(stamp));
+  if (!m) throw new Error(`date not understood: ${stamp}`);
+  return [Number(m[3]), months[Number(m[2]) - 1], m[1]].join(NBSP);
 }
 const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 // "2026-10-22" -> "22 October 2026" ; "2026-10" -> "October 2026" ; "2026" -> "2026"
@@ -112,6 +123,7 @@ export function makeLocale(conf) {
     lang, numbers, labels: Object.freeze(labels),
     formatNumber,
     formatDate: fr ? dateFr : dateEn,
+    formatDateShort: stamp => dateShort(stamp, fr ? SHORT_FR : SHORT_EN),
     typo: fr ? typoFr : s => String(s),
     // "Unit: x" / "Unité : x"
     colon: fr ? NBSP + ": " : ": ",

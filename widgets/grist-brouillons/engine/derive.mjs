@@ -1,4 +1,6 @@
-// Compléter une charte par dérivation tracée (D63). Une charte faite pour des documents n'a pas
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Compléter une charte par dérivation tracée. Une charte faite pour des documents n'a pas
 // toujours de quoi rendre une carte ou une matrice : une rampe séquentielle trop courte, une première marche
 // invisible sur le papier, pas de gris intermédiaire. Plutôt que de refuser la figure, FigDot dérive ce qui
 // manque DES COULEURS DE LA CHARTE, par un calcul déterministe, et le dit : chaque valeur dérivée porte sa

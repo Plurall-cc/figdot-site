@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // From a computed result to a framed SVG, the pure steps: what
 // compute must return, the sources, the locale's typography, the declarative
 // forms, the frame. No file system: the engine runs them in Node (collection.mjs,
@@ -8,7 +10,7 @@ import { schemaErrors } from "./profile-check.mjs";
 import { composeExport } from "./frame.mjs";
 export { composeExport };
 
-// The four-module contract (D24): a figure.json says its format; an older one is
+// The four-module contract: a figure.json says its format; an older one is
 // refused with the command that migrates it (engine/lib/migrate.mjs).
 export const FIGURE_FORMAT = "figdot.figure/2";
 export const MIGRATE_HINT = dir => `lancez « node <moteur>/cli.mjs migrate --collection ${dir ?? "<collection>"} » (contrat à quatre modules)`;
@@ -38,15 +40,15 @@ function checkResult(name, r, meta) {
   for (const k of ["unit", "option_label", "source_words", "source_link", "source_no_link", "source_licence"]) if (k in r && r[k] != null && blank(r[k])) bad(k);
 }
 
-// A link to the origin of a source (D42): an absolute http(s) address. Never made up.
+// A link to the origin of a source: an absolute http(s) address. Never made up.
 const LINK = /^https?:\/\/\S+$/;
 const checkLink = (name, where, l, noLink) => {
   if (l != null && !LINK.test(String(l))) throw new Error(`${name}: ${where}: link "${l}" is not an http(s) address`);
-  // D65 : « no_link » dit pourquoi la source n'a pas d'adresse publique ; il exclut un lien
+  // « no_link » dit pourquoi la source n'a pas d'adresse publique ; il exclut un lien
   if (noLink != null && blank(noLink)) throw new Error(`${name}: ${where}: no_link is blank (give the reason there is no public address, or drop it)`);
   if (noLink != null && !blank(l)) throw new Error(`${name}: ${where}: give either a link or no_link, not both`);
 };
-// D71 : la licence d'une source, telle que relevée dans la provenance de la collection. Facultative
+// la licence d'une source, telle que relevée dans la provenance de la collection. Facultative
 // (une source sans licence relevée l'affiche comme « non relevée ») ; jamais vide quand elle est donnée.
 const checkLicence = (name, where, lic) => {
   if (lic != null && (typeof lic !== "string" || blank(lic))) throw new Error(`${name}: ${where}: licence must be the words of the licence as recorded in the provenance (a non-empty string), or be left out`);
@@ -62,11 +64,14 @@ function checkSources(name, r, checkFile) {
     if (!Array.isArray(r.sources) || !r.sources.length) throw new Error(`${name}: sources must be a non-empty list`);
     for (const [i, s] of r.sources.entries()) {
       if (blank(s?.words)) throw new Error(`${name}: source ${i + 1} has no words`);
+      if (s.short != null && (typeof s.short !== "string" || blank(s.short))) throw new Error(`${name}: source ${i + 1}: short is the issuer's name in the compact line, a non-empty string`);
       if (s.files != null) {
         if (!Array.isArray(s.files) || s.files.some(blank)) throw new Error(`${name}: source ${i + 1}: files must be a list of paths`);
         for (const f of s.files) if (checkFile && !checkFile(f)) throw new Error(`${name}: source ${i + 1} names ${f}, which does not exist in the collection`);
       }
       if (s.as_of != null && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(String(s.as_of))) throw new Error(`${name}: source ${i + 1}: as_of "${s.as_of}" is not YYYY, YYYY-MM or YYYY-MM-DD`);
+      // le jour où ses données ont été figées (téléchargées, lues, exportées), à l'heure près si on la sait
+      if (s.frozen != null && !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/.test(String(s.frozen))) throw new Error(`${name}: source ${i + 1}: frozen "${s.frozen}" is not YYYY-MM-DD (or an ISO 8601 date and time)`);
       // des sources sœurs (un jeu de données en plusieurs fichiers, une adresse chacun) : `links`, au moins deux
       // adresses, à la place de `link` ; la source s'écrit une fois dans l'image, avec le nombre de fichiers
       if (s.links != null) {
@@ -90,8 +95,8 @@ function checkSources(name, r, checkFile) {
   else { checkLink(name, "source", r.source_link, r.source_no_link); checkLicence(name, "source", r.source_licence); }
 }
 
-// The sources of a result that have neither a link to their origin (D42) nor a stated
-// reason for having none (D65): refused for a published figure, a warning for a draft.
+// The sources of a result that have neither a link to their origin nor a stated
+// reason for having none: refused for a published figure, a warning for a draft.
 // [{ n, words }], n from 1.
 export function sourcesWithoutLink(r) {
   const list = r.sources ? r.sources.map(s => ({ words: s.words, link: s.links?.length ? s.links[0] : s.page_links?.length ? s.page_links[0] : s.link, no_link: s.no_link })) : [{ words: r.source_words, link: r.source_link, no_link: r.source_no_link }];
@@ -99,7 +104,7 @@ export function sourcesWithoutLink(r) {
 }
 export function linkMessage(title, missing, total) {
   const which = missing.map(s => `${total > 1 ? `la source n° ${s.n} ` : "la source "}(« ${s.words} »)`).join(", ");
-  return `« ${title} » : ${which} ${missing.length > 1 ? "n'ont" : "n'a"} pas de lien vers ${missing.length > 1 ? "leur" : "son"} origine ; une figure publiée cite chaque source avec un lien (D42), ou dit pourquoi elle n'en a pas (D65). Donnez-lui « link » ou « no_link » (le motif : document non public, entretien, ouvrage imprimé…), ou repassez la figure en brouillon`;
+  return `« ${title} » : ${which} ${missing.length > 1 ? "n'ont" : "n'a"} pas de lien vers ${missing.length > 1 ? "leur" : "son"} origine ; une figure publiée cite chaque source avec un lien, ou dit pourquoi elle n'en a pas. Donnez-lui « link » ou « no_link » (le motif : document non public, entretien, ouvrage imprimé…), ou repassez la figure en brouillon`;
 }
 
 // ce qu'une figure dit elle-même l'empêcher d'être publiée (result.blockers, rendu par compute : une question à
@@ -148,7 +153,31 @@ export function prepareResult(name, meta, raw, locale, { checkFile } = {}) {
   result.sources = result.sources ?? meta.sources;
   checkSources(name, result, checkFile);
   polish(result, locale);
+  markEssential(name, meta, result, locale);
   return result;
+}
+
+// What a reader must see without opening the fold of the page: figure.json, `essential`, a list of « perimeter » and of paths in `texts`
+// (« note_secret », « notes.0 »), each a note of the figure. A note is known by its template, its numbers apart; a path that leads to no text
+// is an error, a note that an option does not print is not. compute may also name them itself (result.essential, the notes as it writes them).
+const bare = x => String(x).replace(/[\s\u00a0\u202f]+/g, " ").replace(/\u2019/g, "'").trim();
+// un texte suit-il un gabarit : ses morceaux, dans l'ordre, les nombres entre eux ; le premier au début
+const follows = (x, [head, ...rest]) => {
+  if (!x.startsWith(head)) return false;
+  let at = head.length;
+  for (const p of rest) { const i = x.indexOf(p, at); if (i < 0) return false; at = i + p.length; }
+  return true;
+};
+function markEssential(name, meta, r, locale) {
+  const list = meta.essential ?? [], must = new Set((r.essential ?? []).map(x => bare(locale.typo(x))));
+  if (!Array.isArray(list) || list.some(x => typeof x !== "string" || blank(x))) throw new Error(`${name}/figure.json : essential est une liste de « perimeter » et de chemins de texts (« note_secret », « notes.0 »)`);
+  const tests = list.filter(x => x !== "perimeter").map(path => {
+    const t = path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), meta.texts);
+    if (typeof t !== "string" || blank(t)) throw new Error(`${name}/figure.json : essential « ${path} » ne mène à aucun texte de la figure (texts.${path})`);
+    return bare(locale.typo(t)).split(/\{[^}]*\}/);
+  });
+  r.essential = (r.notes || []).filter(x => must.has(bare(x)) || tests.some(parts => follows(bare(x), parts)));
+  r.essential_perimeter = list.includes("perimeter") || r.essential_perimeter === true;
 }
 
 // A declarative form (contract §5), from a registry of shapes: its spec checked against

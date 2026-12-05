@@ -54,6 +54,9 @@
   "notes": [
    "One bar for all the companies, split by where their headquarters are."
   ],
+  "essential": [
+   "One bar for all the companies, split by where their headquarters are."
+  ],
   "definitions": [
    "41 deployment and company pairs, over 24 deployments of 9 DPGs in 21 countries. A company is counted when a deployment record names it; only code contributions traced to a company are counted, so the figure is a floor.",
    "Each company is counted once, 36 in all.",
@@ -68,7 +71,22 @@
    "date": "23 October 2026",
    "link": null,
    "no_link": "study records, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "be1e3443d27b7ede798cc93adad309ccc0b6a71b6979daf7cda7022cbccfb06a"
+    },
+    {
+     "sha256": "d8db9dee8eb1ed800b620cc9a15fd2fbb08242229b2a4ce7e3d7a3ba1f652eb5"
+    },
+    {
+     "sha256": "43d16858acca31ec618bf793121d9c78d4d8d25a2f462515d2f2535d9fdb16e5"
+    },
+    {
+     "sha256": "0dae95a337d3d7408c3a0847a4fa275a17185c1980f2b2a4f7d5c35089fa30e8"
+    }
+   ]
   }
  ],
  "table": {

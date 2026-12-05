@@ -51,6 +51,10 @@
    "One bar per DPG.",
    "4 DPGs count one or two companies each, 4 in total. 2 of these companies also contributed code to the DPG they deploy; for 2, no code contribution is traced."
   ],
+  "essential": [
+   "One bar per DPG.",
+   "4 DPGs count one or two companies each, 4 in total. 2 of these companies also contributed code to the DPG they deploy; for 2, no code contribution is traced."
+  ],
   "definitions": [
    "41 deployment and company pairs, over 24 deployments of 9 DPGs in 21 countries. A company is counted when a deployment record names it; only code contributions traced to a company are counted, so the figure is a floor.",
    "A company named on deployments of two DPGs is counted under each, so the bars add up to 40.",
@@ -64,7 +68,22 @@
    "date": "23 October 2026",
    "link": null,
    "no_link": "study records, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "3e53f90ec9bb7a7bd3cce210333dcd2042d3aa6ca78c76fd39568c408402768a"
+    },
+    {
+     "sha256": "5f901a9d1b079dee428d9c219a9cf237a34450b2083c52d6d8b71d8f878d5ea8"
+    },
+    {
+     "sha256": "22fe4b576babcd804a8a4c146e3a108732f5d41cd8d43e61db4df07ce5e38918"
+    },
+    {
+     "sha256": "04742998b8363a58c08e2ad8d184f49a9ebe96421c1d41bebbb7236b101897f7"
+    }
+   ]
   }
  ],
  "table": {

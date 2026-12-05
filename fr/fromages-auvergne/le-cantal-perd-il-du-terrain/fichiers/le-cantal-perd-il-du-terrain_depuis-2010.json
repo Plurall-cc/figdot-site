@@ -67,13 +67,31 @@
    "words": "CNAOL, INAO, ODG laitiers — Chiffres clés 2020 des produits laitiers AOP et IGP, page 4",
    "date": "2020",
    "link": "https://www.inao.gouv.fr/sites/default/files/2024-11/Chiffres-cl%C3%A9s-laitiers-AOP-IGP-2020.pdf",
-   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "4d8016971db01a7241dfdba973c0819873f21054b3a57f8e388022919fb8e49f"
+    }
+   ]
   },
   {
    "words": "CNAOL, INAO, ODG laitiers — Chiffres clés 2024 des produits sous signes officiels d’identification de la qualité et de l’origine, produits laitiers AOP et IGP, page 3",
    "date": "2024",
    "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
-   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire"
+   "licence": "Licence Ouverte 2.0 (etalab-2.0), mention générale du site inao.gouv.fr, sauf mention contraire",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "4d8016971db01a7241dfdba973c0819873f21054b3a57f8e388022919fb8e49f"
+    }
+   ]
   }
  ],
  "table": {

@@ -99,13 +99,28 @@
    "words": "Agreste, ministère de l’Agriculture — Recensement agricole 2020, nombre d’exploitations avec des vaches laitières par commune (Cartostat)",
    "date": "2020",
    "link": "https://stats.agriculture.gouv.fr/cartostat/#c=indicator&i=elev_2020_2.explvaclait20&t=A02&view=map11",
-   "licence": "Licence Ouverte (fr-lo)"
+   "licence": "Licence Ouverte (fr-lo)",
+   "frozen": "2026-12-02T19:39Z",
+   "fingerprints": [
+    {
+     "sha256": "72ea248223484be21e37528af77f9437c22d7fed061bbdd242f9eceab946f744"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025, page 2",
    "date": "6 novembre 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "506cf54a0e58541ebd8612081d3dc5a1feb933016511182b006da5a7b3ab0985"
+    }
+   ]
   },
   {
    "words": "IGN — ADMIN EXPRESS COG CARTO PE 2025, communes du Cantal et du Puy-de-Dôme",
@@ -115,7 +130,16 @@
     "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='15'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
     "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000"
    ],
-   "licence": "Licence Ouverte 2.0"
+   "licence": "Licence Ouverte 2.0",
+   "frozen": "2026-11-26T20:39:31Z",
+   "fingerprints": [
+    {
+     "sha256": "1262a74dc88e0664800e002b524866f558fc95cd8cd84943a9db9d718a307f3e"
+    },
+    {
+     "sha256": "436cd0f269c316d7b987c2ad10bd0f2883a05cb4150d7c996baff96abc5df40c"
+    }
+   ]
   }
  ],
  "table": {

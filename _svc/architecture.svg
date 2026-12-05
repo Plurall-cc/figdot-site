@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" role="img" aria-labelledby="t d">
+<title id="t">FigDot architecture</title>
+<desc id="d">Users work from any browser and any MCP-compatible AI assistant. The FigDot server reads data sources itself, stores drafts, draws figures with a deterministic engine (geometry by D3, no AI), and publishes frozen pages that readers open in any browser or embed in third-party sites.</desc>
+<style>
+text{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.h{font-size:15px;font-weight:700;fill:#1A2270}.s{font-size:12.5px;fill:#4A4F5C}
+.k{fill:#FFFFFF;stroke:#D5D8E0;stroke-width:1}
+.f{fill:#FFFFFF;stroke:#1A2270;stroke-width:2}.sh{fill:#374AC8}
+.c{fill:#E8EBFA}.ct{font-size:13px;font-weight:700;fill:#374AC8;letter-spacing:.08em}
+.a{stroke:#1A2270;stroke-width:1.5;fill:none}.ah{fill:#1A2270}
+.n{font-size:12.5px;fill:#4A4F5C}.nb{font-size:12.5px;font-weight:700;fill:#1A2270}
+</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect x="0" y="0" width="900" height="620" rx="16" fill="#F6F6F2"/>
+
+<rect class="k" x="40" y="40" width="190" height="64" rx="6"/><text class="h" x="135" y="66" text-anchor="middle">Any browser</text><text class="s" x="135" y="87" text-anchor="middle">Desktop or mobile</text>
+<rect class="k" x="250" y="40" width="190" height="64" rx="6"/><text class="h" x="345" y="66" text-anchor="middle">AI assistant</text><text class="s" x="345" y="87" text-anchor="middle">Any MCP client</text>
+<rect class="k" x="460" y="40" width="190" height="64" rx="6"/><text class="h" x="555" y="66" text-anchor="middle">Data sources</text><text class="s" x="555" y="87" text-anchor="middle">Grist, CSV, export folder</text>
+<rect class="k" x="670" y="40" width="190" height="64" rx="6"/><text class="h" x="765" y="66" text-anchor="middle">Identity provider</text><text class="s" x="765" y="87" text-anchor="middle">Any OpenID Connect</text>
+
+<rect class="c" x="40" y="150" width="820" height="262" rx="8"/>
+<text class="ct" x="65" y="392">FIGDOT SERVER</text>
+
+<rect class="sh" x="73" y="198" width="240" height="64" rx="6"/><rect class="f" x="65" y="190" width="240" height="64" rx="6"/><text class="h" x="185" y="216" text-anchor="middle">Web app</text><text class="s" x="185" y="237" text-anchor="middle">Spaces, review, publishing</text>
+<rect class="sh" x="338" y="198" width="240" height="64" rx="6"/><rect class="f" x="330" y="190" width="240" height="64" rx="6"/><text class="h" x="450" y="216" text-anchor="middle">MCP server</text><text class="s" x="450" y="237" text-anchor="middle">OAuth 2.1, drafts only</text>
+<rect class="sh" x="603" y="198" width="240" height="64" rx="6"/><rect class="f" x="595" y="190" width="240" height="64" rx="6"/><text class="h" x="715" y="216" text-anchor="middle">Rendering engine</text><text class="s" x="715" y="237" text-anchor="middle">Deterministic, D3 geometry, no AI</text>
+
+<rect class="k" x="65" y="292" width="240" height="64" rx="6"/><text class="h" x="185" y="318" text-anchor="middle">PostgreSQL</text><text class="s" x="185" y="339" text-anchor="middle">Accounts, figures, reviews</text>
+<rect class="k" x="330" y="292" width="240" height="64" rx="6"/><text class="h" x="450" y="318" text-anchor="middle">S3-compatible storage</text><text class="s" x="450" y="339" text-anchor="middle">Files, thumbnails</text>
+<rect class="k" x="595" y="292" width="240" height="64" rx="6"/><text class="h" x="715" y="318" text-anchor="middle">Secrets store</text><text class="s" x="715" y="339" text-anchor="middle">Provider keys</text>
+
+<line class="a" x1="170" y1="104" x2="170" y2="186" marker-end="url(#m)"/>
+<line class="a" x1="390" y1="104" x2="390" y2="186" marker-end="url(#m)"/>
+<line class="a" x1="620" y1="104" x2="620" y2="186" marker-end="url(#m)"/>
+<line class="a" x1="765" y1="104" x2="765" y2="146" marker-end="url(#m)"/>
+
+<rect class="sh" x="48" y="460" width="400" height="64" rx="6"/><rect class="f" x="40" y="452" width="400" height="64" rx="6"/><text class="h" x="240" y="478" text-anchor="middle">Published pages</text><text class="s" x="240" y="499" text-anchor="middle">Frozen figures, embeds, images, data</text>
+<rect class="k" x="470" y="452" width="390" height="64" rx="6"/><text class="h" x="665" y="478" text-anchor="middle">Readers</text><text class="s" x="665" y="499" text-anchor="middle">Any browser, third-party sites</text>
+<line class="a" x1="240" y1="412" x2="240" y2="448" marker-end="url(#m)"/>
+<line class="a" x1="448" y1="484" x2="466" y2="484" marker-end="url(#m)"/>
+
+<rect class="sh" x="44" y="566" width="14" height="14" rx="2"/><rect class="f" x="40" y="562" width="14" height="14" rx="2"/><text class="n" x="66" y="574">FigDot</text>
+<rect class="k" x="130" y="562" width="14" height="14" rx="2"/><text class="n" x="152" y="574">Standard components, user tools</text>
+<rect x="539" y="568" width="35" height="8" fill="#FBE89A"/>
+<text class="n" x="410" y="574">The AI writes drafts. It <tspan class="nb">never</tspan> renders or publishes.</text>
+</svg>

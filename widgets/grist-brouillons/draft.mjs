@@ -1,4 +1,6 @@
-// A FigDot draft from a row of a Grist "Figures" table (D23). One file,
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// A FigDot draft from a row of a Grist "Figures" table. One file,
 // with no import, copied as is into two places, so that both compute the same:
 //   - the collection that receives the drafts: source/grist-draft.mjs, which each
 //     figure's compute.mjs calls (the build);
@@ -6,11 +8,11 @@
 //
 // A draft holds words and a pointer, never a number: the numbers of the drawing
 // and of the subtitle are read from the data table it names, by column and row
-// (D22: "lus dans la table", the words are read in the table). This file chooses, orders
+// ("lus dans la table", the words are read in the table). This file chooses, orders
 // and places; it does not add, divide or count. A total or a share is a column of
 // the Grist table (a formula there), not a computation here.
 
-// Column ids of the Figures table (labels in Grist may be anything). Four-module contract (D24, D42):
+// Column ids of the Figures table (labels in Grist may be anything). Four-module contract:
 // « sous_titre » (the explanatory subtitle, was « phrase »), « option » (was « regle »),
 // « lien_source » (the link to the source's origin). The old ids are still read, so that
 // a document made before the four-module contract keeps working: OLD_COLUMNS gives, for each, its new id.

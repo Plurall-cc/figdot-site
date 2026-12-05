@@ -1,15 +1,17 @@
-// Le registre des formes (D44 et D58). Une forme est un module à signature
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Le registre des formes. Une forme est un module à signature
 // commune :
 //
 //   draw(encoded, spec, theme, { width, target, locale }) -> { svg, width, height, legend }
 //
 // - `encoded` : les données préparées par la collection (rien n'y est compté ici) ;
 // - `spec` : le spec de la figure, validé contre le `schema` de la forme ;
-// - `theme` : la charte telle que la cible la voit, complétée de ce que FigDot dérive (D63) ;
+// - `theme` : la charte telle que la cible la voit, complétée de ce que FigDot dérive ;
 // - `width` : la largeur intérieure ; le SVG ne la dépasse jamais.
 //
 // Chaque forme déclare aussi :
-// - `capability(spec)` : ce que la charte doit pouvoir porter (D60 à D63), une de CAPABILITIES, ou null ;
+// - `capability(spec)` : ce que la charte doit pouvoir porter, une de CAPABILITIES, ou null ;
 // - `minWidth` : la plus petite largeur où elle se dessine ; en dessous, une erreur qui le dit ;
 // - `narrow` : en mots, ce qu'elle fait aux petites largeurs ;
 // - `name` : son nom, en français.
@@ -25,9 +27,9 @@ const REF = { type: "string", pattern: "^(theme|collection):" };
 
 export const BARS = {
   kind: "bars", name: "barres", draw: drawBars, minWidth: 60,
-  // une classe qui prend la couleur principale éclaircie (data.sequential.0) demande la rampe de la charte : la dérivation de D63 la complète
+  // une classe qui prend la couleur principale éclaircie (data.sequential.0) demande la rampe de la charte : la dérivation la complète
   capability: spec => (JSON.stringify(spec?.classes ?? {}).includes("data.sequential") ? "matrice" : "barres"),
-  narrow: "à 640 px ou moins (composition.narrow), si un libellé devait être coupé, chaque libellé passe au-dessus de sa barre, entier ; sous 60 px de place pour les barres, erreur",
+  narrow: "si un libellé devait être coupé, chaque libellé passe au-dessus de sa barre, entier, à toute largeur ; sous 60 px de place pour les barres, erreur",
   schema: { type: "object", required: ["kind", "classes"], properties: {
     kind: { const: "bars" },
     classes: { type: "object" },

@@ -1,7 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The pure part of themes and chart-family profiles: no file system, no Node
 // module. It runs in a browser as it runs in Node.
 //
-// A chart-family profile (D21; docs/chart-family-profile.md) has three tiers:
+// A chart-family profile (docs/chart-family-profile.md) has three tiers:
 //   1. tokens       tokens.json, a Design Tokens file (format module 2025.10):
 //                   colours, fonts, dimensions, under the design system's own names;
 //   2. style        profile.json "style": what the figure uses, by role, each a
@@ -62,6 +64,7 @@ export const DEFAULTS = {
 // [internal path, profile path]. The most specific path wins.
 export const PLACES = [
   ["color.title", "composition.title.color"],
+  ["title", "composition.title"],
   ["color.rule_bar", "composition.rule_bar.color"],
   ["space.pad", "composition.pad"],
   ["frame.rule_height", "composition.rule_bar.height"],
@@ -69,6 +72,9 @@ export const PLACES = [
   ["frame.narrow", "composition.narrow"],
   ["frame.text", "composition.text"],
   ["brand", "composition.brand"],
+  ["print", "composition.print"],
+  ["cmyk", "style.cmyk"],
+  ["dark", "style.dark"],
   ["data.categorical", "style.palettes.categorical"],
   ["data.sequential", "style.palettes.sequential"],
   ["data.diverging", "style.palettes.diverging"],
@@ -109,7 +115,7 @@ export const legacyToProfile = raw => relocate(raw, PLACES);
 
 // ---------- Design Tokens (format module 2025.10) ----------
 // La clé sous laquelle FigDot range ce qu'il ajoute à un jeton ($extensions). UNE SEULE constante, ici :
-// elle sera renommée avant la publication du code (D61), et ce renommage ne doit toucher que cette ligne
+// elle sera renommée avant la publication du code, et ce renommage ne doit toucher que cette ligne
 // (et les fichiers de jetons, qui sont des données). tests/extension-key.test.mjs refuse la chaîne ailleurs.
 export const FIGDOT_EXT = "cc.plurall.figdot";
 const GENERIC = new Set(["serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif", "ui-sans-serif",
@@ -178,10 +184,13 @@ export function tokenValue(tok, path) {
   }
 }
 
+// une chaîne de renvois sans fin coûterait le cube de sa longueur ; les chartes connues n'en ont pas plus de trois
+const MAX_ALIASES = 20;
 // "{color.blue}" -> its value, following aliases (§7.1.1, §7.2.2), refusing loops (§7.2.3).
 export function resolveRef(table, ref, seen = []) {
   const path = ref.slice(1, -1);
   if (seen.includes(path)) throw new Error(`token reference loops: ${[...seen, path].join(" -> ")}`);
+  if (seen.length >= MAX_ALIASES) throw new Error(`${ref}: a chain of more than ${MAX_ALIASES} references`);
   const tok = table.get(path);
   if (!tok) throw new Error(`no token ${ref}`);
   if (typeof tok.value === "string" && /^\{[^{}]+\}$/.test(tok.value)) {

@@ -51,6 +51,10 @@
    "One bar per DPG. Paler where the count is five or fewer; the dotted line marks five. A DPG with nothing on record has no bar.",
    "4 DPGs count one or two companies each, 6 in total."
   ],
+  "essential": [
+   "One bar per DPG. Paler where the count is five or fewer; the dotted line marks five. A DPG with nothing on record has no bar.",
+   "4 DPGs count one or two companies each, 6 in total."
+  ],
   "definitions": [
    "Implementer directories published by the product owners are loaded for 11 of the 19 DPGs. None is loaded for DIGIT (its partner page shows logos without names) or for WSO2 Identity Server and Janssen Project (their programmes cover all of the vendor's products)."
   ],
@@ -62,7 +66,22 @@
    "date": "23 October 2026",
    "link": null,
    "no_link": "study records, not published",
-   "licence": null
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "30c7fc2e1382879ace1e60f6a23c80b0c114914bcd9e09a71264373bda496443"
+    },
+    {
+     "sha256": "0960aa1ec1cb1e45e507ffc77df66d4cabe15155d06ac6538f3c3d3cb20d6880"
+    },
+    {
+     "sha256": "106890b2d7161bd95050851260c77a9b2a475df8e1c46e3397ee7439479b8ab1"
+    },
+    {
+     "sha256": "ce0348bf9d4e4515c439f76f8ae2d5426f435a993c791ff606ee8ec3db3089d7"
+    }
+   ]
   }
  ],
  "table": {

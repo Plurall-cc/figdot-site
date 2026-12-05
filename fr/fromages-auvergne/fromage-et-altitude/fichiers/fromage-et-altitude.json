@@ -42,6 +42,9 @@
    "Altitude du chef-lieu : la valeur que le service d’altimétrie de l’IGN rend au point du chef-lieu de la commune (ADMIN EXPRESS COG 2025), pas l’altitude moyenne de la commune ni celle des pâturages.",
    "La figure dit où l’on a le droit de faire chaque fromage, pas où il s’en fait le plus."
   ],
+  "essential": [
+   "La figure dit où l’on a le droit de faire chaque fromage, pas où il s’en fait le plus."
+  ],
   "perimeter": "les 892 communes des cinq aires réunies, une rangée par aire : une commune de plusieurs aires a un point dans chacune"
  },
  "sources": [
@@ -49,13 +52,28 @@
    "words": "INAO — Aires géographiques des appellations d’origine, liste des communes par aire",
    "date": "9 octobre 2025",
    "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
-   "licence": "Licence Ouverte (Etalab, fr-lo)"
+   "licence": "Licence Ouverte (Etalab, fr-lo)",
+   "frozen": "2026-11-23T14:32:52Z",
+   "fingerprints": [
+    {
+     "sha256": "7e2472ab7550d8cc3426816040310952365148b5483d0b6cb9a7e70c33fa9cbe"
+    }
+   ]
   },
   {
    "words": "Insee — Code officiel géographique au 1er janvier 2025, communes et événements sur les communes",
    "date": "1er janvier 2025",
    "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
-   "licence": "Licence Ouverte (fr-lo)"
+   "licence": "Licence Ouverte (fr-lo)",
+   "frozen": "2026-11-24T12:32:08Z",
+   "fingerprints": [
+    {
+     "sha256": "3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e"
+    },
+    {
+     "sha256": "731fca6b9d330b70d654c3c019f43048df376a90dcb93414641526adc21d8c84"
+    }
+   ]
   },
   {
    "words": "IGN — ADMIN EXPRESS COG 2025, chefs-lieux des communes de huit départements",
@@ -71,13 +89,85 @@
     "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'48%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000",
     "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2025:chef_lieu_de_commune&CQL_FILTER=code_insee_de_la_commune%20LIKE%20'63%25'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=1000"
    ],
-   "licence": "Licence Ouverte 2.0"
+   "licence": "Licence Ouverte 2.0",
+   "frozen": "2026-11-26T20:42:43Z",
+   "fingerprints": [
+    {
+     "sha256": "4b40f86bff93964eb9b70b5b93f5b61ca4d4a598bce2da138bb6856d58ff6cbf"
+    },
+    {
+     "sha256": "5c23c6517801c1ec5b310ae42cd418914b1bc315511e59bf1a79c54390d8a866"
+    },
+    {
+     "sha256": "9403b9ac577a4f3f0a270201b03910e4513772daaaee79f40f4038ceb834f1a7"
+    },
+    {
+     "sha256": "cad42c9d25064c7acbc9929c86538611e157cd477bc6ebfcf8e9229689d27bec"
+    },
+    {
+     "sha256": "fe19892e5533fd128c77829b1656db3c4e66ae811df3f184ee34cf778b146d2c"
+    },
+    {
+     "sha256": "08d4e63afa63852f466683e7ce6a4f3f4d281c044aa5b4b8601525999157eb58"
+    },
+    {
+     "sha256": "6e5121f760a6894549eb09eded679946fbf2118a0bf9d6543aa4f4c4bbfd2647"
+    },
+    {
+     "sha256": "b944ea983b5303078235f10fcd9aeceed8ca16e6c6d4e20495615403e4e74f38"
+    },
+    {
+     "sha256": "71c9c31b32577a346ae33d411b244a86940ca8bf5678b07314e6d31fcec02b9b"
+    },
+    {
+     "sha256": "1262a74dc88e0664800e002b524866f558fc95cd8cd84943a9db9d718a307f3e"
+    },
+    {
+     "sha256": "c4ff73be84b864afe1ace76b33430b8fbfce05a520519f404b306c54b026bce5"
+    },
+    {
+     "sha256": "30d87896d0ecf3a10d733bea8d9966ff75522c07f6f18dea91d05f6004d62289"
+    },
+    {
+     "sha256": "997f9103b4beae02c22fb587c35661e5724790e06635f924b3bdc76aa85f3d79"
+    },
+    {
+     "sha256": "09ac54033498c9c456b06727e95ce708528197c96bba9018a2204d758a36db67"
+    },
+    {
+     "sha256": "c0e5cd7d7a9211c495485121744c0a91c3ca1798dac3b4f2505f037b4916a52b"
+    },
+    {
+     "sha256": "436cd0f269c316d7b987c2ad10bd0f2883a05cb4150d7c996baff96abc5df40c"
+    }
+   ]
   },
   {
    "words": "IGN — Service de calcul altimétrique de la Géoplateforme, altitude au point du chef-lieu",
    "date": "26 novembre 2026",
    "link": "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json",
-   "licence": "Licence Ouverte 2.0"
+   "licence": "Licence Ouverte 2.0",
+   "frozen": "2026-11-26T20:43:19Z",
+   "fingerprints": [
+    {
+     "sha256": "28fe86be1c0669d9917bce197a372fd4f2536add3f9c555be2601b74c3c8110f"
+    },
+    {
+     "sha256": "98067692e12ab85c60442eb2252ece58f0019b1eefc3ff4fc792bdc9b707f3fc"
+    },
+    {
+     "sha256": "76e72fc4c8c8df26a577d694b35b8df69f7f3f392e54f7e01de898c61295260c"
+    },
+    {
+     "sha256": "f3dafaf3d05a1ddf6eb93902a37d1f082fa56a91c04553b0758529cb62f1a7bf"
+    },
+    {
+     "sha256": "705948a22ff746243c290addbc24cc1add2af3ea8115e36ae374e91dce74d2a4"
+    },
+    {
+     "sha256": "2c2afaa75f20258f54142e87e5bcde55adbf05f3556ea3d16fd64795136dac78"
+    }
+   ]
   }
  ],
  "table": {

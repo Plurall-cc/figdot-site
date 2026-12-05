@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The widget in Grist: shows the selected draft under its charter, and marks it
 // "à envoyer". Asks for full document access: it reads a second table (the data
 // the draft names) and writes one cell (the status of the selected row).
@@ -16,7 +18,7 @@ let chartes = null, chartesError = null;
 let current = null;
 
 const say = (text, kind = "") => { const m = $("#message"); m.textContent = text; m.className = kind; };
-// a missing or slow charters file is said, with its cause, instead of leaving the widget blank (FD07, B4)
+// a missing or slow charters file is said, with its cause, instead of leaving the widget blank
 try { chartes = await loadChartes(fetch); } catch (e) { chartesError = e.message; say(chartesError, "erreur"); }
 
 async function show(row) {

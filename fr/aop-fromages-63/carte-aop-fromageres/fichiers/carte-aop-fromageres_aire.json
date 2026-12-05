@@ -93,37 +93,82 @@
    "words": "Institut national de l’origine et de la qualité (INAO), liste des communes des aires AOC et AOP",
    "date": "9 octobre 2025",
    "link": "https://static.data.gouv.fr/resources/aires-geographiques-des-aoc-aop/20251009-122320/2025-10-09-comagri-communes-aires-ao.csv",
-   "licence": "Licence Ouverte (Etalab, fr-lo)"
+   "licence": "Licence Ouverte (Etalab, fr-lo)",
+   "frozen": "2026-11-23T14:32:52Z",
+   "fingerprints": [
+    {
+     "sha256": "7e2472ab7550d8cc3426816040310952365148b5483d0b6cb9a7e70c33fa9cbe"
+    }
+   ]
   },
   {
    "words": "INAO, aires et produits AOC, AOP et IGP",
    "date": "10 mars 2025",
    "link": "https://static.data.gouv.fr/resources/aires-et-produits-aoc-aop-et-igp/20251009-122906/2025-03-10-comagri-aires-produits.csv",
-   "licence": "Licence Ouverte (fr-lo)"
+   "licence": "Licence Ouverte (fr-lo)",
+   "frozen": "2026-11-23",
+   "fingerprints": [
+    {
+     "sha256": "cfb8bf41a8a9ff5bd5eb4888b8698a6b169b8c865a15e0247fc8eff35f5b0fc8"
+    }
+   ]
   },
   {
    "words": "INAO, référentiel des produits sous signe officiel d’identification de la qualité et de l’origine",
    "date": "31 décembre 2025",
    "link": "https://static.data.gouv.fr/resources/referentiel-des-produits-sous-signe-officiel-didentification-de-la-qualite-et-de-lorigine-siqo/20251231-153733/2025-12-31-inao-ref-produit-siqo.csv",
-   "licence": "Licence Ouverte 2.0"
+   "licence": "Licence Ouverte 2.0",
+   "frozen": "2026-11-23",
+   "fingerprints": [
+    {
+     "sha256": "f095783bbb64a06efd299b622bb6cb797a78c5e166ab5f7e74bb6aa9f5fb2078"
+    }
+   ]
   },
   {
    "words": "INAO, cahier des charges de l’appellation Saint-Nectaire, version homologuée",
    "date": "6 novembre 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "acte administratif publié au Bulletin officiel ; réutilisation libre des informations publiques (code des relations entre le public et l’administration, art. L. 321-1)"
+   "licence": "acte administratif publié au Bulletin officiel ; réutilisation libre des informations publiques (code des relations entre le public et l’administration, art. L. 321-1)",
+   "frozen": "2026-11-24",
+   "fingerprints": [
+    {
+     "sha256": "9296e13b83ee26427ac217fbc9bae8213684ee7b8e44d3d047632e1664ed5697"
+    },
+    {
+     "sha256": "dbbe2c2c02d42c6735d67dafdafa27bd3eb935699ad2f3c27a1d7f79cf855ef3"
+    }
+   ]
   },
   {
    "words": "IGN, contours des communes ADMIN EXPRESS",
    "date": "2025",
    "link": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
-   "licence": "Licence Ouverte 2.0"
+   "licence": "Licence Ouverte 2.0",
+   "frozen": "2026-11-24T12:24:08Z",
+   "fingerprints": [
+    {
+     "sha256": "c07ae04cac3d67538a490f3b7e57df05b4cd364789d4d9b6b0bd22cd402186be"
+    }
+   ]
   },
   {
    "words": "Insee, code officiel géographique",
    "date": "2025",
    "link": "https://www.insee.fr/fr/statistiques/fichier/8377162/v_commune_2025.csv",
-   "licence": "Licence Ouverte (fr-lo)"
+   "licence": "Licence Ouverte (fr-lo)",
+   "frozen": "2026-11-24T12:32:08Z",
+   "fingerprints": [
+    {
+     "sha256": "3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e"
+    },
+    {
+     "sha256": "731fca6b9d330b70d654c3c019f43048df376a90dcb93414641526adc21d8c84"
+    },
+    {
+     "sha256": "1cbd787e52dc8b758167ef1d447615e19d194f10284547fb06b4687dc13a4a80"
+    }
+   ]
   }
  ],
  "table": {

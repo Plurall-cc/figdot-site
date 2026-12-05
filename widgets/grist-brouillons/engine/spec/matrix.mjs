@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Spec form "matrix": rows x columns of cells. A cell carries either a number,
 // coloured on a binned scale of the theme (or of the collection), or a named
 // state ("closed", "not reported", ...) drawn with the state's own fill and
@@ -12,6 +14,7 @@
 // palette) stays visible. Without it, numbered cells have no outline.
 import { textWidth, ellipsis } from "../text.mjs";
 import { resolveColor, familyFor, get } from "../theme-core.mjs";
+import { contrast } from "../color.mjs";
 import { esc, n1, text, rect } from "../svg.mjs";
 import { EN } from "../locale.mjs";
 
@@ -51,7 +54,8 @@ export function drawMatrix(encoded, spec, theme, { width, target = "internal", l
     return { fill: resolveColor(T, states[s].fill), stroke: resolveColor(T, states[s].stroke) };
   };
 
-  const labelRoom = Math.min(Math.max(...rows.map(r => textWidth(T, r, fs, W.regular)), 40), width * M.label_share);
+  // un libellé qui serait coupé prend la place que les cellules peuvent rendre sans se fermer (un tiers de plus que la plus petite)
+  const longest = Math.max(...rows.map(r => textWidth(T, r, fs, W.regular)), 40), labelRoom = Math.min(longest, Math.max(width * M.label_share, width - S.inline - cols.length * M.min_cell * 1.3));
   const labelW = labelRoom + S.inline;
   const cellW = Math.floor((width - labelW) / cols.length);
   if (cellW < M.min_cell) throw new Error(`matrix: ${cols.length} columns do not fit in ${width}px`);
@@ -62,6 +66,8 @@ export function drawMatrix(encoded, spec, theme, { width, target = "internal", l
   const cellH = Math.max(S.row - 2, fs + S.inline);
   const height = headH + rows.length * cellH + 2;
 
+  // l'encre d'une valeur : celle que dit la charte (ink_switch), sauf si elle ne s'y lit pas et que l'autre s'y lit mieux
+  const on = f => { const a = lum(f) > M.ink_switch ? C[X.value] : C.paper, b = a === C.paper ? C[X.value] : C.paper; return contrast(a, f) < 4.5 && contrast(b, f) > contrast(a, f) ? b : a; };
   const parts = [];
   cols.forEach((c, j) => {
     const cx = labelW + j * cellW + cellW / 2;
@@ -88,7 +94,7 @@ export function drawMatrix(encoded, spec, theme, { width, target = "internal", l
         const s = fmt(cell.value);
         if (textWidth(T, s, fsSmall, W.regular, { numeric: true }) <= cellW - 4)
           parts.push(text(x + cellW / 2, y + cellH / 2 + fsSmall * 0.35, s, {
-            "font-size": fsSmall, "text-anchor": "middle", fill: lum(fill) > M.ink_switch ? C[X.value] : C.paper, ...num }));
+            "font-size": fsSmall, "text-anchor": "middle", fill: on(fill), ...num }));
       }
     });
   });

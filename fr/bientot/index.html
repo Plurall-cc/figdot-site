@@ -1,126 +1,15 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Bientôt - FigDot</title>
 <meta name="description" content="Ce qui marche dans FigDot aujourd'hui, et ce qui n'existe pas encore."><meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://figdot.plurall.cc/fr/bientot/">
-<link rel="alternate" hreflang="fr" href="https://figdot.plurall.cc/fr/bientot/"><link rel="alternate" hreflang="en" href="https://figdot.plurall.cc/soon/"><link rel="alternate" hreflang="x-default" href="https://figdot.plurall.cc/soon/">
+<link rel="canonical" href="https://figdot.plurall.cc/fr/bientot/"><link rel="alternate" hreflang="fr" href="https://figdot.plurall.cc/fr/bientot/"><link rel="alternate" hreflang="en" href="https://figdot.plurall.cc/soon/"><link rel="alternate" hreflang="x-default" href="https://figdot.plurall.cc/soon/">
 <link rel="icon" href="/logo/favicon/favicon.ico" sizes="48x48"><link rel="icon" href="/logo/favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/logo/favicon/apple-touch-icon.png"><link rel="manifest" href="/logo/favicon/site.webmanifest">
-<meta property="og:title" content="Bientôt - FigDot"><meta property="og:url" content="https://figdot.plurall.cc/fr/bientot/"><meta property="og:image" content="https://figdot.plurall.cc/logo/png/figdot-social-1200x630.png"><style>@font-face{font-family:"DM Sans";font-weight:400;font-style:normal;font-display:swap;src:url("/_svc/fonts/DMSans-Regular-latin-ext.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-weight:500;font-style:normal;font-display:swap;src:url("/_svc/fonts/DMSans-Medium-latin-ext.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-weight:700;font-style:normal;font-display:swap;src:url("/_svc/fonts/DMSans-Bold-latin-ext.woff2") format("woff2")}@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url("/_fonts/default/Inter-Regular-latin-ext.woff2") format("woff2")}@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url("/_fonts/default/Inter-Medium-latin-ext.woff2") format("woff2")}@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url("/_fonts/default/Inter-Bold-latin-ext.woff2") format("woff2")}
-body{margin:0;background:#F6F6F2}
-a{color:#374AC8}a:hover{color:#2638A8}
-button{font:inherit;cursor:pointer}
-.fd-nav{display:flex}
-.fd-menu{display:none}
-.fd-menu summary{display:flex;list-style:none}
-.fd-menu summary::-webkit-details-marker{display:none}
-@media (max-width:860px){.fd-nav{display:none}.fd-menu{display:block}}
-.fd-stage{position:relative;height:230px}
-.fd-sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
-[data-step=""] .fd-sc.fd-s1,[data-step="1"] .fd-sc.fd-s1,[data-step="2"] .fd-sc.fd-s2,[data-step="3"] .fd-sc.fd-s3,[data-step="4"] .fd-sc.fd-s4,[data-step="5"] .fd-sc.fd-s5,[data-step="6"] .fd-sc.fd-s6,[data-step="7"] .fd-sc.fd-s7{opacity:1;transform:none}
-.fd-dot{background:#C9CEDB;transition:background .3s}
-[data-step=""] .fd-dot.fd-s1,[data-step="1"] .fd-dot.fd-s1,[data-step="2"] .fd-dot.fd-s2,[data-step="3"] .fd-dot.fd-s3,[data-step="4"] .fd-dot.fd-s4,[data-step="5"] .fd-dot.fd-s5,[data-step="6"] .fd-dot.fd-s6,[data-step="7"] .fd-dot.fd-s7{background:#374AC8}
-.fd-pop{transform-box:fill-box;transform-origin:center;transform:scale(.55);transition:transform .7s cubic-bezier(.2,1.5,.4,1) .2s}
-[data-step="7"] .fd-pop{transform:scale(1)}
-.fd-grow{transform-origin:left center;transform:scaleX(0);transition:transform .9s ease .2s}
-[data-step="4"] .fd-grow{transform:scaleX(1)}
-.fd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
-@media (prefers-reduced-motion:reduce){.fd-stage{height:auto;display:flex;flex-direction:column;gap:28px}.fd-sc{position:static;opacity:1!important;transform:none!important;transition:none}.fd-grow,.fd-pop{transform:none!important;transition:none}.fd-ctl,.fd-dots{display:none!important}}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #374AC8;outline-offset:2px}
-
-.fd-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:28px;row-gap:28px}
-.fd-st{display:flex;flex-direction:column;gap:12px;min-width:0;position:relative}
-.fd-st-box{box-sizing:border-box;min-height:84px;padding:12px;border:2px solid #374AC8;background:#FFFFFF;color:#1A2270;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center}
-.fd-st-box b{font-size:16px;line-height:1.25}
-.fd-st-who{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#374AC8}
-.fd-st p{margin:0;font-size:15px;line-height:1.5;color:#2A2D33}
-.fd-st-figdot .fd-st-box{background:#374AC8;border-color:#374AC8;color:#FFFFFF}.fd-st-figdot .fd-st-who{color:#E8EBFA}
-.fd-st-charte .fd-st-box{background:#E8EBFA;border-style:dashed}
-.fd-st-data,.fd-st-agent,.fd-st-review,.fd-st-figdot,.fd-st-cite{grid-row:2}
-.fd-st-charte{grid-row:1;grid-column:1/5;display:grid;grid-template-columns:subgrid;align-items:center}
-.fd-st-charte>p{grid-column:2/4;grid-row:1;text-align:right}.fd-st-charte>.fd-st-box{grid-column:4;grid-row:1;position:relative}
-.fd-st:not(.fd-st-charte):not(.fd-st-cite)>.fd-st-box::after{content:"";position:absolute;top:42px;right:-24px;width:20px;border-top:2px solid #1A2270}
-.fd-st:not(.fd-st-charte):not(.fd-st-cite)>.fd-st-box::before{content:"";position:absolute;top:38px;right:-26px;border:5px solid transparent;border-left:7px solid #1A2270;border-right:0}
-.fd-st-charte>.fd-st-box::after{content:"";position:absolute;left:50%;bottom:-26px;height:22px;border-left:2px dashed #1A2270}
-@media (max-width:860px){
-.fd-flow{grid-template-columns:minmax(0,1fr);row-gap:0}
-.fd-st{grid-row:auto!important;grid-column:auto!important;display:flex!important;flex-direction:column!important;padding:0 0 28px 28px;border-left:2px solid #374AC8;margin-left:8px}
-.fd-st-cite{border-left-color:transparent;padding-bottom:0}
-.fd-st-charte{border-left-style:dashed}
-.fd-st::before{content:"";position:absolute;left:-9px;top:0;width:12px;height:12px;border-radius:50%;background:#374AC8;border:2px solid #FFFFFF}
-.fd-st-box{min-height:0;text-align:left;align-items:flex-start}.fd-st-charte{align-items:stretch}.fd-st-charte>p{text-align:left}
-.fd-st>.fd-st-box::after,.fd-st>.fd-st-box::before{display:none}}
-html:not(.fd-js) .fd-stage,html:not(.fd-js) .fd-stage.fd-story{height:auto;display:flex;flex-direction:column;gap:28px}
-html:not(.fd-js) .fd-sc{position:static;opacity:1;transform:none;pointer-events:auto}
-html:not(.fd-js) .fd-grow,html:not(.fd-js) .fd-pop{transform:none}
-.fd-story{height:300px}.fd-scene4{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}.fd-draw{flex:1 1 220px;min-width:0;height:196px;border-left:1px solid #C9CEDB;border-bottom:1px solid #C9CEDB}.fd-words{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.fd-say{margin:0;font-size:17px;line-height:1.4;color:#0F1115}.fd-say b{background:linear-gradient(to bottom,transparent 60%,#FBE89A 60%,#FBE89A 92%,transparent 92%)}.fd-full{font-size:14px;padding:4px 0}
-.fd-draw{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s ease .35s}[data-step="4"] .fd-draw,html:not(.fd-js) .fd-draw{clip-path:inset(0)}
-html.fd-js #fd-intro:not([data-step="4"]) .fd-full{visibility:hidden}.fd-js [data-step="4"] .fd-full{pointer-events:auto}
-@media (max-width:520px){.fd-story{height:460px}.fd-draw,.fd-words{flex:1 1 100%}.fd-draw{height:180px}}
-@media (prefers-reduced-motion:reduce){.fd-draw{clip-path:inset(0);transition:none}}
-html:not(.fd-js) .fd-ctl,html:not(.fd-js) .fd-dots{display:none}
-.fd-mod{position:relative}
-.fd-cbx{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.fd-mod .fd-box{background:#1A2270}
-.fd-mod:has(.fd-cbx:not(:checked)){background:#F6F6F2!important}
-.fd-mod:has(.fd-cbx:not(:checked)) .fd-box{background:#FFFFFF;color:transparent!important}
-.fd-mod:has(.fd-cbx:focus-visible){outline:2px solid #374AC8;outline-offset:2px}
-.fd-charte svg{display:block;width:100%;height:auto}
-[hidden]{display:none!important}
-@media (max-width:420px){.fd-wgrid{grid-template-columns:minmax(0,1fr) 64px 70px!important;font-size:12px!important}.fd-wgrid>span:nth-child(3n+1){padding-left:12px!important}.fd-wgrid>span{padding-left:4px!important;padding-right:4px!important}}
-</style></head><body style="margin: 0">
-<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #0F1115; background: #F6F6F2; font-size: 16px; line-height: 1.5">
-<header style="background: #FFFFFF; border-bottom: 1px solid #E1E3E8">
-<div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px">
-<a href="/fr/" aria-label="FigDot, accueil" style="display: inline-flex; align-items: center; min-height: 44px">
-<svg viewBox="1.9 -135.28 263.91 175.56" role="img" aria-label="FigDot" style="height: 28px; width: auto; display: block"><path fill="#1A2270" d="M15.7 0V-104.82Q15.7 -114.82 19.05 -121.01Q22.4 -127.21 28.84 -130.11Q35.28 -133 44.43 -133H54.26V-117.85H47.37Q40.58 -117.85 37.64 -115.03Q34.7 -112.21 34.7 -105.35V0ZM1.9 -79.97V-94.24H56.83V-79.97Z M67.57 0V-94.24H86.57V0ZM77.09 -110.88Q71.64 -110.88 68.02 -114.38Q64.41 -117.87 64.41 -123.14Q64.41 -128.23 67.99 -131.75Q71.57 -135.28 77.09 -135.28Q82.42 -135.28 86.03 -131.75Q89.64 -128.23 89.64 -123.06Q89.64 -117.94 86.03 -114.41Q82.42 -110.88 77.09 -110.88Z M146.34 40.28Q133.36 40.28 123.4 36.97Q113.43 33.66 107.9 27.32Q102.38 20.97 102.38 11.88Q102.38 6.97 104.69 2.2Q107 -2.57 112.13 -6.95Q117.26 -11.33 125.92 -15.03L136.17 -6.61Q126.87 -2.85 123.58 1.52Q120.3 5.89 120.3 11.29Q120.3 15.88 123.31 19.27Q126.32 22.66 132.17 24.41Q138.02 26.15 146.34 26.15Q154.74 26.15 160.02 24.11Q165.3 22.08 167.84 18.47Q170.38 14.87 170.38 10.19Q170.38 4.42 165.93 1.14Q161.49 -2.15 148.94 -2.91Q138.22 -3.67 130.74 -5.04Q123.25 -6.4 118.1 -8.26Q112.95 -10.12 109.43 -12.45Q105.92 -14.78 103.33 -17.25V-21.62L122.35 -40.82L133.32 -35.91L117.08 -16.63L120.16 -24.63Q121.9 -23.63 123.91 -22.61Q125.93 -21.59 129.4 -20.64Q132.87 -19.68 138.5 -18.8Q144.14 -17.92 152.97 -17.19Q165.63 -16.21 173.49 -12.99Q181.35 -9.76 184.96 -4.15Q188.56 1.47 188.56 9.62Q188.56 16.91 184.04 23.96Q179.52 31 170.2 35.64Q160.88 40.28 146.34 40.28ZM146.25 -29.08Q134.28 -29.08 125.84 -33.6Q117.39 -38.12 112.93 -45.77Q108.47 -53.42 108.47 -62.8Q108.47 -72.18 112.93 -79.76Q117.39 -87.33 125.84 -91.93Q134.28 -96.52 146.25 -96.52Q158.22 -96.52 166.67 -91.93Q175.12 -87.33 179.56 -79.76Q184 -72.18 184 -62.8Q184 -53.42 179.56 -45.77Q175.12 -38.12 166.67 -33.6Q158.22 -29.08 146.25 -29.08ZM146.22 -43.27Q155.49 -43.27 161.05 -48.21Q166.62 -53.15 166.62 -62.77Q166.62 -72.53 161.05 -77.4Q155.49 -82.26 146.25 -82.26Q136.99 -82.26 131.34 -77.4Q125.7 -72.53 125.7 -62.77Q125.7 -53.15 131.34 -48.21Q136.99 -43.27 146.22 -43.27ZM161.52 -80.87 156.95 -94.24H196.19V-83.89Z"/><circle fill="#1A2270" cx="240.48" cy="-25.33" r="25.33"/></svg>
+<meta property="og:title" content="Bientôt - FigDot"><meta property="og:url" content="https://figdot.plurall.cc/fr/bientot/"><meta property="og:image" content="https://figdot.plurall.cc/logo/png/figdot-social-1200x630.png">
+<link rel="stylesheet" href="/_svc/service.051f55d6.css"></head><body><header class="top svc-head"><div class="in"><a class="svc-logo" href="/fr/" aria-label="FigDot, accueil"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1.9 -135.28 263.91 175.56" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.7 0V-104.82Q15.7 -114.82 19.05 -121.01Q22.4 -127.21 28.84 -130.11Q35.28 -133 44.43 -133H54.26V-117.85H47.37Q40.58 -117.85 37.64 -115.03Q34.7 -112.21 34.7 -105.35V0ZM1.9 -79.97V-94.24H56.83V-79.97Z M67.57 0V-94.24H86.57V0ZM77.09 -110.88Q71.64 -110.88 68.02 -114.38Q64.41 -117.87 64.41 -123.14Q64.41 -128.23 67.99 -131.75Q71.57 -135.28 77.09 -135.28Q82.42 -135.28 86.03 -131.75Q89.64 -128.23 89.64 -123.06Q89.64 -117.94 86.03 -114.41Q82.42 -110.88 77.09 -110.88Z M146.34 40.28Q133.36 40.28 123.4 36.97Q113.43 33.66 107.9 27.32Q102.38 20.97 102.38 11.88Q102.38 6.97 104.69 2.2Q107 -2.57 112.13 -6.95Q117.26 -11.33 125.92 -15.03L136.17 -6.61Q126.87 -2.85 123.58 1.52Q120.3 5.89 120.3 11.29Q120.3 15.88 123.31 19.27Q126.32 22.66 132.17 24.41Q138.02 26.15 146.34 26.15Q154.74 26.15 160.02 24.11Q165.3 22.08 167.84 18.47Q170.38 14.87 170.38 10.19Q170.38 4.42 165.93 1.14Q161.49 -2.15 148.94 -2.91Q138.22 -3.67 130.74 -5.04Q123.25 -6.4 118.1 -8.26Q112.95 -10.12 109.43 -12.45Q105.92 -14.78 103.33 -17.25V-21.62L122.35 -40.82L133.32 -35.91L117.08 -16.63L120.16 -24.63Q121.9 -23.63 123.91 -22.61Q125.93 -21.59 129.4 -20.64Q132.87 -19.68 138.5 -18.8Q144.14 -17.92 152.97 -17.19Q165.63 -16.21 173.49 -12.99Q181.35 -9.76 184.96 -4.15Q188.56 1.47 188.56 9.62Q188.56 16.91 184.04 23.96Q179.52 31 170.2 35.64Q160.88 40.28 146.34 40.28ZM146.25 -29.08Q134.28 -29.08 125.84 -33.6Q117.39 -38.12 112.93 -45.77Q108.47 -53.42 108.47 -62.8Q108.47 -72.18 112.93 -79.76Q117.39 -87.33 125.84 -91.93Q134.28 -96.52 146.25 -96.52Q158.22 -96.52 166.67 -91.93Q175.12 -87.33 179.56 -79.76Q184 -72.18 184 -62.8Q184 -53.42 179.56 -45.77Q175.12 -38.12 166.67 -33.6Q158.22 -29.08 146.25 -29.08ZM146.22 -43.27Q155.49 -43.27 161.05 -48.21Q166.62 -53.15 166.62 -62.77Q166.62 -72.53 161.05 -77.4Q155.49 -82.26 146.25 -82.26Q136.99 -82.26 131.34 -77.4Q125.7 -72.53 125.7 -62.77Q125.7 -53.15 131.34 -48.21Q136.99 -43.27 146.22 -43.27ZM161.52 -80.87 156.95 -94.24H196.19V-83.89Z"/><circle fill="currentColor" cx="240.48" cy="-25.33" r="25.33"/></svg>
 </a>
-<nav class="fd-nav" aria-label="Navigation principale" style="flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 15px; font-weight: 500">
-<a href="/fr/#parcours" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Parcours</a>
-<a href="/fr/#anatomie" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Anatomie</a>
-<a href="/fr/#formes" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Formes</a>
-<a href="/fr/#collections" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Collections</a>
-<a href="/fr/#agent" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Agent</a>
-<a href="/fr/#charte" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Charte</a>
-<a href="/fr/#integrer" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Intégration</a>
-</nav>
-<div style="display: flex; align-items: center; gap: 10px">
-<span style="display: inline-flex; align-items: center; gap: 2px; padding: 3px; background: #E8EBFA; border-radius: 8px; font-size: 13px; font-weight: 700">
-<span aria-current="true" style="padding: 8px 11px; background: #374AC8; color: #FFFFFF; border-radius: 6px">FR</span>
-<a href="/soon/" hreflang="en" lang="en" aria-label="English version" style="padding: 8px 11px; color: #1A2270; text-decoration: none; border-radius: 6px">EN</a>
-</span>
-<a href="https://figdot-app.plurall.cc/" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; background: #374AC8; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 8px">Se connecter</a>
-<details class="fd-menu" style="position: relative">
-<summary style="min-height: 38px; align-items: center; padding: 0 14px; border-radius: 8px; border: 1px solid #1A2270; font-size: 13px; font-weight: 700; color: #1A2270; cursor: pointer">Menu</summary>
-<nav aria-label="Navigation principale" style="position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; min-width: 220px; background: #FFFFFF; border: 1px solid #1A2270; box-shadow: 5px 5px 0 #374AC8; padding: 8px 18px; display: flex; flex-direction: column; font-size: 16px; font-weight: 500">
-<a href="/fr/#parcours" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Parcours</a>
-<a href="/fr/#anatomie" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Anatomie</a>
-<a href="/fr/#formes" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Formes</a>
-<a href="/fr/#collections" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Collections</a>
-<a href="/fr/#agent" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Agent</a>
-<a href="/fr/#charte" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Charte</a>
-<a href="/fr/#integrer" style="color: #2A2D33; text-decoration: none; padding: 10px 0">Intégration</a>
-</nav>
-</details>
-</div>
-</div>
-</header>
-<main style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-direction: column; gap: 28px">
-<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #374AC8">Bientôt</div>
-<h1 style="margin: 0; font-size: clamp(34px, 6vw, 48px); line-height: 1.12; font-weight: 700; color: #1A2270">Bientôt</h1>
-<p style="margin: 0; font-size: 19px; color: #2A2D33; max-width: 640px">Ce qui marche dans FigDot aujourd'hui, et ce qui n'existe pas encore.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 32px">
-<section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 2px solid #374AC8; padding: 28px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1A2270">Ce qui marche aujourd'hui</h2><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #2A2D33"><li>L'application, en bêta : <a href="https://figdot-app.plurall.cc/">ouvrez votre espace</a> avec un compte GitHub ou Google, tant qu'il reste des places. Votre assistant prépare des brouillons par le connecteur de FigDot, vos relecteurs commentent par un lien privé, et vous publiez.</li><li>Une collection publique de démonstration, <a href="/fr/fromages-auvergne/">Les fromages d’Auvergne</a> : 9 figures, chacune avec son cadrage, ses options, ses définitions et ses sources datées et liées.</li><li>Pour chaque figure : une adresse stable par option, les données (CSV), l'image (SVG, PNG), et un code d'intégration que l'on compose module par module.</li><li>14 formes au catalogue : radar, diagramme de flux, nuage en essaim, chaîne d'étapes, graphique de pentes, carte, nuage de points, frise, barres d'étendue, tuiles, tableau de texte, matrice, barres empilées, barres.</li><li>Le widget FigDot pour Grist, qui prépare des brouillons de figures dans un document Grist.</li></ul></section>
-<section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E3E8; padding: 28px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1A2270">Ce qui arrive</h2><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #2A2D33"><li>Votre charte tirée de vos documents : une charte graphique, un rapport ou un site, transformés en une charte que FigDot vérifie et que vous approuvez. Aujourd'hui, vous en réglez une à la main dans l'application, ou avec votre assistant.</li><li>FigDot sans assistant : décrire une figure dans FigDot même, avec votre propre clé d'API ou avec le modèle de FigDot.</li><li>D'autres formes.</li></ul></section>
-</div>
-<p style="margin: 0; font-size: 16px; color: #2A2D33">Aucune date n'est promise. Pour en savoir plus, écrivez à <a href="mailto:contact@plurall.cc">contact@plurall.cc</a>.</p>
-<p style="margin: 0"><a href="/fr/" style="font-weight: 700">Revenir à l'accueil</a></p>
-</main>
-<footer style="background: #FFFFFF">
-<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 40px">
-<div style="border-top: 1px solid #442CE3; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #5A5E68">
-<span>FigDot, un service Plurall</span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="/fr/bientot/" style="padding: 8px 0">Bientôt</a><a href="/fr/mentions-legales/" style="padding: 8px 0">Mentions légales</a><a href="mailto:contact@plurall.cc" style="padding: 8px 0">contact@plurall.cc</a></span>
-</div>
-</div>
-</footer>
-</div></body></html>
+<nav class="main svc-nav" aria-label="Navigation principale"><a href="/fr/features/">Fonctionnalités</a><a href="/fr/examples/">Exemples</a><a href="/docs/" hreflang="en">Documentation</a><a href="/fr/about/">À propos</a></nav><a class="svc-in" href="https://figdot-app.plurall.cc/login/fr">Se connecter</a><a class="button svc-sign" href="https://figdot-app.plurall.cc/login/fr">Rejoindre la bêta gratuite</a>
+<details class="svc-menu"><summary>Menu</summary><nav aria-label="Navigation principale"><a href="/fr/features/">Fonctionnalités</a><a href="/fr/examples/">Exemples</a><a href="/docs/" hreflang="en">Documentation</a><a href="/fr/about/">À propos</a><a href="https://figdot-app.plurall.cc/login/fr">Se connecter</a></nav></details><span class="svc-lang" role="group" aria-label="Langue"><a href="/soon/" lang="en" hreflang="en" title="English">EN</a><span aria-current="true" title="Français">FR</span></span></div></header>
+<div class="bar"><nav class="svc-crumb" aria-label="Fil d'Ariane"><span>Bientôt</span></nav></div><main class="fig-wrap"><div class="head"><p class="eyebrow">Bientôt</p><h1 class="big">Bientôt</h1><p class="lead">Ce qui marche dans FigDot aujourd'hui, et ce qui n'existe pas encore.</p></div>
+<div class="grid c2 top-left"><section class="panel hero"><h2 class="large">Ce qui marche aujourd'hui</h2><ul class="plain-list"><li>L'application, en bêta : <a href="https://figdot-app.plurall.cc/">ouvrez votre espace</a> avec un compte GitHub ou Google, tant qu'il reste des places. Votre assistant prépare des brouillons par le connecteur de FigDot, vos relecteurs commentent par un lien privé, et vous publiez.</li><li>Une collection publique de démonstration, <a href="/fr/fromages-auvergne/">Les fromages d’Auvergne</a> : 9 figures, chacune avec son cadrage, ses options, ses définitions et ses sources datées et liées.</li><li>Pour chaque figure : une adresse stable par option, les données (CSV), l'image (SVG, PNG), et un code d'intégration que l'on compose module par module.</li><li>14 formes au catalogue : radar, diagramme de flux, nuage en essaim, chaîne d'étapes, graphique de pentes, carte, nuage de points, frise, barres d'étendue, tuiles, tableau de texte, matrice, barres empilées, barres.</li><li>Collez vos données : collez un tableau ou déposez un CSV dans l'application, choisissez une forme, écrivez votre titre et votre phrase ; FigDot vérifie chacun de ses nombres. Sans IA.</li><li>Le widget FigDot pour Grist, qui prépare des brouillons de figures dans un document Grist.</li></ul></section>
+<section class="panel"><h2 class="large">Ce qui arrive</h2><ul class="plain-list"><li>Les formats d'impression, de présentation et de réseaux sociaux sur les pages publiques d'une figure</li><li>Une source que FigDot surveille de lui-même</li></ul></section></div>
+<p>Aucune date n'est promise. Pour en savoir plus, écrivez à <a href="mailto:contact@plurall.cc">contact@plurall.cc</a>.</p><p><a class="button quiet" href="/fr/">Revenir à l'accueil</a></p></main><footer class="fig-foot"><div class="in"><span>FigDot, un service Plurall</span><nav aria-label="Pied de page"><a href="/fr/credits/">Crédits</a><a href="/fr/about/#licences">Licences</a><a href="https://figdot-app.plurall.cc/note/fr">À propos de la bêta</a><a href="/fr/mentions-legales/">Mentions légales</a><a href="mailto:contact@plurall.cc">Contact</a></nav></div></footer></body></html>

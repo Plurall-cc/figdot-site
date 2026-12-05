@@ -95,13 +95,34 @@
    "words": "DRAAF AuRA (regional directorate of agriculture) — 2023 overview and health report, farm producers of Saint-Nectaire (PDO), Cantal and Puy-de-Dôme, page 1",
    "date": "10 January 2024",
    "link": "https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/IMG/pdf/saint-nectaire_2023.pdf",
-   "licence": "Licence Ouverte / Open Licence 2.0 (etalab-2.0), general statement of the DRAAF site, unless otherwise stated"
+   "licence": "Licence Ouverte / Open Licence 2.0 (etalab-2.0), general statement of the DRAAF site, unless otherwise stated",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "506cf54a0e58541ebd8612081d3dc5a1feb933016511182b006da5a7b3ab0985"
+    },
+    {
+     "sha256": "b9c5934974b4abb3ea7c0c80c6f26684957d0f8d8a723e1ff1c2c639ceaa0341"
+    }
+   ]
   },
   {
    "words": "French Ministry of Agriculture, Official Bulletin no. 2025-47 of 20 November 2025 — Specification of the protected designation of origin “Saint-Nectaire”, approved by the order of 6 November 2025, page 2",
    "date": "6 November 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)"
+   "licence": "administrative act published in the Official Bulletin; free reuse of public information (French code of relations between the public and the administration, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "506cf54a0e58541ebd8612081d3dc5a1feb933016511182b006da5a7b3ab0985"
+    }
+   ]
   },
   {
    "words": "IGN — ADMIN EXPRESS COG CARTO PE 2025, communes of Cantal and Puy-de-Dôme",
@@ -111,7 +132,16 @@
     "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='15'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000",
     "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:commune&CQL_FILTER=code_insee_du_departement='63'&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=1000"
    ],
-   "licence": "Licence Ouverte / Open Licence 2.0"
+   "licence": "Licence Ouverte / Open Licence 2.0",
+   "frozen": "2026-11-26T20:39:31Z",
+   "fingerprints": [
+    {
+     "sha256": "1262a74dc88e0664800e002b524866f558fc95cd8cd84943a9db9d718a307f3e"
+    },
+    {
+     "sha256": "436cd0f269c316d7b987c2ad10bd0f2883a05cb4150d7c996baff96abc5df40c"
+    }
+   ]
   }
  ],
  "table": {

@@ -58,6 +58,9 @@
   "notes": [
    "Chaque durée compte depuis le point de départ que fixe son cahier des charges, écrit à côté du nom : elles ne se comparent pas jour pour jour."
   ],
+  "essential": [
+   "Chaque durée compte depuis le point de départ que fixe son cahier des charges, écrit à côté du nom : elles ne se comparent pas jour pour jour."
+  ],
   "perimeter": "les cinq cahiers des charges en vigueur trouvés, hors modifications temporaires (sécheresses) ; le format courant du Saint-Nectaire (21 jours pour le format réduit)"
  },
  "sources": [
@@ -65,31 +68,76 @@
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2025-47 du 20 novembre 2025 — Cahier des charges de l’appellation d’origine protégée « Saint-Nectaire », homologué par l’arrêté du 6 novembre 2025",
    "date": "6 novembre 2025",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-77cf54d6-a0da-46f7-9e10-76f1e8d7f30c/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2019-03 — Cahier des charges de l’appellation d’origine « Cantal » / « Fourme de Cantal », homologué par l’arrêté du 3 janvier 2019",
    "date": "3 janvier 2019",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-a68e7228-d4ac-4896-beb3-7272baf7b6e6/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 27-2014 — Cahier des charges de l’appellation d’origine « Fourme d’Ambert », associé à l’avis n° AGRT1413717V",
    "date": "2014",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f539a44c-6486-49b1-a26e-65af495ee3ff/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2016-53 — Cahier des charges de l’appellation d’origine « Bleu d’Auvergne », homologué par l’arrêté du 16 décembre 2016",
    "date": "16 décembre 2016",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-710d3e0c-449b-40f1-a1ee-bada81ef7a31/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   },
   {
    "words": "Ministère de l’agriculture, Bulletin officiel n° 2021-30 — Cahier des charges de l’appellation d’origine « Salers », homologué par l’arrêté du 7 juillet 2021",
    "date": "7 juillet 2021",
    "link": "https://info.agriculture.gouv.fr/boagri/document_administratif-f9c3c64b-069f-4206-94d4-402bd9601d5e/telechargement",
-   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)"
+   "licence": "acte publié au Bulletin officiel, réutilisation libre des informations publiques (CRPA, art. L. 321-1)",
+   "frozen": "2026-12-02",
+   "fingerprints": [
+    {
+     "sha256": "4bff940e1218edd7201d2e40bd017d0a67421c4c25ec4663e31757f22e70924c"
+    },
+    {
+     "sha256": "d697c12dfc325d759d5fe3126149cc46b684a7d849ef629a05658d32ce895c17"
+    }
+   ]
   }
  ],
  "table": {
