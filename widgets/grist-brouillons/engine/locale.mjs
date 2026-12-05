@@ -17,7 +17,7 @@ export const LABELS = {
     some_undated: "Some of what is shown is not dated.", source_undated: "date not recorded",
     not_measured: "not measured", and: "and",
     unlabelled_one: "{n} label not shown", unlabelled_other: "{n} labels not shown",
-    thin_links_one: "{n} link thinner than {px} px, drawn as a fine line", thin_links_other: "{n} links thinner than {px} px, drawn as fine lines",
+    thin_links_one: "{n} link too thin to draw to scale, drawn as a fine line", thin_links_other: "{n} links too thin to draw to scale, drawn as fine lines",
     radar_axis: "{axis}: from {min} (centre) to {max} (edge)", radar_axis_reversed: "{axis}: from {min} (edge) to {max} (centre), reversed", radar_log: ", logarithmic scale",
     licence: "Licence", licence_unknown: "not recorded",
     stacked_moved_one: "{n} segment too narrow for its label: {list}.", stacked_moved_other: "{n} segments too narrow for their label: {list}.",
@@ -29,6 +29,7 @@ export const LABELS = {
     full_figure: "Full figure, data and sources:", badge: "See in FigDot", figure_number: "Figure {n}",
     frozen: "Data frozen", frozen_on: "Frozen {date}.",
     total: "Total", seats_total: "seats", wf_level: "Level", wf_up: "Rise", wf_down: "Fall", ts_missing: "No value for {list}.", ts_missing_of: "{label}: no value for {list}.", ts_missing_stack: "No stack for {list}: a part was not measured.", ts_more: "{n} more",
+    title_key_said: "In the title, “{words}” stands for the series {series}.", annotation_note: "{n}. {text}", annotation_said: "Note on {anchor}: {text}.", mark_said: "Mark: {label} ({at}).", band_said: "Band: {label} (from {from} to {to}).",
     ts_column_day: "One column per day.", ts_column_month: "One column per month.", ts_column_quarter: "One column per quarter.", ts_column_year: "One column per year.",
   },
   fr: {
@@ -37,7 +38,7 @@ export const LABELS = {
     some_undated: "Une partie de ce qui est montré n’est pas datée.", source_undated: "date non relevée",
     not_measured: "non mesuré", and: "et",
     unlabelled_one: "{n} étiquette non affichée", unlabelled_other: "{n} étiquettes non affichées",
-    thin_links_one: "{n} lien de moins de {px} px, dessiné au trait fin", thin_links_other: "{n} liens de moins de {px} px, dessinés au trait fin",
+    thin_links_one: "{n} lien trop fin pour être dessiné à l’échelle, tracé au trait fin", thin_links_other: "{n} liens trop fins pour être dessinés à l’échelle, tracés au trait fin",
     radar_axis: "{axis} : de {min} (centre) à {max} (bord)", radar_axis_reversed: "{axis} : de {min} (bord) à {max} (centre), sens inversé", radar_log: ", échelle logarithmique",
     licence: "Licence", licence_unknown: "non relevée",
     stacked_moved_one: "{n} segment trop étroit pour son étiquette : {list}.", stacked_moved_other: "{n} segments trop étroits pour leur étiquette : {list}.",
@@ -49,6 +50,7 @@ export const LABELS = {
     full_figure: "Figure complète, données et sources :", badge: "Voir dans FigDot", figure_number: "Figure {n}",
     frozen: "Données figées le", frozen_on: "Figées le {date}.",
     total: "Total", seats_total: "sièges", wf_level: "Niveau", wf_up: "Hausse", wf_down: "Baisse", ts_missing: "Pas de valeur pour {list}.", ts_missing_of: "{label} : pas de valeur pour {list}.", ts_missing_stack: "Pas de pile pour {list} : une part n’a pas été mesurée.", ts_more: "{n} de plus",
+    title_key_said: "Dans le titre, « {words} » désigne la série {series}.", annotation_note: "{n}. {text}", annotation_said: "Note sur {anchor} : {text}.", mark_said: "Repère : {label} ({at}).", band_said: "Plage : {label} (de {from} à {to}).",
     ts_column_day: "Une colonne par jour.", ts_column_month: "Une colonne par mois.", ts_column_quarter: "Une colonne par trimestre.", ts_column_year: "Une colonne par année.",
   },
 };

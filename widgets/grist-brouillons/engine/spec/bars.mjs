@@ -98,6 +98,7 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   if (ax?.domain && ax.domain[0] > dataMin) throw new Error(`bars: le domaine de l'axe commence à ${ax.domain[0]}, une barre ou le repère va à ${dataMin}`);
   const min = dataMin < 0 ? (ax?.domain ? ax.domain[0] : dataMin) : 0, x = v => labelW + ((v - min) / (max - min)) * barW;
   const markItems = [];   // la fin de chaque barre, pour le test de sens
+  const hovers = [];      // la légende au survol, sur la page (hover.mjs) : la barre et ce qu'elle vaut
   const rowH = Math.max(S.row, S.bar + S.inline);
   const headH = Math.ceil(fsSmall * T.type.line_height.text) * (headLines ? Math.max(1, headLines.tail.length, headLines.extra.length) : X?.unit ? 2 : 1) + S.inline;
   // row geometry: top, bottom, centre of the bar band, label lines and their baselines
@@ -152,6 +153,7 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
     }
     parts.push(min < 0 ? rect(Math.min(x(0), x(r.value)), cy - S.bar / 2, Math.abs(x(r.value) - x(0)), S.bar, { fill: colourOf(r.cls) }) : rect(labelW, cy - S.bar / 2, x(r.value) - labelW, S.bar, { fill: colourOf(r.cls) }));
     markItems.push({ value: r.value, pos: x(r.value) });
+    { const from = min < 0 ? x(0) : labelW; hovers.push({ x: Math.min(from, x(r.value)), y: cy - S.bar / 2, w: Math.abs(x(r.value) - from), h: S.bar, text: `${r.label}${spec.tail_header ? `, ${locale.typo(spec.tail_header)}` : ""}${locale.colon}${fmt(r.value)}` }); }
     parts.push(text(labelW + barW + S.inline, cy + fs * 0.35, fmt(r.value),
       { "font-size": fs, "font-weight": VW, fill: ink(F.text.value), "data-fit": n1(tailRoomU), ...num }));
   });
@@ -202,5 +204,8 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   // de part et d'autre du repère, les lignes mesurées ; les autres comptées à part
   const markSides = mark ? { below: rows.filter(r => r.value != null && r.value < mark.at).length, at: rows.filter(r => r.value != null && r.value === mark.at).length,
     above: rows.filter(r => r.value != null && r.value > mark.at).length, not_measured: rows.filter(r => r.value == null).length } : null;
-  return { svg, width, height, legend, marks: [{ along: "x", sense: "right", items: markItems }], ...(markSides ? { markSides } : {}) };
+  // pour ce que la figure déclare en plus (annotate.mjs) : l'axe des valeurs, la place d'une ligne (le bout de sa barre)
+  const axes = { x: { at: x, domain: [min, max] }, plot: { x0: labelW, x1: labelW + barW, y0: headH, y1: bodyEnd } };
+  const anchorOf = a => { const i = rows.findIndex(r => r.label === locale.typo(a.row)); return i < 0 || rows[i].value == null ? null : [x(rows[i].value), geo[i].cy]; };
+  return { svg, width, height, legend, marks: [{ along: "x", sense: "right", items: markItems }], ...(markSides ? { markSides } : {}), axes, anchorOf, hovers };
 }

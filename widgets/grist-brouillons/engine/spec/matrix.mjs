@@ -105,5 +105,5 @@ export function drawMatrix(encoded, spec, theme, { width, target = "internal", l
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${n1(height)}" `
     + `viewBox="0 0 ${n1(width)} ${n1(height)}" font-family="${esc(familyFor(T, target))}">`
     + parts.join("") + `</svg>`;
-  return { svg, width, height, legend };
+  return { svg, width, height, legend, ramp: spec.scale.palette !== "theme:data.diverging" };
 }

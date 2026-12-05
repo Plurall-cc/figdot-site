@@ -1,0 +1,257 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Ce qu'une figure déclare en plus de sa forme, posé sur le dessin que la forme a rendu, sans le redessiner :
+// - les annotations (`annotations` : [{ anchor, text }]) : chacune ancrée à une donnée de la table, jamais à des pixels ; la forme dit où est
+//   la donnée (drawing.anchorOf) ;
+// - les repères (`marks` : [{ type: "line" | "band", axis: "x" | "y", at | from, to, label, style }]) : un seuil ou une plage, sur un axe
+//   continu que la forme expose (drawing.axes) ;
+// - les extrémités d'une échelle de couleur ordonnée (`scale_ends` : { low, high }), écrites par le cadre aux deux bouts de la légende.
+// Chaque texte vient de la figure ; le moteur n'en écrit aucun. Un texte se pose à côté de ce qu'il désigne quand il y tient sans rien
+// toucher (ni une étiquette, ni une marque du dessin, ni le bord) ; sinon un numéro se pose là, et le texte, précédé du même numéro, s'écrit
+// sous la figure, les numéros dans l'ordre de lecture (de haut en bas, puis de gauche à droite). Jamais un texte tronqué, jamais deux textes
+// l'un sur l'autre. Une figure qui ne déclare rien n'est pas touchée : son SVG reste le même, à l'octet.
+import { textWidth } from "./text.mjs";
+import { esc, n1, text, line, rect } from "./svg.mjs";
+import { contrast, mix } from "./color.mjs";
+
+export const ANNOTATION_MAX = 80;      // les signes d'une annotation : un texte court
+export const MARK_LABEL_MAX = 60;      // ceux du libellé d'un repère
+export const SCALE_END_MAX = 24;       // ceux d'une extrémité d'échelle
+export const ANNOTATIONS_MAX = 8, MARKS_MAX = 6;
+
+// ---------- ce que le dessin occupe déjà ----------
+// Le SVG d'une forme est écrit par le moteur (svg.mjs) : des rect, line, circle, text et path, sans transformation. On en relève les boîtes
+// (rect, cercle, texte) et les segments (traits, contours) ; un chemin plein est un polygone. Les filets de graduation (line au trait fin)
+// ne bloquent pas : un texte peut les croiser.
+const num = s => Number(s);
+const attr = (tag, k) => { const m = new RegExp(`\\s${k}="([^"]*)"`).exec(tag); return m ? m[1] : null; };
+// un arc d'ellipse (commande A) en points, d'après la conversion des extrémités au centre de la recommandation SVG
+function arcPoints(x1, y1, rx, ry, phi, large, sweep, x2, y2, steps = 12) {
+  if (!rx || !ry) return [[x2, y2]];
+  const c = Math.cos(phi * Math.PI / 180), s = Math.sin(phi * Math.PI / 180), dx = (x1 - x2) / 2, dy = (y1 - y2) / 2;
+  const xp = c * dx + s * dy, yp = -s * dx + c * dy; let l = (xp * xp) / (rx * rx) + (yp * yp) / (ry * ry);
+  if (l > 1) { rx *= Math.sqrt(l); ry *= Math.sqrt(l); }
+  const k = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, (rx * rx * ry * ry - rx * rx * yp * yp - ry * ry * xp * xp) / (rx * rx * yp * yp + ry * ry * xp * xp)));
+  const cxp = k * rx * yp / ry, cyp = -k * ry * xp / rx, cx = c * cxp - s * cyp + (x1 + x2) / 2, cy = s * cxp + c * cyp + (y1 + y2) / 2;
+  const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+  const t1 = ang(1, 0, (xp - cxp) / rx, (yp - cyp) / ry); let dt = ang((xp - cxp) / rx, (yp - cyp) / ry, (-xp - cxp) / rx, (-yp - cyp) / ry);
+  if (!sweep && dt > 0) dt -= 2 * Math.PI; else if (sweep && dt < 0) dt += 2 * Math.PI;
+  const out = []; for (let i = 1; i <= steps; i++) { const t = t1 + dt * i / steps; out.push([cx + rx * Math.cos(t) * c - ry * Math.sin(t) * s, cy + rx * Math.cos(t) * s + ry * Math.sin(t) * c]); }
+  return out;
+}
+// un chemin en sous-chemins de points (les courbes par leurs points de contrôle et leur bout : une enveloppe qui les contient)
+export function pathPoints(d) {
+  const toks = String(d).match(/[a-zA-Z]|-?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g) || [], subs = []; let cur = null, x = 0, y = 0, sx = 0, sy = 0, cmd = null, i = 0;
+  const take = () => num(toks[i++]);
+  while (i < toks.length) {
+    if (/[a-zA-Z]/.test(toks[i])) cmd = toks[i++];
+    if (cmd == null) { i++; continue; }   // un nombre avant toute commande : ignoré
+    const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
+    if (C === "Z") { if (cur) cur.closed = true; x = sx; y = sy; if (i < toks.length && !/[a-zA-Z]/.test(toks[i])) i++; continue; }
+    if (C === "M") { const a = take(), b = take(); x = rel ? x + a : a; y = rel ? y + b : b; sx = x; sy = y; cur = { pts: [[x, y]], closed: false }; subs.push(cur); cmd = rel ? "l" : "L"; continue; }
+    if (!cur) { cur = { pts: [[x, y]], closed: false }; subs.push(cur); }
+    if (C === "L") { const a = take(), b = take(); x = rel ? x + a : a; y = rel ? y + b : b; cur.pts.push([x, y]); }
+    else if (C === "H") { const a = take(); x = rel ? x + a : a; cur.pts.push([x, y]); }
+    else if (C === "V") { const b = take(); y = rel ? y + b : b; cur.pts.push([x, y]); }
+    else if (C === "C" || C === "S" || C === "Q" || C === "T") { const n = { C: 3, S: 2, Q: 2, T: 1 }[C], bx = x, by = y; for (let k = 0; k < n; k++) { const a = take(), b = take(); const px = rel ? bx + a : a, py = rel ? by + b : b; cur.pts.push([px, py]); if (k === n - 1) { x = px; y = py; } } }
+    else if (C === "A") { const rx = take(), ry = take(), phi = take(), large = take(), sweep = take(), a = take(), b = take(), nx = rel ? x + a : a, ny = rel ? y + b : b; cur.pts.push(...arcPoints(x, y, Math.abs(rx), Math.abs(ry), phi, large, sweep, nx, ny)); x = nx; y = ny; }
+    else { i++; }
+  }
+  return subs;
+}
+// { boxes: [{x,y,w,h}], segs: [[x1,y1,x2,y2,pad]], polys: [[[x,y]…]] } du SVG d'une forme
+export function occupancy(svg, theme) {
+  const out = { boxes: [], segs: [], polys: [], texts: [] };
+  const inner = String(svg).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  for (const m of inner.matchAll(/<(rect|line|circle|path|polyline|polygon)\b[^>]*>/g)) {
+    const tag = m[0], k = m[1], sw = num(attr(tag, "stroke-width") ?? 0) || 0, stroke = attr(tag, "stroke"), fill = attr(tag, "fill");
+    if (k === "rect") { const x = num(attr(tag, "x") ?? 0), y = num(attr(tag, "y") ?? 0), w = num(attr(tag, "width") ?? 0), h = num(attr(tag, "height") ?? 0); if (w > 0 || h > 0) out.boxes.push({ x: x - sw / 2, y: y - sw / 2, w: w + sw, h: h + sw }); }
+    else if (k === "circle") { const cx = num(attr(tag, "cx")), cy = num(attr(tag, "cy")), r = num(attr(tag, "r")) + sw / 2; out.boxes.push({ x: cx - r, y: cy - r, w: 2 * r, h: 2 * r }); }
+    else if (k === "line") {
+      // un filet de graduation (trait fin, sans pointillé) ne bloque pas ; un trait de données, un repère, un trait de rappel oui
+      const hair = theme && sw <= (theme.stroke?.hairline ?? 0.5) + 1e-9 && !attr(tag, "stroke-dasharray") && (stroke === theme.color?.line_soft || stroke === theme.color?.line);
+      if (!hair) out.segs.push([num(attr(tag, "x1")), num(attr(tag, "y1")), num(attr(tag, "x2")), num(attr(tag, "y2")), sw / 2 + 1]);
+    }
+    else if (k === "path") {
+      const d = attr(tag, "d"); if (!d) continue;
+      for (const sp of pathPoints(d)) {
+        const filled = fill !== "none" && (sp.closed || fill != null);
+        if (filled && sp.pts.length >= 3) out.polys.push(sp.pts);
+        const pad = Math.max(sw, 1) / 2 + 1;
+        for (let j = 1; j < sp.pts.length; j++) out.segs.push([...sp.pts[j - 1], ...sp.pts[j], pad]);
+        if (sp.pts.length === 1 || (sp.pts.length === 2 && sp.pts[0][0] === sp.pts[1][0] && sp.pts[0][1] === sp.pts[1][1])) { const [px, py] = sp.pts[0], r = Math.max(sw, 1) / 2 + 1; out.boxes.push({ x: px - r, y: py - r, w: 2 * r, h: 2 * r }); }
+      }
+    }
+  }
+  for (const m of inner.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const tag = m[1], content = m[2].replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    const size = num(attr(tag, "font-size") ?? theme?.type?.size?.label ?? 12), weight = num(attr(tag, "font-weight") ?? 400) || 400, x = num(attr(tag, "x") ?? 0), y = num(attr(tag, "y") ?? 0);
+    const w = theme ? textWidth(theme, content, size, weight) : content.length * size * 0.6, anchor = attr(tag, "text-anchor");
+    const x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
+    out.boxes.push({ x: x0, y: y - size * 0.85, w, h: size * 1.1 }); out.texts.push(out.boxes[out.boxes.length - 1]);
+  }
+  return out;
+}
+
+// ---------- géométrie ----------
+const EPS = 1e-6;
+export const boxesTouch = (a, b) => a.x < b.x + b.w - EPS && b.x < a.x + a.w - EPS && a.y < b.y + b.h - EPS && b.y < a.y + a.h - EPS;
+function segHitsBox([x1, y1, x2, y2, pad], b) {
+  const B = { x: b.x - pad, y: b.y - pad, w: b.w + 2 * pad, h: b.h + 2 * pad };
+  const inside = (x, y) => x > B.x && x < B.x + B.w && y > B.y && y < B.y + B.h;
+  if (inside(x1, y1) || inside(x2, y2)) return true;
+  // Liang-Barsky : le segment coupe-t-il la boîte ?
+  let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+  for (const [p, q] of [[-dx, x1 - B.x], [dx, B.x + B.w - x1], [-dy, y1 - B.y], [dy, B.y + B.h - y1]]) {
+    if (Math.abs(p) < EPS) { if (q < 0) return false; continue; }
+    const r = q / p; if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+  }
+  return t0 < t1 - EPS;
+}
+function inPoly([x, y], pts) { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
+function polyHitsBox(pts, b) {
+  const corners = [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h], [b.x + b.w / 2, b.y + b.h / 2]];
+  if (corners.some(c => inPoly(c, pts))) return true;
+  for (let i = 0; i < pts.length; i++) if (segHitsBox([...pts[i], ...pts[(i + 1) % pts.length], 0], b)) return true;
+  return false;
+}
+// la boîte est-elle libre : dans le cadre, sans rien toucher de ce qui est occupé ni de ce qui est déjà posé
+export function free(b, occ, placed, bounds) {
+  if (b.x < bounds.x - EPS || b.y < bounds.y - EPS || b.x + b.w > bounds.x + bounds.w + EPS || b.y + b.h > bounds.y + bounds.h + EPS) return false;
+  if (placed.some(p => boxesTouch(b, p))) return false;
+  if (occ.boxes.some(o => boxesTouch(b, o))) return false;
+  if (occ.segs.some(s => segHitsBox(s, b))) return false;
+  if (occ.polys.some(p => polyHitsBox(p, b))) return false;
+  return true;
+}
+
+// ---------- les textes posés ----------
+// les places autour d'un point, dans l'ordre : à droite, à gauche, au-dessus, au-dessous, les diagonales ; puis plus loin, au bout d'un trait
+function candidates(ax, ay, w, h, gap) {
+  const near = [[ax + gap, ay - h / 2], [ax - gap - w, ay - h / 2], [ax - w / 2, ay - gap - h], [ax - w / 2, ay + gap],
+    [ax + gap, ay - gap - h], [ax - gap - w, ay - gap - h], [ax + gap, ay + gap], [ax - gap - w, ay + gap]];
+  const far = [3, 5].flatMap(f => [[ax + gap * f, ay - h / 2], [ax - gap * f - w, ay - h / 2], [ax - w / 2, ay - gap * f - h], [ax - w / 2, ay + gap * f],
+    [ax + gap * f, ay - gap * f - h], [ax - gap * f - w, ay - gap * f - h], [ax + gap * f, ay + gap * f], [ax - gap * f - w, ay + gap * f]]);
+  return [...near.map(p => ({ p, leader: false })), ...far.map(p => ({ p, leader: true }))];
+}
+const leaderEnd = (b, ax, ay) => [Math.min(Math.max(ax, b.x), b.x + b.w), Math.min(Math.max(ay, b.y), b.y + b.h)];
+
+// Les annotations et les repères, posés sur le dessin rendu. `decl` : { annotations, marks, scaleEnds } tels que la figure les déclare
+// (déjà validés contre sa table) ; rend le dessin complété : le SVG, les notes (essentielles), les boîtes des étiquettes, et ce que le texte
+// alternatif doit dire.
+export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
+  const anns = decl.annotations || [], marks = decl.marks || [], ends = decl.scaleEnds || null;
+  if (!anns.length && !marks.length && !ends) return drawing;
+  const T = theme, C = T.color, F = T.figure, Z = T.type.size, W = T.type.weight, S = T.space;
+  const fsS = Z.small, leadS = Math.ceil(fsS * T.type.line_height.text), gap = S.inline / 2;
+  const out = { ...drawing }, behind = [], above = [], notes = [], spoken = [], placed = [...(drawing.labelBoxes || [])], pending = [];
+  if (ends) {
+    if (!drawing.ramp) throw new Error(`${name}: scale_ends writes words at both ends of an ordered colour scale, and this drawing has none: it is for a map, a matrix or ordered stacked bars`);
+    out.scaleEnds = ends;
+  }
+  const occ = occupancy(drawing.svg, T), bounds = { x: 0, y: 0, w: drawing.width, h: drawing.height };
+  const sec = { "font-size": fsS, fill: C[F.text.secondary] };
+  // ---- les repères ----
+  if (marks.length) {
+    const A = drawing.axes;
+    if (!A) throw new Error(`${name}: marks are drawn on a continuous axis, and this shape has none to give (marks: bars, time series, scatter plot, slope, waterfall, range bars, dual axis)`);
+    for (const m of marks) {
+      const ax = A[m.axis];
+      if (!ax) throw new Error(`${name}: the mark « ${m.label} » is on the ${m.axis} axis, and this shape has no continuous ${m.axis} axis${A.x ? " (use axis x)" : A.y ? " (use axis y)" : ""}`);
+      const pos = v => { const r = ax.read ? ax.read(v) : v; if (r == null || !Number.isFinite(r)) throw new Error(`${name}: the mark « ${m.label} »: « ${v} » is not a ${ax.time ? "date of the axis" : "number"}`); const [lo, hi] = ax.domain; if (r < Math.min(lo, hi) - EPS || r > Math.max(lo, hi) + EPS) throw new Error(`${name}: the mark « ${m.label} » is at ${v}, outside the axis (${ax.show ? ax.show(lo) : lo} to ${ax.show ? ax.show(hi) : hi}): FigDot draws a mark inside the domain only; widen the domain, or remove the mark`); return ax.at(r); };
+      const P = A.plot, label = locale.typo(m.label), w = textWidth(T, label, fsS, W.regular), h = leadS;
+      let anchorPt;
+      if (m.type === "band") {
+        const a = pos(m.from), b = pos(m.to); if (!(ax.read ? ax.read(m.from) < ax.read(m.to) : m.from < m.to)) throw new Error(`${name}: the band « ${m.label} » goes from ${m.from} to ${m.to}: from comes before to`);
+        const box = m.axis === "x" ? { x: Math.min(a, b), y: P.y0, w: Math.abs(b - a), h: P.y1 - P.y0 } : { x: P.x0, y: Math.min(a, b), w: P.x1 - P.x0, h: Math.abs(b - a) };
+        // une teinte pleine de la couleur des repères sur le papier, sans transparence (le PNG et le PDF ne la liraient pas) : la plus soutenue,
+        // jusqu'à 12 %, sur laquelle le texte secondaire garde un contraste de 4,5
+        let tint = C.paper;
+        for (let t = 0.12; t > 0.02; t -= 0.01) { const c = mix(C.paper, C[F.mark.color], t); if (contrast(C[F.text.secondary], c) >= 4.5) { tint = c; break; } }
+        behind.push(rect(n1(box.x), n1(box.y), n1(box.w), n1(box.h), { fill: tint, "data-mark": "band" }));
+        // le numéro d'une plage dont le libellé n'a pas tenu se pose dans la plage, loin des graduations du bord
+        anchorPt = [box.x + box.w / 2, box.y + box.h / 2];
+        // dans la bande, en haut à gauche, quand il y tient ; sinon à côté
+        const inside = m.axis === "x" ? { x: box.x + gap, y: P.y0 + gap / 2, w, h } : { x: P.x0 + gap, y: box.y + gap / 2, w, h };
+        if (free(inside, occ, placed, bounds) && (m.axis === "x" ? w + 2 * gap <= box.w : h + gap <= box.h)) { above.push(text(n1(inside.x), n1(inside.y + fsS), label, { ...sec, "data-fit": n1(w + 1) })); placed.push(inside); spoken.push({ kind: "band", m }); continue; }
+      } else {
+        const p = pos(m.at), dash = m.style === "solid" ? null : F.mark.dash;
+        // le trait s'interrompt à chaque texte de la forme qu'il traverserait (un nom, « not measured ») : il passe sans le barrer
+        const along = m.axis === "x" ? [P.y0, P.y1] : [P.x0, P.x1], cuts = occ.texts.filter(b => (m.axis === "x" ? p > b.x - 1 && p < b.x + b.w + 1 : p > b.y - 1 && p < b.y + b.h + 1))
+          .map(b => (m.axis === "x" ? [b.y - 1, b.y + b.h + 1] : [b.x - 1, b.x + b.w + 1])).sort((u, v) => u[0] - v[0]);
+        const pieces = []; let from = along[0];
+        for (const [a, b] of cuts) { if (b <= from) continue; if (a > from) pieces.push([from, Math.min(a, along[1])]); from = Math.max(from, b); if (from >= along[1]) break; }
+        if (from < along[1]) pieces.push([from, along[1]]);
+        for (const [a, b] of pieces.filter(([a, b]) => b - a > 1)) above.push(m.axis === "x" ? line(p, a, p, b, { stroke: C[F.mark.color], "stroke-width": T.stroke.regular, ...(dash ? { "stroke-dasharray": dash } : {}), "data-mark": "line" })
+          : line(a, p, b, p, { stroke: C[F.mark.color], "stroke-width": T.stroke.regular, ...(dash ? { "stroke-dasharray": dash } : {}), "data-mark": "line" }));
+        occ.segs.push(m.axis === "x" ? [p, P.y0, p, P.y1, T.stroke.regular / 2 + 1] : [P.x0, p, P.x1, p, T.stroke.regular / 2 + 1]);
+        anchorPt = m.axis === "x" ? [p, P.y0] : [P.x1, p];
+        // le libellé au bout du trait : à droite du trait en haut (axe x), au-dessus du trait à droite (axe y), sinon de l'autre côté
+        const tries = m.axis === "x" ? [{ x: p + gap, y: P.y0 }, { x: p - gap - w, y: P.y0 }, { x: p + gap, y: P.y1 - h }, { x: p - gap - w, y: P.y1 - h }]
+          : [{ x: P.x1 - w, y: p - gap / 2 - h }, { x: P.x1 - w, y: p + gap / 2 }, { x: P.x0 + gap, y: p - gap / 2 - h }, { x: P.x0 + gap, y: p + gap / 2 }];
+        const ok = tries.map(t => ({ ...t, w, h })).find(b => free(b, occ, placed, bounds));
+        if (ok) { above.push(text(n1(ok.x), n1(ok.y + fsS), label, { ...sec, "data-fit": n1(w + 1) })); placed.push(ok); spoken.push({ kind: "line", m }); continue; }
+      }
+      pending.push({ text: label, at: anchorPt, mark: m });
+    }
+  }
+  // ---- les annotations ----
+  for (const a of anns) {
+    const at = drawing.anchorOf?.(a.anchor);
+    if (!drawing.anchorOf) throw new Error(`${name}: annotations are anchored to a datum, and this shape does not place them (annotations: bars, time series, scatter plot, slope, waterfall, range bars, dual axis)`);
+    if (!at) throw new Error(`${name}: the annotation « ${a.text} » is anchored to ${JSON.stringify(a.anchor)}, which is not drawn in the figure`);
+    const label = locale.typo(a.text), w = textWidth(T, label, fsS, W.regular), h = leadS;
+    const [ax, ay] = at, found = candidates(ax, ay, w, h, gap).map(c => ({ ...c, box: { x: c.p[0], y: c.p[1], w, h } })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, placed)));
+    if (found) {
+      const b = found.box;
+      if (found.leader) { const [lx, ly] = leaderEnd(b, ax, ay); above.push(line(ax, ay, lx, ly, { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" })); }
+      above.push(text(n1(b.x), n1(b.y + fsS), label, { ...sec, fill: C[F.text.label], "data-annotation": "text", "data-fit": n1(w + 1) }));
+      placed.push(b); spoken.push({ kind: "annotation", a });
+    } else pending.push({ text: label, at, annotation: a });
+  }
+  // ---- ce qui n'a pas tenu : un numéro sur le dessin, le texte sous la figure, dans l'ordre de lecture ----
+  const row = Math.max(leadS, 1);
+  pending.sort((p, q) => Math.round(p.at[1] / row) - Math.round(q.at[1] / row) || p.at[0] - q.at[0]);
+  pending.forEach((p, i) => {
+    const n = locale.formatNumber(i + 1), w = textWidth(T, n, fsS, W.bold), h = leadS, [ax, ay] = p.at;
+    // la place libre la plus proche : autour de la donnée, puis en s'éloignant, pas à pas, jusqu'à huit lignes
+    const around = [...candidates(ax, ay, w, h, gap / 2).map(c => c.p), ...Array.from({ length: 8 }, (_, r) => (r + 1) * leadS).flatMap(d => [[ax - w / 2, ay - d - h], [ax - w / 2, ay + d], [ax + d, ay - h / 2], [ax - d - w, ay - h / 2], [ax + d, ay - d - h], [ax - d - w, ay - d - h], [ax + d, ay + d], [ax - d - w, ay + d]])];
+    const spot = around.map(([x, y]) => ({ x, y, w, h })).find(b => free(b, occ, placed, bounds))
+      ?? candidates(ax, ay, w, h, gap / 2).slice(0, 8).map(c => ({ x: c.p[0], y: c.p[1], w, h })).find(b => b.x >= 0 && b.y >= 0 && b.x + b.w <= bounds.w && b.y + b.h <= bounds.h && !placed.some(q => boxesTouch(b, q)))
+      ?? { x: Math.min(Math.max(ax - w / 2, 0), bounds.w - w), y: Math.min(Math.max(ay - h / 2, 0), bounds.h - h), w, h };
+    above.push(text(n1(spot.x), n1(spot.y + fsS), n, { "font-size": fsS, "font-weight": W.bold, fill: C[F.text.label], "data-annotation": "number" }));
+    placed.push(spot);
+    notes.push(locale.typo(locale.labels.annotation_note.replace("{n}", () => n).replace("{text}", () => p.text)));
+  });
+  for (const p of pending) spoken.push(p.annotation ? { kind: "annotation", a: p.annotation } : { kind: p.mark.type, m: p.mark });
+  // les bandes derrière tout, juste après l'ouverture du SVG ; les traits et les textes par-dessus
+  out.svg = drawing.svg.replace(/^(<svg[^>]*>)/, `$1${behind.join("")}`).replace(/<\/svg>$/, `${above.join("")}</svg>`);
+  out.labelBoxes = placed;
+  out.notes = [...(drawing.notes || []), ...notes];
+  out.essential = [...(drawing.essential || []), ...notes];
+  out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
+    : locale.typo(locale.labels[s.kind === "band" ? "band_said" : "mark_said"].replace("{label}", () => s.m.label).replace("{at}", () => String(s.m.at ?? "")).replace("{from}", () => String(s.m.from ?? "")).replace("{to}", () => String(s.m.to ?? "")))))];
+  return out;
+}
+const anchorWords = a => [a.row, a.date, a.column].filter(x => x != null).join(", ");
+function leaderBlocked(b, ax, ay, occ, placed) {
+  const [lx, ly] = leaderEnd(b, ax, ay), seg = [ax, ay, lx, ly, 0];
+  // un trait de rappel ne traverse aucune étiquette posée (il part de sa donnée, qu'il peut toucher)
+  return placed.some(p => segHitsBox(seg, { x: p.x + 1, y: p.y + 1, w: Math.max(0, p.w - 2), h: Math.max(0, p.h - 2) }));
+}
+
+// ---------- les mots du titre liés à une série ----------
+// Comment une charte porte des mots du titre liés à une série : en couleur de texte soulignée (une couleur foncée assez contrastée sur le
+// papier), ou au surligneur (une couleur claire, sur laquelle l'encre des titres se lit). Rien d'autre que la couleur de la série : la charte
+// ne choisit que le rendu. null : aucune des deux ne se lit, la légende garde la série.
+export function keyLook(T, color) {
+  if (typeof color !== "string" || !/^#[0-9a-f]{6}$/i.test(color) || color.toUpperCase() === String(T.color.paper).toUpperCase()) return null;
+  const onPaper = contrast(color, T.color.paper), titleOn = contrast(T.color.title, color);
+  const behind = T.title?.mark?.position === "behind";
+  // un surligneur se voit sur le papier (1,5 : la bande d'un trait clair, distincte du fond) et l'encre des titres se lit dessus (4,5)
+  const highlighter = onPaper >= 1.5 && titleOn >= 4.5;
+  if (behind && highlighter) return { mode: "mark", color };
+  if (onPaper >= 3) return { mode: "text", color };
+  if (highlighter) return { mode: "mark", color };
+  return null;
+}

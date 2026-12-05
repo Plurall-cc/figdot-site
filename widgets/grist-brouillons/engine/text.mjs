@@ -97,3 +97,22 @@ export function htmlToRuns(html) {
 }
 const decode = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
   .replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+
+// Comme wrapText, mais un mot plus large que la place (un nom insécable) se coupe entre deux signes, de préférence après un trait d'union,
+// une barre ou un tiret bas ; rien n'est ajouté ni retiré : les lignes mises bout à bout redonnent le texte. Jamais une étiquette tronquée,
+// jamais une ligne qui sort. Un texte dont chaque mot tient est coupé exactement comme par wrapText.
+export function wrapLabel(theme, s, room, size, weight = 400) {
+  const fits = x => textWidth(theme, x, size, weight) <= room + 1e-6;
+  return wrapText(theme, s, room, size, weight).flatMap(l => {
+    if (fits(l)) return [l];
+    const out = []; let rest = l;
+    while (rest && !fits(rest)) {
+      let k = 1; while (k < rest.length && fits(rest.slice(0, k + 1))) k++;
+      const soft = Math.max(rest.lastIndexOf("-", k - 1), rest.lastIndexOf("/", k - 1), rest.lastIndexOf("_", k - 1), rest.lastIndexOf(" ", k - 1));
+      const cut = soft > 0 && soft >= k / 2 ? soft + 1 : k;
+      out.push(rest.slice(0, cut).trimEnd()); rest = rest.slice(cut).trimStart();
+    }
+    if (rest) out.push(rest);
+    return out;
+  });
+}

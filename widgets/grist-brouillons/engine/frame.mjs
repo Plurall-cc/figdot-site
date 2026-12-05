@@ -146,7 +146,7 @@ function runsSvg(lines, x, y0, size, lead, fill, weights) {
 // ---------- the blocks of a figure ----------
 // Each writes itself in a flow { x, y, inner, bits }: from x, over a width of inner, down from y. composeExport stacks them in one column; a sheet of a fixed
 // size (engine/lib/sheet.mjs) puts the same blocks elsewhere. The words are the same everywhere: they are written here only.
-export function blocksOf({ meta, result, drawings, theme, locale = EN, link = null, legendPosition = "bottom", eyebrow = null, marks = null, has = () => true }) {
+export function blocksOf({ meta, result, drawings, theme, locale = EN, link = null, legendPosition = "bottom", eyebrow = null, marks = null, keys = null, has = () => true }) {
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color, L = T.type.line_height;
   const X = T.frame.text, I = role => C[role];   // the inks of the frame's texts (composition.text)
   const typo = locale.typo, title = typo(meta.title);
@@ -167,7 +167,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
         if (e.spacing) F.bits.push("</g>");
         F.y += S.inline / 4;
       }
-      if (titleStyle(T)) { const t = titleSvg(T, title, marks, { x: F.x, y: F.y, room: F.inner, lang: locale.lang }); F.bits.push(t.svg); F.y += t.height; }
+      if (titleStyle(T) || keys?.length) { const t = titleSvg(T, title, marks, { x: F.x, y: F.y, room: F.inner, lang: locale.lang, keys: keys ?? [] }); F.bits.push(t.svg); F.y += t.height; }
       else lineBlock(F, wrapRuns(T, [{ text: title, bold: true }], F.inner, Z.title, W), Z.title, titleLead, C.title,
         { regular: W.bold, bold: W.bold });
       F.y += has("sentence") ? S.inline : S.block;
@@ -209,6 +209,14 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       const sw = S.swatch, gapAfter = S.inline / 2, gapItem = S.block;
       let lx = F.x;
       const lineH = Math.max(sw, Z.label) + S.inline;
+      // les extrémités d'une échelle ordonnée (scale_ends) : un mot avant la première marche, un après la dernière, sur la ligne de la légende
+      const ends = drawings.find(d => d.scaleEnds)?.scaleEnds, endText = s => {
+        const t = typo(s), w = textWidth(T, t, Z.label, W.regular);
+        if (lx > F.x && lx + w > F.x + F.inner) { lx = F.x; F.y += lineH; }
+        F.bits.push(`<text x="${n1(lx)}" y="${n1(F.y + sw - 1)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}" font-style="italic" data-scale-end="1">${esc(t)}</text>`);
+        lx += w + gapAfter * 2;
+      };
+      if (ends) endText(ends.low);
       for (const e of legend) {
         const label = typo(e.label);
         const w = sw + gapAfter + textWidth(T, label, Z.label, W.regular);
@@ -230,6 +238,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
         F.y += (ls.length - 1) * lead;
         lx += w + gapItem;
       }
+      if (ends) { lx -= gapItem - gapAfter * 2; endText(ends.high); }
       F.y += lineH + S.inline;
       if (legendPosition === "top") F.y += S.inline;   // un peu d'air entre la légende et le dessin qui la suit
     },
@@ -274,15 +283,16 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
 }
 export const legendOf = drawings => drawings.flatMap(d => d.legend || []).map(e => (Array.isArray(e) ? { label: e[0], fill: e[1], stroke: e[2], shape: "box" } : { shape: "box", ...e }));
 // what a screen reader says of an image: its title and its sentence, then the line of the rule
-export const ariaOf = ({ meta, result, locale = EN }) => ({ label: `${locale.typo(meta.title)}. ${locale.typo(result.subtitle.text)}`, desc: `${locale.typo(result.subtitle.text)} ${ruleLine(result, locale)}` });
+// ce que la figure déclare en plus de sa forme (les mots du titre liés à une série, les annotations, les repères), en phrases : `said`
+export const ariaOf = ({ meta, result, locale = EN, said = [] }) => ({ label: `${locale.typo(meta.title)}. ${locale.typo(result.subtitle.text)}`, desc: `${locale.typo(result.subtitle.text)} ${ruleLine(result, locale)}${said.length ? ` ${said.join(" ")}` : ""}` });
 
 // show: a Set of MODULES, or null for the four frame modules (and the link and the mention when `link` is given).
 // link: the address of the full figure, for the readable link and the mention.
-export function composeExport({ meta, result, drawings, theme, width, target = "internal", locale = EN, show = null, link = null, legendPosition = "bottom", eyebrow = null, marks = null }) {
+export function composeExport({ meta, result, drawings, theme, width, target = "internal", locale = EN, show = null, link = null, legendPosition = "bottom", eyebrow = null, marks = null, keys = null, said = [] }) {
   const atoms = show && atomsOf(show), has = a => !atoms || atoms.has(a);
   if (show && PAGE_ONLY.some(m => show.has(m)) && !link) throw new Error("le lien et la mention demandent l'adresse de la figure complète : donnez-la (--site)");
   const showLink = !!link && has("link"), showBadge = !!link && has("badge"), T = theme, S = T.space, C = T.color, pad = S.pad, inner = width - pad * 2;
-  const B = blocksOf({ meta, result, drawings, theme, locale, link, legendPosition, eyebrow, marks, has }), F = { x: pad, y: pad, inner, margin: pad, bits: [] };
+  const B = blocksOf({ meta, result, drawings, theme, locale, link, legendPosition, eyebrow, marks, keys, has }), F = { x: pad, y: pad, inner, margin: pad, bits: [] };
   if (has("title")) B.title(F);
   if (has("sentence")) B.sentence(F);
   // la légende au-dessus du dessin quand la figure ou sa collection le déclarent (legendPosition « top »), sinon au-dessous
@@ -294,7 +304,7 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   if (showLink || showBadge) B.link(F, { showLink, showBadge });
   F.y += S.block;
   F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar }));
-  const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale });
+  const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale, said });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${height}" `
     + `viewBox="0 0 ${n1(width)} ${height}" font-family="${esc(familyFor(T, target))}" data-target="${esc(target)}" `
     // un dessin qui expose sa structure (le tableau de texte : role="table") ne doit pas être rendu muet par role="img"

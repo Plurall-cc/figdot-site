@@ -8,6 +8,8 @@
 import { BASE } from "./shapes/registry.mjs";
 import { schemaErrors } from "./profile-check.mjs";
 import { composeExport } from "./frame.mjs";
+import { decorate } from "./annotate.mjs";
+import { EN } from "./locale.mjs";
 export { composeExport };
 
 // The four-module contract: a figure.json says its format; an older one is
@@ -193,11 +195,18 @@ export function applyPrecision(name, spec, meta) {
   return { ...rest, decimals: p };
 }
 
-export function drawSpec(name, encoded, spec, T, { width, target, locale, palettes, shapes = BASE }) {
+// Ce qu'une figure déclare en plus de sa forme (annotations, repères, extrémités d'une échelle ordonnée) n'est pas lu par la forme : il est
+// retiré du spec, puis posé sur le dessin qu'elle rend (annotate.mjs). Sans ces clés, le dessin est celui de la forme, à l'octet.
+export const DECLARED_KEYS = ["annotations", "marks", "scale_ends"];
+export function drawSpec(name, encoded, spec0, T, { width, target, locale, palettes, shapes = BASE }) {
+  const { annotations, marks, scale_ends, ...spec } = spec0;
   const shape = shapes[spec.kind];
   if (!shape) throw new Error(`${name}: unknown spec form ${spec.kind} (forms: ${Object.keys(shapes).join(", ")})`);
   const bad = schemaErrors(shape.schema, spec);
   if (bad.length) throw new Error(`${name} : le spec de la forme « ${shape.name} » ne convient pas : ${bad.join(" ; ")}`);
   if (width < shape.minWidth) throw new Error(`${name} : la forme « ${shape.name} » demande ${shape.minWidth} px au moins, il y en a ${Math.round(width)}`);
-  return shape.draw(encoded, resolveSpecPalettes(spec, palettes), T, { width, target, locale });
+  const d = shape.draw(encoded, resolveSpecPalettes(spec, palettes), T, { width, target, locale });
+  if (annotations == null && marks == null && scale_ends == null) return d;
+  if (spec.kind === "swarm" && marks != null) throw new Error(`${name}: the swarm draws no mark: no case has asked for one yet; say the threshold in a note`);
+  return decorate(d, { annotations, marks, scaleEnds: scale_ends }, T, { locale: locale ?? EN, name });
 }

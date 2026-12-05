@@ -30,6 +30,10 @@
 <h2 id="set-the-height">Set the height</h2>
 <p>On the site, the second line of the code, <code>embed.js</code>, adjusts the height of the frame to the figure. It is optional. Without it, the <code>height</code> of the code is the one of the complete figure in a narrow column, with the fold closed.</p>
 <p>In the hosted application, there is no such script: set the <code>height</code> yourself. A frame that is too short can be scrolled.</p>
+<h2 id="read-a-value">Read a value</h2>
+<p>On the page of a figure and in its embed, each mark of the drawing shows a small label when the mouse passes over it, when it is touched, and when it is reached with the Tab key: the name of its row or series, its value as the table writes it, and its date or category. Touching elsewhere closes it. When a figure has several series, the others fade while one is read. The label stays inside the figure, at 320 pixels too.</p>
+<p>It needs no script: it works when scripts are blocked. Its words come from the table and the headings of the figure, never from FigDot. The image files (PNG, SVG, PDF, the formats for slides and posts) never carry it.</p>
+<p>The shapes that have it: bars, stacked bars, scatter plot, time series, slope, range, swarm (its named points), pie, waterfall, dual axis, and map (when the base map names its areas). When a drawing has more than 300 marks, only the ones it puts forward have a label, or none. When the labels would make an embed heavier than its limit, the embed keeps its widths and goes without them.</p>
 <h2 id="check-it">Check it</h2>
 <ul><li>On a phone: the figure has a drawing made for a narrow width.</li><li>With the language of your page: an English page embeds <code>/fromages-auvergne/…</code>, a French one <code>/fr/fromages-auvergne/…</code>.</li><li>When scripts are blocked: on the site the complete figure is shown, whatever <code>parts</code> says.</li></ul>
 <h2 id="an-image-instead">An image instead</h2>
