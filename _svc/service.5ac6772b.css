@@ -100,7 +100,12 @@ blockquote{margin:0;padding:4px 12px;border-left:3px solid var(--plurall-blue-so
 .svc-menu{display:none;position:relative}.svc-menu>summary{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--plurall-blue-ink);font-size:13px;font-weight:700;color:var(--plurall-blue-ink);list-style:none}.svc-menu>summary::-webkit-details-marker{display:none}.svc-menu[open]>summary{margin:0}
 .svc-menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:5;min-width:220px;background:var(--paper);border:2px solid var(--plurall-blue-ink);box-shadow:var(--lift);padding:8px 18px;display:flex;flex-direction:column;font-size:16px;font-weight:500}.svc-menu nav a{color:var(--plurall-blue-ink);text-decoration:none;padding:10px 0}
 .svc-lang{flex:none;display:inline-flex;gap:2px;padding:3px;background:var(--plurall-blue-soft);border-radius:999px;font-size:13px;font-weight:700}.svc-lang>*{padding:7px 11px;border-radius:999px;text-decoration:none;color:var(--plurall-blue-ink)}.svc-lang>[aria-current]{background:var(--plurall-blue);color:#fff}.svc-lang>.off{color:var(--ink-3);font-weight:400;cursor:not-allowed}
-@media (max-width:860px){nav.svc-nav{display:none}.svc-menu{display:block}a.svc-sign{margin-left:auto}.svc-head .in{flex-wrap:wrap;gap:10px 12px}}
+.svc-menu-tools{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0 6px;margin-top:6px;border-top:1px solid var(--line)}.svc-menu nav .svc-menu-tools a{padding:7px 11px}
+@media (max-width:860px){nav.svc-nav{display:none}.svc-menu{display:block}a.svc-sign{margin-left:auto}.svc-head .in{flex-wrap:nowrap;gap:10px}.svc-head .in>.svc-lang{display:none}}
+.svc-menu>summary{white-space:nowrap}a.svc-sign .short{display:none}
+.svc-menu nav{max-width:calc(100vw - 24px);box-sizing:border-box}.svc-menu-tools .svc-mode>button{padding:6px 9px}
+@media (max-width:440px){a.svc-sign .long{display:none}a.svc-sign .short{display:inline}}
+@media (max-width:360px){a.svc-sign{padding:4px 12px}.svc-head .in{gap:8px}.svc-menu>summary{padding:0 12px}}
 .svc-crumb{display:flex;flex-wrap:wrap;gap:6px}.svc-crumb a{text-decoration:none}.svc-crumb a:hover{text-decoration:underline}
 .fig-foot{border:0}.fig-foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}.fig-foot a{color:inherit}
 
