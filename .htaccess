@@ -60,7 +60,7 @@ RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1 !-d
-RewriteCond $1 !^(?:docs|fr|en|features|examples|about|soon|bientot|embed|api|v|_svc|_font|_fonts|_map|_essai|logo|widgets|mentions-legales|legal|credits|feedback|well-known)$
+RewriteCond $1 !^(?:docs|fr|en|features|examples|sources|about|soon|bientot|embed|api|v|_svc|_font|_fonts|_map|_essai|logo|widgets|mentions-legales|legal|credits|feedback|well-known)$
 RewriteRule ^([a-z0-9-]+)/((?:embed/)?[a-z0-9-]+/|embed/[a-z0-9-]+/[A-Za-z0-9_-]+/)$ https://figdot-cdn.plurall.cc/$1/$2 [R=302,L,QSD]
 </IfModule>
 

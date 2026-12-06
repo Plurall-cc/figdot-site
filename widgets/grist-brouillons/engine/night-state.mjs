@@ -22,6 +22,9 @@ export function nightState(T, validated = T?.night_validated ?? null) {
 }
 // le thème de nuit servi, ou null
 export const servedNight = T => { const s = nightState(T); return s.served ? s.theme : null; };
+// la nuit d'une figure : celle de sa charte, sauf quand son auteur l'a désactivée ("night": false dans figure.json) ; elle reste alors de jour partout
+export const nightOff = meta => meta?.night === false;
+export const figureNight = (meta, T) => (nightOff(meta) ? null : servedNight(T));
 // en mots, pour le connecteur et l'application
 export const nightWords = s => (s.how === "already" ? "The design system's paper is already dark: it is its own night."
   : s.how === "declared" ? "Night: declared by the design system (style.dark). Figures on pages follow the reader's mode."
