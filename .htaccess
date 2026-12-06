@@ -51,6 +51,19 @@ RewriteCond %{REQUEST_FILENAME}/index.html !-f
 RewriteRule ^ - [R=404,L]
 </IfModule>
 
+# ---- Figures des collections hébergées : servies par le réseau de diffusion ----
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# un chemin que le site n'a pas, de la forme d'une figure (collection/figure/, collection/embed/figure/, collection/embed/figure/option/),
+# dont le premier segment n'est ni un dossier du site (une collection du site, sans la nommer) ni un nom qu'il garde : provisoire (302),
+# sans la requête (un fichier figé ne la lit pas ; elle ferait manquer le cache)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1 !-d
+RewriteCond $1 !^(?:docs|fr|en|features|examples|about|soon|bientot|embed|api|v|_svc|_font|_fonts|_map|_essai|logo|widgets|mentions-legales|legal|credits|feedback|well-known)$
+RewriteRule ^([a-z0-9-]+)/((?:embed/)?[a-z0-9-]+/|embed/[a-z0-9-]+/[A-Za-z0-9_-]+/)$ https://figdot-cdn.plurall.cc/$1/$2 [R=302,L,QSD]
+</IfModule>
+
 # ---- Fichiers cachés refusés, sans mod_rewrite ----
 <IfModule !mod_rewrite.c>
 <IfModule mod_alias.c>

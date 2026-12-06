@@ -13,6 +13,8 @@ import { contrast, dE, simulate, lab } from "./color.mjs";
 import { THRESHOLDS, completeTheme } from "./derive.mjs";
 import { BASE } from "./shapes/registry.mjs";
 import { msg, fmtNum } from "./messages.mjs";
+import { nightState } from "./night-state.mjs";
+import { nightChecks } from "./night-check.mjs";
 
 // ---------- 1. a small JSON Schema evaluator (the keywords the schema uses) ----------
 export function schemaErrors(schema, value, root = schema, path = "") {
@@ -239,6 +241,7 @@ export function capabilities(theme, { tokens, lang = "fr" } = {}) {
     traced("hémicycle", "carries.seats"),
     traced("cascade", "carries.waterfall"),
     traced("double axe", "carries.dual_axis"),
+    traced("carte à symboles", "carries.symbol_map"),
     traced("flux", "carries.flow"),
     // les barres empilées demandent ce que demandent les barres ; la classe inconnue prend le style « non mesuré » de la charte
     { form: "barres empilées", engine: true, status: status(barsWhy), why: barsWhy, causes: barsCauses, carries: S("carries.stacked"), cannot: S("cannot.stacked") },
@@ -263,7 +266,7 @@ export function capabilities(theme, { tokens, lang = "fr" } = {}) {
 // déclare, si elle veut être contrôlée, par `"capability"` dans figure.json (« carte », « figure sur
 // mesure »…). Sans déclaration, le moteur n'en sait rien : la figure reste refusée par son propre
 // dessin quand la charte lui manque (palette trop courte), jamais par ce verdict.
-export const CAPABILITIES = ["barres", "matrice", "carte", "pentes", "étendue", "nuage", "frise", "essaim", "flux", "radar", "barres empilées", "tableau", "chaîne", "série temporelle", "camembert", "hémicycle", "cascade", "double axe", "figure sur mesure"];
+export const CAPABILITIES = ["barres", "matrice", "carte", "pentes", "étendue", "nuage", "frise", "essaim", "flux", "radar", "barres empilées", "tableau", "chaîne", "série temporelle", "camembert", "hémicycle", "cascade", "double axe", "carte à symboles", "figure sur mesure"];
 
 // La capacité que demande une forme déclarative, d'après son spec. Une matrice peint ses classes avec la rampe
 // séquentielle de la charte, sauf si son spec nomme la palette divergente : elle ne dépend alors pas de la rampe.
@@ -283,8 +286,10 @@ export function verdict(theme, capability, { state = "draft", title = null, toke
   const S = (k, p) => msg(lang, k, p);
   const form = capabilities(theme, { tokens, lang }).forms.find(f => f.form === capability);
   const what = title ? S("verdict.what_titled", { title, cap: capability }) : S("verdict.what_plain", { cap: capability });
-  const blocked = form.why.length > 0;   // « ne se construit pas » : au moins une raison
-  const why = form.why, notes = form.warnings || [], derived = form.derived || [];
+  // la nuit servie sur les pages (déclarée, déduite et validée, ou le papier déjà sombre) : ses contrôles s'ajoutent (night-check.mjs)
+  const ns = nightState(theme), nights = ns.served || ns.how === "already" ? nightChecks(theme, { lang }) : [];
+  const why = [...form.why, ...nights.filter(c => c.level === "error").map(c => c.say)], notes = [...(form.warnings || []), ...nights.filter(c => c.level === "warning").map(c => c.say)], derived = form.derived || [];
+  const blocked = why.length > 0;   // « ne se construit pas » : au moins une raison
   const head = S("verdict.head", { name: theme.name, what });
   const sep = S("derive.list_sep"), joined = why.join(sep);
   const refuse = blocked && state === "published";

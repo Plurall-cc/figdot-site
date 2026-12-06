@@ -70,7 +70,10 @@ export function sourceLine(s, locale = EN) {
   const addresses = s.page_links?.length ? L[s.page_links.length === 1 ? "source_links_one" : "source_links"].replace("{n}", n(s.page_links.length)) : "";
   const files = s.links?.length ? stop(L[s.links.length === 1 ? "source_files_one" : "source_files_other"].replace("{n}", n(s.links.length))) : "";
   const frozen = s.frozen ? L.frozen_on.replace("{date}", locale.formatDateShort(s.frozen)) : "";
-  return [stop(sourceName(s)), date, frozen, addresses, files].filter(Boolean).join(" ");
+  // un fond de carte : la mention que sa licence exige, mot pour mot, puis sa catégorie et sa fraîcheur en clair
+  const said = s.attribution ? stop(s.attribution) : "";
+  const state = s.category ? stop([s.category.charAt(0).toUpperCase() + s.category.slice(1), s.freshness].filter(Boolean).join("; ")) : "";
+  return [stop(sourceName(s)), date, frozen, addresses, files, said, state].filter(Boolean).join(" ");
 }
 
 // The mentions under the drawing, in order: unit, option, perimeter, then either
@@ -223,7 +226,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
         if (lx > F.x && lx + w > F.x + F.inner) { lx = F.x; F.y += lineH; }
         if (e.shape === "line") {
           if (!e.stroke) throw new Error(`legend "${e.label}": a line needs a stroke colour`);
-          F.bits.push(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong }));
+          F.bits.push(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) }));
         } else {
           F.bits.push(rect(lx, F.y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular }));
         }
