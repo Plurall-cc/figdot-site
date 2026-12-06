@@ -132,7 +132,7 @@ export function notesOf(result, locale = EN) {
   return { essential: [...all.filter(x => must.has(x)), ...(perimeter && result.essential_perimeter ? [perimeter] : [])], others: all.filter(x => !must.has(x)), perimeter: perimeter && !result.essential_perimeter ? perimeter : null };
 }
 
-// The same mentions as one line of text, for <desc> and for the R5 test. In
+// The same mentions as one line of text, for <desc> and for its test. In
 // English with a single source it is, character for character, the original line:
 // "Unit: … Rule: … Perimeter: … Source: …. Data as of …".
 export function ruleLine(result, locale = EN) {

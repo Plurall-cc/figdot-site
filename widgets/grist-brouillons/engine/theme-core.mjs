@@ -316,7 +316,7 @@ export function resolveColor(theme, ref) {
 }
 
 // Text family for a target. A font whose licence is not established for public
-// use is referenced only in internal outputs (Q6).
+// use is referenced only in internal outputs.
 export const familyFor = (theme, target) =>
   target === "public" && !theme.type.public_font_ok ? theme.type.family_public : theme.type.family;
 
