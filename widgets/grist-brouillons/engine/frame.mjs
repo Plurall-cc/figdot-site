@@ -287,7 +287,9 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
 export const legendOf = drawings => drawings.flatMap(d => d.legend || []).map(e => (Array.isArray(e) ? { label: e[0], fill: e[1], stroke: e[2], shape: "box" } : { shape: "box", ...e }));
 // what a screen reader says of an image: its title and its sentence, then the line of the rule
 // ce que la figure déclare en plus de sa forme (les mots du titre liés à une série, les annotations, les repères), en phrases : `said`
-export const ariaOf = ({ meta, result, locale = EN, said = [] }) => ({ label: `${locale.typo(meta.title)}. ${locale.typo(result.subtitle.text)}`, desc: `${locale.typo(result.subtitle.text)} ${ruleLine(result, locale)}${said.length ? ` ${said.join(" ")}` : ""}` });
+// le titre puis la phrase ; un titre qui finit déjà par une ponctuation ne reçoit pas de point
+const joinTitle = (title, text) => `${title}${/[.?!…:]$/.test(title.trim()) ? "" : "."} ${text}`;
+export const ariaOf = ({ meta, result, locale = EN, said = [] }) => ({ label: joinTitle(locale.typo(meta.title), locale.typo(result.subtitle.text)), desc: `${locale.typo(result.subtitle.text)} ${ruleLine(result, locale)}${said.length ? ` ${said.join(" ")}` : ""}` });
 
 // show: a Set of MODULES, or null for the four frame modules (and the link and the mention when `link` is given).
 // link: the address of the full figure, for the readable link and the mention.
