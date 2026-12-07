@@ -5,6 +5,7 @@
 // forms, the frame. No file system: the engine runs them in Node (collection.mjs,
 // buildFigure), the Grist widget in a browser. One code path, so the preview in
 // the widget is the SVG the build writes.
+import { confusable } from "./cvd.mjs";
 import { BASE } from "./shapes/registry.mjs";
 import { schemaErrors } from "./profile-check.mjs";
 import { composeExport } from "./frame.mjs";
@@ -205,7 +206,11 @@ export function drawSpec(name, encoded, spec0, T, { width, target, locale, palet
   const bad = schemaErrors(shape.schema, spec);
   if (bad.length) throw new Error(`${name} : le spec de la forme « ${shape.name} » ne convient pas : ${bad.join(" ; ")}`);
   if (width < shape.minWidth) throw new Error(`${name} : la forme « ${shape.name} » demande ${shape.minWidth} px au moins, il y en a ${Math.round(width)}`);
-  const d = shape.draw(encoded, resolveSpecPalettes(spec, palettes), T, { width, target, locale });
+  const sp = resolveSpecPalettes(spec, palettes);
+  let d = shape.draw(encoded, sp, T, { width, target, locale });
+  // colours that alone tell marks apart, and that a vision confuses: the shape draws again with its recourse (direct labels), or says it has none
+  const pairs = confusable(d.colours);
+  if (pairs.length) d = shape.direct ? { ...shape.draw(encoded, sp, T, { width, target, locale, direct: true }), cvd: { pairs, fallback: "direct labels" } } : { ...d, cvd: { pairs, fallback: null } };
   if (annotations == null && marks == null && scale_ends == null) return d;
   if (spec.kind === "swarm" && marks != null) throw new Error(`${name}: the swarm draws no mark: no case has asked for one yet; say the threshold in a note`);
   return decorate(d, { annotations, marks, scaleEnds: scale_ends }, T, { locale: locale ?? EN, name });
