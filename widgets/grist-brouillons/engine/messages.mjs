@@ -88,6 +88,11 @@ const fr = {
   // ---- l'impression et le fond sombre (output/check.mjs)
   "print.columns": "impression : composition.print.columns est une liste croissante d'une à quatre largeurs, de 35 à 420 mm",
   "print.text": "impression : le plus petit texte, {v} points, n'est pas entre {min} et 12",
+  "print.margin": "impression : la marge, {v} mm, n'est pas entre 0 et 30",
+  "print.rich_black": "impression : le noir riche a quatre valeurs CMJN, chacune entre 0 et 100",
+  "print.rich_black.total": "impression : le noir riche totalise {v} % d'encre ; au-delà de 320 %, demandez à votre imprimeur",
+  "print.spots": "impression : chaque ton direct a un nom (60 caractères au plus) et un repli CMJN de quatre valeurs entre 0 et 100",
+  "print.spots.color": "impression : le ton direct « {name} » remplace {v}, qui n'est pas une couleur de la charte",
   "cmyk.value": "impression : style.cmyk.{path} ({v}) n'est pas une couleur en quatre pourcentages de 0 à 100",
   "cmyk.total": "impression : style.cmyk.{path} fait {v} % d'encre ; au-dessus de 320 %, bien des presses ne sèchent pas",
   "dark.text": "fond sombre : « {role} » ({color}) sur {paper} est à {c}:1 ; il faut 4,5:1",
@@ -192,6 +197,11 @@ const en = {
   // ---- print and dark ground (output/check.mjs)
   "print.columns": "print: composition.print.columns is an increasing list of one to four widths, from 35 to 420 mm",
   "print.text": "print: the smallest text, {v} points, is not between {min} and 12",
+  "print.margin": "print: the margin, {v} mm, is not between 0 and 30",
+  "print.rich_black": "print: the rich black has four CMYK values, each between 0 and 100",
+  "print.rich_black.total": "print: the rich black adds up to {v} % of ink; above 320 %, ask your printer",
+  "print.spots": "print: each spot colour has a name (60 characters at most) and a CMYK fallback of four values between 0 and 100",
+  "print.spots.color": "print: the spot colour « {name} » takes the place of {v}, which is not a colour of the design system",
   "cmyk.value": "print: style.cmyk.{path} ({v}) is not a colour in four percentages from 0 to 100",
   "cmyk.total": "print: style.cmyk.{path} is {v} % of ink; above 320 %, many presses do not dry it",
   "dark.text": "dark ground: « {role} » ({color}) on {paper} is at {c}:1; 4.5:1 is needed",
