@@ -33,6 +33,9 @@ export const LABELS = {
     frozen: "Data frozen", frozen_on: "Frozen {date}.",
     total: "Total", seats_total: "seats", sm_overlap: "{n} circles overlap a larger one: the smaller circles are drawn on top, each with an edge in the background colour.", sm_overlap_one: "One circle overlaps a larger one: the smaller is drawn on top, with an edge in the background colour.", sm_area: "{what} (area of the circle)", wf_level: "Level", wf_up: "Rise", wf_down: "Fall", ts_missing: "No value for {list}.", ts_missing_of: "{label}: no value for {list}.", ts_missing_stack: "No stack for {list}: a part was not measured.", ts_more: "{n} more",
     title_key_said: "In the title, “{words}” stands for the series {series}.", annotation_note: "{n}. {text}", annotation_said: "Note on {anchor}: {text}.", mark_said: "Mark: {label} ({at}).", band_said: "Band: {label} (from {from} to {to}).",
+    loc_where: "Where is it?", loc_close: "Close", loc_open: "Where is it? {area}, enlarged", loc_inset: "Inset: {source}.", loc_osm: "Background and places: © OpenStreetMap contributors, ODbL, data of {date}.", loc_official: "Outlines: {source}.",
+    loc_main: "Main road", loc_street: "Street", loc_minor: "Lane or track", loc_path: "Path", loc_rail: "Railway", loc_building: "Buildings", loc_mass: "Built-up area", loc_green: "Fields and meadows", loc_forest: "Woods", loc_lake: "Water", loc_water: "River or stream",
+    loc_simplified: "Simplified map: buildings merged into built-up areas, minor roads and paths left out.", loc_no_paths: "At this scale, paths are left out.", loc_moved: "{n} symbols were moved slightly so as not to overlap.", loc_moved_one: "One symbol was moved slightly so as not to overlap another.",
     ts_column_day: "One column per day.", ts_column_month: "One column per month.", ts_column_quarter: "One column per quarter.", ts_column_year: "One column per year.",
   },
   fr: {
@@ -57,6 +60,9 @@ export const LABELS = {
     frozen: "Données figées le", frozen_on: "Figées le {date}.",
     total: "Total", seats_total: "sièges", sm_overlap: "{n} cercles en chevauchent un plus grand : les plus petits sont tracés par-dessus, cernés du fond.", sm_overlap_one: "Un cercle en chevauche un plus grand : le plus petit est tracé par-dessus, cerné du fond.", sm_area: "{what} (surface du cercle)", wf_level: "Niveau", wf_up: "Hausse", wf_down: "Baisse", ts_missing: "Pas de valeur pour {list}.", ts_missing_of: "{label} : pas de valeur pour {list}.", ts_missing_stack: "Pas de pile pour {list} : une part n’a pas été mesurée.", ts_more: "{n} de plus",
     title_key_said: "Dans le titre, « {words} » désigne la série {series}.", annotation_note: "{n}. {text}", annotation_said: "Note sur {anchor} : {text}.", mark_said: "Repère : {label} ({at}).", band_said: "Plage : {label} (de {from} à {to}).",
+    loc_where: "Où est-ce ?", loc_close: "Fermer", loc_open: "Où est-ce ? {area}, agrandi", loc_inset: "Encart : {source}.", loc_osm: "Fond et lieux : © les contributeurs d’OpenStreetMap, ODbL, données du {date}.", loc_official: "Contours : {source}.",
+    loc_main: "Route principale", loc_street: "Rue", loc_minor: "Chemin carrossable", loc_path: "Sentier", loc_rail: "Voie ferrée", loc_building: "Bâtiments", loc_mass: "Zone bâtie", loc_green: "Prés et cultures", loc_forest: "Bois", loc_lake: "Plan d’eau", loc_water: "Rivière ou ruisseau",
+    loc_simplified: "Carte simplifiée : le bâti fondu en zones, les petites routes et les sentiers omis.", loc_no_paths: "À cette échelle, les sentiers sont omis.", loc_moved: "{n} pictogrammes ont été un peu écartés pour ne pas se chevaucher.", loc_moved_one: "Un pictogramme a été un peu écarté pour ne pas en chevaucher un autre.",
     ts_column_day: "Une colonne par jour.", ts_column_month: "Une colonne par mois.", ts_column_quarter: "Une colonne par trimestre.", ts_column_year: "Une colonne par année.",
   },
 };

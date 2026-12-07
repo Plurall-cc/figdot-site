@@ -9,7 +9,7 @@
 import { textWidth, wrapRuns, wrapText, htmlToRuns } from "./text.mjs";
 import { familyFor } from "./theme-core.mjs";
 import { eyebrowStyle, titleStyle, titleSvg } from "./title.mjs";
-import { esc, n1, rect, line } from "./svg.mjs";
+import { esc, n1, rect, line, attrs } from "./svg.mjs";
 import { EN } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
 
@@ -205,8 +205,9 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       }
     },
     // Legend entries: [label, fill, stroke?] for a swatch, or an object
-    // { label, fill?, stroke?, shape: "box" | "line", width? }: a line
-    // is drawn as a stroke across the swatch, for a boundary or a trace.
+    // { label, fill?, stroke?, shape: "box" | "line" | "symbol", width?, casing?, glyph? }: a line
+    // is drawn as a stroke across the swatch, for a boundary or a trace (with its casing, for a road);
+    // a symbol is a locator-map badge: a disc of fill and its glyph.
     legend(F) {
       const legend = legendOf(drawings); if (!legend.length) return;
       const sw = S.swatch, gapAfter = S.inline / 2, gapItem = S.block;
@@ -224,8 +225,13 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
         const label = typo(e.label);
         const w = sw + gapAfter + textWidth(T, label, Z.label, W.regular);
         if (lx > F.x && lx + w > F.x + F.inner) { lx = F.x; F.y += lineH; }
-        if (e.shape === "line") {
+        if (e.shape === "symbol") {
+          // un pictogramme de carte de localisation : sa pastille, réduite à la taille de la case
+          F.bits.push(`<circle ${attrs({ cx: n1(lx + sw / 2), cy: n1(F.y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>${e.glyphAt(lx + sw / 2, F.y + sw / 2, sw / 18)}`);
+        } else if (e.shape === "line") {
           if (!e.stroke) throw new Error(`legend "${e.label}": a line needs a stroke colour`);
+          // une route cernée : le trait du bord, plus large, d'abord
+          if (e.casing) F.bits.push(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.casing, "stroke-width": (e.width ?? T.stroke.strong) + T.stroke.strong }));
           F.bits.push(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) }));
         } else {
           F.bits.push(rect(lx, F.y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular }));

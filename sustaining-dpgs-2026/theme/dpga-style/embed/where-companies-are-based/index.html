@@ -13,6 +13,19 @@ if(t&&Object.hasOwn(m,t)&&m[t]!==location.pathname)location.replace(m[t]+locatio
 .fd .fd-legend-top{margin:0 0 8px}
 .fd .sw{display:inline-block;width:11px;height:11px;border:1px solid;margin-right:6px;vertical-align:-1px}
 .fd .sw-line{height:0;border:0;border-top-style:solid;vertical-align:3px}
+.fd .sw-sym{border:0;vertical-align:-3px}
+.fd .fd-loc{position:relative;width:fit-content;max-width:100%}
+.fd .draw-up .fd-loc{width:auto}
+.fd .fd-where>summary{position:absolute;display:block;list-style:none;cursor:zoom-in;outline:3px solid #3333AB;outline-offset:-1px}
+.fd .fd-where>summary::-webkit-details-marker{display:none}
+.fd .fd-where>summary:focus-visible{outline-color:#212180}
+.fd .fd-where[open]>summary{left:0!important;top:0!important;width:100%!important;height:100%!important;cursor:zoom-out;outline:0;background:color-mix(in srgb,#212180 30%,transparent)}
+.fd .fd-where-pa{position:absolute;right:10px;bottom:10px;width:min(520px,calc(100% - 52px));box-sizing:border-box;background:#FFFFFF;border:2px solid #212180;box-shadow:6px 6px 0 #3333AB;padding:8px 10px;pointer-events:none}
+.fd .fd-where-pa svg{display:block;width:100%;height:auto}
+.fd .fd-where-t{display:flex;justify-content:space-between;margin:0 0 4px;font-size:12px;font-weight:700}
+.fd .fd-where-t span{font-weight:400}
+.fd .fd-where-s{margin:4px 0 0;font-size:11px;color:#5E5E73}
+@media print{.fd .fd-where{display:none}}
 .fd .fd-notes{font-size:11px;color:#3D3D57;margin-top:8px}.fd .fd-notes p{margin:0 0 4px}
 .fd .fd-line{font-size:11px;color:#5E5E73;margin:8px 0 0}.fd .fd-line b{font-weight:700;color:#3D3D57}.fd .fd-line span+span::before{content:" \00b7\00a0 "}.fd .fd-frozen{white-space:nowrap}
 .fd .fd-more{font-size:11px;color:#3D3D57;margin:8px 0 0}.fd .fd-more>summary{cursor:pointer;font-weight:700;width:max-content}.fd .fd-more p{margin:4px 0 0}
