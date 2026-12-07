@@ -33,7 +33,7 @@ const SAY = {
 export function nightChecks(T, { lang = "en" } = {}) {
   const S = SAY[lang] ?? SAY.en, d = darkOf(T), N = d.theme, C = N.color, out = [], paper = C.paper;
   const add = (level, code, p) => out.push({ level, code, ...p, say: S[code](p) });
-  for (const role of ["ink", "ink_2", "ink_3"]) if (C[role]) { const c = contrast(C[role], paper); if (c < THRESHOLDS.text) add("error", "text", { role, hex: C[role], paper, c: r2(c) }); }
+  for (const role of ["ink", "ink_2", "ink_3", "title"]) if (C[role]) { const c = contrast(C[role], paper); if (c < THRESHOLDS.text) add("error", "text", { role, hex: C[role], paper, c: r2(c) }); }
   const h = contrast(N.data.highlight, paper); if (h < THRESHOLDS.graphic) add("error", "highlight", { hex: N.data.highlight, paper, c: r2(h) });
   for (const role of ["line", "line_soft"]) if (C[role]) {
     const c = contrast(C[role], paper);

@@ -12,6 +12,7 @@ import { eyebrowStyle, titleStyle, titleSvg } from "./title.mjs";
 import { esc, n1, rect, line, attrs } from "./svg.mjs";
 import { EN } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
+import { areaColours, styler } from "./rendering.mjs";
 
 // What may go with the drawing. The drawing always stays. Two vocabularies name the same atoms:
 //  - the modules (`show`), the four of the contract and the two ends of the figure: cadrage, variables, legende, sources, link, badge;
@@ -153,13 +154,17 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color, L = T.type.line_height;
   const X = T.frame.text, I = role => C[role];   // the inks of the frame's texts (composition.text)
   const typo = locale.typo, title = typo(meta.title);
+  // how the charter renders areas and strokes (style.render), the same in the drawing and in its legend; nothing for a charter that says nothing
+  const ST = drawingStyler(T, meta, drawings);   // worked out only for a charter that renders
   const lineBlock = (F, lines, size, lead, fill, weights, x = F.x) => {
     F.y += size;                                   // baseline of the first line
     F.bits.push(runsSvg(lines, x, F.y, size, lead, fill, weights));
     F.y += (lines.length - 1) * lead + (lead - size);
   };
   const B = {
+    style: ST,
     title(F) {
+      const top = F.y;
       const titleLead = Math.round(Z.title * L.title);
       if (eyebrow) {
         // le surtitre : un texte court de la figure, ou son numéro quand la collection le demande ; en capitales, sauf si la charte dit autre chose
@@ -173,6 +178,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       if (titleStyle(T) || keys?.length) { const t = titleSvg(T, title, marks, { x: F.x, y: F.y, room: F.inner, lang: locale.lang, keys: keys ?? [] }); F.bits.push(t.svg); F.y += t.height; }
       else lineBlock(F, wrapRuns(T, [{ text: title, bold: true }], F.inner, Z.title, W), Z.title, titleLead, C.title,
         { regular: W.bold, bold: W.bold });
+      if (!ST.plain) { const m = Math.min(S.inline / 2, F.x); F.bits.push(ST.cartouche(F.x - m, top - S.inline / 2, F.inner + 2 * m, F.y - top + S.inline)); }
       F.y += has("sentence") ? S.inline : S.block;
     },
     sentence(F) {
@@ -199,7 +205,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     drawings(F) {
       for (const d of drawings) {
         if (d.width > F.inner + 0.5) throw new Error(`drawing ${d.width}px wider than the frame's ${F.inner}px`);
-        const inside = d.svg.replace(/^<svg /, `<svg x="${n1(F.x)}" y="${n1(F.y)}" `);
+        const inside = ST.drawing(d.svg).replace(/^<svg /, `<svg x="${n1(F.x)}" y="${n1(F.y)}" `);
         F.bits.push(inside);
         F.y += d.height + S.block;
       }
@@ -232,9 +238,9 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
           if (!e.stroke) throw new Error(`legend "${e.label}": a line needs a stroke colour`);
           // une route cernée : le trait du bord, plus large, d'abord
           if (e.casing) F.bits.push(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.casing, "stroke-width": (e.width ?? T.stroke.strong) + T.stroke.strong }));
-          F.bits.push(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) }));
+          F.bits.push(ST.swatch(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) })));
         } else {
-          F.bits.push(rect(lx, F.y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular }));
+          F.bits.push(ST.swatch(rect(lx, F.y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular })));
         }
         // le soulignement de la charte (jaune « stabilo ») sous le libellé d'une entrée d'accent, derrière le texte
         if (e.underline) {
@@ -290,6 +296,17 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
   };
   return B;
 }
+// a drawing on its own, as a page of the service shows it: dressed as in the framed figure, its patterns and the grain of the paper inside it; the
+// drawing itself for a charter that does not render
+export function styledDrawing(T, meta, drawing, seed) {
+  const ST = drawingStyler(T, meta, [drawing], seed);
+  if (ST.plain) return drawing.svg;
+  const body = ST.drawing(drawing.svg), head = /^<svg\b[^>]*>/.exec(body)?.[0] ?? "", size = k => Number(new RegExp(`\\s${k}="([\\d.]+)"`).exec(head)?.[1] ?? 0);
+  const grain = size("width") && size("height") ? ST.grain(size("width"), size("height")) : "";   // before the patterns are written out: the grain is one of them
+  return head ? head + ST.defs() + grain + body.slice(head.length) : body;
+}
+// how a charter renders the areas and strokes of drawings (style.render): the colours told apart are those of the drawings and of their legend
+export const drawingStyler = (T, meta, drawings, seed = meta.slug ?? meta.title ?? "") => styler(T, { seed, colours: () => areaColours([...drawings.map(d => d.svg), ...legendOf(drawings).filter(e => e.shape === "box" && e.fill).map(e => `<rect fill="${e.fill}"/>`)]) });   // worked out only for a charter that renders
 export const legendOf = drawings => drawings.flatMap(d => d.legend || []).map(e => (Array.isArray(e) ? { label: e[0], fill: e[1], stroke: e[2], shape: "box" } : { shape: "box", ...e }));
 // what a screen reader says of an image: its title and its sentence, then the line of the rule
 // ce que la figure déclare en plus de sa forme (les mots du titre liés à une série, les annotations, les repères), en phrases : `said`
@@ -316,11 +333,13 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   F.y += S.block;
   F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar }));
   const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale, said });
+  const grain = B.style.grain(width, height), frame = B.style.ornament(width, height, pad);   // before the patterns are written out: the grain is one of them
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${height}" `
     + `viewBox="0 0 ${n1(width)} ${height}" font-family="${esc(familyFor(T, target))}" data-target="${esc(target)}" `
     // un dessin qui expose sa structure (le tableau de texte : role="table") ne doit pas être rendu muet par role="img"
     + `role="${drawings.some(d => d.structure) ? "group" : "img"}" aria-label="${esc(aria.label)}">`
     + `<title>${esc(locale.typo(meta.title))}</title><desc>${esc(aria.desc)}</desc>`
+    + B.style.defs()   // empty unless the charter renders with patterns
     + rect(0, 0, width, height, { fill: C.paper })
-    + F.bits.join("") + `</svg>`;
+    + grain + F.bits.join("") + frame + `</svg>`;
 }

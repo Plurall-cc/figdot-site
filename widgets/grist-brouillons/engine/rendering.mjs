@@ -1,0 +1,210 @@
+// SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// How a charter renders what it draws (style.render): areas in flat colour (the default), in a wash, in hatching or in dots, or in ink alone; strokes
+// regular, rough or double; a grain on the paper; a frame, a cartouche around the title. A charter that says nothing draws exactly as before.
+// Three rules hold whatever the charter says. A texture never carries data: the grain of the paper is the same everywhere, and a hatching is the same for
+// every class, unless it is what tells classes apart, and then the legend shows it. The irregular comes from a seed, the figure and the charter: the same
+// inputs give the same image, to the byte. Nothing here is an image or a noise filter: short SVG patterns and shapes, which a PDF writes too.
+import { BLACK, contrast, dE, lab, mix, simulate } from "./color.mjs";
+import { mergeTheme } from "./theme-core.mjs";
+import { n1 } from "./svg.mjs";
+import { pathOf } from "./pathdata.mjs";
+import { THRESHOLDS } from "./derive.mjs";
+import { VISIONS } from "./cvd.mjs";
+import { darkOf, greyOf, greyPlan } from "./output/tone.mjs";
+
+export const RENDER_DEFAULTS = {
+  paper: { grain: "none", ink: "ink", opacity: 0.06, step: 9 },
+  fill: { kind: "flat", layers: 2, opacity: [0.8, 0.95], edge: 0, jitter: 0.6, small: 60, lines: "/", step: 5, width: 0.8 },
+  stroke: { kind: "regular", rough: 0.5 },
+  ornament: { frame: "none", cartouche: false },
+};
+export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey"], stroke: ["regular", "rough", "double"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"] };
+const INKS = ["ink", "ink_2", "ink_3", "ink_4", "accent", "line"];
+// [path, lowest, highest] of each number a charter may give
+const RANGES = [["paper.opacity", 0, 0.12], ["paper.step", 4, 24], ["fill.layers", 1, 3], ["fill.edge", 0, 2], ["fill.jitter", 0, 1.5], ["fill.small", 0, 400], ["fill.step", 3, 16], ["fill.width", 0.3, 3], ["stroke.rough", 0, 2]];
+export const renderOf = T => mergeTheme(RENDER_DEFAULTS, T.render ?? {});
+// what a drawing reads: every value of its place and kind, else the default. A charter loaded from a file may carry any JSON, and these values go
+// into the attributes of an SVG: a choice is one of its list, a number a finite number in its range, nothing else ever gets through
+export function safeRender(r) {
+  const out = structuredClone(RENDER_DEFAULTS), put = (p, v) => { const ks = p.split("."); ks.slice(0, -1).reduce((x, k) => x[k], out)[ks.at(-1)] = v; };
+  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (list.includes(get(r, p))) put(p, get(r, p));
+  for (const [p, lo, hi] of RANGES) { const v = get(r, p); if (typeof v === "number" && v >= lo && v <= hi && (p !== "fill.layers" || Number.isInteger(v))) put(p, v); }
+  const o = r?.fill?.opacity; if (Array.isArray(o) && o.length === 2 && o.every(v => typeof v === "number" && v >= 0.35 && v <= 1) && o[0] <= o[1]) put("fill.opacity", [...o]);
+  if (typeof r?.ornament?.cartouche === "boolean") put("ornament.cartouche", r.ornament.cartouche);
+  return out;
+}
+// the errors of place and kind, which a drawing would not follow
+export const renderShapeProblems = T => (T.render == null ? [] : renderProblems(T).filter(([, k]) => ["render.choice", "render.range", "render.opacity", "render.cartouche"].includes(k)));
+export const isPlain = r => r.fill.kind === "flat" && r.stroke.kind === "regular" && r.paper.grain === "none" && r.ornament.frame === "none" && !r.ornament.cartouche;
+
+// ---------- the seed ----------
+const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+export function seeded(s) { let a = hash(s); return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// ---------- what the validator says : [level, key of the message, its values] ----------
+const get = (o, p) => p.split(".").reduce((x, k) => x?.[k], o);
+export function renderProblems(T) {
+  if (T.render == null) return [];
+  const out = [], r = renderOf(T), C = T.color, D = T.data, paper = C.paper;
+  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (!list.includes(get(r, p))) out.push(["error", "render.choice", { path: p, v: String(get(r, p)), list: list.join(", ") }]);
+  for (const [p, lo, hi] of RANGES) { const v = get(r, p); if (typeof v !== "number" || !(v >= lo && v <= hi) || (p === "fill.layers" && !Number.isInteger(v))) out.push(["error", "render.range", { path: p, v: String(v), lo, hi }]); }
+  const o = r.fill.opacity;
+  if (!Array.isArray(o) || o.length !== 2 || !o.every(v => typeof v === "number" && v >= 0.35 && v <= 1) || o[0] > o[1]) out.push(["error", "render.opacity", { v: JSON.stringify(o) }]);
+  if (typeof r.ornament.cartouche !== "boolean") out.push(["error", "render.cartouche", {}]);
+  if (out.length) return out;
+  // the grain of the paper stays below what could be read as a class: faint, and of another kind than the fill of areas
+  if (r.paper.grain !== "none") {
+    const D2 = darkOf(T).theme.color, seen = Math.max(contrast(mix(paper, C[r.paper.ink], r.paper.opacity * 2.5), paper), contrast(mix(D2.paper, D2[r.paper.ink] ?? D2.ink, r.paper.opacity * 2.5), D2.paper));   // by day and by night
+    if (seen > 1.6) out.push(["error", "render.grain_seen", { ratio: seen.toFixed(2) }]);
+    if ((r.paper.grain === "dots" && ["dots", "ink"].includes(r.fill.kind)) || (r.paper.grain === "fibre" && r.fill.kind === "hatch")) out.push(["error", "render.grain_like", { grain: r.paper.grain, fill: r.fill.kind }]);
+  }
+  // a wash lightens every colour: what a figure puts forward still stands out, and colours told apart stay apart, by the same thresholds
+  if (r.fill.kind === "wash") {
+    const at = c => mix(paper, c, o[0]), hi = contrast(at(D.highlight), paper);
+    if (hi < THRESHOLDS.graphic) out.push(["error", "render.faint", { color: D.highlight, ratio: hi.toFixed(2), need: THRESHOLDS.graphic }]);
+    const cat = [...new Set(D.categorical.map(c => c.toUpperCase()))];
+    for (let i = 0; i < cat.length; i++) for (let j = i + 1; j < cat.length; j++) {
+      const was = Math.min(...VISIONS.map(k => dE(simulate(cat[i], k), simulate(cat[j], k)))), now = Math.min(...VISIONS.map(k => dE(simulate(at(cat[i]), k), simulate(at(cat[j]), k))));
+      if (was >= THRESHOLDS.step_difference && now < THRESHOLDS.step_difference) out.push(["error", "render.apart", { a: cat[i], b: cat[j], gap: now.toFixed(1), need: THRESHOLDS.step_difference }]);
+    }
+  }
+  if (r.fill.kind === "ink" && D.categorical.length > LADDER.length) out.push(["warning", "render.ink_many", { n: D.categorical.length, most: LADDER.length }]);
+  return out;
+}
+
+// ---------- in ink alone: each colour of an area becomes a pattern of ink, from the farthest from the paper (solid) to the nearest (paper) ----------
+const INK_LAYERS = { land: { blank: true, bare: true }, official: { blank: true, bare: true }, green: { dots: true, step: 7 }, forest: { lines: "/", step: 6 }, lake: { blank: true },
+  mass: { solid: true }, building: { solid: true }, country: { lines: "/", step: 5 }, area: { blank: true } };
+const INK_PAPER = 12, INK_SOLID = 25, INK_LIGHT = { lines: "/", step: 6 };   // in CIE L*: under 12 from the paper, a ground colour is the paper; from 25, solid ink
+const LADDER = [{ solid: true }, { lines: "/", step: 3 }, { lines: "\\", step: 4 }, { lines: "-", step: 4 }, { dots: true, step: 4 }, { lines: "|", step: 6 }, { lines: "/", step: 7 }, { dots: true, step: 7 }, { blank: true }];
+
+// the colours that fill a surface in a piece of SVG (a bar, a region), which a style may dress
+const AREA = /<(rect|path|polygon)\b([^>]*?)(\/?)>/g;
+const attrsOf = s => Object.fromEntries([...s.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
+const isHex = v => /^#[0-9a-fA-F]{6}$/.test(v ?? "");
+export const areaColours = svgs => [...new Set(svgs.flatMap(s => [...s.matchAll(AREA)].map(m => attrsOf(m[2]).fill).filter(isHex).map(c => c.toUpperCase())))];
+
+export const WASH_SHARE = 0.08, ROUGH_MAX = 1500;   // a long line (all the boundaries of a map) stays regular: wavering it would double its weight
+const GEO = { rect: ["x", "y", "width", "height", "rx", "ry"], path: ["d"], polygon: ["points"] }, KEEP = ["fill-rule", "clip-path", "transform"];
+const write = o => Object.entries(o).filter(([, v]) => v != null).map(([k, v]) => ` ${k}="${v}"`).join("");
+const dOf = list => list.map(([c, ...p]) => `${c}${p.map(n1).join(" ")}`).join("");
+
+// A style for one figure: `seed` names it (the figure and the charter), `colours` are all the colours of its areas, so that each keeps the same dress in
+// the drawing and in the legend.
+export function styler(T, { seed = "", colours = [] } = {}) {
+  const r = safeRender(renderOf(T)), C = T.color, paper = C.paper.toUpperCase(), plain = isPlain(r);
+  if (plain) return { plain: true, drawing: s => s, swatch: s => s, grain: () => "", ornament: () => "", cartouche: () => "", defs: () => "" };
+  const rnd = seeded(`${seed}|${T.name ?? ""}`), id = `r${hash(`${seed}|${T.name ?? ""}`).toString(36)}`, defs = new Map(), F = r.fill;
+  const between = (a, b) => Math.round((a + (b - a) * rnd()) * 100) / 100, shake = a => (rnd() - 0.5) * 2 * a;
+  const ink = C.ink, dark = c => mix(c, BLACK, 0.35);
+  // ink alone: the colours of the data ranked by their place in the charter's palettes (the darkest step of a ramp in solid ink), which a night
+  // keeps step for step: at night, the same pattern for the same class as by day
+  // in greys: the plan of the grey version of a figure (engine/lib/output/tone.mjs): each colour to its grey, and classes too close in grey to lines
+  const greys = F.kind !== "grey" ? null : (() => { const list = typeof colours === "function" ? colours() : colours; return greyPlan({ legend: list.map(c => ({ shape: "box", fill: c })), paper: C.paper, areas: new Set(list) }); })();
+  // the colours of the data (the charter's palettes) are ranked against each other, each its own pattern; any other colour of an area (the
+  // ground of a map: buildings, fields, water) by its distance alone: near the paper, paper; far from it, solid ink; between, a light hatching; the
+  // colours of the charter's rules (line, line_soft), a light hatching by day and by night
+  const far = c => Math.abs(lab(c)[0] - lab(paper)[0]), told = F.kind !== "ink" ? [] : (typeof colours === "function" ? colours() : colours).filter(c => c !== paper);
+  const order = [...new Set([T.data.highlight, T.data.accent, ...(T.data.categorical ?? []), ...[...(T.data.sequential ?? [])].reverse(), ...(T.data.diverging ?? [])].filter(Boolean).map(c => c.toUpperCase()))], ofData = new Set(order);
+  const rules = new Set([C.line, C.line_soft].filter(Boolean).map(c => c.toUpperCase()));
+  const data = told.filter(c => ofData.has(c.toUpperCase()) && !rules.has(c.toUpperCase())).sort((a, b) => order.indexOf(a.toUpperCase()) - order.indexOf(b.toUpperCase())), ground = c => (rules.has(c.toUpperCase()) ? INK_LIGHT : far(c) < INK_PAPER ? LADDER.at(-1) : far(c) >= INK_SOLID ? LADDER[0] : INK_LIGHT);
+  const ranks = new Map([...told.filter(c => !data.includes(c)).map(c => [c, ground(c)]), ...data.map((c, i) => [c, LADDER[data.length <= 1 ? 0 : Math.round(i * Math.min(LADDER.length - 1, data.length - 1) / (data.length - 1))]])]);
+  const pattern = (key, { ground, color, lines, step, width, dots }) => {
+    if (!defs.has(key)) {
+      const pid = `${id}-${defs.size + 1}`, rot = { "/": 45, "\\": -45, "-": 0, "|": 90 }[lines] ?? 0, mark = dots ? `<circle cx="${n1(step / 2)}" cy="${n1(step / 2)}" r="${n1(width)}" fill="${color}"/>` : `<line x1="0" y1="${n1(step / 2)}" x2="${n1(step)}" y2="${n1(step / 2)}" stroke="${color}" stroke-width="${n1(width)}"/>`;
+      defs.set(key, { pid, svg: `<pattern id="${pid}" data-${dots ? "dots" : "lines"}="${dots ? 1 : lines}" data-step="${step}" data-width="${width}" data-color="${color}" data-ground="${ground}" patternUnits="userSpaceOnUse" width="${step}" height="${step}"${rot ? ` patternTransform="rotate(${rot})"` : ""}><rect x="0" y="0" width="${step}" height="${step}" fill="${ground}"/>${mark}</pattern>` });
+    }
+    return `url(#${defs.get(key).pid})`;
+  };
+  // the geometry of a shape moved: every point by up to `a`, or all of it by (dx, dy); a rectangle only shrinks, so that a bar never grows
+  const moved = (tag, a, { amp = 0, dx = 0, dy = 0 }) => {
+    if (tag === "rect") { const x = +a.x || 0, y = +a.y || 0, w = +a.width, h = +a.height, m = Math.min(amp || Math.hypot(dx, dy), w / 4, h / 4), l = m * rnd(), t = m * rnd(); return { x: n1(x + l), y: n1(y + t), width: n1(Math.max(0, w - l - m * rnd())), height: n1(Math.max(0, h - t - m * rnd())), rx: a.rx, ry: a.ry }; }
+    if (tag === "polygon") { const p = a.points.trim().split(/[ ,]+/).map(Number); return { points: p.map((v, i) => n1(v + (amp ? shake(amp) : i % 2 ? dy : dx))).join(" ") }; }
+    return { d: dOf(pathOf(a.d).map(([c, ...p]) => [c, ...p.map((v, i) => v + (amp ? shake(amp) : i % 2 ? dy : dx))])) };
+  };
+  const box = (tag, a) => {
+    if (tag === "rect") return (+a.width || 0) * (+a.height || 0);
+    const p = tag === "polygon" ? a.points.trim().split(/[ ,]+/).map(Number) : pathOf(a.d).flatMap(([, ...v]) => v), xs = p.filter((_, i) => i % 2 === 0), ys = p.filter((_, i) => i % 2);
+    return xs.length ? (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) : 0;
+  };
+  const geo = (tag, a) => Object.fromEntries([...GEO[tag], ...KEEP].map(k => [k, a[k]]));
+  // The wash. A short shape (a bar, a building) is drawn again a little off, its edges irregular; a long one (all the regions of a class) is repeated by
+  // reference, shifted, which costs a few bytes: what is added stays within WASH_SHARE of the drawing, the largest shapes first.
+  const SHORT = 600, subpaths = d => (d?.match(/[mM]/g) ?? []).length;
+  let chosen = null, at = 0, uses = 0, left = 0;   // left: what the drawing may still gain, shared by the wash and the wavering of lines
+  function choose(svg) {
+    const list = [...svg.matchAll(AREA)].map((m, i) => { const a = attrsOf(m[2]), f = a.fill?.toUpperCase(), len = (a.d ?? a.points ?? "").length; return isHex(f) && f !== paper && !a["data-texture"] ? { i, size: box(m[1], a), cost: len > SHORT ? 70 * (F.layers - 1) : (len + 60) * (box(m[1], a) < F.small ? 1 : F.layers - 1 + (F.edge > 0 ? 1 : 0)) } : null; }).filter(Boolean);
+    const out = new Set();
+    for (const x of list.sort((p, q) => q.size - p.size || p.i - q.i)) { if (x.cost > left) continue; left -= x.cost; out.add(x.i); }
+    return out;
+  }
+  function area(whole, tag, s, close) {
+    const n = at++, a = attrsOf(s), fill = a.fill?.toUpperCase();
+    if (!isHex(fill) || fill === paper || a["data-texture"]) return whole;
+    if (F.kind === "hatch" || F.kind === "dots") return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${pattern(fill, { ground: mix(paper, fill, 0.3), color: fill, lines: F.lines, step: F.step, width: F.width, dots: F.kind === "dots" })}"`);
+    if (F.kind === "grey") { const g = greys.of(fill); return whole.replace(/ stroke="(#[0-9a-fA-F]{6})"/, (m, c) => ` stroke="${greyOf(c)}"`).replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${g.lines ? pattern(`grey-${fill}`, { ground: g.grey, color: contrast(g.grey, BLACK) > 7 ? mix(BLACK, paper, 0.25) : mix(paper, BLACK, 0.05), lines: g.lines, step: g.step, width: 1.1 }) : g.grey}"`); }
+    if (F.kind === "ink") {
+      const k = ranks.get(fill) ?? LADDER[0], to = k.solid ? ink : k.blank ? paper : pattern(`ink-${fill}`, { ground: paper, color: ink, lines: k.lines ?? "/", step: k.step, width: k.dots ? 0.9 : 0.8, dots: k.dots });
+      return whole.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${ink}"`).replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${to}"${k.blank && !k.bare && !a.stroke ? ` stroke="${ink}" stroke-width="${T.stroke.hairline}"` : ""}`);
+    }
+    if (F.kind !== "wash") return whole;
+    const len = (a.d ?? a.points ?? "").length, long = len > SHORT, small = box(tag, a) < F.small, rich = chosen.has(n), under = [], top = [];
+    // the shape itself, translucent; and, on a long one with few parts, an edge that dries darker
+    const edge = rich && long && F.edge > 0 && !a.stroke && subpaths(a.d) <= 8 ? ` stroke="${dark(fill)}" stroke-width="${F.edge}" stroke-opacity="0.5" stroke-linejoin="round"` : "";
+    let own = whole.replace(/ fill="#[0-9a-fA-F]{6}"/, m => `${m} fill-opacity="${between(...F.opacity)}"${edge}`);
+    if (!rich) return own;
+    if (long) {
+      // repeated by reference, shifted: the shape needs a name
+      const ref = a.id ?? `${id}-a${++uses}`; if (!a.id) own = own.replace(/^<(\w+)/, `<$1 id="${ref}"`);
+      for (let k = 1; k < F.layers; k++) top.push(`<use href="#${ref}" x="${n1(shake(F.jitter * 2))}" y="${n1(shake(F.jitter * 2))}" opacity="${between(0.2, 0.32)}" pointer-events="none" aria-hidden="true"/>`);
+      return close ? own + top.join("") : own;   // after the element: one with children is closed further on, and its copies are left out
+    }
+    const g = geo(tag, a);
+    if (small) under.push(`<${tag}${write({ ...g, ...moved(tag, a, { dx: shake(F.jitter), dy: shake(F.jitter) }) })} fill="${fill}" fill-opacity="0.3"/>`);
+    else for (let k = 1; k < F.layers; k++) under.push(`<${tag}${write({ ...g, ...moved(tag, a, { amp: F.jitter }) })} fill="${fill}" fill-opacity="${between(0.18, 0.32)}"/>`);
+    if (F.edge > 0 && !small) top.push(`<${tag}${write({ ...g, ...moved(tag, a, { amp: F.jitter * 0.6 }) })} fill="none" stroke="${dark(fill)}" stroke-width="${F.edge}" stroke-opacity="0.5" stroke-linejoin="round" pointer-events="none"/>`);
+    // an element with children (a title for hover) keeps them: its edge would go inside it, so it has none
+    return `${under.join("")}${own}${close ? top.join("") : ""}`;
+  }
+  // a line drawn by a figure (a road, a boundary, a trace): rough or double
+  function strokes(svg) {
+    if (r.stroke.kind === "regular" && F.kind !== "ink" && F.kind !== "grey") return svg;
+    return svg.replace(/<(path|line)\b([^>]*?)\/>/g, (whole, tag, s) => {
+      const a = attrsOf(s), st = a.stroke, w = Number(a["stroke-width"] ?? 1);
+      if (!isHex(st) || (tag === "path" && a.fill !== "none")) return whole;
+      let out = whole;
+      if (F.kind === "ink") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${contrast(st, paper) < 1.6 ? paper : ink}"`);
+      if (F.kind === "grey") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${greyOf(st)}"`);
+      if (r.stroke.kind === "rough" && tag === "path" && (a.d ?? "").length <= ROUGH_MAX && (left -= (a.d ?? "").length) >= 0) out = out.replace(/ d="[^"]*"/, ` d="${moved("path", a, { amp: r.stroke.rough }).d}"`);
+      if (r.stroke.kind === "double" && w >= 2) { const outer = out.replace(/ stroke-width="[^"]*"/, ` stroke-width="${n1(w + 2 * Math.max(0.6, w * 0.3))}"`).replace(/ (id|data-[\w-]+)="[^"]*"/g, ""); out = outer + out.replace(/ stroke="[^"]*"/, ` stroke="${mix(paper, F.kind === "ink" ? paper : st, F.kind === "ink" ? 0 : 0.25)}"`); }
+      return out;
+    });
+  }
+  const texts = svg => (F.kind === "ink" ? svg.replace(/(<text\b[^>]*?) fill="(#[0-9a-fA-F]{6})"/g, (m, head, c) => `${head} fill="${contrast(c, paper) < 1.6 ? paper : ink}"`) : F.kind === "grey" ? svg.replace(/(<text\b[^>]*?) fill="(#[0-9a-fA-F]{6})"/g, (m, head, c) => `${head} fill="${greyOf(c)}"`) : svg);
+  // the ground of a map says what each of its layers is (data-layer): in ink alone, each layer takes the pattern of an engraved map, and a legend
+  // swatch of the same colour, drawn after it, the same
+  const layers = svg => { if (F.kind === "ink") for (const m of svg.matchAll(AREA)) { const a = attrsOf(m[2]), k = INK_LAYERS[a["data-layer"]], f = a.fill?.toUpperCase(); if (k && isHex(f) && f !== paper) ranks.set(f, k); } };
+  const dress = svg => { left = svg.length * WASH_SHARE; layers(svg); if (F.kind === "wash") { chosen = choose(svg); at = 0; } return texts(strokes(svg.replace(AREA, (whole, tag, s, close) => area(whole, tag, s, close)))); };
+  return {
+    plain: false,
+    drawing: dress,
+    swatch: dress,
+    // the grain of the paper: a short tile of marks, the same over the whole figure
+    grain(width, height) {
+      if (r.paper.grain === "none") return "";
+      const t = r.paper.step * 4, c = C[r.paper.ink], marks = Array.from({ length: 10 }, () => (r.paper.grain === "dots" ? `<circle cx="${n1(t * rnd())}" cy="${n1(t * rnd())}" r="${n1(T.stroke.hairline)}"/>` : (() => { const x = t * rnd(), y = t * rnd(), a = Math.PI * rnd(), l = 2 + 2 * rnd(); return `<line x1="${n1(x)}" y1="${n1(y)}" x2="${n1(x + l * Math.cos(a))}" y2="${n1(y + l * Math.sin(a))}"/>`; })()));
+      defs.set("grain", { pid: `${id}-g`, svg: `<pattern id="${id}-g" data-texture="paper" patternUnits="userSpaceOnUse" width="${t}" height="${t}"><g fill="${c}" stroke="${c}" stroke-width="${n1(T.stroke.hairline * 0.8)}" opacity="${r.paper.opacity * 2.5}">${marks.join("")}</g></pattern>` });
+      return `<rect x="0" y="0" width="${n1(width)}" height="${n1(height)}" fill="url(#${id}-g)" data-texture="paper"/>`;
+    },
+    // a frame around the figure, inside its margin
+    ornament(width, height, pad) {
+      if (r.ornament.frame === "none" || pad < 6) return "";
+      const one = k => `<rect x="${n1(k)}" y="${n1(k)}" width="${n1(width - 2 * k)}" height="${n1(height - 2 * k)}" fill="none" stroke="${C.ink}" stroke-width="${k === pad / 3 ? 1 : 0.5}"/>`;
+      return r.ornament.frame === "double" ? one(pad / 3) + one(pad / 3 + 2.5) : one(pad / 3);
+    },
+    // a box around the title, in the margin around it
+    cartouche(x, y, w, h) { return r.ornament.cartouche ? `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="none" stroke="${C.ink}" stroke-width="${T.stroke.hairline}"/>` : ""; },
+    defs: () => (defs.size ? `<defs>${[...defs.values()].map(d => d.svg).join("")}</defs>` : ""),
+  };
+}

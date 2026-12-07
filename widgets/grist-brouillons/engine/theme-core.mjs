@@ -84,6 +84,7 @@ export const PLACES = [
   ["space", "style.space"],
   ["stroke", "style.stroke"],
   ["figure", "style.figure"],
+  ["render", "style.render"],
 ];
 const META = ["format", "name", "description", "publishable", "source", "extends", "resolved_from"];
 
