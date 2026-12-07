@@ -18,7 +18,7 @@ export const LABELS = {
     not_measured: "not measured", and: "and",
     rise: "Rise", fall: "Fall", same_scale: "Same scale, {min} to {max}, in every panel", own_scale: "Each panel has its own scale: compare their shapes, not their heights.",
     more_rows: "{n} more rows in the data file.", target_source: "Target: {source}.",
-    n_of: "{label}, n = {n}", median: "median", quartiles: "quartiles", box_whiskers: "Whiskers: 1.5 × interquartile range; rings: values beyond", violin_method: "Gaussian kernel, Silverman bandwidth; stroke: median", class_width: ", classes of {w}", per_unit: ", count per unit", classes_made: "Classes of equal width, by the Freedman-Diaconis rule.", trend_note: "Linear fit (least squares), {n} points, no extrapolation beyond the data.", trend_slope: "slope {s}", band_of: "{label}: {method}",
+    n_of: "{label}, n = {n}", n_only: "n = {n}", median: "median", quartiles: "quartiles", box_whiskers: "Whiskers: 1.5 × interquartile range; rings: values beyond", violin_method: "Gaussian kernel, Silverman bandwidth; stroke: median", class_width: ", classes of {w}", per_unit: ", count per unit", classes_made: "Classes of equal width, by the Freedman-Diaconis rule.", trend_note: "Linear fit (least squares), {n} points, no extrapolation beyond the data.", trend_slope: "slope {s}", band_of: "{label}: {method}", waffle_note: "One square per hundredth; shares rounded by the largest remainder, so that they make 100.", not_written: "Not written for lack of room: {list}.", bump_note: "A rank hides the gap: a close second is drawn as far as a distant one.", cal_missing: "Not measured", cal_hatch: "Hatched days were not measured.", tile_note: "A tile map: each area is one square of the same size; positions are approximate.", tile_grid: "Grid: {title}, from {source}, made on {date}.", dorling_note: "Circles are moved to avoid overlap: positions are approximate.",
     unlabelled_one: "{n} label not shown", unlabelled_other: "{n} labels not shown",
     thin_links_one: "{n} link too thin to draw to scale, drawn as a fine line", thin_links_other: "{n} links too thin to draw to scale, drawn as fine lines",
     radar_axis: "{axis}: from {min} (centre) to {max} (edge)", radar_axis_reversed: "{axis}: from {min} (edge) to {max} (centre), reversed", radar_log: ", logarithmic scale",
@@ -42,7 +42,7 @@ export const LABELS = {
     not_measured: "non mesuré", and: "et",
     rise: "Hausse", fall: "Baisse", same_scale: "Même échelle, de {min} à {max}, dans chaque panneau", own_scale: "Chaque panneau a sa propre échelle : comparez leurs formes, pas leurs hauteurs.",
     more_rows: "{n} lignes de plus dans le fichier des données.", target_source: "Cible : {source}.",
-    n_of: "{label}, n = {n}", median: "médiane", quartiles: "quartiles", box_whiskers: "Moustaches : 1,5 × écart interquartile ; anneaux : valeurs au-delà", violin_method: "Noyau gaussien, fenêtre de Silverman ; trait : médiane", class_width: ", classes de {w}", per_unit: ", effectif par unité", classes_made: "Classes de même largeur, par la règle de Freedman-Diaconis.", trend_note: "Droite des moindres carrés, {n} points, aucun prolongement au-delà des données.", trend_slope: "pente {s}", band_of: "{label} : {method}",
+    n_of: "{label}, n = {n}", n_only: "n = {n}", median: "médiane", quartiles: "quartiles", box_whiskers: "Moustaches : 1,5 × écart interquartile ; anneaux : valeurs au-delà", violin_method: "Noyau gaussien, fenêtre de Silverman ; trait : médiane", class_width: ", classes de {w}", per_unit: ", effectif par unité", classes_made: "Classes de même largeur, par la règle de Freedman-Diaconis.", trend_note: "Droite des moindres carrés, {n} points, aucun prolongement au-delà des données.", trend_slope: "pente {s}", band_of: "{label} : {method}", waffle_note: "Un carré par centième ; parts arrondies au plus fort reste, pour faire 100.", not_written: "Non écrits faute de place : {list}.", bump_note: "Un rang cache l'écart : un second de près est dessiné aussi loin qu'un second de loin.", cal_missing: "Non mesuré", cal_hatch: "Les jours hachurés n'ont pas été mesurés.", tile_note: "Carte en tuiles : chaque aire est un carré de même taille ; les positions sont approchées.", tile_grid: "Grille : {title}, d'après {source}, faite le {date}.", dorling_note: "Les cercles sont écartés pour ne pas se chevaucher : les positions sont approchées.",
     unlabelled_one: "{n} étiquette non affichée", unlabelled_other: "{n} étiquettes non affichées",
     thin_links_one: "{n} lien trop fin pour être dessiné à l’échelle, tracé au trait fin", thin_links_other: "{n} liens trop fins pour être dessinés à l’échelle, tracés au trait fin",
     radar_axis: "{axis} : de {min} (centre) à {max} (bord)", radar_axis_reversed: "{axis} : de {min} (bord) à {max} (centre), sens inversé", radar_log: ", échelle logarithmique",
@@ -136,6 +136,9 @@ export function makeLocale(conf) {
     formatNumber,
     formatDate: fr ? dateFr : dateEn,
     formatDateShort: stamp => dateShort(stamp, fr ? SHORT_FR : SHORT_EN),
+    // les mois et les jours abrégés, du lundi au dimanche : les têtes d'un calendrier
+    monthsShort: Object.freeze(fr ? SHORT_FR : SHORT_EN),
+    weekdaysShort: Object.freeze(fr ? ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]),
     typo: fr ? typoFr : s => String(s),
     // "Unit: x" / "Unité : x"
     colon: fr ? NBSP + ": " : ": ",
