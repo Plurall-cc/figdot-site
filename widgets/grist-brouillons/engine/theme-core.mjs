@@ -53,6 +53,7 @@ export const DEFAULTS = {
     bars: { label_share: 0.34 },
     matrix: { gap: 1, label_share: 0.32, min_cell: 14, ink_switch: 0.35 },
     trace: { width: 2, point: 3.5 },          // a line drawn by a figure of its own (a curve) and its points
+    tiles: { shadow: false },                 // an offset shadow under outlined tiles and cards: a house style, never the neutral one
   },
   frame: {
     narrow: 640,

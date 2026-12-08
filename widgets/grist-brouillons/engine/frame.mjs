@@ -116,12 +116,24 @@ export function sourceGroups(result) {
 // la date la plus récente à laquelle les données d'une figure ont été figées (« AAAA-MM-JJ »), ou null : lue dans ses sources
 export const frozenOf = result => (result.sources ?? []).map(s => s.frozen).filter(Boolean).map(d => String(d).slice(0, 10)).sort().at(-1) ?? null;
 // [{ atom, key, label, text }]
-export function compactLine(result, locale = EN) {
+// la licence d'une source, en court, pour une image qui part ailleurs : les noms connus ramenés à leur forme courante ; un texte long (un
+// renvoi à un article de loi) n'est pas abrégé, il reste sur la page de la figure
+export function shortLicence(text) {
+  const t = String(text ?? "").replace(/\s+/g, " ").trim(); if (!t) return null;
+  if (/licence ouverte|open licen[cs]e|etalab|fr-lo/i.test(t)) return `Licence Ouverte${/2\.0/.test(t) ? " 2.0" : ""}`;
+  const cc = /\bCC[ -]?(BY(?:[ -](?:SA|NC|ND))*|0)[ -]?(\d\.\d)?/i.exec(t); if (cc) return `CC ${cc[1].toUpperCase().replace(/ /g, "-")}${cc[2] ? ` ${cc[2]}` : ""}`;
+  if (/\bODbL\b/i.test(t)) return "ODbL";
+  return t.length <= 40 ? t : null;
+}
+export function compactLine(result, locale = EN, { licence = false } = {}) {
   const L = locale.labels, groups = sourceGroups(result), n = (result.sources ?? [1]).length, out = [];
   out.push({ atom: "line-sources", key: "sources", label: n > 1 ? L.sources : L.source, text: groups.map(g => `${g.name}${g.years.length ? ` (${g.years.join(", ")})` : ""}${g.refs.length ? ` [${g.refs.join(", ")}]` : ""}`).join(", ") });
   // la date à laquelle les données ont été figées, la plus récente quand la figure en a plusieurs (toutes sont dans le dépliant)
   const frozen = frozenOf(result);
   if (frozen) out.push({ atom: "line-sources", key: "frozen", label: L.frozen.replace(/ /g, "\u00a0"), text: locale.formatDateShort(frozen), bare: true });
+  // chaque licence une fois ; une forme sans version se tait devant la même avec sa version
+  const said = licence ? [...new Set((result.sources ?? []).map(x => shortLicence(x.licence)).filter(Boolean))] : [], licences = said.filter(x => !said.some(y => y !== x && y.startsWith(`${x} `)));
+  if (licences.length) out.push({ atom: "line-sources", key: "licence", label: L.licence, text: licences.join(", ") });
   if (result.unit) out.push({ atom: "line-unit", key: "unit", label: L.unit, text: result.unit });
   if (result.option_label) out.push({ atom: "line-unit", key: "option", label: L.option, text: result.option_label });
   return out.map(({ bare, ...x }) => ({ ...x, label: locale.typo(bare ? x.label : x.label + locale.colon.trimEnd()), text: locale.typo(x.text) }));
@@ -150,7 +162,7 @@ function runsSvg(lines, x, y0, size, lead, fill, weights) {
 // ---------- the blocks of a figure ----------
 // Each writes itself in a flow { x, y, inner, bits }: from x, over a width of inner, down from y. composeExport stacks them in one column; a sheet of a fixed
 // size (engine/lib/sheet.mjs) puts the same blocks elsewhere. The words are the same everywhere: they are written here only.
-export function blocksOf({ meta, result, drawings, theme, locale = EN, link = null, legendPosition = "bottom", eyebrow = null, marks = null, keys = null, has = () => true }) {
+export function blocksOf({ meta, result, drawings, theme, locale = EN, link = null, legendPosition = "bottom", eyebrow = null, marks = null, keys = null, has = () => true, licence = false }) {
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color, L = T.type.line_height;
   const X = T.frame.text, I = role => C[role];   // the inks of the frame's texts (composition.text)
   const typo = locale.typo, title = typo(meta.title);
@@ -236,7 +248,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
             F.bits.push(`<circle ${attrs({ cx: n1(x + sw / 2), cy: n1(y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>`, `<text x="${n1(x + sw / 2)}" y="${n1(y + sw * 0.8)}" font-size="${n1(sw * 0.75)}" font-weight="${W.bold}" fill="${e.stroke}" text-anchor="middle">${e.n ?? 1}</text>`);
           } else if (e.shape === "zone") {
             // une zone : son fond, sa trame (hachures ou points) et son contour en tirets, à la taille de la case
-            F.bits.push(rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
+            F.bits.push(rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e, T.stroke), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
           } else if (e.shape === "arrow") {
             // un itinéraire ou un flux : le trait et sa pointe
             const w = e.width ?? T.stroke.strong;
@@ -294,7 +306,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     },
     // the compact line, then the essential notes; the rest is in the fold of the page, never in the image
     line(F) {
-      const line0 = compactLine(result, locale).filter(x => has(x.atom)); if (!line0.length) return;
+      const line0 = compactLine(result, locale, { licence }).filter(x => has(x.atom)); if (!line0.length) return;
       const label = { bold: true, fill: I(X.mention_label) }, runs = line0.flatMap((x, i) => [{ ...label, text: x.label }, { text: `${x.key === "frozen" ? "\u00a0" : " "}${x.text}${i < line0.length - 1 ? " \u00b7 " : ""}` }]);
       lineBlock(F, wrapRuns(T, runs, F.inner, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, Math.round(Z.small * L.text), I(X.mention_text), W);
       F.y += S.inline;
@@ -380,8 +392,8 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
 }
 
 // la trame d'une zone dans une case de légende : des hachures à 45° ou des points, de la couleur du contour
-export function zoneMarks(x, y, s, e) {
-  if (e.pattern && e.pattern !== ".") return [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map(k => { const a = k * s; return `<line x1="${n1(x + Math.max(0, a - s))}" y1="${n1(y + Math.min(s, a))}" x2="${n1(x + Math.min(s, a))}" y2="${n1(y + Math.max(0, a - s))}" stroke="${e.stroke}" stroke-width="0.8"/>`; }).join("");
-  if (e.pattern === ".") return [0.25, 0.75].flatMap(i => [0.25, 0.75].map(j => `<circle cx="${n1(x + i * s)}" cy="${n1(y + j * s)}" r="0.9" fill="${e.stroke}"/>`)).join("");
+export function zoneMarks(x, y, s, e, K) {
+  if (e.pattern && e.pattern !== ".") return [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map(k => { const a = k * s; return `<line x1="${n1(x + Math.max(0, a - s))}" y1="${n1(y + Math.min(s, a))}" x2="${n1(x + Math.min(s, a))}" y2="${n1(y + Math.max(0, a - s))}" stroke="${e.stroke}" stroke-width="${K.hairline}"/>`; }).join("");
+  if (e.pattern === ".") return [0.25, 0.75].flatMap(i => [0.25, 0.75].map(j => `<circle cx="${n1(x + i * s)}" cy="${n1(y + j * s)}" r="${K.regular}" fill="${e.stroke}"/>`)).join("");
   return "";
 }
