@@ -193,6 +193,9 @@
  "downloads": {
   "png": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.png",
   "svg": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.svg",
-  "csv": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.csv"
+  "csv": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.csv",
+  "pdf": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.pdf",
+  "copy": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.copie.png",
+  "copyNight": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_aire.copie-nuit.png"
  }
 }

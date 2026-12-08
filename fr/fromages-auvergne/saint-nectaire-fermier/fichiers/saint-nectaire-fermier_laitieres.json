@@ -435,6 +435,9 @@
  "downloads": {
   "png": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.png",
   "svg": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.svg",
-  "csv": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.csv"
+  "csv": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.csv",
+  "pdf": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.pdf",
+  "copy": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.copie.png",
+  "copyNight": "/fr/fromages-auvergne/saint-nectaire-fermier/fichiers/saint-nectaire-fermier_laitieres.copie-nuit.png"
  }
 }

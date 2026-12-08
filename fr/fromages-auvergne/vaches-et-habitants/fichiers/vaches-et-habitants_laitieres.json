@@ -4620,6 +4620,9 @@
  "downloads": {
   "png": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.png",
   "svg": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.svg",
-  "csv": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.csv"
+  "csv": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.csv",
+  "pdf": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.pdf",
+  "copy": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.copie.png",
+  "copyNight": "/fr/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_laitieres.copie-nuit.png"
  }
 }

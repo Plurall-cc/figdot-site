@@ -216,6 +216,9 @@
  "downloads": {
   "png": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_aire.png",
   "svg": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_aire.svg",
-  "csv": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_aire.csv"
+  "csv": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_aire.csv",
+  "pdf": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_aire.pdf",
+  "copy": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_aire.copie.png",
+  "copyNight": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_aire.copie-nuit.png"
  }
 }

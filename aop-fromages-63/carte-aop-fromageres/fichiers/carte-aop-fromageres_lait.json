@@ -221,6 +221,9 @@
  "downloads": {
   "png": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_lait.png",
   "svg": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_lait.svg",
-  "csv": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_lait.csv"
+  "csv": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_lait.csv",
+  "pdf": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_lait.pdf",
+  "copy": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_lait.copie.png",
+  "copyNight": "/aop-fromages-63/carte-aop-fromageres/fichiers/carte-aop-fromageres_lait.copie-nuit.png"
  }
 }

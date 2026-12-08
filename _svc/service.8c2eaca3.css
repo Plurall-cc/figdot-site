@@ -218,6 +218,10 @@ fieldset.modes label:not(.transp){border:0;border-radius:0;border-bottom:1.5px s
 .viewer.hero{border:0;border-top:2px solid var(--s-ink);box-shadow:none;padding:24px 0 0;background:transparent}
 .fig-side{gap:22px}.fig-side .variant{gap:22px}.fig-side .fig-block{border:0;padding:0}.fig-side .fig-label{font-size:12px;margin:0 0 6px}
 .dl-links{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:700;font-size:15px}.dl-links+.dl-note{font-size:13px;color:var(--s-mut);margin:8px 0 0}
+.fig-side .fig-use{border-bottom:2px solid var(--s-ink);padding-bottom:22px}.fig-use .fig-label+pre,.fig-use .act-line+.dl-note{margin-top:0}.fig-use h2.fig-label{margin-top:12px}
+.fig-side .fig-use pre.code{border:0;background:var(--s-soft);font-size:13px;white-space:pre-wrap;word-break:break-all;max-height:5.6em;overflow:hidden;padding:10px 12px;margin:0}
+.act-line{margin:0}.fig-use .act{display:inline;min-height:0;border-radius:0;box-shadow:none;font:inherit;font-size:16px;font-weight:700;line-height:1.4;color:var(--s-ink);border:0;padding:0 2px;cursor:pointer;text-decoration:none;background:linear-gradient(transparent 60%,var(--s-mark) 60%)}.fig-use .act.done,.fig-use .act.done:hover{background:var(--s-mark);color:var(--s-ink)}.fig-use .act.done>[aria-hidden]{display:none}.fig-use .act.done .act-say::before{content:"\2713  "}.fig-use .act:hover{background:linear-gradient(transparent 60%,var(--s-mark) 60%);color:var(--s-ink);text-decoration:underline}
+.fig-insert{margin:0}.fig-insert a{font-weight:700}
 .fig-facts{margin:0;display:grid;gap:4px}.fig-facts dt{margin-top:14px}.fig-facts dt:first-child{margin-top:0}.fig-facts dd{margin:0;font-size:15px}
 .fig-embed pre.code{background:var(--s-soft);border:0;border-top:1px solid var(--s-ink);border-bottom:1px solid var(--s-ink);border-radius:0;font-size:13px;white-space:pre-wrap;word-break:break-all;max-height:6.5em;overflow:hidden;padding:10px 12px;margin:0 0 12px}
 .fig-embed details{margin-top:10px}

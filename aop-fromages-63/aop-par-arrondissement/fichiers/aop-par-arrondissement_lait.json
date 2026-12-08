@@ -243,6 +243,9 @@
  "downloads": {
   "png": "/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_lait.png",
   "svg": "/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_lait.svg",
-  "csv": "/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_lait.csv"
+  "csv": "/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_lait.csv",
+  "pdf": "/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_lait.pdf",
+  "copy": "/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_lait.copie.png",
+  "copyNight": "/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_lait.copie-nuit.png"
  }
 }

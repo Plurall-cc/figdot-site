@@ -243,6 +243,9 @@
  "downloads": {
   "png": "/fr/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_aire.png",
   "svg": "/fr/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_aire.svg",
-  "csv": "/fr/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_aire.csv"
+  "csv": "/fr/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_aire.csv",
+  "pdf": "/fr/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_aire.pdf",
+  "copy": "/fr/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_aire.copie.png",
+  "copyNight": "/fr/aop-fromages-63/aop-par-arrondissement/fichiers/aop-par-arrondissement_aire.copie-nuit.png"
  }
 }

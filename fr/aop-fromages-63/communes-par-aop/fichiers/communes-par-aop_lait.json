@@ -197,6 +197,9 @@
  "downloads": {
   "png": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_lait.png",
   "svg": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_lait.svg",
-  "csv": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_lait.csv"
+  "csv": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_lait.csv",
+  "pdf": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_lait.pdf",
+  "copy": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_lait.copie.png",
+  "copyNight": "/fr/aop-fromages-63/communes-par-aop/fichiers/communes-par-aop_lait.copie-nuit.png"
  }
 }

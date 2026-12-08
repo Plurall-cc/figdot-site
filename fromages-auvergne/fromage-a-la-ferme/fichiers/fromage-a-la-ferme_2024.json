@@ -137,6 +137,9 @@
  "downloads": {
   "png": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.png",
   "svg": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.svg",
-  "csv": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.csv"
+  "csv": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.csv",
+  "pdf": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.pdf",
+  "copy": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.copie.png",
+  "copyNight": "/fromages-auvergne/fromage-a-la-ferme/fichiers/fromage-a-la-ferme_2024.copie-nuit.png"
  }
 }

@@ -6400,6 +6400,9 @@
  "downloads": {
   "png": "/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_toutes.png",
   "svg": "/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_toutes.svg",
-  "csv": "/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_toutes.csv"
+  "csv": "/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_toutes.csv",
+  "pdf": "/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_toutes.pdf",
+  "copy": "/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_toutes.copie.png",
+  "copyNight": "/fromages-auvergne/vaches-et-habitants/fichiers/vaches-et-habitants_toutes.copie-nuit.png"
  }
 }
