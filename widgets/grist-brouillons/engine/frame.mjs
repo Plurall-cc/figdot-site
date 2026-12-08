@@ -226,22 +226,57 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
         F.bits.push(`<text x="${n1(lx)}" y="${n1(F.y + sw - 1)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}" font-style="italic" data-scale-end="1">${esc(t)}</text>`);
         lx += w + gapAfter * 2;
       };
+      // la case d'une entrée, à sa place
+      const swatchAt = (e, x, y) => {
+          if (e.shape === "symbol") {
+            // un pictogramme de carte de localisation : sa pastille, réduite à la taille de la case
+            F.bits.push(`<circle ${attrs({ cx: n1(x + sw / 2), cy: n1(y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>${e.glyphAt(x + sw / 2, y + sw / 2, sw / 18)}`);
+          } else if (e.shape === "mark") {
+            // un repère numéroté : le disque de l'encre et son « 1 »
+            F.bits.push(`<circle ${attrs({ cx: n1(x + sw / 2), cy: n1(y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>`, `<text x="${n1(x + sw / 2)}" y="${n1(y + sw * 0.8)}" font-size="${n1(sw * 0.75)}" font-weight="${W.bold}" fill="${e.stroke}" text-anchor="middle">${e.n ?? 1}</text>`);
+          } else if (e.shape === "zone") {
+            // une zone : son fond, sa trame (hachures ou points) et son contour en tirets, à la taille de la case
+            F.bits.push(rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
+          } else if (e.shape === "arrow") {
+            // un itinéraire ou un flux : le trait et sa pointe
+            const w = e.width ?? T.stroke.strong;
+            F.bits.push(line(x, y + sw / 2, x + sw - 4, y + sw / 2, { stroke: e.stroke, "stroke-width": w, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) }), `<path d="M${n1(x + sw)} ${n1(y + sw / 2)}L${n1(x + sw - 5 - w)} ${n1(y + sw / 2 - 3 - w / 2)}L${n1(x + sw - 5 - w)} ${n1(y + sw / 2 + 3 + w / 2)}Z" fill="${e.stroke}"/>`);
+          } else if (e.shape === "line") {
+            if (!e.stroke) throw new Error(`legend "${e.label}": a line needs a stroke colour`);
+            // une route cernée : le trait du bord, plus large, d'abord
+            if (e.casing) F.bits.push(line(x, y + sw / 2, x + sw, y + sw / 2, { stroke: e.casing, "stroke-width": (e.width ?? T.stroke.strong) + T.stroke.strong }));
+            F.bits.push(ST.swatch(line(x, y + sw / 2, x + sw, y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) })));
+          } else {
+            F.bits.push(ST.swatch(rect(x, y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular })));
+          }
+      };
+      // une légende structurée (des entrées avec « group ») : des blocs titrés, côte à côte quand ils tiennent, une phrase par signe
+      if (legend.some(e => e.group)) {
+        const groups = [...new Set(legend.map(e => e.group ?? ""))], cols = Math.max(1, Math.min(groups.length, Math.floor((F.inner + S.block) / 210))), colW = (F.inner - (cols - 1) * S.block) / cols, lead = Math.round(Z.label * L.text);
+        for (let g0 = 0; g0 < groups.length; g0 += cols) {
+          let rowH = 0;
+          groups.slice(g0, g0 + cols).forEach((g, c) => {
+            const x0 = F.x + c * (colW + S.block); let y = F.y;
+            if (g) { F.bits.push(`<text x="${n1(x0)}" y="${n1(y + Z.small)}" font-size="${Z.small}" font-weight="${W.bold}" letter-spacing="${n1(Z.small * 0.06)}" fill="${I(T.figure.text.secondary)}">${esc(typo(g).toLocaleUpperCase(locale.lang))}</text>`); y += Z.small + S.inline; }
+            for (const e of legend.filter(e => (e.group ?? "") === g)) {
+              const ls = wrapText(T, typo(e.label), colW - sw - gapAfter, Z.label, W.regular);
+              swatchAt(e, x0, y);
+              ls.forEach((l, k) => F.bits.push(`<text x="${n1(x0 + sw + gapAfter)}" y="${n1(y + sw - 1 + k * lead)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(l)}</text>`));
+              y += Math.max(sw, ls.length * lead) + S.inline / 2;
+            }
+            rowH = Math.max(rowH, y - F.y);
+          });
+          F.y += rowH + S.inline;
+        }
+        if (legendPosition === "top") F.y += S.inline;
+        return;
+      }
       if (ends) endText(ends.low);
       for (const e of legend) {
         const label = typo(e.label);
         const w = sw + gapAfter + textWidth(T, label, Z.label, W.regular);
         if (lx > F.x && lx + w > F.x + F.inner) { lx = F.x; F.y += lineH; }
-        if (e.shape === "symbol") {
-          // un pictogramme de carte de localisation : sa pastille, réduite à la taille de la case
-          F.bits.push(`<circle ${attrs({ cx: n1(lx + sw / 2), cy: n1(F.y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>${e.glyphAt(lx + sw / 2, F.y + sw / 2, sw / 18)}`);
-        } else if (e.shape === "line") {
-          if (!e.stroke) throw new Error(`legend "${e.label}": a line needs a stroke colour`);
-          // une route cernée : le trait du bord, plus large, d'abord
-          if (e.casing) F.bits.push(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.casing, "stroke-width": (e.width ?? T.stroke.strong) + T.stroke.strong }));
-          F.bits.push(ST.swatch(line(lx, F.y + sw / 2, lx + sw, F.y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) })));
-        } else {
-          F.bits.push(ST.swatch(rect(lx, F.y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular })));
-        }
+        swatchAt(e, lx, F.y);
         // le soulignement de la charte (jaune « stabilo ») sous le libellé d'une entrée d'accent, derrière le texte
         if (e.underline) {
           const u = e.underline, boxH = Z.label * L.text, centre = F.y + sw - 1 - Z.label * 0.35, pad2 = S.inline / 4;
@@ -342,4 +377,11 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
     + B.style.defs()   // empty unless the charter renders with patterns
     + rect(0, 0, width, height, { fill: C.paper })
     + grain + F.bits.join("") + frame + `</svg>`;
+}
+
+// la trame d'une zone dans une case de légende : des hachures à 45° ou des points, de la couleur du contour
+export function zoneMarks(x, y, s, e) {
+  if (e.pattern && e.pattern !== ".") return [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map(k => { const a = k * s; return `<line x1="${n1(x + Math.max(0, a - s))}" y1="${n1(y + Math.min(s, a))}" x2="${n1(x + Math.min(s, a))}" y2="${n1(y + Math.max(0, a - s))}" stroke="${e.stroke}" stroke-width="0.8"/>`; }).join("");
+  if (e.pattern === ".") return [0.25, 0.75].flatMap(i => [0.25, 0.75].map(j => `<circle cx="${n1(x + i * s)}" cy="${n1(y + j * s)}" r="0.9" fill="${e.stroke}"/>`)).join("");
+  return "";
 }
