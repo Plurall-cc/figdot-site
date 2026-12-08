@@ -7,8 +7,9 @@ const hash=()=>{const k=l.findIndex(x=>x.a&&"#"+x.a===location.hash);if(k>=0&&k!
 const film=q("#watch"),steps=film?qa("[data-step]",film):[],ctl=film&&q("[data-controls]",film),open=q("[data-watch]"),fig=q(".h-figure");let at=0,timer=null;
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches,play=film&&q("[data-play]",film);
 const dots=film?qa("[data-dots] span",film):[];const show=n=>{at=(n+steps.length)%steps.length;steps.forEach((s,k)=>s.hidden=k!==at);dots.forEach((s,k)=>s.className=k===at?"on":"");};
-const stop=()=>{clearInterval(timer);timer=null;if(play)play.textContent=play.dataset.playLabel;};
-const go=()=>{stop();timer=setInterval(()=>show(at+1),4000);play.textContent=play.dataset.pauseLabel;};
+const live=film&&q("[data-steps]",film),say=v=>{if(live)live.setAttribute("aria-live",v);};
+const stop=()=>{clearInterval(timer);timer=null;say("polite");if(play)play.textContent=play.dataset.playLabel;};
+const go=()=>{stop();say("off");timer=setInterval(()=>show(at+1),4000);play.textContent=play.dataset.pauseLabel;};
 if(film&&open){film.hidden=true;ctl.hidden=false;if(q("[data-dots]",film))q("[data-dots]",film).hidden=false;open.addEventListener("click",e=>{e.preventDefault();film.hidden=false;if(fig)fig.hidden=true;show(0);q("h2",film).focus();if(still)stop();else go();});
 q("[data-prev]",film).addEventListener("click",()=>{stop();show(at-1);});q("[data-next]",film).addEventListener("click",()=>{stop();show(at+1);});play.addEventListener("click",()=>timer?stop():go());
 q("[data-back]",film).addEventListener("click",()=>{stop();film.hidden=true;if(fig)fig.hidden=false;open.focus();});film.addEventListener("keydown",e=>{if(e.key==="Escape")q("[data-back]",film).click();});}
