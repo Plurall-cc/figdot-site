@@ -27,8 +27,8 @@
  "framing": {
   "title": "25 June 2024, around Parliament",
   "subtitle": {
-   "html": "On 25 June 2024, a few minutes past 3 pm, protesters breached Parliament, where police opened fire. Officers of two police stations brought bodies to the mortuaries. Kenyatta National Hospital, which admitted at least 165 injured, lies outside this map, to the south-west.",
-   "text": "On 25 June 2024, a few minutes past 3 pm, protesters breached Parliament, where police opened fire. Officers of two police stations brought bodies to the mortuaries. Kenyatta National Hospital, which admitted at least 165 injured, lies outside this map, to the south-west."
+   "html": "25 June 2024: from 8.22 am, protesters gather in the centre; at 2 pm they take City Hall Way, Posta Street and Parliament Road; between 2.46 and 3 pm they breach Parliament, part of which is set ablaze at 2.55, and police open fire. Officers of two police stations brought bodies to the mortuaries.",
+   "text": "25 June 2024: from 8.22 am, protesters gather in the centre; at 2 pm they take City Hall Way, Posta Street and Parliament Road; between 2.46 and 3 pm they breach Parliament, part of which is set ablaze at 2.55, and police open fire. Officers of two police stations brought bodies to the mortuaries."
   }
  },
  "variables": {
@@ -39,10 +39,34 @@
  "legend": {
   "entries": [
    {
+    "sign": "route",
+    "label": "City Hall Way, Posta Street, Parliament Road: the way to Parliament, 2 to 2.36 pm",
+    "shape": "line",
+    "stroke": "#F5A492",
+    "casing": "#90645A",
+    "width": 9
+   },
+   {
+    "label": "Protesters gather",
+    "shape": "symbol",
+    "symbol": "crowd",
+    "glyph": "<path  d=\"M-6 -2A2 2 0 1 0 -2 -2A2 2 0 1 0 -6 -2ZM2 -2A2 2 0 1 0 6 -2A2 2 0 1 0 2 -2ZM-2 -4.5A2 2 0 1 0 2 -4.5A2 2 0 1 0 -2 -4.5Z\" fill=\"#FFF7EC\" fill-rule=\"evenodd\"/><path  d=\"M-7 5.5C-7 2.5 -6 1 -4 1C-2 1 -1 2.5 -1 5.5M1 5.5C1 2.5 2 1 4 1C6 1 7 2.5 7 5.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFF7EC"
+   },
+   {
     "label": "Perimeter breached",
     "shape": "symbol",
     "symbol": "breach",
     "glyph": "<path  d=\"M-6.5 -5V5M-3.5 -5V5M3.5 -5V5M6.5 -5V5M-6.5 -1.5H-3.5M3.5 -1.5H6.5M-6.5 2H-3.5M3.5 2H6.5M-1.5 1.5L1.5 -1.5M0.5 -1.5H1.5V-0.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFF7EC"
+   },
+   {
+    "label": "Set on fire",
+    "shape": "symbol",
+    "symbol": "set_on_fire",
+    "glyph": "<path  d=\"M0 -6.5C2 -3.5 4.5 -1.5 4.5 1.5A4.5 4.5 0 0 1 -4.5 1.5C-4.5 -1 -2.5 -2.5 -1.5 -4.5C-1 -2.5 0 -2 0.5 -1.5C1 -3.5 0.5 -5 0 -6.5Z\" fill=\"#FFF7EC\" fill-rule=\"evenodd\"/><path  d=\"M-5.5 6.5H5.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#111111",
     "stroke": "#FFF7EC"
    },
@@ -57,7 +81,7 @@
    {
     "label": "Main road",
     "shape": "line",
-    "stroke": "#F5A492",
+    "stroke": "#F6C5B6",
     "casing": "#90645A",
     "width": 6
    },
@@ -127,9 +151,20 @@
    "2 symbols were moved slightly so as not to overlap.",
    "Background and places: © OpenStreetMap contributors, ODbL, data of 9 Dec 2026."
   ],
-  "perimeter": "the places of central Nairobi that the sources name for 25 June 2024; no route or time that a source read here does not give"
+  "perimeter": "the places and times of central Nairobi that the sources give for 25 June 2024; the line follows the streets the Nation names, not each person's path"
  },
  "sources": [
+  {
+   "words": "Nation, Eight hours of rage: How the Finance Bill 2024 led to Kenya's Parliament Invasion, 3 October 2024",
+   "date": "3 October 2024",
+   "link": "https://nation.africa/kenya/news/eight-hours-of-rage-how-the-finance-bill-2024-led-to-kenya-s-parliament-invasion-4744254",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+    }
+   ]
+  },
   {
    "words": "The Standard, 45 minutes of terror: Mayhem and bloodshed as protesters occupy Parliament, 27 June 2024",
    "date": "27 June 2024",
@@ -137,7 +172,29 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "d857b69a710151029ef6b7271498bb077ec3319a01551c411b390ed226841fbf"
+     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+    }
+   ]
+  },
+  {
+   "words": "Al Jazeera, Several killed as Kenyan police open fire on anti-tax bill protesters, 25 June 2024",
+   "date": "25 June 2024",
+   "link": "https://www.aljazeera.com/news/2024/6/25/reports-of-live-fire-as-kenyan-police-crack-down-on-tax-bill-protests",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+    }
+   ]
+  },
+  {
+   "words": "The Standard, City Hall set on fire during Anti-Finance Bill protests, 26 June 2024",
+   "date": "26 June 2024",
+   "link": "https://standardmedia.co.ke/sports/nairobi/article/2001497883/city-hall-set-on-fire-during-anti-finance-bill-protests",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
     }
    ]
   },
@@ -148,7 +205,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "d857b69a710151029ef6b7271498bb077ec3319a01551c411b390ed226841fbf"
+     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
     }
    ]
   },
@@ -159,7 +216,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "d857b69a710151029ef6b7271498bb077ec3319a01551c411b390ed226841fbf"
+     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
     }
    ]
   }
@@ -175,27 +232,83 @@
   ],
   "rows": [
    [
-    "Parliament Buildings",
+    "8.22 am, Kenya National Archives",
+    "crowd",
+    "36.826",
+    "−1.285",
+    "a small group gathers on Moi Avenue",
+    "Nation, 3 October 2024"
+   ],
+   [
+    "10.51 am, Kimathi House",
+    "crowd",
+    "36.823",
+    "−1.284",
+    "police clash with protesters on Kenyatta Avenue",
+    "Nation, 3 October 2024"
+   ],
+   [
+    "11.25 am, Khoja Mosque",
+    "crowd",
+    "36.822",
+    "−1.281",
+    "more protesters arrive from Murang'a Road",
+    "Nation, 3 October 2024"
+   ],
+   [
+    "2.06 pm, Teleposta Towers",
+    "breach",
+    "36.819",
+    "−1.286",
+    "protesters break the barricade behind the towers",
+    "Nation, 3 October 2024"
+   ],
+   [
+    "2.16 pm, Holy Family Basilica",
+    "crowd",
+    "36.821",
+    "−1.287",
+    "a crowd forms near Parliament; at 2.36 pm it reaches the gates",
+    "Nation, 3 October 2024"
+   ],
+   [
+    "2.46 to 3 pm, Parliament",
     "breach",
     "36.82",
     "−1.29",
-    "the Senate and the National Assembly are breached a few minutes past 3 pm",
-    "The Standard, 27 June 2024"
+    "the fence comes down; Senate 2.50, National Assembly 3 pm",
+    "Nation, 3 October 2024; The Standard, 27 June 2024"
    ],
    [
-    "In and around Parliament",
+    "2.55 pm, Parliament",
+    "set_on_fire",
+    "36.82",
+    "−1.29",
+    "a section of the building is set ablaze",
+    "Nation, 3 October 2024; Al Jazeera, 25 June 2024"
+   ],
+   [
+    "Outside Parliament",
     "gunfire",
     "36.82",
     "−1.29",
-    "police open fire on protesters",
-    "Human Rights Watch, 28 June 2024"
+    "police fire; two protesters shot dead outside",
+    "Nation, 3 October 2024; Human Rights Watch, 28 June 2024"
+   ],
+   [
+    "City Hall",
+    "set_on_fire",
+    "36.822",
+    "−1.287",
+    "a section of City Hall is set ablaze",
+    "The Standard, 26 June 2024; Al Jazeera, 25 June 2024"
    ],
    [
     "Nairobi Central Police Station",
     "",
     "36.819",
     "−1.279",
-    "its officers bring bodies to the Kenyatta National Hospital mortuary",
+    "its officers bring bodies to the hospital mortuary",
     "Human Rights Watch, 28 June 2024"
    ],
    [
@@ -203,7 +316,7 @@
     "",
     "36.833",
     "−1.284",
-    "its officers bring bodies to the Kenyatta National Hospital and City mortuaries",
+    "its officers bring bodies to two mortuaries",
     "Human Rights Watch, 28 June 2024"
    ]
   ]

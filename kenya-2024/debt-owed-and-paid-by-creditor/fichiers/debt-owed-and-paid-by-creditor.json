@@ -1,0 +1,142 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "9",
+  "slug": "debt-owed-and-paid-by-creditor"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/debt-owed-and-paid-by-creditor/",
+  "embed": "/kenya-2024/embed/debt-owed-and-paid-by-creditor/"
+ },
+ "framing": {
+  "title": "Who was paid most for what Kenya owed",
+  "subtitle": {
+   "html": "Bondholders were owed <b>6,600</b> million dollars and paid <b>2,485</b> million in 2024; the World Bank's IDA was owed <b>11,873</b> million and paid <b>449</b> million.",
+   "text": "Bondholders were owed 6,600 million dollars and paid 2,485 million in 2024; the World Bank's IDA was owed 11,873 million and paid 449 million."
+  }
+ },
+ "variables": {
+  "unit": "US$ million",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "On the page, a click on a heading sorts the rows."
+  ],
+  "perimeter": "public and publicly guaranteed external debt of Kenya, the ten creditors paid most in 2024"
+ },
+ "sources": [
+  {
+   "words": "World Bank — International Debt Statistics, PPG external debt stocks (DT.DOD.DPPG.CD) and debt service (DT.TDS.DPPG.CD) by creditor",
+   "date": "5 November 2026",
+   "link": "https://datacatalog.worldbank.org/search/dataset/0038015",
+   "licence": null,
+   "frozen": "2026-12-09T12:30:00Z",
+   "fingerprints": [
+    {
+     "sha256": "b280c605f4e058c75d9664e632eac128bd3edc7f778b9ca40ce69b52484aa475"
+    },
+    {
+     "sha256": "086504662cedf04dba114827c64da6e4a5d531dda97d482326baa1f528e7fbb2"
+    },
+    {
+     "sha256": "2a2660ae2f59cb909f71cfd1196477b2d2cec5deb408c7fd220180c1c95f440b"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "creditor",
+   "owed",
+   "paid"
+  ],
+  "rows": [
+   [
+    "Bondholders",
+    "6600",
+    "2485"
+   ],
+   [
+    "China",
+    "5367",
+    "1000"
+   ],
+   [
+    "Eastern & Southern African Trade & Dev. Bank",
+    "1432",
+    "581"
+   ],
+   [
+    "World Bank, IDA",
+    "11873",
+    "449"
+   ],
+   [
+    "African Development Bank",
+    "3962",
+    "177"
+   ],
+   [
+    "France",
+    "755",
+    "121"
+   ],
+   [
+    "World Bank, IBRD",
+    "1947",
+    "93"
+   ],
+   [
+    "Italy",
+    "572",
+    "93"
+   ],
+   [
+    "Japan",
+    "1166",
+    "60"
+   ],
+   [
+    "Germany",
+    "363",
+    "40"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.dessin-288.svg",
+  "552": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.dessin-552.svg",
+  "600": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.dessin-600.svg",
+  "852": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.png",
+  "svg": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.svg",
+  "csv": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.csv",
+  "pdf": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.pdf",
+  "copy": "/kenya-2024/debt-owed-and-paid-by-creditor/fichiers/debt-owed-and-paid-by-creditor.copie.png"
+ }
+}

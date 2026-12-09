@@ -38,7 +38,9 @@
  },
  "legend": {
   "entries": [],
-  "notes": [],
+  "notes": [
+   "On the page, a click on a heading sorts the rows."
+  ],
   "perimeter": "Kenya, its neighbours and other large African borrowers with data for both years, and the Sub-Saharan Africa average"
  },
  "sources": [
@@ -47,16 +49,16 @@
    "date": "11 November 2026",
    "link": "https://data.worldbank.org/indicator/GC.XPN.INTP.RV.ZS",
    "licence": null,
-   "frozen": "2026-12-09T05:00:00Z",
+   "frozen": "2026-12-09T13:30:00Z",
    "fingerprints": [
     {
      "sha256": "05a703974681d5001ecbcb7b5e5ac1994071fbe1561e9d53b55594de6eda5bc3"
     },
     {
-     "sha256": "da1fba070ea3da828c12890348906ffee664ff6ea20eeeea4b011422ce1aa2c6"
+     "sha256": "128d29f3e8b831a20078ff3fc043e86b68ddfafdf90e4ea185e8f3ad12bcbe2e"
     },
     {
-     "sha256": "18ab75742ccf37ff560db86907a5d19929a1cadfbaa1d2077ee3767cef219330"
+     "sha256": "ae27b46f19834125e5a70931f008300b3f6d0dc53e60321a71baeb6ff8eef8d2"
     }
    ]
   }
