@@ -13,6 +13,7 @@
 // absente (null) s'écrit « non mesuré », jamais 0. Avec un repère, le dessin rend `markSides` : combien de lignes
 // mesurées sont sous le repère, dessus, au-dessus, et combien ne sont pas mesurées, pour que la phrase de compute le
 // dise et qu'un test le compare. Sans `extra`, le SVG est celui d'avant la seconde colonne, à l'octet (un relevé des SVG le vérifie).
+import { lookOf } from "../emphasis.mjs";
 import { textWidth, ellipsis, wrapText } from "../text.mjs";
 import { resolveColor, familyFor } from "../theme-core.mjs";
 import { esc, n1, text, rect, line } from "../svg.mjs";
@@ -24,7 +25,7 @@ import { EN } from "../locale.mjs";
 // The charter sets the narrow width (composition.narrow, 640 by default: below the width
 // exports are drawn at, 672, so that no output moved), the share of the width left to
 // labels, the inks of label, value and secondary text, and the reference mark.
-export function drawBars(encoded, spec, theme, { width, target = "internal", locale = EN }) {
+export function drawBars(encoded, spec, theme, { width, target = "internal", locale = EN, emphasize = null }) {
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color;
   // la graisse des valeurs en bout de barre vient de la charte (figure.value_weight), gras par défaut
   const VW = T.figure.value_weight === "regular" ? W.regular : W.bold;
@@ -151,7 +152,9 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
         { "font-size": fsSmall, fill: ink3 }));
       return;
     }
-    parts.push(min < 0 ? rect(Math.min(x(0), x(r.value)), cy - S.bar / 2, Math.abs(x(r.value) - x(0)), S.bar, { fill: colourOf(r.cls) }) : rect(labelW, cy - S.bar / 2, x(r.value) - labelW, S.bar, { fill: colourOf(r.cls) }));
+    // la mise en valeur déclarée (emphasis.mjs) : la barre, son libellé, sa valeur et sa classe
+    const fill = emphasize ? lookOf(emphasize, { label: r.label, values: { x: r.value }, cls: r.cls, side: null }, colourOf(r.cls), T, locale.typo).fill : colourOf(r.cls);
+    parts.push(min < 0 ? rect(Math.min(x(0), x(r.value)), cy - S.bar / 2, Math.abs(x(r.value) - x(0)), S.bar, { fill }) : rect(labelW, cy - S.bar / 2, x(r.value) - labelW, S.bar, { fill }));
     markItems.push({ value: r.value, pos: x(r.value) });
     { const from = min < 0 ? x(0) : labelW; hovers.push({ x: Math.min(from, x(r.value)), y: cy - S.bar / 2, w: Math.abs(x(r.value) - from), h: S.bar, text: `${r.label}${spec.tail_header ? `, ${locale.typo(spec.tail_header)}` : ""}${locale.colon}${fmt(r.value)}` }); }
     parts.push(text(labelW + barW + S.inline, cy + fs * 0.35, fmt(r.value),
@@ -196,8 +199,11 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
       { "font-size": fsSmall, fill: ink3, "text-anchor": "middle" }));
   }
   const drawn = new Set(rows.filter(r => r.value != null).map(r => r.cls));
-  const legend = Object.entries(classes).filter(([k, c]) => c.legend && drawn.has(k))
+  const legend0 = Object.entries(classes).filter(([k, c]) => c.legend && drawn.has(k))
     .map(([k]) => [classes[k].legend, colourOf(k)]);
+  const firstCls = rows.find(r => r.value != null)?.cls, keptOf = sel => rows.find(r => r.value != null && lookOf(emphasize, { label: r.label, values: { x: r.value }, cls: r.cls }, colourOf(r.cls), T, locale.typo).faded === sel);
+  const legend = emphasize?.highlight?.label && keptOf(false) ? [[locale.typo(emphasize.highlight.label), lookOf(emphasize, { label: keptOf(false)?.label, values: { x: keptOf(false)?.value }, cls: keptOf(false)?.cls }, colourOf(keptOf(false)?.cls ?? firstCls), T, locale.typo).fill],
+    ...(emphasize.highlight.others_label && keptOf(true) ? [[locale.typo(emphasize.highlight.others_label), lookOf(emphasize, { label: keptOf(true).label, values: { x: keptOf(true).value }, cls: keptOf(true).cls }, colourOf(keptOf(true).cls), T, locale.typo).fill]] : [])] : legend0;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${n1(height)}" `
     + `viewBox="0 0 ${n1(width)} ${n1(height)}" font-family="${esc(familyFor(T, target))}">`
     + parts.join("") + `</svg>`;

@@ -125,6 +125,13 @@ export function free(b, occ, placed, bounds) {
   return true;
 }
 
+// la place d'un texte que l'auteur a placé lui-même (une note à sa position, le libellé d'un encadré) : il peut passer sur les marques, cerné du
+// papier ; jamais sur un autre texte, ni hors du dessin
+export function freeOfTexts(b, occ, placed, bounds) {
+  if (b.x < bounds.x - EPS || b.y < bounds.y - EPS || b.x + b.w > bounds.x + bounds.w + EPS || b.y + b.h > bounds.y + bounds.h + EPS) return false;
+  return !placed.some(p => boxesTouch(b, p)) && !occ.texts.some(o => boxesTouch(b, o));
+}
+
 // ---------- les textes posés ----------
 // les places autour d'un point, dans l'ordre : à droite, à gauche, au-dessus, au-dessous, les diagonales ; puis plus loin, au bout d'un trait
 function candidates(ax, ay, w, h, gap) {
@@ -133,6 +140,13 @@ function candidates(ax, ay, w, h, gap) {
   const far = [3, 5].flatMap(f => [[ax + gap * f, ay - h / 2], [ax - gap * f - w, ay - h / 2], [ax - w / 2, ay - gap * f - h], [ax - w / 2, ay + gap * f],
     [ax + gap * f, ay - gap * f - h], [ax - gap * f - w, ay - gap * f - h], [ax + gap * f, ay + gap * f], [ax - gap * f - w, ay + gap * f]]);
   return [...near.map(p => ({ p, leader: false })), ...far.map(p => ({ p, leader: true }))];
+}
+// une note placée par l'auteur : l'une de huit positions autour de sa donnée, à `offset` tailles de texte de plus ; seule, puis les autres
+const DIR = { n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1] };
+function positioned(ax, ay, w, h, gap, pos, off, size) {
+  const [dx, dy] = DIR[pos], d = gap + off * size;
+  const x = dx > 0 ? ax + d : dx < 0 ? ax - d - w : ax - w / 2, y = dy > 0 ? ay + d : dy < 0 ? ay - d - h : ay - h / 2;
+  return { p: [x, y], leader: off > 0 };
 }
 const leaderEnd = (b, ax, ay) => [Math.min(Math.max(ax, b.x), b.x + b.w), Math.min(Math.max(ay, b.y), b.y + b.h)];
 
@@ -150,17 +164,35 @@ export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
     out.scaleEnds = ends;
   }
   const occ = occupancy(drawing.svg, T), bounds = { x: 0, y: 0, w: drawing.width, h: drawing.height };
-  const sec = { "font-size": fsS, fill: C[F.text.secondary] };
+  const sec = { "font-size": fsS, fill: C[F.text.secondary] }, halo = { stroke: C.paper, "stroke-width": T.stroke.strong * 2, "stroke-linejoin": "round", "paint-order": "stroke" };
   // ---- les repères ----
   if (marks.length) {
     const A = drawing.axes;
     if (!A) throw new Error(`${name}: marks are drawn on a continuous axis, and this shape has none to give (marks: bars, time series, scatter plot, slope, waterfall, range bars, dual axis)`);
     for (const m of marks) {
       const ax = A[m.axis];
-      if (!ax) throw new Error(`${name}: the mark « ${m.label} » is on the ${m.axis} axis, and this shape has no continuous ${m.axis} axis${A.x ? " (use axis x)" : A.y ? " (use axis y)" : ""}`);
+      if (!ax && m.type !== "box") throw new Error(`${name}: the mark « ${m.label} » is on the ${m.axis} axis, and this shape has no continuous ${m.axis} axis${A.x ? " (use axis x)" : A.y ? " (use axis y)" : ""}`);
       const pos = v => { const r = ax.read ? ax.read(v) : v; if (r == null || !Number.isFinite(r)) throw new Error(`${name}: the mark « ${m.label} »: « ${v} » is not a ${ax.time ? "date of the axis" : "number"}`); const [lo, hi] = ax.domain; if (r < Math.min(lo, hi) - EPS || r > Math.max(lo, hi) + EPS) throw new Error(`${name}: the mark « ${m.label} » is at ${v}, outside the axis (${ax.show ? ax.show(lo) : lo} to ${ax.show ? ax.show(hi) : hi}): FigDot draws a mark inside the domain only; widen the domain, or remove the mark`); return ax.at(r); };
       const P = A.plot, label = locale.typo(m.label), w = textWidth(T, label, fsS, W.regular), h = leadS;
       let anchorPt;
+      if (m.type === "box") {
+        // un encadré en valeurs des axes : un bord absent va au bord du tracé ; il suit l'échelle à toutes les largeurs
+        const P2 = A.plot, ex = (axis, v, lo) => (v == null ? (axis === "x" ? (lo ? P2.x0 : P2.x1) : (lo ? P2.y1 : P2.y0)) : (() => { const r = A[axis]; if (!r) throw new Error(`${name}: the box « ${m.label} » is given on the ${axis} axis, and this shape has none`); return pos2(r, v); })());
+        const pos2 = (r, v) => { const [lo, hi] = r.domain; if (v < Math.min(lo, hi) || v > Math.max(lo, hi)) throw new Error(`${name}: the box « ${m.label} »: ${v} is outside the axis (${lo} to ${hi})`); return r.at(v); };
+        const xa = ex("x", m.x_from, true), xb = ex("x", m.x_to, false), ya = ex("y", m.y_from, true), yb = ex("y", m.y_to, false);
+        const box = { x: Math.min(xa, xb), y: Math.min(ya, yb), w: Math.abs(xb - xa), h: Math.abs(yb - ya) };
+        above.push(rect(n1(box.x), n1(box.y), n1(box.w), n1(box.h), { fill: "none", stroke: C[F.text.label], "stroke-width": T.stroke.regular, ...(m.stroke === "solid" ? {} : { "stroke-dasharray": F.mark.dash }), "data-mark": "box" }));
+        anchorPt = [box.x + gap, box.y + gap];
+        // le libellé en haut à gauche de l'encadré, sur trois lignes au plus quand l'encadré est étroit
+        const room = box.w - 2 * gap, lines = [];
+        for (const word of label.split(/\s+/)) { const last = lines.at(-1); if (last != null && textWidth(T, `${last} ${word}`, fsS, W.regular) <= room) lines[lines.length - 1] = `${last} ${word}`; else lines.push(word); }
+        const lw = Math.max(...lines.map(l => textWidth(T, l, fsS, W.regular))), inside = { x: box.x + gap, y: box.y + gap / 2, w: lw, h: h * lines.length };
+        if (m.label_place !== "legend" && lines.length <= 3 && lw <= room && inside.h + gap <= box.h && freeOfTexts(inside, occ, placed, bounds)) {
+          lines.forEach((l, i) => above.push(text(n1(inside.x), n1(inside.y + fsS + i * h), l, { ...sec, fill: C[F.text.label], ...halo, "data-fit": n1(textWidth(T, l, fsS, W.regular) + 1) })));
+          placed.push(inside); spoken.push({ kind: "box", m }); continue;
+        }
+        pending.push({ text: label, at: anchorPt, mark: m }); continue;
+      }
       if (m.type === "band") {
         const a = pos(m.from), b = pos(m.to); if (!(ax.read ? ax.read(m.from) < ax.read(m.to) : m.from < m.to)) throw new Error(`${name}: the band « ${m.label} » goes from ${m.from} to ${m.to}: from comes before to`);
         const box = m.axis === "x" ? { x: Math.min(a, b), y: P.y0, w: Math.abs(b - a), h: P.y1 - P.y0 } : { x: P.x0, y: Math.min(a, b), w: P.x1 - P.x0, h: Math.abs(b - a) };
@@ -200,14 +232,24 @@ export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
     const at = drawing.anchorOf?.(a.anchor);
     if (!drawing.anchorOf) throw new Error(`${name}: annotations are anchored to a datum, and this shape does not place them (annotations: bars, time series, scatter plot, slope, waterfall, range bars, dual axis)`);
     if (!at) throw new Error(`${name}: the annotation « ${a.text} » is anchored to ${JSON.stringify(a.anchor)}, which is not drawn in the figure`);
-    const label = locale.typo(a.text), w = textWidth(T, label, fsS, W.regular), h = leadS;
-    const [ax, ay] = at, found = candidates(ax, ay, w, h, gap).map(c => ({ ...c, box: { x: c.p[0], y: c.p[1], w, h } })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, placed)));
+    const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), w = textWidth(T, label, fsS, weight), h = leadS;
+    const [ax, ay] = at, tries = a.position ? [positioned(ax, ay, w, h, gap, a.position, a.offset ?? 0, fsS), ...candidates(ax, ay, w, h, gap)] : candidates(ax, ay, w, h, gap);
+    const own = a.position ? positioned(ax, ay, w, h, gap, a.position, a.offset ?? 0, fsS) : null, ownBox = own && { x: own.p[0], y: own.p[1], w, h };
+    // une note que l'auteur a placée tient à sa place dès qu'elle ne touche aucun autre texte (cernée du papier sur les marques)
+    const found = own && freeOfTexts(ownBox, occ, placed, bounds) ? { ...own, leader: a.connector === "none" ? false : own.leader || (a.connector != null), box: ownBox, halo: true }
+      : tries.map(c => ({ ...c, leader: a.connector === "none" ? false : c.leader || (a.connector != null && a.connector !== "none"), box: { x: c.p[0], y: c.p[1], w, h } })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, placed)));
     if (found) {
-      const b = found.box;
-      if (found.leader) { const [lx, ly] = leaderEnd(b, ax, ay); above.push(line(ax, ay, lx, ly, { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" })); }
-      above.push(text(n1(b.x), n1(b.y + fsS), label, { ...sec, fill: C[F.text.label], "data-annotation": "text", "data-fit": n1(w + 1) }));
+      const b = found.box, look = { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" };
+      if (found.leader) {
+        const [lx, ly] = leaderEnd(b, ax, ay);
+        // en équerre : d'abord à la verticale de la donnée, puis à l'horizontale jusqu'à la note
+        if (a.connector === "elbow" && Math.abs(lx - ax) > 1 && Math.abs(ly - ay) > 1) above.push(`<path d="M${n1(ax)} ${n1(ay)}V${n1(ly)}H${n1(lx)}" fill="none" stroke="${look.stroke}" stroke-width="${look["stroke-width"]}" data-annotation="leader"/>`);
+        else above.push(line(ax, ay, lx, ly, look));
+      }
+      above.push(text(n1(b.x), n1(b.y + fsS), label, { ...sec, fill: C[F.text.label], ...(a.strong ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", "data-fit": n1(w + 1) }));
       placed.push(b); spoken.push({ kind: "annotation", a });
-    } else pending.push({ text: label, at, annotation: a });
+    } else if (a.small_screens === "hide") spoken.push({ kind: "annotation", a });
+    else pending.push({ text: label, at, annotation: a });
   }
   // ---- ce qui n'a pas tenu : un numéro sur le dessin, le texte sous la figure, dans l'ordre de lecture ----
   const row = Math.max(leadS, 1);
@@ -230,7 +272,7 @@ export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
   out.notes = [...(drawing.notes || []), ...notes];
   out.essential = [...(drawing.essential || []), ...notes];
   out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
-    : locale.typo(locale.labels[s.kind === "band" ? "band_said" : "mark_said"].replace("{label}", () => s.m.label).replace("{at}", () => String(s.m.at ?? "")).replace("{from}", () => String(s.m.from ?? "")).replace("{to}", () => String(s.m.to ?? "")))))];
+    : locale.typo(locale.labels[s.kind === "band" ? "band_said" : s.kind === "box" ? "box_said" : "mark_said"].replace("{label}", () => s.m.label).replace("{at}", () => String(s.m.at ?? "")).replace("{from}", () => String(s.m.from ?? "")).replace("{to}", () => String(s.m.to ?? "")))))];
   return out;
 }
 const anchorWords = a => [a.row, a.date, a.column].filter(x => x != null).join(", ");

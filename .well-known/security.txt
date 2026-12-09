@@ -1,5 +1,5 @@
 # How to report a security problem in FigDot. Please write before publishing anything; we acknowledge a report within five working days.
 Contact: mailto:contact@plurall.cc
-Expires: 2027-06-06T00:00:00.000Z
+Expires: 2027-06-07T00:00:00.000Z
 Preferred-Languages: en, fr
 Canonical: https://figdot.plurall.cc/.well-known/security.txt
