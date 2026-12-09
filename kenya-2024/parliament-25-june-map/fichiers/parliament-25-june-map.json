@@ -1,0 +1,228 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "8",
+  "slug": "parliament-25-june-map"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/parliament-25-june-map/",
+  "embed": "/kenya-2024/embed/parliament-25-june-map/"
+ },
+ "framing": {
+  "title": "25 June 2024, around Parliament",
+  "subtitle": {
+   "html": "On 25 June 2024, a few minutes past 3 pm, protesters breached Parliament, where police opened fire. Officers of two police stations brought bodies to the mortuaries. Kenyatta National Hospital, which admitted at least 165 injured, lies outside this map, to the south-west.",
+   "text": "On 25 June 2024, a few minutes past 3 pm, protesters breached Parliament, where police opened fire. Officers of two police stations brought bodies to the mortuaries. Kenyatta National Hospital, which admitted at least 165 injured, lies outside this map, to the south-west."
+  }
+ },
+ "variables": {
+  "unit": "places",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Perimeter breached",
+    "shape": "symbol",
+    "symbol": "breach",
+    "glyph": "<path  d=\"M-6.5 -5V5M-3.5 -5V5M3.5 -5V5M6.5 -5V5M-6.5 -1.5H-3.5M3.5 -1.5H6.5M-6.5 2H-3.5M3.5 2H6.5M-1.5 1.5L1.5 -1.5M0.5 -1.5H1.5V-0.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFF7EC"
+   },
+   {
+    "label": "Shots fired",
+    "shape": "symbol",
+    "symbol": "gunfire",
+    "glyph": "<path  d=\"M0 -6.5V-2.5M0 2.5V6.5M-6.5 0H-2.5M2.5 0H6.5M-4.6 -4.6L-1.8 -1.8M1.8 1.8L4.6 4.6M-4.6 4.6L-1.8 1.8M1.8 -1.8L4.6 -4.6\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFF7EC"
+   },
+   {
+    "label": "Main road",
+    "shape": "line",
+    "stroke": "#F5A492",
+    "casing": "#90645A",
+    "width": 6
+   },
+   {
+    "label": "Street",
+    "shape": "line",
+    "stroke": "#FFF7EC",
+    "casing": "#9F9B94",
+    "width": 4
+   },
+   {
+    "label": "Lane or track",
+    "shape": "line",
+    "stroke": "#FFF7EC",
+    "casing": "#9F9B94",
+    "width": 1.6
+   },
+   {
+    "label": "Path",
+    "shape": "line",
+    "stroke": "#9F9B94",
+    "width": 1,
+    "dash": "2 2"
+   },
+   {
+    "label": "Railway",
+    "shape": "line",
+    "stroke": "#444444",
+    "width": 2.4,
+    "dash": "4 2"
+   },
+   {
+    "label": "Buildings",
+    "fill": "#B7B1AA"
+   },
+   {
+    "label": "Fields and meadows",
+    "fill": "#DBDECC"
+   },
+   {
+    "label": "Woods",
+    "fill": "#C6D2BA"
+   },
+   {
+    "label": "Water",
+    "fill": "#BEBBD3"
+   },
+   {
+    "label": "River or stream",
+    "shape": "line",
+    "stroke": "#7979B4",
+    "width": 2.4
+   },
+   {
+    "sign": "mark",
+    "label": "Key places",
+    "shape": "mark",
+    "fill": "#111111",
+    "stroke": "#FFF7EC"
+   }
+  ],
+  "notes": [
+   "2 symbols were moved slightly so as not to overlap.",
+   "Background and places: © OpenStreetMap contributors, ODbL, data of 9 Dec 2026."
+  ],
+  "essential": [
+   "2 symbols were moved slightly so as not to overlap.",
+   "Background and places: © OpenStreetMap contributors, ODbL, data of 9 Dec 2026."
+  ],
+  "perimeter": "the places of central Nairobi that the sources name for 25 June 2024; no route or time that a source read here does not give"
+ },
+ "sources": [
+  {
+   "words": "The Standard, 45 minutes of terror: Mayhem and bloodshed as protesters occupy Parliament, 27 June 2024",
+   "date": "27 June 2024",
+   "link": "https://standardmedia.co.ke/sports/national/article/2001497907/the-45-minutes-of-terror-when-parliament-fell",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "d857b69a710151029ef6b7271498bb077ec3319a01551c411b390ed226841fbf"
+    }
+   ]
+  },
+  {
+   "words": "Human Rights Watch, Kenya: Witnesses Describe Police Killing Protesters, 28 June 2024",
+   "date": "28 June 2024",
+   "link": "https://www.hrw.org/news/2024/06/28/kenya-witnesses-describe-police-killing-protesters",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "d857b69a710151029ef6b7271498bb077ec3319a01551c411b390ed226841fbf"
+    }
+   ]
+  },
+  {
+   "words": "OpenStreetMap, extract « Nairobi, centre » (data of 9 December 2026), © OpenStreetMap contributors, ODbL 1.0",
+   "date": "9 December 2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "d857b69a710151029ef6b7271498bb077ec3319a01551c411b390ed226841fbf"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "place",
+   "pictogram",
+   "longitude",
+   "latitude",
+   "what the source says",
+   "source"
+  ],
+  "rows": [
+   [
+    "Parliament Buildings",
+    "breach",
+    "36.82",
+    "−1.29",
+    "the Senate and the National Assembly are breached a few minutes past 3 pm",
+    "The Standard, 27 June 2024"
+   ],
+   [
+    "In and around Parliament",
+    "gunfire",
+    "36.82",
+    "−1.29",
+    "police open fire on protesters",
+    "Human Rights Watch, 28 June 2024"
+   ],
+   [
+    "Nairobi Central Police Station",
+    "",
+    "36.819",
+    "−1.279",
+    "its officers bring bodies to the Kenyatta National Hospital mortuary",
+    "Human Rights Watch, 28 June 2024"
+   ],
+   [
+    "Kamukunji Police Station",
+    "",
+    "36.833",
+    "−1.284",
+    "its officers bring bodies to the Kenyatta National Hospital and City mortuaries",
+    "Human Rights Watch, 28 June 2024"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.dessin-288.svg",
+  "552": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.dessin-552.svg",
+  "600": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.dessin-600.svg",
+  "852": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.png",
+  "svg": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.svg",
+  "csv": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.csv",
+  "pdf": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.pdf",
+  "copy": "/kenya-2024/parliament-25-june-map/fichiers/parliament-25-june-map.copie.png"
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "9",
+  "slug": "metal-mines-map"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/cobre-panama/metal-mines-map/",
+  "embed": "/cobre-panama/embed/metal-mines-map/"
+ },
+ "framing": {
+  "title": "The three metal mining contracts in force, and where the protests turned deadly",
+  "subtitle": {
+   "html": "Of the three metal mining contracts in force in July 2024, none was producing: Cobre Panamá and the Cañazas gold mine had stopped, Cerro Quema awaited an extension. On 7 November 2023, two protesters were shot dead at a road block in Chame.",
+   "text": "Of the three metal mining contracts in force in July 2024, none was producing: Cobre Panamá and the Cañazas gold mine had stopped, Cerro Quema awaited an extension. On 7 November 2023, two protesters were shot dead at a road block in Chame."
+  }
+ },
+ "variables": {
+  "unit": "places",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Metal mine",
+    "shape": "symbol",
+    "symbol": "mine",
+    "glyph": "<path  d=\"M-5 5.5L4.5 -4M-6 -3C-3.5 -6.5 1 -7 4.5 -5.5M5 5.5L-1 -0.5M-4.5 -5L-2 -2.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#1F2933",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Port or ferry",
+    "shape": "symbol",
+    "symbol": "port",
+    "glyph": "<path  d=\"M0 -3V6M-5 2C-5 5 -2.5 6 0 6C2.5 6 5 5 5 2M-3 -1H3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path  d=\"M1.5 -4.5A1.5 1.5 0 1 1 -1.5 -4.5A1.5 1.5 0 1 1 1.5 -4.5Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
+    "fill": "#1F2933",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Shots fired",
+    "shape": "symbol",
+    "symbol": "gunfire",
+    "glyph": "<path  d=\"M0 -6.5V-2.5M0 2.5V6.5M-6.5 0H-2.5M2.5 0H6.5M-4.6 -4.6L-1.8 -1.8M1.8 1.8L4.6 4.6M-4.6 4.6L-1.8 1.8M1.8 -1.8L4.6 -4.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#1F2933",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "sign": "mark",
+    "label": "Key places",
+    "shape": "mark",
+    "fill": "#1F2933",
+    "stroke": "#FFFFFF"
+   }
+  ],
+  "notes": [
+   "Outlines: The World Bank, World Bank Official Boundaries, CC BY 4.0."
+  ],
+  "essential": [
+   "Outlines: The World Bank, World Bank Official Boundaries, CC BY 4.0."
+  ],
+  "perimeter": "the metal mineral extraction contracts in force on 31 July 2024, the copper port of Punta Rincón, and the Chame road block of 7 November 2023"
+ },
+ "sources": [
+  {
+   "words": "Ministry of Commerce and Industries of Panama (MICI), list of metal mineral extraction contracts in force, July 2024",
+   "date": "31 July 2024",
+   "link": "https://www.mici.gob.pa/wp-content/uploads/2024/08/LISTADO-DE-CONTRATOS-DE-EXTRACCION-DE-MINERALES-METALICOS-VIGENTES-JULIO-2024.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "112741597e4060063e67598e4bf2768134b290cce609d3018ee0f81ee47ba4cd"
+    }
+   ]
+  },
+  {
+   "words": "OpenStreetMap (positions of the mines, the port and the towns, read on 9 December 2026), © OpenStreetMap contributors, ODbL 1.0",
+   "date": "9 December 2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "112741597e4060063e67598e4bf2768134b290cce609d3018ee0f81ee47ba4cd"
+    }
+   ]
+  },
+  {
+   "words": "CNN, Two demonstrators killed amid anti-mining protests in Panama, 8 November 2023; CNN en Español, 7 November 2023 (the Chame district)",
+   "date": "8 November 2023",
+   "link": "https://www.cnn.com/2023/11/08/americas/demonstrators-killed-mining-protests-panama/index.html",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "112741597e4060063e67598e4bf2768134b290cce609d3018ee0f81ee47ba4cd"
+    }
+   ]
+  },
+  {
+   "words": "The World Bank, World Bank Official Boundaries (provinces of Panama, Costa Rica, Colombia), CC BY 4.0",
+   "date": "11 November 2026",
+   "link": "https://datacatalog.worldbank.org/search/dataset/0038272",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "7b391149b0fda5132bf30b0ebd2bf3e17b2db62643ab485d03b497dcaf77dc34"
+    },
+    {
+     "sha256": "bb59455a80e65b10060b3953725baf1119aeff5114cc84a46e5e878496b52bbe"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "place",
+   "pictogram",
+   "longitude",
+   "latitude",
+   "what the source says",
+   "source"
+  ],
+  "rows": [
+   [
+    "Cobre Panamá",
+    "mine",
+    "−80.664",
+    "8.863",
+    "copper and associated minerals, Donoso; not operating",
+    "MICI, July 2024; OpenStreetMap"
+   ],
+   [
+    "Cañazas gold mine",
+    "mine",
+    "−81.213",
+    "8.303",
+    "gold and other minerals, Cañazas; not operating",
+    "MICI, July 2024; OpenStreetMap"
+   ],
+   [
+    "Cerro Quema",
+    "mine",
+    "−80.513",
+    "7.562",
+    "gold and silver; extension under evaluation",
+    "MICI, July 2024; OpenStreetMap (the peak)"
+   ],
+   [
+    "Punta Rincón",
+    "port",
+    "−80.695",
+    "9.021",
+    "the mine's port on the Caribbean coast",
+    "OpenStreetMap"
+   ],
+   [
+    "Chame",
+    "gunfire",
+    "−79.88",
+    "8.578",
+    "two protesters shot dead at a road block on the Pan-American Highway, 7 November 2023",
+    "CNN, 8 November 2023; CNN en Español, 7 November 2023"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.dessin-288.svg",
+  "552": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.dessin-552.svg",
+  "600": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.dessin-600.svg",
+  "852": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.png",
+  "svg": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.svg",
+  "csv": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.csv",
+  "pdf": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.pdf",
+  "copy": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.copie.png",
+  "copyNight": "/cobre-panama/metal-mines-map/fichiers/metal-mines-map.copie-nuit.png"
+ }
+}
