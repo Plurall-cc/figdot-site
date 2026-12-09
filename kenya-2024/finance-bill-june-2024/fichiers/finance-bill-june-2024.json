@@ -1,0 +1,137 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "7",
+  "slug": "finance-bill-june-2024"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/finance-bill-june-2024/",
+  "embed": "/kenya-2024/embed/finance-bill-june-2024/"
+ },
+ "framing": {
+  "title": "Eight days in June",
+  "subtitle": {
+   "html": "Dropped measures, a vote, a breach of parliament, a withdrawal.",
+   "text": "Dropped measures, a vote, a breach of parliament, a withdrawal."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "the Finance Bill 2024, from the concessions of 18 June to its withdrawal"
+ },
+ "sources": [
+  {
+   "words": "Citizen Digital — Gov't removes controversial tax proposals in Finance Bill 2024",
+   "date": "18 June 2024",
+   "link": "https://citizen.digital/article/major-win-for-kenyans-as-govt-removes-controversial-tax-proposals-in-finance-bill-2024-n344195",
+   "licence": null,
+   "frozen": "2026-12-09T09:40:00Z",
+   "fingerprints": [
+    {
+     "sha256": "c4cf743f5c45a1bf9fa0749c4c9250fc42dfc167a6e1220fefe79eb69a769afa"
+    },
+    {
+     "sha256": "6df540d9b98cc1575ef0bee3a576af0580a4f6825244e479233ebfbb80948464"
+    },
+    {
+     "sha256": "6450dbc49525e3f057e3be27db325f9bade8e9913ef91a67e8908ad346fc6ca3"
+    }
+   ]
+  },
+  {
+   "words": "The Star (Kenya) — The people have spoken, I've withdrawn Finance Bill, Ruto",
+   "date": "26 June 2024",
+   "link": "https://www.the-star.co.ke/news/realtime/2024-06-26-the-people-have-spoken-ive-withdrawn-finance-bill-ruto",
+   "licence": null,
+   "frozen": "2026-12-09T09:40:00Z",
+   "fingerprints": [
+    {
+     "sha256": "c4cf743f5c45a1bf9fa0749c4c9250fc42dfc167a6e1220fefe79eb69a769afa"
+    },
+    {
+     "sha256": "6df540d9b98cc1575ef0bee3a576af0580a4f6825244e479233ebfbb80948464"
+    },
+    {
+     "sha256": "6450dbc49525e3f057e3be27db325f9bade8e9913ef91a67e8908ad346fc6ca3"
+    }
+   ]
+  },
+  {
+   "words": "Al Jazeera — Kenya's president withdraws finance bill after deadly unrest",
+   "date": "26 June 2024",
+   "link": "https://www.aljazeera.com/video/newsfeed/2024/6/26/kenyas-president-withdraws-finance-bill-after-deadly-unrest",
+   "licence": null,
+   "frozen": "2026-12-09T09:40:00Z",
+   "fingerprints": [
+    {
+     "sha256": "c4cf743f5c45a1bf9fa0749c4c9250fc42dfc167a6e1220fefe79eb69a769afa"
+    },
+    {
+     "sha256": "6df540d9b98cc1575ef0bee3a576af0580a4f6825244e479233ebfbb80948464"
+    },
+    {
+     "sha256": "6450dbc49525e3f057e3be27db325f9bade8e9913ef91a67e8908ad346fc6ca3"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "date",
+   "event"
+  ],
+  "rows": [
+   [
+    "18 June 2024",
+    "After a meeting at State House, measures are dropped from the bill: VAT on bread, the motor vehicle tax"
+   ],
+   [
+    "25 June 2024",
+    "The National Assembly passes the bill; protesters enter the parliament precinct in the afternoon"
+   ],
+   [
+    "26 June 2024",
+    "President William Ruto withdraws the bill"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.dessin-288.svg",
+  "552": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.dessin-552.svg",
+  "600": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.dessin-600.svg",
+  "852": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.png",
+  "svg": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.svg",
+  "csv": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.csv",
+  "pdf": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.pdf",
+  "copy": "/kenya-2024/finance-bill-june-2024/fichiers/finance-bill-june-2024.copie.png"
+ }
+}

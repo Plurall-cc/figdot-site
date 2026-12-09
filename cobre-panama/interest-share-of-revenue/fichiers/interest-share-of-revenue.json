@@ -1,0 +1,150 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "4",
+  "slug": "interest-share-of-revenue"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/cobre-panama/interest-share-of-revenue/",
+  "embed": "/cobre-panama/embed/interest-share-of-revenue/"
+ },
+ "framing": {
+  "title": "Panama now spends twice as much of its revenue on interest",
+  "subtitle": {
+   "html": "Interest payments took <b>13.8</b>% of Panama's revenue in 2015 and <b>28.9</b>% in 2024.",
+   "text": "Interest payments took 13.8% of Panama's revenue in 2015 and 28.9% in 2024."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2015",
+    "fill": "#F3DCCB"
+   },
+   {
+    "label": "2024",
+    "fill": "#B5541C"
+   }
+  ],
+  "notes": [],
+  "perimeter": "Panama, its region's economies with data for both years, and the Latin America & Caribbean aggregate"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, Interest payments (% of revenue) (GC.XPN.INTP.RV.ZS)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/GC.XPN.INTP.RV.ZS",
+   "licence": null,
+   "frozen": "2026-12-09T05:00:00Z",
+   "fingerprints": [
+    {
+     "sha256": "4903af9a39c8b018701ce68afd3a843d5f63988503970e5e0e162a775235b607"
+    },
+    {
+     "sha256": "da0aa1de6f7c079cf4f79b39b3ad01cf22520839369cb41efe93926bb6752e69"
+    },
+    {
+     "sha256": "f3c998e099b27c9666953a9965ab110ace8e5f561f1ca4e9c313a85de0a403dc"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "y2015",
+   "y2024"
+  ],
+  "rows": [
+   [
+    "Panama",
+    "13.8",
+    "28.9"
+   ],
+   [
+    "Costa Rica",
+    "11.0",
+    "16.6"
+   ],
+   [
+    "Dominican Republic",
+    "13.3",
+    "19.3"
+   ],
+   [
+    "Mexico",
+    "11.3",
+    "20.0"
+   ],
+   [
+    "Guatemala",
+    "13.4",
+    "12.5"
+   ],
+   [
+    "Colombia",
+    "8.9",
+    "13.9"
+   ],
+   [
+    "El Salvador",
+    "10.5",
+    "14.3"
+   ],
+   [
+    "Uruguay",
+    "7.6",
+    "6.9"
+   ],
+   [
+    "Chile",
+    "3.1",
+    "5.2"
+   ],
+   [
+    "Latin America & Caribbean",
+    "8.6",
+    "13.9"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-288.svg",
+  "552": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-552.svg",
+  "600": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-600.svg",
+  "852": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.png",
+  "svg": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.svg",
+  "csv": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.csv",
+  "pdf": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.pdf",
+  "copy": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.copie.png",
+  "copyNight": "/cobre-panama/interest-share-of-revenue/fichiers/interest-share-of-revenue.copie-nuit.png"
+ }
+}

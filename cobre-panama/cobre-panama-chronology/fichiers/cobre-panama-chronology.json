@@ -1,0 +1,164 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "6",
+  "slug": "cobre-panama-chronology"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/cobre-panama/cobre-panama-chronology/",
+  "embed": "/cobre-panama/embed/cobre-panama-chronology/"
+ },
+ "framing": {
+  "title": "From a contract to a closure, then to talks",
+  "subtitle": {
+   "html": "A law, a moratorium, a ruling, then talks three years later.",
+   "text": "A law, a moratorium, a ruling, then talks three years later."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "the legal life of the Cobre Panamá contract, from October 2023 to November 2026"
+ },
+ "sources": [
+  {
+   "words": "JURIST — Panama Supreme Court rules 20-year concession for Canada copper mine unconstitutional",
+   "date": "28 November 2023",
+   "link": "https://www.jurist.org/news/2023/11/panamas-supreme-court-ruled-that-a-20-year-concession-for-a-canadian-copper-mine-was-unconstitutional",
+   "licence": null,
+   "frozen": "2026-12-09T10:30:00Z",
+   "fingerprints": [
+    {
+     "sha256": "0ad40ee8d25b9ff39416eb4a3ed83733271e71269b0b9540365eb03b31b27bee"
+    },
+    {
+     "sha256": "f1971b74e8d69f18132bf14ac712f7072ca943060a5af722ee11aff02a4ccd78"
+    },
+    {
+     "sha256": "61fbaea97baf26b799141eaa3a3932207c5fb8cd2b93a65ad434248ad74a4fe4"
+    }
+   ]
+  },
+  {
+   "words": "Associated Press — Panama president signs into law a moratorium on new mining concessions. A Canadian mine is untouched",
+   "date": "4 November 2023",
+   "link": "https://www.news4jax.com/news/2023/11/04/panama-president-signs-into-law-a-moratorium-on-new-mining-concessions-a-canadian-mine-is-untouched/",
+   "licence": null,
+   "frozen": "2026-12-09T10:30:00Z",
+   "fingerprints": [
+    {
+     "sha256": "0ad40ee8d25b9ff39416eb4a3ed83733271e71269b0b9540365eb03b31b27bee"
+    },
+    {
+     "sha256": "f1971b74e8d69f18132bf14ac712f7072ca943060a5af722ee11aff02a4ccd78"
+    },
+    {
+     "sha256": "61fbaea97baf26b799141eaa3a3932207c5fb8cd2b93a65ad434248ad74a4fe4"
+    }
+   ]
+  },
+  {
+   "words": "Mining Weekly — Panama to start talks to assess reopening Cobre Panama mine",
+   "date": "17 November 2026",
+   "link": "https://www.miningweekly.com/article/panama-to-start-talks-to-assess-reopening-cobre-panama-mine-2026-11-17",
+   "licence": null,
+   "frozen": "2026-12-09T10:30:00Z",
+   "fingerprints": [
+    {
+     "sha256": "0ad40ee8d25b9ff39416eb4a3ed83733271e71269b0b9540365eb03b31b27bee"
+    },
+    {
+     "sha256": "f1971b74e8d69f18132bf14ac712f7072ca943060a5af722ee11aff02a4ccd78"
+    },
+    {
+     "sha256": "61fbaea97baf26b799141eaa3a3932207c5fb8cd2b93a65ad434248ad74a4fe4"
+    }
+   ]
+  },
+  {
+   "words": "Mining Weekly — Panama says First Quantum accepts conditions for talks on reopening Cobre Panama mine",
+   "date": "24 November 2026",
+   "link": "https://www.miningweekly.com/article/panama-says-first-quantum-accepts-conditions-for-talks-on-reopening-cobre-panama-mine-2026-11-24",
+   "licence": null,
+   "frozen": "2026-12-09T10:30:00Z",
+   "fingerprints": [
+    {
+     "sha256": "0ad40ee8d25b9ff39416eb4a3ed83733271e71269b0b9540365eb03b31b27bee"
+    },
+    {
+     "sha256": "f1971b74e8d69f18132bf14ac712f7072ca943060a5af722ee11aff02a4ccd78"
+    },
+    {
+     "sha256": "61fbaea97baf26b799141eaa3a3932207c5fb8cd2b93a65ad434248ad74a4fe4"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "date",
+   "event"
+  ],
+  "rows": [
+   [
+    "20 Oct 2023",
+    "The mine's contract becomes law (Law 406)"
+   ],
+   [
+    "3 Nov 2023",
+    "Law 407 bars any new metal mining concession"
+   ],
+   [
+    "28 Nov 2023",
+    "The Supreme Court declares Law 406 unconstitutional; the mine closes"
+   ],
+   [
+    "16 Nov 2026",
+    "The president announces formal talks with the operator"
+   ],
+   [
+    "23 Nov 2026",
+    "The operator accepts the government's five conditions for the talks"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.dessin-288.svg",
+  "552": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.dessin-552.svg",
+  "600": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.dessin-600.svg",
+  "852": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.png",
+  "svg": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.svg",
+  "csv": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.csv",
+  "pdf": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.pdf",
+  "copy": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.copie.png",
+  "copyNight": "/cobre-panama/cobre-panama-chronology/fichiers/cobre-panama-chronology.copie-nuit.png"
+ }
+}

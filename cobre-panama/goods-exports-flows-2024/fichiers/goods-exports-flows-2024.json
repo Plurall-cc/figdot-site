@@ -1,0 +1,243 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "8",
+  "slug": "goods-exports-flows-2024"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/cobre-panama/goods-exports-flows-2024/",
+  "embed": "/cobre-panama/embed/goods-exports-flows-2024/"
+ },
+ "framing": {
+  "title": "Panama's goods exports by product and destination, 2024",
+  "subtitle": {
+   "html": "The copper ore left for China came to <b>24</b> million dollars.",
+   "text": "The copper ore left for China came to 24 million dollars."
+  }
+ },
+ "variables": {
+  "unit": "US$ million",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Products: copper ore (HS 2603), ships (8901, 8905, 8906), bananas (0803), oil products (2710), fish (0302 to 0304, 0306), medicines (3004), gold (7108), and the rest."
+  ],
+  "perimeter": "goods exported from Panama in 2024, by group of products and of destinations; re-exports from the Colón Free Zone are not counted"
+ },
+ "sources": [
+  {
+   "words": "CEPII — BACI, international trade database at the product level, HS 2022, version 202601 (from UN Comtrade), Licence Ouverte 2.0",
+   "date": "20 January 2026",
+   "link": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+   "licence": null,
+   "frozen": "2026-12-09T09:50:00Z",
+   "fingerprints": [
+    {
+     "sha256": "f5015f29a7fc7752db36601af12dc6dd0a15b5eaa8878157e860b69401f8ccf7"
+    },
+    {
+     "sha256": "05dbcabf5122f1d680585c91100f13df327dcff1a8879a6dfffd550e2b284c27"
+    },
+    {
+     "sha256": "f1bb1b70a108ab669531b8fbf0d91338ad0f26303cf8e0e3bad8347fe238e149"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "product",
+   "destination",
+   "value"
+  ],
+  "rows": [
+   [
+    "Copper ore",
+    "China",
+    "24"
+   ],
+   [
+    "Ships",
+    "Japan & Korea",
+    "147"
+   ],
+   [
+    "Ships",
+    "Rest of Asia & Oceania",
+    "120"
+   ],
+   [
+    "Ships",
+    "Europe & Türkiye",
+    "359"
+   ],
+   [
+    "Ships",
+    "Latin America & Caribbean",
+    "17"
+   ],
+   [
+    "Ships",
+    "Rest of world",
+    "5"
+   ],
+   [
+    "Bananas",
+    "Europe & Türkiye",
+    "243"
+   ],
+   [
+    "Bananas",
+    "United States",
+    "20"
+   ],
+   [
+    "Bananas",
+    "Latin America & Caribbean",
+    "1"
+   ],
+   [
+    "Oil products",
+    "Japan & Korea",
+    "1"
+   ],
+   [
+    "Oil products",
+    "Rest of Asia & Oceania",
+    "2"
+   ],
+   [
+    "Oil products",
+    "Latin America & Caribbean",
+    "195"
+   ],
+   [
+    "Oil products",
+    "Rest of world",
+    "8"
+   ],
+   [
+    "Fish",
+    "Japan & Korea",
+    "1"
+   ],
+   [
+    "Fish",
+    "Rest of Asia & Oceania",
+    "3"
+   ],
+   [
+    "Fish",
+    "Europe & Türkiye",
+    "10"
+   ],
+   [
+    "Fish",
+    "United States",
+    "102"
+   ],
+   [
+    "Fish",
+    "Latin America & Caribbean",
+    "96"
+   ],
+   [
+    "Fish",
+    "Rest of world",
+    "75"
+   ],
+   [
+    "Medicines",
+    "Latin America & Caribbean",
+    "146"
+   ],
+   [
+    "Medicines",
+    "Rest of world",
+    "3"
+   ],
+   [
+    "Gold",
+    "Europe & Türkiye",
+    "68"
+   ],
+   [
+    "Gold",
+    "United States",
+    "54"
+   ],
+   [
+    "Other",
+    "China",
+    "57"
+   ],
+   [
+    "Other",
+    "Japan & Korea",
+    "80"
+   ],
+   [
+    "Other",
+    "Rest of Asia & Oceania",
+    "231"
+   ],
+   [
+    "Other",
+    "Europe & Türkiye",
+    "378"
+   ],
+   [
+    "Other",
+    "United States",
+    "312"
+   ],
+   [
+    "Other",
+    "Latin America & Caribbean",
+    "812"
+   ],
+   [
+    "Other",
+    "Rest of world",
+    "135"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.dessin-288.svg",
+  "552": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.dessin-552.svg",
+  "600": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.dessin-600.svg",
+  "852": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.png",
+  "svg": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.svg",
+  "csv": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.csv",
+  "pdf": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.pdf",
+  "copy": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.copie.png",
+  "copyNight": "/cobre-panama/goods-exports-flows-2024/fichiers/goods-exports-flows-2024.copie-nuit.png"
+ }
+}

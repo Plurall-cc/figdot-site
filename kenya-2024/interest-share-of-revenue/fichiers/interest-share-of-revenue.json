@@ -1,0 +1,145 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "1",
+  "slug": "interest-share-of-revenue"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/interest-share-of-revenue/",
+  "embed": "/kenya-2024/embed/interest-share-of-revenue/"
+ },
+ "framing": {
+  "title": "Interest now takes a quarter of Kenya's revenue, twice the share of 2015",
+  "subtitle": {
+   "html": "Interest payments took <b>12.3</b>% of Kenya's government revenue in 2015 and <b>24.3</b>% in 2023, against <b>13.6</b>% for Sub-Saharan Africa.",
+   "text": "Interest payments took 12.3% of Kenya's government revenue in 2015 and 24.3% in 2023, against 13.6% for Sub-Saharan Africa."
+  }
+ },
+ "variables": {
+  "unit": "%",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "Kenya, its neighbours and other large African borrowers with data for both years, and the Sub-Saharan Africa average"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, Interest payments (% of revenue) (GC.XPN.INTP.RV.ZS)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/GC.XPN.INTP.RV.ZS",
+   "licence": null,
+   "frozen": "2026-12-09T05:00:00Z",
+   "fingerprints": [
+    {
+     "sha256": "05a703974681d5001ecbcb7b5e5ac1994071fbe1561e9d53b55594de6eda5bc3"
+    },
+    {
+     "sha256": "da1fba070ea3da828c12890348906ffee664ff6ea20eeeea4b011422ce1aa2c6"
+    },
+    {
+     "sha256": "18ab75742ccf37ff560db86907a5d19929a1cadfbaa1d2077ee3767cef219330"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "y2015",
+   "y2023"
+  ],
+  "rows": [
+   [
+    "Kenya",
+    "12.3",
+    "24.3"
+   ],
+   [
+    "Ghana",
+    "30.9",
+    "21.6"
+   ],
+   [
+    "Zambia",
+    "19.8",
+    "28.5"
+   ],
+   [
+    "Uganda",
+    "10.7",
+    "20.8"
+   ],
+   [
+    "Cote d'Ivoire",
+    "8.3",
+    "18.0"
+   ],
+   [
+    "South Africa",
+    "10.3",
+    "17.3"
+   ],
+   [
+    "Tanzania",
+    "9.4",
+    "12.8"
+   ],
+   [
+    "Senegal",
+    "7.0",
+    "12.3"
+   ],
+   [
+    "Ethiopia",
+    "3.7",
+    "10.0"
+   ],
+   [
+    "Rwanda",
+    "2.9",
+    "7.7"
+   ],
+   [
+    "Sub-Saharan Africa",
+    "5.7",
+    "13.6"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-288.svg",
+  "552": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-552.svg",
+  "600": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-600.svg",
+  "852": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.png",
+  "svg": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.svg",
+  "csv": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.csv",
+  "pdf": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.pdf",
+  "copy": "/kenya-2024/interest-share-of-revenue/fichiers/interest-share-of-revenue.copie.png"
+ }
+}

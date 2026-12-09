@@ -1,0 +1,380 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "5",
+  "slug": "debt-service-africa-map"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/debt-service-africa-map/",
+  "embed": "/kenya-2024/embed/debt-service-africa-map/"
+ },
+ "framing": {
+  "title": "Debt service took 27% of Kenya's export earnings in 2024",
+  "subtitle": {
+   "html": "Debt service took <b>27.4</b>% of Kenya's exports of goods, services and primary income.",
+   "text": "Debt service took 27.4% of Kenya's exports of goods, services and primary income."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "under 10%",
+    "fill": "#F2B9AC"
+   },
+   {
+    "label": "10 to 20%",
+    "fill": "#E8836E"
+   },
+   {
+    "label": "20 to 30%",
+    "fill": "#D62B1F"
+   },
+   {
+    "label": "30 to 40%",
+    "fill": "#A11F16"
+   },
+   {
+    "label": "40% or more",
+    "fill": "#62120C"
+   },
+   {
+    "label": "not in the table",
+    "fill": "#FFF7EC",
+    "stroke": "#858079"
+   }
+  ],
+  "notes": [
+   "African Union members on 1 January 2025.",
+   "Not drawn, as this base map has no outline for it: Sahrawi Arab Democratic Republic."
+  ],
+  "essential": [
+   "African Union members on 1 January 2025.",
+   "Not drawn, as this base map has no outline for it: Sahrawi Arab Democratic Republic."
+  ],
+  "perimeter": "the 47 African countries that report this measure for 2024"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, Total debt service (% of exports of goods, services and primary income) (DT.TDS.DECT.EX.ZS)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/DT.TDS.DECT.EX.ZS",
+   "licence": null,
+   "frozen": "2026-12-09T05:10:00Z",
+   "fingerprints": [
+    {
+     "sha256": "f06f1f3b3f5a9a91baf0e29e4988513748b7f73cd5d27e41ab138d1ed2329762"
+    },
+    {
+     "sha256": "8654e4a73d23761e13a092c3777060a9cab4cef33b03b28ac6eb86ee7d4487bf"
+    },
+    {
+     "sha256": "0c528d06ad1fb4d1eabecda367757bc80de1aea8a31c08bec55d098f95f75dd2"
+    }
+   ]
+  },
+  {
+   "words": "The World Bank — World Bank Official Boundaries, Economy",
+   "date": "14 July 2026",
+   "link": "https://datacatalog.worldbank.org/search/dataset/0038272",
+   "licence": "CC BY 4.0",
+   "fingerprints": [
+    {
+     "sha256": "cbde0ccfbb0350e5f2edb7fb22606fec6f49972dacba23bbb0281c411eecee5f"
+    }
+   ]
+  },
+  {
+   "words": "African Union — List of members",
+   "date": "6 December 2026",
+   "link": "https://au.int/en/member_states/countryprofiles2",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "7ed54b1cb0ec5c54638c25c642b8097a3e5364e8c74b9980ea80b9f852745bda"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "share",
+   "class"
+  ],
+  "rows": [
+   [
+    "AGO",
+    "28.9",
+    "20 to 30%"
+   ],
+   [
+    "BDI",
+    "9.5",
+    "under 10%"
+   ],
+   [
+    "BEN",
+    "26.6",
+    "20 to 30%"
+   ],
+   [
+    "BFA",
+    "12.9",
+    "10 to 20%"
+   ],
+   [
+    "BWA",
+    "4.7",
+    "under 10%"
+   ],
+   [
+    "CAF",
+    "13.6",
+    "10 to 20%"
+   ],
+   [
+    "CIV",
+    "25.3",
+    "20 to 30%"
+   ],
+   [
+    "CMR",
+    "19.1",
+    "10 to 20%"
+   ],
+   [
+    "COD",
+    "1.3",
+    "under 10%"
+   ],
+   [
+    "COG",
+    "13.9",
+    "10 to 20%"
+   ],
+   [
+    "COM",
+    "16.8",
+    "10 to 20%"
+   ],
+   [
+    "CPV",
+    "12.6",
+    "10 to 20%"
+   ],
+   [
+    "DJI",
+    "2.6",
+    "under 10%"
+   ],
+   [
+    "DZA",
+    "0.8",
+    "under 10%"
+   ],
+   [
+    "EGY",
+    "49.1",
+    "40% or more"
+   ],
+   [
+    "ETH",
+    "10.0",
+    "under 10%"
+   ],
+   [
+    "GHA",
+    "7.3",
+    "under 10%"
+   ],
+   [
+    "GIN",
+    "3.7",
+    "under 10%"
+   ],
+   [
+    "GMB",
+    "8.4",
+    "under 10%"
+   ],
+   [
+    "GNB",
+    "10.9",
+    "10 to 20%"
+   ],
+   [
+    "KEN",
+    "27.4",
+    "20 to 30%"
+   ],
+   [
+    "LBR",
+    "10.3",
+    "10 to 20%"
+   ],
+   [
+    "LSO",
+    "7.1",
+    "under 10%"
+   ],
+   [
+    "MAR",
+    "13.7",
+    "10 to 20%"
+   ],
+   [
+    "MDG",
+    "7.0",
+    "under 10%"
+   ],
+   [
+    "MLI",
+    "5.6",
+    "under 10%"
+   ],
+   [
+    "MOZ",
+    "46.2",
+    "40% or more"
+   ],
+   [
+    "MRT",
+    "8.9",
+    "under 10%"
+   ],
+   [
+    "MUS",
+    "8.5",
+    "under 10%"
+   ],
+   [
+    "MWI",
+    "10.7",
+    "10 to 20%"
+   ],
+   [
+    "NER",
+    "19.9",
+    "10 to 20%"
+   ],
+   [
+    "NGA",
+    "17.6",
+    "10 to 20%"
+   ],
+   [
+    "RWA",
+    "10.0",
+    "10 to 20%"
+   ],
+   [
+    "SDN",
+    "3.6",
+    "under 10%"
+   ],
+   [
+    "SEN",
+    "86.9",
+    "40% or more"
+   ],
+   [
+    "SLE",
+    "9.6",
+    "under 10%"
+   ],
+   [
+    "SOM",
+    "0.5",
+    "under 10%"
+   ],
+   [
+    "STP",
+    "3.4",
+    "under 10%"
+   ],
+   [
+    "SWZ",
+    "6.4",
+    "under 10%"
+   ],
+   [
+    "TCD",
+    "5.9",
+    "under 10%"
+   ],
+   [
+    "TGO",
+    "13.9",
+    "10 to 20%"
+   ],
+   [
+    "TUN",
+    "21.9",
+    "20 to 30%"
+   ],
+   [
+    "TZA",
+    "16.8",
+    "10 to 20%"
+   ],
+   [
+    "UGA",
+    "13.9",
+    "10 to 20%"
+   ],
+   [
+    "ZAF",
+    "16.3",
+    "10 to 20%"
+   ],
+   [
+    "ZMB",
+    "30.6",
+    "30 to 40%"
+   ],
+   [
+    "ZWE",
+    "17.1",
+    "10 to 20%"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.dessin-288.svg",
+  "552": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.dessin-552.svg",
+  "600": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.dessin-600.svg",
+  "852": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.png",
+  "svg": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.svg",
+  "csv": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.csv",
+  "pdf": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.pdf",
+  "copy": "/kenya-2024/debt-service-africa-map/fichiers/debt-service-africa-map.copie.png"
+ }
+}

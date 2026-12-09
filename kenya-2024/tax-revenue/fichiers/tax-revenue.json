@@ -1,0 +1,149 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "3",
+  "slug": "tax-revenue"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/tax-revenue/",
+  "embed": "/kenya-2024/embed/tax-revenue/"
+ },
+ "framing": {
+  "title": "Meanwhile, Kenya's tax take slipped",
+  "subtitle": {
+   "html": "Kenya's tax revenue went from <b>14.8</b>% of GDP in 2015 to <b>14.1</b>% in 2023.",
+   "text": "Kenya's tax revenue went from 14.8% of GDP in 2015 to 14.1% in 2023."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2015",
+    "fill": "#F2B9AC"
+   },
+   {
+    "label": "2023",
+    "fill": "#D62B1F"
+   }
+  ],
+  "notes": [],
+  "perimeter": "Kenya and African countries with data for both years"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, Tax revenue (% of GDP) (GC.TAX.TOTL.GD.ZS)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS",
+   "licence": null,
+   "frozen": "2026-12-09T05:00:00Z",
+   "fingerprints": [
+    {
+     "sha256": "69804838b88762509caed88b4be97fbb140b1a5d00d5a3da9fa251d555aa5bd3"
+    },
+    {
+     "sha256": "9d25765f9226e4a9b373d68ea242e721addc131847b81ae97215a40255dbdc76"
+    },
+    {
+     "sha256": "13f6ae09eed977b0e35443cc8da692397cba81679a9edbf24847813e7444899b"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "y2015",
+   "y2023"
+  ],
+  "rows": [
+   [
+    "South Africa",
+    "25.0",
+    "25.4"
+   ],
+   [
+    "Senegal",
+    "15.8",
+    "19.5"
+   ],
+   [
+    "Zambia",
+    "14.4",
+    "17.3"
+   ],
+   [
+    "Kenya",
+    "14.8",
+    "14.1"
+   ],
+   [
+    "Rwanda",
+    "13.4",
+    "13.1"
+   ],
+   [
+    "Uganda",
+    "10.8",
+    "13.0"
+   ],
+   [
+    "Cote d'Ivoire",
+    "11.2",
+    "13.0"
+   ],
+   [
+    "Ghana",
+    "11.7",
+    "12.4"
+   ],
+   [
+    "Tanzania",
+    "10.5",
+    "11.7"
+   ],
+   [
+    "Ethiopia",
+    "8.4",
+    "3.9"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/tax-revenue/fichiers/tax-revenue.dessin-288.svg",
+  "552": "/kenya-2024/tax-revenue/fichiers/tax-revenue.dessin-552.svg",
+  "600": "/kenya-2024/tax-revenue/fichiers/tax-revenue.dessin-600.svg",
+  "852": "/kenya-2024/tax-revenue/fichiers/tax-revenue.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/tax-revenue/fichiers/tax-revenue.png",
+  "svg": "/kenya-2024/tax-revenue/fichiers/tax-revenue.svg",
+  "csv": "/kenya-2024/tax-revenue/fichiers/tax-revenue.csv",
+  "pdf": "/kenya-2024/tax-revenue/fichiers/tax-revenue.pdf",
+  "copy": "/kenya-2024/tax-revenue/fichiers/tax-revenue.copie.png"
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "3",
+  "slug": "gdp-growth"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/cobre-panama/gdp-growth/",
+  "embed": "/cobre-panama/embed/gdp-growth/"
+ },
+ "framing": {
+  "title": "Growth slowed to 2.7% in 2024",
+  "subtitle": {
+   "html": "Panama's economy grew <b>7.2</b>% in 2023 and <b>2.7</b>% in 2024.",
+   "text": "Panama's economy grew 7.2% in 2023 and 2.7% in 2024."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "Panama and the Latin America & Caribbean aggregate"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, GDP growth (annual %) (NY.GDP.MKTP.KD.ZG)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+   "licence": null,
+   "frozen": "2026-12-09T05:00:00Z",
+   "fingerprints": [
+    {
+     "sha256": "b5087105d14d85b3fae63c950d8ecf297b975c79b0150a107dabe458e1ed1aef"
+    },
+    {
+     "sha256": "3cab3f1c99eebd9e06968f49c07e9356af891d002ca8499b2aa4a20353a792db"
+    },
+    {
+     "sha256": "34722c6590d83f2cfeee5f5339009262eb8f74d34e728b77a1da50fff726662d"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "year",
+   "panama",
+   "region"
+  ],
+  "rows": [
+   [
+    "2012",
+    "9.6",
+    "2.6"
+   ],
+   [
+    "2013",
+    "6.3",
+    "2.7"
+   ],
+   [
+    "2014",
+    "4.6",
+    "1.2"
+   ],
+   [
+    "2015",
+    "5.3",
+    "0.2"
+   ],
+   [
+    "2016",
+    "4.6",
+    "-0.7"
+   ],
+   [
+    "2017",
+    "5.7",
+    "1.6"
+   ],
+   [
+    "2018",
+    "3.9",
+    "1.2"
+   ],
+   [
+    "2019",
+    "3.1",
+    "0.3"
+   ],
+   [
+    "2020",
+    "-17.8",
+    "-6.9"
+   ],
+   [
+    "2021",
+    "16.5",
+    "7.1"
+   ],
+   [
+    "2022",
+    "11.0",
+    "4.1"
+   ],
+   [
+    "2023",
+    "7.2",
+    "2.2"
+   ],
+   [
+    "2024",
+    "2.7",
+    "2.3"
+   ],
+   [
+    "2025",
+    "4.4",
+    "2.3"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/gdp-growth/fichiers/gdp-growth.dessin-288.svg",
+  "552": "/cobre-panama/gdp-growth/fichiers/gdp-growth.dessin-552.svg",
+  "600": "/cobre-panama/gdp-growth/fichiers/gdp-growth.dessin-600.svg",
+  "852": "/cobre-panama/gdp-growth/fichiers/gdp-growth.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/gdp-growth/fichiers/gdp-growth.png",
+  "svg": "/cobre-panama/gdp-growth/fichiers/gdp-growth.svg",
+  "csv": "/cobre-panama/gdp-growth/fichiers/gdp-growth.csv",
+  "pdf": "/cobre-panama/gdp-growth/fichiers/gdp-growth.pdf",
+  "copy": "/cobre-panama/gdp-growth/fichiers/gdp-growth.copie.png",
+  "copyNight": "/cobre-panama/gdp-growth/fichiers/gdp-growth.copie-nuit.png"
+ }
+}

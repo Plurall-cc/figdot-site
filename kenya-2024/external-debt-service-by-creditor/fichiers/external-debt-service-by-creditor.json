@@ -1,0 +1,135 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "2",
+  "slug": "external-debt-service-by-creditor"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/external-debt-service-by-creditor/",
+  "embed": "/kenya-2024/embed/external-debt-service-by-creditor/"
+ },
+ "framing": {
+  "title": "Where Kenya's external debt payments went in 2024",
+  "subtitle": {
+   "html": "Bondholders received <b>2,485</b> million dollars of Kenya's public external debt service, China <b>1,000</b> million.",
+   "text": "Bondholders received 2,485 million dollars of Kenya's public external debt service, China 1,000 million."
+  }
+ },
+ "variables": {
+  "unit": "US$ million",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Debt service is principal and interest together."
+  ],
+  "perimeter": "public and publicly guaranteed external debt of Kenya, debt service (principal and interest) paid in 2024, by creditor; the ten largest, then the others together"
+ },
+ "sources": [
+  {
+   "words": "World Bank — International Debt Statistics, debt service on PPG external debt by creditor (DT.TDS.DPPG.CD)",
+   "date": "5 November 2026",
+   "link": "https://datacatalog.worldbank.org/search/dataset/0038015",
+   "licence": null,
+   "frozen": "2026-12-09T05:10:00Z",
+   "fingerprints": [
+    {
+     "sha256": "83ca8a70feffe604c273fc4e05050d8b72977c069c2dbbd17b00349e35da6b6b"
+    },
+    {
+     "sha256": "fa25a88c1eb0c523c7f79233f17753d3b2f533d80f188abb135e34d127ee92cb"
+    },
+    {
+     "sha256": "0b374fa90a57dfcde0a16bf14b338398b5600f1ac01cc1f0c3e2826e71aa1d91"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "creditor",
+   "paid"
+  ],
+  "rows": [
+   [
+    "Bondholders",
+    "2485"
+   ],
+   [
+    "China",
+    "1000"
+   ],
+   [
+    "Eastern & Southern African Trade & Dev. Bank",
+    "581"
+   ],
+   [
+    "World Bank, IDA",
+    "449"
+   ],
+   [
+    "African Development Bank",
+    "177"
+   ],
+   [
+    "France",
+    "121"
+   ],
+   [
+    "World Bank, IBRD",
+    "93"
+   ],
+   [
+    "Italy",
+    "93"
+   ],
+   [
+    "Japan",
+    "60"
+   ],
+   [
+    "Germany",
+    "40"
+   ],
+   [
+    "Other creditors",
+    "158"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.dessin-288.svg",
+  "552": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.dessin-552.svg",
+  "600": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.dessin-600.svg",
+  "852": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.png",
+  "svg": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.svg",
+  "csv": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.csv",
+  "pdf": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.pdf",
+  "copy": "/kenya-2024/external-debt-service-by-creditor/fichiers/external-debt-service-by-creditor.copie.png"
+ }
+}

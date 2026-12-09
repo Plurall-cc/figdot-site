@@ -1,0 +1,146 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "1",
+  "slug": "ores-and-metals-share"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/cobre-panama/ores-and-metals-share/",
+  "embed": "/cobre-panama/embed/ores-and-metals-share/"
+ },
+ "framing": {
+  "title": "Ores and metals went from 80% of exports to 10% in three years",
+  "subtitle": {
+   "html": "Ores and metals made <b>80.0</b>% of Panama's merchandise exports in 2021, <b>76.5</b>% in 2023 and <b>9.6</b>% in 2024.",
+   "text": "Ores and metals made 80.0% of Panama's merchandise exports in 2021, 76.5% in 2023 and 9.6% in 2024."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "Panama, merchandise exports as reported to the United Nations"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, Ores and metals exports (% of merchandise exports) (TX.VAL.MMTL.ZS.UN)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN",
+   "licence": null,
+   "frozen": "2026-12-09T05:00:00Z",
+   "fingerprints": [
+    {
+     "sha256": "bfb4f8b12caa3b3a4d8944d16e38ee0d35d200918ad27120c1c097025d8290c8"
+    },
+    {
+     "sha256": "efc57096833bae3fe5b0acbcba31ffeab58096cdaa697e9ff6be994c5c884785"
+    },
+    {
+     "sha256": "babd96973b907115a3d66a56c0a94058505473f8a565cecc20242e63ab778808"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "year",
+   "share"
+  ],
+  "rows": [
+   [
+    "2012",
+    "12.1"
+   ],
+   [
+    "2013",
+    "11.1"
+   ],
+   [
+    "2014",
+    "11.3"
+   ],
+   [
+    "2015",
+    "9.5"
+   ],
+   [
+    "2016",
+    "10.0"
+   ],
+   [
+    "2017",
+    "12.5"
+   ],
+   [
+    "2018",
+    "12.6"
+   ],
+   [
+    "2019",
+    "8.5"
+   ],
+   [
+    "2020",
+    "32.3"
+   ],
+   [
+    "2021",
+    "80.0"
+   ],
+   [
+    "2022",
+    "78.9"
+   ],
+   [
+    "2023",
+    "76.5"
+   ],
+   [
+    "2024",
+    "9.6"
+   ],
+   [
+    "2025",
+    "32.6"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.dessin-288.svg",
+  "552": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.dessin-552.svg",
+  "600": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.dessin-600.svg",
+  "852": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.png",
+  "svg": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.svg",
+  "csv": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.csv",
+  "pdf": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.pdf",
+  "copy": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.copie.png",
+  "copyNight": "/cobre-panama/ores-and-metals-share/fichiers/ores-and-metals-share.copie-nuit.png"
+ }
+}

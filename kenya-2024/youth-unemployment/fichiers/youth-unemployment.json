@@ -1,0 +1,172 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, the 2024 finance bill",
+  "credit": "Open data of the World Bank (World Development Indicators and International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "4",
+  "slug": "youth-unemployment"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/kenya-2024/youth-unemployment/",
+  "embed": "/kenya-2024/embed/youth-unemployment/"
+ },
+ "framing": {
+  "title": "Youth unemployment has more than doubled since 2010",
+  "subtitle": {
+   "html": "Youth unemployment in Kenya went from <b>7.0</b>% in 2010 to <b>15.2</b>% in 2025.",
+   "text": "Youth unemployment in Kenya went from 7.0% in 2010 to 15.2% in 2025."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "These are ILO modelled estimates, not survey counts."
+  ],
+  "perimeter": "Kenya and the Sub-Saharan Africa average, ILO modelled estimates"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, Unemployment, youth total (% of total labor force ages 15-24) (modeled ILO estimate) (SL.UEM.1524.ZS)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS",
+   "licence": null,
+   "frozen": "2026-12-09T05:10:00Z",
+   "fingerprints": [
+    {
+     "sha256": "cca69fcddc036ccfd328f6dfc1844153dfbe83eb46afc0ff200e340006c7ed5e"
+    },
+    {
+     "sha256": "6adca709b1c0d3d05f70cc1896e4ebc8d7e8b0ddd8cf90bd259d0204775416d0"
+    },
+    {
+     "sha256": "bc60df7382e4e6e317ef7a463ec85591fb2ba505b397aceba99662e9c9ef7a41"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "year",
+   "kenya",
+   "ssa"
+  ],
+  "rows": [
+   [
+    "2010",
+    "7.0",
+    "12.2"
+   ],
+   [
+    "2011",
+    "6.9",
+    "12.2"
+   ],
+   [
+    "2012",
+    "6.9",
+    "11.9"
+   ],
+   [
+    "2013",
+    "7.2",
+    "11.5"
+   ],
+   [
+    "2014",
+    "7.3",
+    "11.3"
+   ],
+   [
+    "2015",
+    "7.3",
+    "11.3"
+   ],
+   [
+    "2016",
+    "7.3",
+    "11.3"
+   ],
+   [
+    "2017",
+    "9.1",
+    "11.3"
+   ],
+   [
+    "2018",
+    "10.8",
+    "11.3"
+   ],
+   [
+    "2019",
+    "12.5",
+    "11.5"
+   ],
+   [
+    "2020",
+    "13.6",
+    "12.5"
+   ],
+   [
+    "2021",
+    "12.2",
+    "12.0"
+   ],
+   [
+    "2022",
+    "15.5",
+    "10.7"
+   ],
+   [
+    "2023",
+    "15.2",
+    "10.2"
+   ],
+   [
+    "2024",
+    "15.5",
+    "10.1"
+   ],
+   [
+    "2025",
+    "15.2",
+    "10.1"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.dessin-288.svg",
+  "552": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.dessin-552.svg",
+  "600": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.dessin-600.svg",
+  "852": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.png",
+  "svg": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.svg",
+  "csv": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.csv",
+  "pdf": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.pdf",
+  "copy": "/kenya-2024/youth-unemployment/fichiers/youth-unemployment.copie.png"
+ }
+}

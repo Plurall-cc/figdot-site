@@ -105,7 +105,7 @@ SetEnvIf Request_URI "(/|\.html)$" FIGDOT_C_HTML
 SetEnvIf Request_URI "\.woff2$" FIGDOT_C_FONT
 SetEnvIf Request_URI "^/_svc/service\.[0-9a-f]{8}\.css$" FIGDOT_C_HASHED
 SetEnvIf Request_URI "^/widgets/" FIGDOT_C_WIDGET
-SetEnvIf Request_URI "^/(?:fr/fromages-auvergne|fromages-auvergne)/(?!(?:theme/[^/]+/)?embed/)" FIGDOT_INDEXED
+SetEnvIf Request_URI "^/(?:cobre-panama|fr/fromages-auvergne|fromages-auvergne|kenya-2024)/(?!(?:theme/[^/]+/)?embed/)" FIGDOT_INDEXED
 </IfModule>
 
 # ---- En-têtes : cadre, chargement, sécurité, indexation, cache ----
@@ -121,7 +121,7 @@ Header always set Strict-Transport-Security "max-age=31536000"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 Header always set Cross-Origin-Opener-Policy "same-origin"
-# indexation : fermée (mode « closed »), sauf /fr/fromages-auvergne/ et /fromages-auvergne/, intégrations exceptées
+# indexation : fermée (mode « closed »), sauf /cobre-panama/ et /fr/fromages-auvergne/ et /fromages-auvergne/ et /kenya-2024/, intégrations exceptées
 Header always set X-Robots-Tag "noindex, nofollow" env=!FIGDOT_INDEXED
 # cache : la dernière règle qui s'applique l'emporte
 Header set Cache-Control "public, max-age=86400"

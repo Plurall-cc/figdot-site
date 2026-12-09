@@ -1,0 +1,118 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "2",
+  "slug": "merchandise-exports"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/cobre-panama/merchandise-exports/",
+  "embed": "/cobre-panama/embed/merchandise-exports/"
+ },
+ "framing": {
+  "title": "Merchandise exports fell from their 2023 peak",
+  "subtitle": {
+   "html": "Panama's merchandise exports peaked at <b>16.7</b> billion dollars in 2023, then fell to <b>11.9</b> billion in 2025.",
+   "text": "Panama's merchandise exports peaked at 16.7 billion dollars in 2023, then fell to 11.9 billion in 2025."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "Panama, merchandise exports, re-exports included"
+ },
+ "sources": [
+  {
+   "words": "World Bank — World Development Indicators, Merchandise exports (current US$) (TX.VAL.MRCH.CD.WT)",
+   "date": "11 November 2026",
+   "link": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT",
+   "licence": null,
+   "frozen": "2026-12-09T05:00:00Z",
+   "fingerprints": [
+    {
+     "sha256": "2d462d7ffb43350a6e0e8b884421341e76b593408e76cce39c78c9dd5aa0d16c"
+    },
+    {
+     "sha256": "9946b8ff57a67a27fb5ba2ef253a1e7f365fa18fb83665beb89437d5d31c8dc4"
+    },
+    {
+     "sha256": "f0b896968ccd4234f095f69791ac585bf3d78495f2bb682e88717eec7199b456"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "year",
+   "exports"
+  ],
+  "rows": [
+   [
+    "2019",
+    "11.3"
+   ],
+   [
+    "2020",
+    "9.5"
+   ],
+   [
+    "2021",
+    "13.2"
+   ],
+   [
+    "2022",
+    "15.3"
+   ],
+   [
+    "2023",
+    "16.7"
+   ],
+   [
+    "2024",
+    "13.2"
+   ],
+   [
+    "2025",
+    "11.9"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.dessin-288.svg",
+  "552": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.dessin-552.svg",
+  "600": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.dessin-600.svg",
+  "852": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.png",
+  "svg": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.svg",
+  "csv": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.csv",
+  "pdf": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.pdf",
+  "copy": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.copie.png",
+  "copyNight": "/cobre-panama/merchandise-exports/fichiers/merchandise-exports.copie-nuit.png"
+ }
+}
