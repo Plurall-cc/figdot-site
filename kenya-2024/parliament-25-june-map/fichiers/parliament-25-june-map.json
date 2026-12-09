@@ -39,12 +39,19 @@
  "legend": {
   "entries": [
    {
-    "sign": "route",
-    "label": "City Hall Way, Posta Street, Parliament Road: the way to Parliament, 2 to 2.36 pm",
-    "shape": "line",
-    "stroke": "#F5A492",
-    "casing": "#90645A",
-    "width": 9
+    "sign": "itinerary",
+    "label": "2 pm: from Moi Avenue by City Hall Way and Parliament Road",
+    "shape": "arrow",
+    "stroke": "#D62B1F",
+    "width": 3.2
+   },
+   {
+    "sign": "itinerary",
+    "label": "2.06 pm: from Kenyatta Avenue by Posta Street",
+    "shape": "arrow",
+    "stroke": "#D62B1F",
+    "width": 3.2,
+    "dash": "4 3"
    },
    {
     "label": "Protesters gather",
@@ -59,7 +66,7 @@
     "shape": "symbol",
     "symbol": "breach",
     "glyph": "<path  d=\"M-6.5 -5V5M-3.5 -5V5M3.5 -5V5M6.5 -5V5M-6.5 -1.5H-3.5M3.5 -1.5H6.5M-6.5 2H-3.5M3.5 2H6.5M-1.5 1.5L1.5 -1.5M0.5 -1.5H1.5V-0.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-    "fill": "#111111",
+    "fill": "#D62B1F",
     "stroke": "#FFF7EC"
    },
    {
@@ -67,7 +74,7 @@
     "shape": "symbol",
     "symbol": "set_on_fire",
     "glyph": "<path  d=\"M0 -6.5C2 -3.5 4.5 -1.5 4.5 1.5A4.5 4.5 0 0 1 -4.5 1.5C-4.5 -1 -2.5 -2.5 -1.5 -4.5C-1 -2.5 0 -2 0.5 -1.5C1 -3.5 0.5 -5 0 -6.5Z\" fill=\"#FFF7EC\" fill-rule=\"evenodd\"/><path  d=\"M-5.5 6.5H5.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-    "fill": "#111111",
+    "fill": "#D62B1F",
     "stroke": "#FFF7EC"
    },
    {
@@ -75,13 +82,13 @@
     "shape": "symbol",
     "symbol": "gunfire",
     "glyph": "<path  d=\"M0 -6.5V-2.5M0 2.5V6.5M-6.5 0H-2.5M2.5 0H6.5M-4.6 -4.6L-1.8 -1.8M1.8 1.8L4.6 4.6M-4.6 4.6L-1.8 1.8M1.8 -1.8L4.6 -4.6\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-    "fill": "#111111",
+    "fill": "#D62B1F",
     "stroke": "#FFF7EC"
    },
    {
     "label": "Main road",
     "shape": "line",
-    "stroke": "#F6C5B6",
+    "stroke": "#F5A492",
     "casing": "#90645A",
     "width": 6
    },
@@ -161,7 +168,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
     }
    ]
   },
@@ -172,7 +179,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
     }
    ]
   },
@@ -183,7 +190,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
     }
    ]
   },
@@ -194,7 +201,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
     }
    ]
   },
@@ -205,7 +212,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
     }
    ]
   },
@@ -216,7 +223,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "7a82d836770c8e5af4c989317ae4ac8b575bb660e951713e94a9bcb8ea352c9d"
+     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
     }
    ]
   }
