@@ -25,10 +25,10 @@
   "embed": "/cobre-panama/embed/metal-mines-map/"
  },
  "framing": {
-  "title": "The three metal mining contracts in force, and where the protests turned deadly",
+  "title": "In 2024, Panama's big ports handled more cargo; the copper port handled none",
   "subtitle": {
-   "html": "Of the three metal mining contracts in force in July 2024, none was producing: Cobre Panamá and the Cañazas gold mine had stopped, Cerro Quema awaited an extension. On 7 November 2023, two protesters were shot dead at a road block in Chame.",
-   "text": "Of the three metal mining contracts in force in July 2024, none was producing: Cobre Panamá and the Cañazas gold mine had stopped, Cerro Quema awaited an extension. On 7 November 2023, two protesters were shot dead at a road block in Chame."
+   "html": "Punta Rincón, the port of Cobre Panamá, handled 2.1 million tonnes in 2023 and none in 2024; cargo at the country's private ports rose 11.2%.",
+   "text": "Punta Rincón, the port of Cobre Panamá, handled 2.1 million tonnes in 2023 and none in 2024; cargo at the country's private ports rose 11.2%."
   }
  },
  "variables": {
@@ -38,6 +38,30 @@
  },
  "legend": {
   "entries": [
+   {
+    "sign": "mineral",
+    "label": "Copper",
+    "shape": "chip",
+    "text": "Cu",
+    "fill": "#B5541C",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "sign": "mineral",
+    "label": "Gold",
+    "shape": "chip",
+    "text": "Au",
+    "fill": "#999933",
+    "stroke": "#1F2933"
+   },
+   {
+    "sign": "mineral",
+    "label": "Silver",
+    "shape": "chip",
+    "text": "Ag",
+    "fill": "#C8CBCE",
+    "stroke": "#1F2933"
+   },
    {
     "label": "Metal mine",
     "shape": "symbol",
@@ -55,14 +79,6 @@
     "stroke": "#FFFFFF"
    },
    {
-    "label": "Shots fired",
-    "shape": "symbol",
-    "symbol": "gunfire",
-    "glyph": "<path  d=\"M0 -6.5V-2.5M0 2.5V6.5M-6.5 0H-2.5M2.5 0H6.5M-4.6 -4.6L-1.8 -1.8M1.8 1.8L4.6 4.6M-4.6 4.6L-1.8 1.8M1.8 -1.8L4.6 -4.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-    "fill": "#1F2933",
-    "stroke": "#FFFFFF"
-   },
-   {
     "sign": "mark",
     "label": "Key places",
     "shape": "mark",
@@ -71,14 +87,27 @@
    }
   ],
   "notes": [
+   "2 symbols were moved slightly so as not to overlap.",
    "Outlines: The World Bank, World Bank Official Boundaries, CC BY 4.0."
   ],
   "essential": [
+   "2 symbols were moved slightly so as not to overlap.",
    "Outlines: The World Bank, World Bank Official Boundaries, CC BY 4.0."
   ],
-  "perimeter": "the metal mineral extraction contracts in force on 31 July 2024, the copper port of Punta Rincón, and the Chame road block of 7 November 2023"
+  "perimeter": "the private ports that handled the most cargo in 2023 (Autoridad Marítima de Panamá, preliminary figures), the copper port of Punta Rincón, and the metal mining contracts in force on 31 July 2024"
  },
  "sources": [
+  {
+   "words": "Autoridad Marítima de Panamá (AMP), Boletín estadístico marítimo portuario, January-December 2023-2024 (preliminary), table S.P.-07",
+   "date": "1 March 2025",
+   "link": "https://www.amp.gob.pa/wp-content/uploads/2025/03/BOLETIN-ESTADISTICO-MARITIMO-PORTUARIO-ENERO-DICIEMBRE-2023-2024-V.2.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "778229fbd9b85740f97eed9cc9a95e5c3eee73ec945c84db7adc65cd953f8376"
+    }
+   ]
+  },
   {
    "words": "Ministry of Commerce and Industries of Panama (MICI), list of metal mineral extraction contracts in force, July 2024",
    "date": "31 July 2024",
@@ -86,29 +115,18 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "112741597e4060063e67598e4bf2768134b290cce609d3018ee0f81ee47ba4cd"
+     "sha256": "778229fbd9b85740f97eed9cc9a95e5c3eee73ec945c84db7adc65cd953f8376"
     }
    ]
   },
   {
-   "words": "OpenStreetMap (positions of the mines, the port and the towns, read on 9 December 2026), © OpenStreetMap contributors, ODbL 1.0",
+   "words": "OpenStreetMap (positions of the mines and the ports, read on 9 and 10 December 2026), © OpenStreetMap contributors, ODbL 1.0",
    "date": "9 December 2026",
    "link": "https://www.openstreetmap.org/copyright",
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "112741597e4060063e67598e4bf2768134b290cce609d3018ee0f81ee47ba4cd"
-    }
-   ]
-  },
-  {
-   "words": "CNN, Two demonstrators killed amid anti-mining protests in Panama, 8 November 2023; CNN en Español, 7 November 2023 (the Chame district)",
-   "date": "8 November 2023",
-   "link": "https://www.cnn.com/2023/11/08/americas/demonstrators-killed-mining-protests-panama/index.html",
-   "licence": null,
-   "fingerprints": [
-    {
-     "sha256": "112741597e4060063e67598e4bf2768134b290cce609d3018ee0f81ee47ba4cd"
+     "sha256": "778229fbd9b85740f97eed9cc9a95e5c3eee73ec945c84db7adc65cd953f8376"
     }
    ]
   },
@@ -131,6 +149,7 @@
   "headers": [
    "place",
    "pictogram",
+   "minerals",
    "longitude",
    "latitude",
    "what the source says",
@@ -140,42 +159,74 @@
    [
     "Cobre Panamá",
     "mine",
+    "Cu",
     "−80.664",
     "8.863",
-    "copper and associated minerals, Donoso; not operating",
+    "copper and associated minerals; not operating",
     "MICI, July 2024; OpenStreetMap"
+   ],
+   [
+    "Punta Rincón",
+    "port",
+    "",
+    "−80.695",
+    "9.021",
+    "the port of Cobre Panamá; cargo handled: 2,074,944 t in 2023, 0 in 2024",
+    "AMP, Boletín estadístico marítimo portuario 2023-2024 (preliminary); OpenStreetMap"
+   ],
+   [
+    "Colón ports",
+    "port",
+    "",
+    "−79.884",
+    "9.37",
+    "Manzanillo International Terminal, Colon Container Terminal and Panama Ports Cristóbal; cargo handled: 34,030,089 t in 2023, 38,917,605 t in 2024",
+    "AMP, Boletín estadístico marítimo portuario 2023-2024 (preliminary); OpenStreetMap"
+   ],
+   [
+    "Balboa and Rodman",
+    "port",
+    "",
+    "−79.57",
+    "8.956",
+    "Panama Ports Balboa, PSA Panama International Terminal and Petroamérica Terminal; cargo handled: 24,975,735 t in 2023, 28,483,427 t in 2024",
+    "AMP, Boletín estadístico marítimo portuario 2023-2024 (preliminary); OpenStreetMap"
+   ],
+   [
+    "Chiriquí Grande",
+    "port",
+    "",
+    "−82.124",
+    "8.956",
+    "Petroterminal de Panamá, Chiriquí Grande; cargo handled: 15,793,060 t in 2023, 16,763,404 t in 2024",
+    "AMP, Boletín estadístico marítimo portuario 2023-2024 (preliminary); OpenStreetMap"
+   ],
+   [
+    "Charco Azul",
+    "port",
+    "",
+    "−82.873",
+    "8.204",
+    "Petroterminal de Panamá, Charco Azul; cargo handled: 14,907,431 t in 2023, 18,896,602 t in 2024",
+    "AMP, Boletín estadístico marítimo portuario 2023-2024 (preliminary); OpenStreetMap"
    ],
    [
     "Cañazas gold mine",
     "mine",
+    "Au",
     "−81.213",
     "8.303",
-    "gold and other minerals, Cañazas; not operating",
+    "gold and other minerals; not operating",
     "MICI, July 2024; OpenStreetMap"
    ],
    [
     "Cerro Quema",
     "mine",
+    "Au Ag",
     "−80.513",
     "7.562",
     "gold and silver; extension under evaluation",
     "MICI, July 2024; OpenStreetMap (the peak)"
-   ],
-   [
-    "Punta Rincón",
-    "port",
-    "−80.695",
-    "9.021",
-    "the mine's port on the Caribbean coast",
-    "OpenStreetMap"
-   ],
-   [
-    "Chame",
-    "gunfire",
-    "−79.88",
-    "8.578",
-    "two protesters shot dead at a road block on the Pan-American Highway, 7 November 2023",
-    "CNN, 8 November 2023; CNN en Español, 7 November 2023"
    ]
   ]
  },

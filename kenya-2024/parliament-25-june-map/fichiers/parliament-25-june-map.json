@@ -25,10 +25,10 @@
   "embed": "/kenya-2024/embed/parliament-25-june-map/"
  },
  "framing": {
-  "title": "25 June 2024, around Parliament",
+  "title": "25 June 2024, 2 to 3 pm: the march on Parliament",
   "subtitle": {
-   "html": "25 June 2024: from 8.22 am, protesters gather in the centre; at 2 pm they take City Hall Way, Posta Street and Parliament Road; between 2.46 and 3 pm they breach Parliament, part of which is set ablaze at 2.55, and police open fire. Officers of two police stations brought bodies to the mortuaries.",
-   "text": "25 June 2024: from 8.22 am, protesters gather in the centre; at 2 pm they take City Hall Way, Posta Street and Parliament Road; between 2.46 and 3 pm they breach Parliament, part of which is set ablaze at 2.55, and police open fire. Officers of two police stations brought bodies to the mortuaries."
+   "html": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2.46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside.",
+   "text": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2.46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside."
   }
  },
  "variables": {
@@ -42,24 +42,16 @@
     "sign": "itinerary",
     "label": "2 pm: from Moi Avenue by City Hall Way and Parliament Road",
     "shape": "arrow",
-    "stroke": "#D62B1F",
+    "stroke": "#111111",
     "width": 3.2
    },
    {
     "sign": "itinerary",
     "label": "2.06 pm: from Kenyatta Avenue by Posta Street",
     "shape": "arrow",
-    "stroke": "#D62B1F",
+    "stroke": "#111111",
     "width": 3.2,
     "dash": "4 3"
-   },
-   {
-    "label": "Protesters gather",
-    "shape": "symbol",
-    "symbol": "crowd",
-    "glyph": "<path  d=\"M-6 -2A2 2 0 1 0 -2 -2A2 2 0 1 0 -6 -2ZM2 -2A2 2 0 1 0 6 -2A2 2 0 1 0 2 -2ZM-2 -4.5A2 2 0 1 0 2 -4.5A2 2 0 1 0 -2 -4.5Z\" fill=\"#FFF7EC\" fill-rule=\"evenodd\"/><path  d=\"M-7 5.5C-7 2.5 -6 1 -4 1C-2 1 -1 2.5 -1 5.5M1 5.5C1 2.5 2 1 4 1C6 1 7 2.5 7 5.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-    "fill": "#111111",
-    "stroke": "#FFF7EC"
    },
    {
     "label": "Perimeter breached",
@@ -67,6 +59,14 @@
     "symbol": "breach",
     "glyph": "<path  d=\"M-6.5 -5V5M-3.5 -5V5M3.5 -5V5M6.5 -5V5M-6.5 -1.5H-3.5M3.5 -1.5H6.5M-6.5 2H-3.5M3.5 2H6.5M-1.5 1.5L1.5 -1.5M0.5 -1.5H1.5V-0.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#D62B1F",
+    "stroke": "#FFF7EC"
+   },
+   {
+    "label": "Protesters gather",
+    "shape": "symbol",
+    "symbol": "crowd",
+    "glyph": "<path  d=\"M-6 -2A2 2 0 1 0 -2 -2A2 2 0 1 0 -6 -2ZM2 -2A2 2 0 1 0 6 -2A2 2 0 1 0 2 -2ZM-2 -4.5A2 2 0 1 0 2 -4.5A2 2 0 1 0 -2 -4.5Z\" fill=\"#FFF7EC\" fill-rule=\"evenodd\"/><path  d=\"M-7 5.5C-7 2.5 -6 1 -4 1C-2 1 -1 2.5 -1 5.5M1 5.5C1 2.5 2 1 4 1C6 1 7 2.5 7 5.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
     "stroke": "#FFF7EC"
    },
    {
@@ -84,6 +84,12 @@
     "glyph": "<path  d=\"M0 -6.5V-2.5M0 2.5V6.5M-6.5 0H-2.5M2.5 0H6.5M-4.6 -4.6L-1.8 -1.8M1.8 1.8L4.6 4.6M-4.6 4.6L-1.8 1.8M1.8 -1.8L4.6 -4.6\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#D62B1F",
     "stroke": "#FFF7EC"
+   },
+   {
+    "sign": "outline",
+    "label": "Buildings named in the sources",
+    "fill": "#FAC0B0",
+    "stroke": "#D62B1F"
    },
    {
     "label": "Main road",
@@ -112,13 +118,6 @@
     "stroke": "#9F9B94",
     "width": 1,
     "dash": "2 2"
-   },
-   {
-    "label": "Railway",
-    "shape": "line",
-    "stroke": "#444444",
-    "width": 2.4,
-    "dash": "4 2"
    },
    {
     "label": "Buildings",
@@ -158,7 +157,7 @@
    "2 symbols were moved slightly so as not to overlap.",
    "Background and places: © OpenStreetMap contributors, ODbL, data of 9 Dec 2026."
   ],
-  "perimeter": "the places and times of central Nairobi that the sources give for 25 June 2024; the line follows the streets the Nation names, not each person's path"
+  "perimeter": "the places and times between 2 and 3 pm that the sources give for 25 June 2024 around Parliament; each arrow follows a street the Nation names, not each person's path"
  },
  "sources": [
   {
@@ -168,7 +167,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
+     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
     }
    ]
   },
@@ -179,7 +178,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
+     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
     }
    ]
   },
@@ -190,18 +189,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
-    }
-   ]
-  },
-  {
-   "words": "The Standard, City Hall set on fire during Anti-Finance Bill protests, 26 June 2024",
-   "date": "26 June 2024",
-   "link": "https://standardmedia.co.ke/sports/nairobi/article/2001497883/city-hall-set-on-fire-during-anti-finance-bill-protests",
-   "licence": null,
-   "fingerprints": [
-    {
-     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
+     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
     }
    ]
   },
@@ -212,7 +200,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
+     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
     }
    ]
   },
@@ -223,7 +211,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "836173f699fd8eba72a0b109bb64e006576e38e1d4caefa393f2048c60017772"
+     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
     }
    ]
   }
@@ -239,35 +227,11 @@
   ],
   "rows": [
    [
-    "8.22 am, Kenya National Archives",
-    "crowd",
-    "36.826",
-    "−1.285",
-    "a small group gathers on Moi Avenue",
-    "Nation, 3 October 2024"
-   ],
-   [
-    "10.51 am, Kimathi House",
-    "crowd",
-    "36.823",
-    "−1.284",
-    "police clash with protesters on Kenyatta Avenue",
-    "Nation, 3 October 2024"
-   ],
-   [
-    "11.25 am, Khoja Mosque",
-    "crowd",
-    "36.822",
-    "−1.281",
-    "more protesters arrive from Murang'a Road",
-    "Nation, 3 October 2024"
-   ],
-   [
     "2.06 pm, Teleposta Towers",
     "breach",
     "36.819",
     "−1.286",
-    "protesters break the barricade behind the towers",
+    "protesters break the barricade",
     "Nation, 3 October 2024"
    ],
    [
@@ -275,15 +239,15 @@
     "crowd",
     "36.821",
     "−1.287",
-    "a crowd forms near Parliament; at 2.36 pm it reaches the gates",
+    "a crowd forms; at the gates by 2.36 pm",
     "Nation, 3 October 2024"
    ],
    [
-    "2.46 to 3 pm, Parliament",
+    "2.46 to 3 pm, Parliament gates",
     "breach",
     "36.82",
     "−1.29",
-    "the fence comes down; Senate 2.50, National Assembly 3 pm",
+    "fence down; Senate 2.50, Assembly 3 pm",
     "Nation, 3 October 2024; The Standard, 27 June 2024"
    ],
    [
@@ -301,30 +265,6 @@
     "−1.29",
     "police fire; two protesters shot dead outside",
     "Nation, 3 October 2024; Human Rights Watch, 28 June 2024"
-   ],
-   [
-    "City Hall",
-    "set_on_fire",
-    "36.822",
-    "−1.287",
-    "a section of City Hall is set ablaze",
-    "The Standard, 26 June 2024; Al Jazeera, 25 June 2024"
-   ],
-   [
-    "Nairobi Central Police Station",
-    "",
-    "36.819",
-    "−1.279",
-    "its officers bring bodies to the hospital mortuary",
-    "Human Rights Watch, 28 June 2024"
-   ],
-   [
-    "Kamukunji Police Station",
-    "",
-    "36.833",
-    "−1.284",
-    "its officers bring bodies to two mortuaries",
-    "Human Rights Watch, 28 June 2024"
    ]
   ]
  },

@@ -246,6 +246,9 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
           } else if (e.shape === "mark") {
             // un repère numéroté : le disque de l'encre et son « 1 »
             F.bits.push(`<circle ${attrs({ cx: n1(x + sw / 2), cy: n1(y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>`, `<text x="${n1(x + sw / 2)}" y="${n1(y + sw * 0.8)}" font-size="${n1(sw * 0.75)}" font-weight="${W.bold}" fill="${e.stroke}" text-anchor="middle">${e.n ?? 1}</text>`);
+          } else if (e.shape === "chip") {
+            // un minéral : son symbole chimique dans un cartouche cerné
+            F.bits.push(`<rect ${attrs({ x: n1(x - 2), y: n1(y), width: n1(sw + 4), height: n1(sw), rx: 2, fill: e.fill, stroke: e.stroke, "stroke-width": T.stroke.regular })}/>`, `<text x="${n1(x + sw / 2)}" y="${n1(y + sw * 0.78)}" font-size="${n1(sw * 0.7)}" font-weight="${W.bold}" fill="${e.stroke}" text-anchor="middle">${esc(e.text)}</text>`);
           } else if (e.shape === "zone") {
             // une zone : son fond, sa trame (hachures ou points) et son contour en tirets, à la taille de la case
             F.bits.push(rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e, T.stroke), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
