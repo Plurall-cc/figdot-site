@@ -254,8 +254,8 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
             F.bits.push(rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e, T.stroke), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
           } else if (e.shape === "arrow") {
             // un itinéraire ou un flux : le trait et sa pointe
-            const w = e.width ?? T.stroke.strong;
-            F.bits.push(line(x, y + sw / 2, x + sw - 4, y + sw / 2, { stroke: e.stroke, "stroke-width": w, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) }), `<path d="M${n1(x + sw)} ${n1(y + sw / 2)}L${n1(x + sw - 5 - w)} ${n1(y + sw / 2 - 3 - w / 2)}L${n1(x + sw - 5 - w)} ${n1(y + sw / 2 + 3 + w / 2)}Z" fill="${e.stroke}"/>`);
+            const w = e.width ?? T.stroke.strong, ew = e.swW ?? sw;
+            F.bits.push(line(x, y + sw / 2, x + ew - 4 - w, y + sw / 2, { stroke: e.stroke, "stroke-width": w, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) }), `<path d="M${n1(x + ew)} ${n1(y + sw / 2)}L${n1(x + ew - 5 - w)} ${n1(y + sw / 2 - 3 - w / 2)}L${n1(x + ew - 5 - w)} ${n1(y + sw / 2 + 3 + w / 2)}Z" fill="${e.stroke}"/>`);
           } else if (e.shape === "line") {
             if (!e.stroke) throw new Error(`legend "${e.label}": a line needs a stroke colour`);
             // une route cernée : le trait du bord, plus large, d'abord
@@ -274,9 +274,9 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
             const x0 = F.x + c * (colW + S.block); let y = F.y;
             if (g) { F.bits.push(`<text x="${n1(x0)}" y="${n1(y + Z.small)}" font-size="${Z.small}" font-weight="${W.bold}" letter-spacing="${n1(Z.small * 0.06)}" fill="${I(T.figure.text.secondary)}">${esc(typo(g).toLocaleUpperCase(locale.lang))}</text>`); y += Z.small + S.inline; }
             for (const e of legend.filter(e => (e.group ?? "") === g)) {
-              const ls = wrapText(T, typo(e.label), colW - sw - gapAfter, Z.label, W.regular);
+              const ew = e.swW ?? sw, ls = wrapText(T, typo(e.label), colW - ew - gapAfter, Z.label, W.regular);
               swatchAt(e, x0, y);
-              ls.forEach((l, k) => F.bits.push(`<text x="${n1(x0 + sw + gapAfter)}" y="${n1(y + sw - 1 + k * lead)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(l)}</text>`));
+              ls.forEach((l, k) => F.bits.push(`<text x="${n1(x0 + ew + gapAfter)}" y="${n1(y + sw - 1 + k * lead)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(l)}</text>`));
               y += Math.max(sw, ls.length * lead) + S.inline / 2;
             }
             rowH = Math.max(rowH, y - F.y);
@@ -288,18 +288,18 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       }
       if (ends) endText(ends.low);
       for (const e of legend) {
-        const label = typo(e.label);
-        const w = sw + gapAfter + textWidth(T, label, Z.label, W.regular);
+        const label = typo(e.label), ew = e.swW ?? sw;   // swW : une case plus large (la flèche d'un flux, à son épaisseur)
+        const w = ew + gapAfter + textWidth(T, label, Z.label, W.regular);
         if (lx > F.x && lx + w > F.x + F.inner) { lx = F.x; F.y += lineH; }
         swatchAt(e, lx, F.y);
         // le soulignement de la charte (jaune « stabilo ») sous le libellé d'une entrée d'accent, derrière le texte
         if (e.underline) {
           const u = e.underline, boxH = Z.label * L.text, centre = F.y + sw - 1 - Z.label * 0.35, pad2 = S.inline / 4;
-          F.bits.push(rect(lx + sw + gapAfter - pad2, centre - boxH / 2 + u.start * boxH, textWidth(T, label, Z.label, W.regular) + 2 * pad2, (u.end - u.start) * boxH, { fill: u.color }));
+          F.bits.push(rect(lx + ew + gapAfter - pad2, centre - boxH / 2 + u.start * boxH, textWidth(T, label, Z.label, W.regular) + 2 * pad2, (u.end - u.start) * boxH, { fill: u.color }));
         }
         // un libellé qui sortirait de l'image passe à la ligne sous lui-même ; les autres s'écrivent comme avant
-        const room = F.inner - sw - gapAfter, ls = w <= F.inner + (F.margin ?? 0) - 1 ? [label] : wrapText(T, label, room, Z.label, W.regular), lead = Math.round(Z.label * L.text);
-        ls.forEach((l, k) => F.bits.push(`<text x="${n1(lx + sw + gapAfter)}" y="${n1(F.y + sw - 1 + k * lead)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(l)}</text>`));
+        const room = F.inner - ew - gapAfter, ls = w <= F.inner + (F.margin ?? 0) - 1 ? [label] : wrapText(T, label, room, Z.label, W.regular), lead = Math.round(Z.label * L.text);
+        ls.forEach((l, k) => F.bits.push(`<text x="${n1(lx + ew + gapAfter)}" y="${n1(F.y + sw - 1 + k * lead)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(l)}</text>`));
         F.y += (ls.length - 1) * lead;
         lx += w + gapItem;
       }

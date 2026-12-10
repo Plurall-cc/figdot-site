@@ -27,8 +27,8 @@
  "framing": {
   "title": "25 June 2024, 2 to 3 pm: the march on Parliament",
   "subtitle": {
-   "html": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2.46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside.",
-   "text": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2.46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside."
+   "html": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2:46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside.",
+   "text": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2:46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside."
   }
  },
  "variables": {
@@ -42,16 +42,15 @@
     "sign": "itinerary",
     "label": "2 pm: from Moi Avenue by City Hall Way and Parliament Road",
     "shape": "arrow",
-    "stroke": "#111111",
+    "stroke": "#332288",
     "width": 3.2
    },
    {
     "sign": "itinerary",
-    "label": "2.06 pm: from Kenyatta Avenue by Posta Street",
+    "label": "2:06 pm: from Kenyatta Avenue by Posta Street",
     "shape": "arrow",
-    "stroke": "#111111",
-    "width": 3.2,
-    "dash": "4 3"
+    "stroke": "#AA3377",
+    "width": 3.2
    },
    {
     "label": "Perimeter breached",
@@ -167,7 +166,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
+     "sha256": "82b6f205f751d613ff57b3d924bdbfbe8157af3f83933772ee90c7dd2c2f7cb6"
     }
    ]
   },
@@ -178,7 +177,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
+     "sha256": "82b6f205f751d613ff57b3d924bdbfbe8157af3f83933772ee90c7dd2c2f7cb6"
     }
    ]
   },
@@ -189,7 +188,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
+     "sha256": "82b6f205f751d613ff57b3d924bdbfbe8157af3f83933772ee90c7dd2c2f7cb6"
     }
    ]
   },
@@ -200,7 +199,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
+     "sha256": "82b6f205f751d613ff57b3d924bdbfbe8157af3f83933772ee90c7dd2c2f7cb6"
     }
    ]
   },
@@ -211,7 +210,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "f3b33a842907652400dc4043a3f03a4cfa466fd666a582bd2577eaef142574eb"
+     "sha256": "82b6f205f751d613ff57b3d924bdbfbe8157af3f83933772ee90c7dd2c2f7cb6"
     }
    ]
   }
@@ -227,7 +226,7 @@
   ],
   "rows": [
    [
-    "2.06 pm, Teleposta Towers",
+    "2:06 pm, Teleposta Towers",
     "breach",
     "36.819",
     "−1.286",
@@ -235,23 +234,23 @@
     "Nation, 3 October 2024"
    ],
    [
-    "2.16 pm, Holy Family Basilica",
+    "2:16 pm, Holy Family Basilica",
     "crowd",
     "36.821",
     "−1.287",
-    "a crowd forms; at the gates by 2.36 pm",
+    "a crowd forms; at the gates by 2:36 pm",
     "Nation, 3 October 2024"
    ],
    [
-    "2.46 to 3 pm, Parliament gates",
+    "2:46 to 3 pm, Parliament gates",
     "breach",
     "36.82",
     "−1.29",
-    "fence down; Senate 2.50, Assembly 3 pm",
+    "fence down; Senate 2:50, Assembly 3 pm",
     "Nation, 3 October 2024; The Standard, 27 June 2024"
    ],
    [
-    "2.55 pm, Parliament",
+    "2:55 pm, Parliament",
     "set_on_fire",
     "36.82",
     "−1.29",
