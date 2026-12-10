@@ -1,0 +1,128 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "2",
+  "slug": "ex-grouped"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-grouped/",
+  "embed": "/chart-examples/embed/ex-grouped/"
+ },
+ "framing": {
+  "title": "In Auvergne, Cantal has lost the most since 2010",
+  "subtitle": {
+   "html": "Tonnes sold of each of the five Auvergne PDO cheeses, three years.",
+   "text": "Tonnes sold of each of the five Auvergne PDO cheeses, three years."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2010",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "2014",
+    "fill": "#EE6677"
+   },
+   {
+    "label": "2024",
+    "fill": "#999933"
+   }
+  ],
+  "notes": [],
+  "perimeter": "the five Auvergne PDO cheeses, 2010, 2014 and 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL and INAO, tonnes sold of the five Auvergne PDO cheeses, 2010, 2014 and 2024, as in the “Fromages d’Auvergne” collection",
+   "date": "2024",
+   "link": "https://figdot.plurall.cc/fromages-auvergne/le-cantal-perd-il-du-terrain",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "AOP",
+   "2010",
+   "2014",
+   "2024"
+  ],
+  "rows": [
+   [
+    "Saint-Nectaire",
+    "13,072",
+    "13,858",
+    "13,803"
+   ],
+   [
+    "Cantal",
+    "14,161",
+    "13,870",
+    "10,840"
+   ],
+   [
+    "Fourme d'Ambert",
+    "5,332",
+    "5,118",
+    "5,464"
+   ],
+   [
+    "Bleu d'Auvergne",
+    "5,780",
+    "5,146",
+    "5,398"
+   ],
+   [
+    "Salers",
+    "1,437",
+    "1,491",
+    "1,050"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-288.svg",
+  "552": "/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-552.svg",
+  "600": "/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-600.svg",
+  "852": "/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-grouped/fichiers/ex-grouped.png",
+  "svg": "/chart-examples/ex-grouped/fichiers/ex-grouped.svg",
+  "csv": "/chart-examples/ex-grouped/fichiers/ex-grouped.csv",
+  "pdf": "/chart-examples/ex-grouped/fichiers/ex-grouped.pdf",
+  "copy": "/chart-examples/ex-grouped/fichiers/ex-grouped.copie.png",
+  "copyNight": "/chart-examples/ex-grouped/fichiers/ex-grouped.copie-nuit.png"
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "19",
+  "slug": "ex-symbol"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-symbol/",
+  "embed": "/fr/chart-examples/embed/ex-symbol/"
+ },
+ "framing": {
+  "title": "L’Allemagne fait le plus de fromage en Europe, la France suit",
+  "subtitle": {
+   "html": "Allemagne : <b>2 433</b> milliers de tonnes en 2024.",
+   "text": "Allemagne : 2 433 milliers de tonnes en 2024."
+  }
+ },
+ "variables": {
+  "unit": "milliers de tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "2 cercles en chevauchent un plus grand : les plus petits sont tracés par-dessus, cernés du fond."
+  ],
+  "essential": [
+   "2 cercles en chevauchent un plus grand : les plus petits sont tracés par-dessus, cernés du fond."
+  ],
+  "perimeter": "les pays qui déclarent leur production de fromage à Eurostat, 2024"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, apro_mk_pobta (lait collecté et produits laitiers obtenus), fromage, milliers de tonnes ; demo_pjan (population au 1er janvier 2024), CC BY 4.0",
+   "date": "novembre 2026",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/apro_mk_pobta/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "ISO3",
+   "pays",
+   "kt 2024"
+  ],
+  "rows": [
+   [
+    "DEU",
+    "Allemagne",
+    "2 433,32"
+   ],
+   [
+    "FRA",
+    "France",
+    "1 920,57"
+   ],
+   [
+    "ITA",
+    "Italie",
+    "1 358,59"
+   ],
+   [
+    "POL",
+    "Pologne",
+    "1 024,1"
+   ],
+   [
+    "NLD",
+    "Pays-Bas",
+    "1 009,16"
+   ],
+   [
+    "TUR",
+    "Turquie",
+    "844,02"
+   ],
+   [
+    "ESP",
+    "Espagne",
+    "538,31"
+   ],
+   [
+    "DNK",
+    "Danemark",
+    "517,9"
+   ],
+   [
+    "IRL",
+    "Irlande",
+    "271,2"
+   ],
+   [
+    "GRC",
+    "Grèce",
+    "255,72"
+   ],
+   [
+    "AUT",
+    "Autriche",
+    "234,89"
+   ],
+   [
+    "CHE",
+    "Suisse",
+    "205,04"
+   ],
+   [
+    "CZE",
+    "Tchéquie",
+    "183,03"
+   ],
+   [
+    "BEL",
+    "Belgique",
+    "147,2"
+   ],
+   [
+    "ROU",
+    "Roumanie",
+    "109,95"
+   ],
+   [
+    "NOR",
+    "Norvège",
+    "106,8"
+   ],
+   [
+    "LTU",
+    "Lituanie",
+    "101,76"
+   ],
+   [
+    "BGR",
+    "Bulgarie",
+    "91,3"
+   ],
+   [
+    "HUN",
+    "Hongrie",
+    "91,17"
+   ],
+   [
+    "PRT",
+    "Portugal",
+    "87,06"
+   ],
+   [
+    "SWE",
+    "Suède",
+    "82,24"
+   ],
+   [
+    "EST",
+    "Estonie",
+    "65,85"
+   ],
+   [
+    "LVA",
+    "Lettonie",
+    "56,7"
+   ],
+   [
+    "SRB",
+    "Serbie",
+    "52,38"
+   ],
+   [
+    "SVK",
+    "Slovaquie",
+    "45,85"
+   ],
+   [
+    "CYP",
+    "Chypre",
+    "42,55"
+   ],
+   [
+    "HRV",
+    "Croatie",
+    "31,55"
+   ],
+   [
+    "SVN",
+    "Slovénie",
+    "16,83"
+   ],
+   [
+    "ALB",
+    "Albanie",
+    "10,49"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.png",
+  "svg": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.svg",
+  "csv": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.csv",
+  "pdf": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.pdf",
+  "copy": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.copie.png",
+  "copyNight": "/fr/chart-examples/ex-symbol/fichiers/ex-symbol.copie-nuit.png"
+ }
+}

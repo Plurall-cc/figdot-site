@@ -1,0 +1,316 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "16",
+  "slug": "ex-treemap"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-treemap/",
+  "embed": "/fr/chart-examples/embed/ex-treemap/"
+ },
+ "framing": {
+  "title": "Quinze fromages AOP au lait de chèvre tiennent dans un coin",
+  "subtitle": {
+   "html": "Tonnes vendues en 2024, par lait puis par fromage.",
+   "text": "Tonnes vendues en 2024, par lait puis par fromage."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Non écrits faute de place : Lait de vache › Brie de Meaux 6 489, Lait de vache › Fourme d’Ambert 5 464, Lait de vache › Bleu d’Auvergne 5 398, Lait de vache › Camembert de Normandie 5 340, Lait de vache › Abondance 3 624, Lait de vache › Chaource 2 445, Lait de vache › Pont-l’Évêque 2 127, Lait de vache › Neufchâtel 1 575, Lait de vache › Époisses 1 457, Lait de vache › Salers 1 050, Lait de vache › Tome des Bauges 875, Lait de vache › Livarot 674, Lait de vache › Langres 643, Lait de vache › Fourme de Montbrison 614, Lait de vache › Laguiole 611, Lait de vache › Bleu du Vercors-Sassenage 517, Lait de vache › Bleu de Gex Haut-Jura 430, Lait de vache › Bleu des Causses 355, Lait de vache › Brie de Melun 173, Lait de brebis › Ossau-Iraty 4 499, Lait de brebis › Brocciu 431, Lait de chèvre › Sainte-Maure de Touraine 1 829, Lait de chèvre › Rocamadour 1 261, Lait de chèvre › Selles-sur-Cher 1 017, Lait de chèvre › Chavignol 656, Lait de chèvre › Picodon 439, Lait de chèvre › Valençay 300, Lait de chèvre › Pélardon 254, Lait de chèvre › Chabichou du Poitou 188, Lait de chèvre › Pouligny-Saint-Pierre 153, Lait de chèvre › Charolais 89, Lait de chèvre › Chevrotin 82, Lait de chèvre › Banon 74, Lait de chèvre › Mâconnais 52, Lait de chèvre › Rigotte de Condrieu 32, Lait de chèvre › Brousse du Rove 16."
+  ],
+  "perimeter": "les 46 fromages AOP, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO et ODG laitiers, Chiffres clés 2024 des produits sous SIQO, produits laitiers AOP et IGP, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "milk",
+   "AOP",
+   "t"
+  ],
+  "rows": [
+   [
+    "Lait de vache",
+    "Comté",
+    "65 251"
+   ],
+   [
+    "Lait de vache",
+    "Reblochon",
+    "15 775"
+   ],
+   [
+    "Lait de brebis",
+    "Roquefort",
+    "13 990"
+   ],
+   [
+    "Lait de vache",
+    "Saint-Nectaire",
+    "13 803"
+   ],
+   [
+    "Lait de vache",
+    "Cantal",
+    "10 840"
+   ],
+   [
+    "Lait de vache",
+    "Morbier",
+    "10 796"
+   ],
+   [
+    "Lait de vache",
+    "Brie de Meaux",
+    "6 489"
+   ],
+   [
+    "Lait de vache",
+    "Munster",
+    "5 590"
+   ],
+   [
+    "Lait de vache",
+    "Mont d’Or",
+    "5 471"
+   ],
+   [
+    "Lait de vache",
+    "Fourme d’Ambert",
+    "5 464"
+   ],
+   [
+    "Lait de vache",
+    "Bleu d’Auvergne",
+    "5 398"
+   ],
+   [
+    "Lait de vache",
+    "Camembert de Normandie",
+    "5 340"
+   ],
+   [
+    "Lait de vache",
+    "Beaufort",
+    "5 211"
+   ],
+   [
+    "Lait de vache",
+    "Maroilles",
+    "4 543"
+   ],
+   [
+    "Lait de brebis",
+    "Ossau-Iraty",
+    "4 499"
+   ],
+   [
+    "Lait de vache",
+    "Abondance",
+    "3 624"
+   ],
+   [
+    "Lait de vache",
+    "Chaource",
+    "2 445"
+   ],
+   [
+    "Lait de vache",
+    "Pont-l’Évêque",
+    "2 127"
+   ],
+   [
+    "Lait de chèvre",
+    "Sainte-Maure de Touraine",
+    "1 829"
+   ],
+   [
+    "Lait de vache",
+    "Neufchâtel",
+    "1 575"
+   ],
+   [
+    "Lait de vache",
+    "Époisses",
+    "1 457"
+   ],
+   [
+    "Lait de chèvre",
+    "Rocamadour",
+    "1 261"
+   ],
+   [
+    "Lait de vache",
+    "Salers",
+    "1 050"
+   ],
+   [
+    "Lait de chèvre",
+    "Selles-sur-Cher",
+    "1 017"
+   ],
+   [
+    "Lait de vache",
+    "Tome des Bauges",
+    "875"
+   ],
+   [
+    "Lait de vache",
+    "Livarot",
+    "674"
+   ],
+   [
+    "Lait de chèvre",
+    "Chavignol",
+    "656"
+   ],
+   [
+    "Lait de vache",
+    "Langres",
+    "643"
+   ],
+   [
+    "Lait de vache",
+    "Fourme de Montbrison",
+    "614"
+   ],
+   [
+    "Lait de vache",
+    "Laguiole",
+    "611"
+   ],
+   [
+    "Lait de vache",
+    "Bleu du Vercors-Sassenage",
+    "517"
+   ],
+   [
+    "Lait de chèvre",
+    "Picodon",
+    "439"
+   ],
+   [
+    "Lait de brebis",
+    "Brocciu",
+    "431"
+   ],
+   [
+    "Lait de vache",
+    "Bleu de Gex Haut-Jura",
+    "430"
+   ],
+   [
+    "Lait de vache",
+    "Bleu des Causses",
+    "355"
+   ],
+   [
+    "Lait de chèvre",
+    "Valençay",
+    "300"
+   ],
+   [
+    "Lait de chèvre",
+    "Pélardon",
+    "254"
+   ],
+   [
+    "Lait de chèvre",
+    "Chabichou du Poitou",
+    "188"
+   ],
+   [
+    "Lait de vache",
+    "Brie de Melun",
+    "173"
+   ],
+   [
+    "Lait de chèvre",
+    "Pouligny-Saint-Pierre",
+    "153"
+   ],
+   [
+    "Lait de chèvre",
+    "Charolais",
+    "89"
+   ],
+   [
+    "Lait de chèvre",
+    "Chevrotin",
+    "82"
+   ],
+   [
+    "Lait de chèvre",
+    "Banon",
+    "74"
+   ],
+   [
+    "Lait de chèvre",
+    "Mâconnais",
+    "52"
+   ],
+   [
+    "Lait de chèvre",
+    "Rigotte de Condrieu",
+    "32"
+   ],
+   [
+    "Lait de chèvre",
+    "Brousse du Rove",
+    "16"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.png",
+  "svg": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.svg",
+  "csv": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.csv",
+  "pdf": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.pdf",
+  "copy": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.copie.png",
+  "copyNight": "/fr/chart-examples/ex-treemap/fichiers/ex-treemap.copie-nuit.png"
+ }
+}

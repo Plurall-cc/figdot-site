@@ -1,0 +1,198 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "7",
+  "slug": "ex-bump"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-bump/",
+  "embed": "/fr/chart-examples/embed/ex-bump/"
+ },
+ "framing": {
+  "title": "Sur Wikipédia, la burrata est passée de la 6e à la 1re place ; le camembert de Normandie reste 8e",
+  "subtitle": {
+   "html": "Rang annuel de huit articles par pages vues, 2016 à 2025.",
+   "text": "Rang annuel de huit articles par pages vues, 2016 à 2025."
+  }
+ },
+ "variables": {
+  "unit": "rang",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Un rang cache l’écart : un second de près est dessiné aussi loin qu’un second de loin."
+  ],
+  "perimeter": "huit articles de fr.wikipedia.org sur des fromages et des plats au fromage"
+ },
+ "sources": [
+  {
+   "words": "Wikimedia, pages vues des articles de fr.wikipedia.org (utilisateurs, tous accès), données CC0",
+   "date": "décembre 2025",
+   "link": "https://wikimedia.org/api/rest_v1/",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "article",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "rows": [
+   [
+    "Fondue savoyarde",
+    "69 797",
+    "51 710",
+    "60 258",
+    "76 782",
+    "95 218",
+    "87 154",
+    "61 686",
+    "71 485",
+    "67 899",
+    "74 678"
+   ],
+   [
+    "Raclette",
+    "108 587",
+    "110 871",
+    "108 705",
+    "94 889",
+    "95 370",
+    "99 461",
+    "100 121",
+    "101 538",
+    "82 158",
+    "71 333"
+   ],
+   [
+    "Tartiflette",
+    "105 813",
+    "97 459",
+    "115 335",
+    "136 045",
+    "190 390",
+    "191 248",
+    "141 183",
+    "121 932",
+    "114 945",
+    "108 966"
+   ],
+   [
+    "Mozzarella",
+    "87 269",
+    "78 567",
+    "78 882",
+    "79 053",
+    "79 568",
+    "67 504",
+    "59 065",
+    "73 547",
+    "61 820",
+    "54 431"
+   ],
+   [
+    "Burrata",
+    "70 665",
+    "74 606",
+    "106 381",
+    "122 307",
+    "150 739",
+    "125 234",
+    "97 283",
+    "104 271",
+    "150 470",
+    "327 446"
+   ],
+   [
+    "Camembert de Normandie",
+    "31 899",
+    "33 806",
+    "27 206",
+    "29 350",
+    "32 633",
+    "27 971",
+    "24 442",
+    "29 386",
+    "20 233",
+    "17 393"
+   ],
+   [
+    "Comté",
+    "103 071",
+    "100 007",
+    "99 549",
+    "101 323",
+    "100 665",
+    "86 373",
+    "76 505",
+    "86 121",
+    "96 495",
+    "96 180"
+   ],
+   [
+    "Roquefort",
+    "134 206",
+    "125 059",
+    "129 068",
+    "136 686",
+    "142 152",
+    "128 573",
+    "92 263",
+    "106 363",
+    "116 726",
+    "117 886"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-bump/fichiers/ex-bump.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-bump/fichiers/ex-bump.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-bump/fichiers/ex-bump.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-bump/fichiers/ex-bump.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-bump/fichiers/ex-bump.png",
+  "svg": "/fr/chart-examples/ex-bump/fichiers/ex-bump.svg",
+  "csv": "/fr/chart-examples/ex-bump/fichiers/ex-bump.csv",
+  "pdf": "/fr/chart-examples/ex-bump/fichiers/ex-bump.pdf",
+  "copy": "/fr/chart-examples/ex-bump/fichiers/ex-bump.copie.png",
+  "copyNight": "/fr/chart-examples/ex-bump/fichiers/ex-bump.copie-nuit.png"
+ }
+}

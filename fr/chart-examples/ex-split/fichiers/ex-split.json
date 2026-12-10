@@ -1,0 +1,154 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "3",
+  "slug": "ex-split"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-split/",
+  "embed": "/fr/chart-examples/embed/ex-split/"
+ },
+ "framing": {
+  "title": "Parmi les fromages AOP au lait de vache, seul le Salers est entièrement fermier",
+  "subtitle": {
+   "html": "Part faite à la ferme, en 2024, des dix fromages AOP au lait de vache qui en ont le plus.",
+   "text": "Part faite à la ferme, en 2024, des dix fromages AOP au lait de vache qui en ont le plus."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Fermier",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Laitier",
+    "fill": "#EE6677"
+   }
+  ],
+  "notes": [],
+  "perimeter": "les fromages AOP au lait de vache dont le tonnage fermier est publié, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO et ODG laitiers, Chiffres clés 2024 des produits sous SIQO, produits laitiers AOP et IGP, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "AOP",
+   "Fermier",
+   "Laitier",
+   "total"
+  ],
+  "rows": [
+   [
+    "Salers",
+    "1 050",
+    "0",
+    "1 050"
+   ],
+   [
+    "Saint-Nectaire",
+    "8 178",
+    "5 625",
+    "13 803"
+   ],
+   [
+    "Neufchâtel",
+    "399",
+    "1 176",
+    "1 575"
+   ],
+   [
+    "Abondance",
+    "787",
+    "2 837",
+    "3 624"
+   ],
+   [
+    "Bleu du Vercors-Sassenage",
+    "83",
+    "434",
+    "517"
+   ],
+   [
+    "Langres",
+    "102",
+    "541",
+    "643"
+   ],
+   [
+    "Reblochon",
+    "2 376",
+    "13 399",
+    "15 775"
+   ],
+   [
+    "Tome des Bauges",
+    "113",
+    "762",
+    "875"
+   ],
+   [
+    "Munster",
+    "693",
+    "4 897",
+    "5 590"
+   ],
+   [
+    "Maroilles",
+    "327",
+    "4 216",
+    "4 543"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-split/fichiers/ex-split.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-split/fichiers/ex-split.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-split/fichiers/ex-split.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-split/fichiers/ex-split.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-split/fichiers/ex-split.png",
+  "svg": "/fr/chart-examples/ex-split/fichiers/ex-split.svg",
+  "csv": "/fr/chart-examples/ex-split/fichiers/ex-split.csv",
+  "pdf": "/fr/chart-examples/ex-split/fichiers/ex-split.pdf",
+  "copy": "/fr/chart-examples/ex-split/fichiers/ex-split.copie.png",
+  "copyNight": "/fr/chart-examples/ex-split/fichiers/ex-split.copie-nuit.png"
+ }
+}

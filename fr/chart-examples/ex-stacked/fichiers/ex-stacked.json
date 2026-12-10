@@ -1,0 +1,198 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "13",
+  "slug": "ex-stacked"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-stacked/",
+  "embed": "/fr/chart-examples/embed/ex-stacked/"
+ },
+ "framing": {
+  "title": "À Chypre et en Grèce, le fromage se fait surtout avec un autre lait que celui de vache",
+  "subtitle": {
+   "html": "Part de chaque lait dans le fromage produit en 2024.",
+   "text": "Part de chaque lait dans le fromage produit en 2024."
+  }
+ },
+ "variables": {
+  "unit": "milliers de tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Vache",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Brebis",
+    "fill": "#EE6677"
+   },
+   {
+    "label": "Chèvre",
+    "fill": "#999933"
+   },
+   {
+    "label": "Bufflonne ou mélange",
+    "fill": "#CC79A7"
+   }
+  ],
+  "notes": [
+   "15 segments trop étroits pour leur étiquette : Chypre, Chèvre : 1 % ; Italie, Chèvre : 1 % ; Italie, Bufflonne ou mélange : 4 % ; Bulgarie, Chèvre : 1 % ; Bulgarie, Bufflonne ou mélange : 3 % ; France, Brebis : 3 % ; France, Bufflonne ou mélange : 1 % ; Roumanie, Brebis : 3 % ; Roumanie, Chèvre : 2 % ; Roumanie, Bufflonne ou mélange : 3 % ; Belgique, Brebis : 0 % ; Norvège, Chèvre : 0 % ; Turquie, Brebis : 0 % ; Turquie, Chèvre : 0 % ; Turquie, Bufflonne ou mélange : 2 %.",
+   "Les parts sont arrondies : celles d’une barre peuvent ne pas faire exactement 100 %."
+  ],
+  "essential": [
+   "15 segments trop étroits pour leur étiquette : Chypre, Chèvre : 1 % ; Italie, Chèvre : 1 % ; Italie, Bufflonne ou mélange : 4 % ; Bulgarie, Chèvre : 1 % ; Bulgarie, Bufflonne ou mélange : 3 % ; France, Brebis : 3 % ; France, Bufflonne ou mélange : 1 % ; Roumanie, Brebis : 3 % ; Roumanie, Chèvre : 2 % ; Roumanie, Bufflonne ou mélange : 3 % ; Belgique, Brebis : 0 % ; Norvège, Chèvre : 0 % ; Turquie, Brebis : 0 % ; Turquie, Chèvre : 0 % ; Turquie, Bufflonne ou mélange : 2 %."
+  ],
+  "perimeter": "les pays qui déclarent le fromage par lait à Eurostat, 2024"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, apro_mk_pobta (lait collecté et produits laitiers obtenus), fromage, milliers de tonnes ; demo_pjan (population au 1er janvier 2024), CC BY 4.0",
+   "date": "novembre 2026",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/apro_mk_pobta/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "Vache",
+   "Brebis",
+   "Chèvre",
+   "Bufflonne ou mélange",
+   "total (kt)"
+  ],
+  "rows": [
+   [
+    "Chypre",
+    "2,82",
+    "1,82",
+    "0,3",
+    "37,62",
+    "42,55"
+   ],
+   [
+    "Grèce",
+    "36,62",
+    "0",
+    "0",
+    "219,1",
+    "255,72"
+   ],
+   [
+    "Espagne",
+    "259,54",
+    "75,8",
+    "52,9",
+    "150,07",
+    "538,31"
+   ],
+   [
+    "Portugal",
+    "68,93",
+    "7,93",
+    "3,69",
+    "6,52",
+    "87,06"
+   ],
+   [
+    "Italie",
+    "1 222,05",
+    "73,36",
+    "7,31",
+    "55,87",
+    "1 358,59"
+   ],
+   [
+    "Bulgarie",
+    "82,17",
+    "4,97",
+    "1,31",
+    "2,85",
+    "91,3"
+   ],
+   [
+    "France",
+    "1 744,48",
+    "62,1",
+    "90,48",
+    "23,51",
+    "1 920,57"
+   ],
+   [
+    "Roumanie",
+    "102,29",
+    "2,83",
+    "1,79",
+    "3,05",
+    "109,95"
+   ],
+   [
+    "Belgique",
+    "137,56",
+    "0,32",
+    "9,32",
+    "0",
+    "147,2"
+   ],
+   [
+    "Norvège",
+    "101,6",
+    "0",
+    "0,3",
+    "4,9",
+    "106,8"
+   ],
+   [
+    "Turquie",
+    "823,49",
+    "4,17",
+    "0,59",
+    "15,77",
+    "844,02"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.png",
+  "svg": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.svg",
+  "csv": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.csv",
+  "pdf": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.pdf",
+  "copy": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.copie.png",
+  "copyNight": "/fr/chart-examples/ex-stacked/fichiers/ex-stacked.copie-nuit.png"
+ }
+}

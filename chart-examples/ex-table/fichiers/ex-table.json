@@ -1,0 +1,110 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "24",
+  "slug": "ex-table"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-table/",
+  "embed": "/chart-examples/embed/ex-table/"
+ },
+ "framing": {
+  "title": "PDO, PGI, farmhouse: three labels, three texts",
+  "subtitle": {
+   "html": "What each label guarantees, summarised from the text that defines it.",
+   "text": "What each label guarantees, summarised from the text that defines it."
+  }
+ },
+ "variables": {
+  "unit": "labels",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "three labels of French cheese"
+ },
+ "sources": [
+  {
+   "words": "Regulation (EU) 2024/1143 of 11 April 2024 on geographical indications, Article 46",
+   "date": "April 2024",
+   "link": "https://eur-lex.europa.eu/eli/reg/2024/1143/oj",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  },
+  {
+   "words": "Décret n° 2007-628 of 27 April 2007 on cheeses, Article 13",
+   "date": "April 2007",
+   "link": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000646995",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "m",
+   "d",
+   "t"
+  ],
+  "rows": [
+   [
+    "PDO",
+    "Every production step takes place in the defined area; the quality is essentially due to the geographical environment.",
+    "Reg. (EU) 2024/1143, Art. 46"
+   ],
+   [
+    "PGI",
+    "At least one production step takes place in the area; the quality or reputation is due to the origin.",
+    "Reg. (EU) 2024/1143, Art. 46"
+   ],
+   [
+    "Farmhouse",
+    "Made by a farmer from the milk of their own farm only, on the farm itself.",
+    "Décret 2007-628, Art. 13"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-table/fichiers/ex-table.dessin-288.svg",
+  "552": "/chart-examples/ex-table/fichiers/ex-table.dessin-552.svg",
+  "600": "/chart-examples/ex-table/fichiers/ex-table.dessin-600.svg",
+  "852": "/chart-examples/ex-table/fichiers/ex-table.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-table/fichiers/ex-table.png",
+  "svg": "/chart-examples/ex-table/fichiers/ex-table.svg",
+  "csv": "/chart-examples/ex-table/fichiers/ex-table.csv",
+  "pdf": "/chart-examples/ex-table/fichiers/ex-table.pdf",
+  "copy": "/chart-examples/ex-table/fichiers/ex-table.copie.png",
+  "copyNight": "/chart-examples/ex-table/fichiers/ex-table.copie-nuit.png"
+ }
+}

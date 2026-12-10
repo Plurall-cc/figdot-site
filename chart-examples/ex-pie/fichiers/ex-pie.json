@@ -1,0 +1,91 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "14",
+  "slug": "ex-pie"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-pie/",
+  "embed": "/chart-examples/embed/ex-pie/"
+ },
+ "framing": {
+  "title": "One French PDO cheese in three is Comté",
+  "subtitle": {
+   "html": "Comté is <b>32</b>% of PDO cheese tonnes sold in 2024.",
+   "text": "Comté is 32% of PDO cheese tonnes sold in 2024."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "the 46 French PDO cheeses, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO and dairy ODGs, Key figures 2024 for products under official quality signs, PDO and PGI dairy products, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "part",
+   "t"
+  ],
+  "rows": [
+   [
+    "Comté",
+    "65,251"
+   ],
+   [
+    "other",
+    "137,252"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-pie/fichiers/ex-pie.dessin-288.svg",
+  "552": "/chart-examples/ex-pie/fichiers/ex-pie.dessin-552.svg",
+  "600": "/chart-examples/ex-pie/fichiers/ex-pie.dessin-600.svg",
+  "852": "/chart-examples/ex-pie/fichiers/ex-pie.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-pie/fichiers/ex-pie.png",
+  "svg": "/chart-examples/ex-pie/fichiers/ex-pie.svg",
+  "csv": "/chart-examples/ex-pie/fichiers/ex-pie.csv",
+  "pdf": "/chart-examples/ex-pie/fichiers/ex-pie.pdf",
+  "copy": "/chart-examples/ex-pie/fichiers/ex-pie.copie.png",
+  "copyNight": "/chart-examples/ex-pie/fichiers/ex-pie.copie-nuit.png"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "26",
+  "slug": "ex-chain"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-chain/",
+  "embed": "/fr/chart-examples/embed/ex-chain/"
+ },
+ "framing": {
+  "title": "Une AOP de fromage passe par sept étapes avant d’exister",
+  "subtitle": {
+   "html": "La procédure française puis européenne, et qui la porte à chaque étape.",
+   "text": "La procédure française puis européenne, et qui la porte à chaque étape."
+  }
+ },
+ "variables": {
+  "unit": "étapes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "la procédure de reconnaissance d’une AOP"
+ },
+ "sources": [
+  {
+   "words": "INAO, Guide du demandeur : appellation d’origine protégée, novembre 2017, partie 5 (la procédure)",
+   "date": "novembre 2017",
+   "link": "https://www.inao.gouv.fr/",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "step",
+   "actor"
+  ],
+  "rows": [
+   [
+    "depot",
+    "Groupement demandeur"
+   ],
+   [
+    "depot",
+    "Site local de l’INAO"
+   ],
+   [
+    "opp",
+    "Commission permanente du comité national"
+   ],
+   [
+    "enq",
+    "Commission d’enquête"
+   ],
+   [
+    "aire",
+    "Experts de la délimitation"
+   ],
+   [
+    "cdc",
+    "Consultation publique de deux mois"
+   ],
+   [
+    "cdc",
+    "Comité national"
+   ],
+   [
+    "homol",
+    "Ministres, par arrêté"
+   ],
+   [
+    "ue",
+    "Commission européenne"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-chain/fichiers/ex-chain.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-chain/fichiers/ex-chain.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-chain/fichiers/ex-chain.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-chain/fichiers/ex-chain.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-chain/fichiers/ex-chain.png",
+  "svg": "/fr/chart-examples/ex-chain/fichiers/ex-chain.svg",
+  "csv": "/fr/chart-examples/ex-chain/fichiers/ex-chain.csv",
+  "pdf": "/fr/chart-examples/ex-chain/fichiers/ex-chain.pdf",
+  "copy": "/fr/chart-examples/ex-chain/fichiers/ex-chain.copie.png",
+  "copyNight": "/fr/chart-examples/ex-chain/fichiers/ex-chain.copie-nuit.png"
+ }
+}

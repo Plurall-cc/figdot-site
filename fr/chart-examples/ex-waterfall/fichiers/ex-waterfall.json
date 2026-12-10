@@ -1,0 +1,134 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "18",
+  "slug": "ex-waterfall"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-waterfall/",
+  "embed": "/fr/chart-examples/embed/ex-waterfall/"
+ },
+ "framing": {
+  "title": "Les AOP d’Auvergne ont perdu 3 227 tonnes depuis 2010 ; le Cantal seul, 3 321",
+  "subtitle": {
+   "html": "De <b>39 782</b> tonnes en 2010 à <b>36 555</b> en 2024 ; le Saint-Nectaire et la Fourme d’Ambert ont progressé.",
+   "text": "De 39 782 tonnes en 2010 à 36 555 en 2024 ; le Saint-Nectaire et la Fourme d’Ambert ont progressé."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Niveau",
+    "fill": "#123366"
+   },
+   {
+    "label": "Hausse",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Baisse",
+    "fill": "#FFFFFF",
+    "stroke": "#5F5F5F",
+    "shape": "box"
+   }
+  ],
+  "notes": [],
+  "perimeter": "les cinq fromages AOP d’Auvergne, 2010 et 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL et INAO, tonnages commercialisés des cinq fromages AOP d’Auvergne, 2010, 2014 et 2024, repris de la collection « Fromages d’Auvergne »",
+   "date": "2024",
+   "link": "https://figdot.plurall.cc/fromages-auvergne/le-cantal-perd-il-du-terrain",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "step",
+   "role",
+   "t"
+  ],
+  "rows": [
+   [
+    "2010",
+    "start",
+    "39 782"
+   ],
+   [
+    "Cantal",
+    "change",
+    "−3 321"
+   ],
+   [
+    "Salers",
+    "change",
+    "−387"
+   ],
+   [
+    "Bleu d’Auvergne",
+    "change",
+    "−382"
+   ],
+   [
+    "Fourme d’Ambert",
+    "change",
+    "132"
+   ],
+   [
+    "Saint-Nectaire",
+    "change",
+    "731"
+   ],
+   [
+    "2024",
+    "end",
+    "36 555"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.png",
+  "svg": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.svg",
+  "csv": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.csv",
+  "pdf": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.pdf",
+  "copy": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.copie.png",
+  "copyNight": "/fr/chart-examples/ex-waterfall/fichiers/ex-waterfall.copie-nuit.png"
+ }
+}

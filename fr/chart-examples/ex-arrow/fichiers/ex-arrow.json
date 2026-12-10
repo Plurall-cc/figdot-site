@@ -1,0 +1,143 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "5",
+  "slug": "ex-arrow"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-arrow/",
+  "embed": "/fr/chart-examples/embed/ex-arrow/"
+ },
+ "framing": {
+  "title": "Des dix premiers producteurs de fromage, seule la France en fait moins qu’en 2014",
+  "subtitle": {
+   "html": "Fromage produit, milliers de tonnes, 2014 puis 2024.",
+   "text": "Fromage produit, milliers de tonnes, 2014 puis 2024."
+  }
+ },
+ "variables": {
+  "unit": "milliers de tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2014",
+    "fill": "#C6D3E8"
+   },
+   {
+    "label": "2024",
+    "fill": "#2457A6"
+   }
+  ],
+  "notes": [],
+  "perimeter": "les dix premiers producteurs de fromage déclarés à Eurostat en 2024"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, apro_mk_pobta (lait collecté et produits laitiers obtenus), fromage, milliers de tonnes ; demo_pjan (population au 1er janvier 2024), CC BY 4.0",
+   "date": "novembre 2026",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/apro_mk_pobta/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "kt 2014",
+   "kt 2024"
+  ],
+  "rows": [
+   [
+    "Allemagne",
+    "2 276,16",
+    "2 433,32"
+   ],
+   [
+    "France",
+    "1 946,31",
+    "1 920,57"
+   ],
+   [
+    "Italie",
+    "1 176,02",
+    "1 358,59"
+   ],
+   [
+    "Pologne",
+    "743,74",
+    "1 024,1"
+   ],
+   [
+    "Pays-Bas",
+    "771,92",
+    "1 009,16"
+   ],
+   [
+    "Turquie",
+    "631,1",
+    "844,02"
+   ],
+   [
+    "Espagne",
+    "387,74",
+    "538,31"
+   ],
+   [
+    "Danemark",
+    "368,9",
+    "517,9"
+   ],
+   [
+    "Irlande",
+    "188,42",
+    "271,2"
+   ],
+   [
+    "Grèce",
+    "190",
+    "255,72"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.png",
+  "svg": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.svg",
+  "csv": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.csv",
+  "pdf": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.pdf",
+  "copy": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.copie.png",
+  "copyNight": "/fr/chart-examples/ex-arrow/fichiers/ex-arrow.copie-nuit.png"
+ }
+}

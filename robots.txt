@@ -1,5 +1,7 @@
 # FigDot : site fermé aux moteurs de recherche, sauf les collections ouvertes ci-dessous.
 User-agent: *
+Allow: /chart-examples/
+Allow: /fr/chart-examples/
 Allow: /cobre-panama/
 Allow: /fr/fromages-auvergne/
 Allow: /fromages-auvergne/

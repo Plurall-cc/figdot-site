@@ -1,0 +1,128 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "2",
+  "slug": "ex-grouped"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-grouped/",
+  "embed": "/fr/chart-examples/embed/ex-grouped/"
+ },
+ "framing": {
+  "title": "En Auvergne, le Cantal a perdu le plus de volume depuis 2010",
+  "subtitle": {
+   "html": "Tonnes vendues de chacun des cinq fromages AOP d’Auvergne, trois années.",
+   "text": "Tonnes vendues de chacun des cinq fromages AOP d’Auvergne, trois années."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2010",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "2014",
+    "fill": "#EE6677"
+   },
+   {
+    "label": "2024",
+    "fill": "#999933"
+   }
+  ],
+  "notes": [],
+  "perimeter": "les cinq fromages AOP d’Auvergne, 2010, 2014 et 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL et INAO, tonnages commercialisés des cinq fromages AOP d’Auvergne, 2010, 2014 et 2024, repris de la collection « Fromages d’Auvergne »",
+   "date": "2024",
+   "link": "https://figdot.plurall.cc/fromages-auvergne/le-cantal-perd-il-du-terrain",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "AOP",
+   "2010",
+   "2014",
+   "2024"
+  ],
+  "rows": [
+   [
+    "Saint-Nectaire",
+    "13 072",
+    "13 858",
+    "13 803"
+   ],
+   [
+    "Cantal",
+    "14 161",
+    "13 870",
+    "10 840"
+   ],
+   [
+    "Fourme d’Ambert",
+    "5 332",
+    "5 118",
+    "5 464"
+   ],
+   [
+    "Bleu d’Auvergne",
+    "5 780",
+    "5 146",
+    "5 398"
+   ],
+   [
+    "Salers",
+    "1 437",
+    "1 491",
+    "1 050"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.png",
+  "svg": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.svg",
+  "csv": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.csv",
+  "pdf": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.pdf",
+  "copy": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.copie.png",
+  "copyNight": "/fr/chart-examples/ex-grouped/fichiers/ex-grouped.copie-nuit.png"
+ }
+}

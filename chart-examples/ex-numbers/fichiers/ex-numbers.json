@@ -1,0 +1,154 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "22",
+  "slug": "ex-numbers"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-numbers/",
+  "embed": "/chart-examples/embed/ex-numbers/"
+ },
+ "framing": {
+  "title": "The ten largest PDO cheeses, and their year",
+  "subtitle": {
+   "html": "Tonnes sold in 2024, farmhouse share, and change on 2023.",
+   "text": "Tonnes sold in 2024, farmhouse share, and change on 2023."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Rise",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Fall",
+    "fill": "#EE6677"
+   }
+  ],
+  "notes": [],
+  "perimeter": "the ten largest French PDO cheeses by tonnes, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO and dairy ODGs, Key figures 2024 for products under official quality signs, PDO and PGI dairy products, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "PDO",
+   "tonnes 2024",
+   "farmhouse, t",
+   "vs 2023"
+  ],
+  "rows": [
+   [
+    "Comté",
+    "65,251",
+    "null",
+    "4"
+   ],
+   [
+    "Reblochon",
+    "15,775",
+    "2,376",
+    "−1"
+   ],
+   [
+    "Roquefort",
+    "13,990",
+    "null",
+    "−3"
+   ],
+   [
+    "Saint-Nectaire",
+    "13,803",
+    "8,178",
+    "0"
+   ],
+   [
+    "Cantal",
+    "10,840",
+    "616",
+    "0"
+   ],
+   [
+    "Morbier",
+    "10,796",
+    "62",
+    "−3"
+   ],
+   [
+    "Brie de Meaux",
+    "6,489",
+    "126",
+    "−2"
+   ],
+   [
+    "Munster",
+    "5,590",
+    "693",
+    "−3"
+   ],
+   [
+    "Mont d'Or",
+    "5,471",
+    "4",
+    "6"
+   ],
+   [
+    "Fourme d'Ambert",
+    "5,464",
+    "169",
+    "−2"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-numbers/fichiers/ex-numbers.dessin-288.svg",
+  "552": "/chart-examples/ex-numbers/fichiers/ex-numbers.dessin-552.svg",
+  "600": "/chart-examples/ex-numbers/fichiers/ex-numbers.dessin-600.svg",
+  "852": "/chart-examples/ex-numbers/fichiers/ex-numbers.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-numbers/fichiers/ex-numbers.png",
+  "svg": "/chart-examples/ex-numbers/fichiers/ex-numbers.svg",
+  "csv": "/chart-examples/ex-numbers/fichiers/ex-numbers.csv",
+  "pdf": "/chart-examples/ex-numbers/fichiers/ex-numbers.pdf",
+  "copy": "/chart-examples/ex-numbers/fichiers/ex-numbers.copie.png",
+  "copyNight": "/chart-examples/ex-numbers/fichiers/ex-numbers.copie-nuit.png"
+ }
+}

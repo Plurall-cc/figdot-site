@@ -25,7 +25,7 @@
   "embed": "/kenya-2024/embed/parliament-25-june-map/"
  },
  "framing": {
-  "title": "25 June 2024, 2 to 3 pm: the march on Parliament",
+  "title": "The march on Parliament, Nairobi, 25 June 2024",
   "subtitle": {
    "html": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2:46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside.",
    "text": "From 2 pm, protesters march on Parliament by City Hall Way and Posta Street; between 2:46 and 3 pm they breach it and set part of it ablaze. Police fire; two protesters are shot dead outside."
@@ -87,8 +87,10 @@
    {
     "sign": "outline",
     "label": "Buildings named in the sources",
-    "fill": "#FAC0B0",
-    "stroke": "#D62B1F"
+    "shape": "zone",
+    "fill": "#FEE1D4",
+    "stroke": "#D62B1F",
+    "pattern": "/"
    },
    {
     "label": "Main road",
@@ -139,13 +141,6 @@
     "shape": "line",
     "stroke": "#7979B4",
     "width": 2.4
-   },
-   {
-    "sign": "mark",
-    "label": "Key places",
-    "shape": "mark",
-    "fill": "#111111",
-    "stroke": "#FFF7EC"
    }
   ],
   "notes": [

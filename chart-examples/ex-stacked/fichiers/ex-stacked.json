@@ -1,0 +1,198 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "13",
+  "slug": "ex-stacked"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-stacked/",
+  "embed": "/chart-examples/embed/ex-stacked/"
+ },
+ "framing": {
+  "title": "In Cyprus and Greece, most cheese is not made from cow’s milk alone",
+  "subtitle": {
+   "html": "Share of each milk in the cheese made in 2024.",
+   "text": "Share of each milk in the cheese made in 2024."
+  }
+ },
+ "variables": {
+  "unit": "thousand tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Cow’s milk",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Ewe’s milk",
+    "fill": "#EE6677"
+   },
+   {
+    "label": "Goat’s milk",
+    "fill": "#999933"
+   },
+   {
+    "label": "Buffalo or mixed",
+    "fill": "#CC79A7"
+   }
+  ],
+  "notes": [
+   "14 segments too narrow for their label: Cyprus, Goat’s milk: 1%; Italy, Goat’s milk: 1%; Bulgaria, Goat’s milk: 1%; Bulgaria, Buffalo or mixed: 3%; France, Ewe’s milk: 3%; France, Buffalo or mixed: 1%; Romania, Ewe’s milk: 3%; Romania, Goat’s milk: 2%; Romania, Buffalo or mixed: 3%; Belgium, Ewe’s milk: 0%; Norway, Goat’s milk: 0%; Türkiye, Ewe’s milk: 0%; Türkiye, Goat’s milk: 0%; Türkiye, Buffalo or mixed: 2%.",
+   "Shares are rounded: those of a bar may not add up to exactly 100%."
+  ],
+  "essential": [
+   "14 segments too narrow for their label: Cyprus, Goat’s milk: 1%; Italy, Goat’s milk: 1%; Bulgaria, Goat’s milk: 1%; Bulgaria, Buffalo or mixed: 3%; France, Ewe’s milk: 3%; France, Buffalo or mixed: 1%; Romania, Ewe’s milk: 3%; Romania, Goat’s milk: 2%; Romania, Buffalo or mixed: 3%; Belgium, Ewe’s milk: 0%; Norway, Goat’s milk: 0%; Türkiye, Ewe’s milk: 0%; Türkiye, Goat’s milk: 0%; Türkiye, Buffalo or mixed: 2%."
+  ],
+  "perimeter": "countries reporting cheese by milk to Eurostat, 2024"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, apro_mk_pobta (milk collection and dairy products obtained), cheese, thousand tonnes; demo_pjan (population on 1 January 2024), CC BY 4.0",
+   "date": "November 2026",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/apro_mk_pobta/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "Cow’s milk",
+   "Ewe’s milk",
+   "Goat’s milk",
+   "Buffalo or mixed",
+   "total (kt)"
+  ],
+  "rows": [
+   [
+    "Cyprus",
+    "2.82",
+    "1.82",
+    "0.3",
+    "37.62",
+    "42.55"
+   ],
+   [
+    "Greece",
+    "36.62",
+    "0",
+    "0",
+    "219.1",
+    "255.72"
+   ],
+   [
+    "Spain",
+    "259.54",
+    "75.8",
+    "52.9",
+    "150.07",
+    "538.31"
+   ],
+   [
+    "Portugal",
+    "68.93",
+    "7.93",
+    "3.69",
+    "6.52",
+    "87.06"
+   ],
+   [
+    "Italy",
+    "1,222.05",
+    "73.36",
+    "7.31",
+    "55.87",
+    "1,358.59"
+   ],
+   [
+    "Bulgaria",
+    "82.17",
+    "4.97",
+    "1.31",
+    "2.85",
+    "91.3"
+   ],
+   [
+    "France",
+    "1,744.48",
+    "62.1",
+    "90.48",
+    "23.51",
+    "1,920.57"
+   ],
+   [
+    "Romania",
+    "102.29",
+    "2.83",
+    "1.79",
+    "3.05",
+    "109.95"
+   ],
+   [
+    "Belgium",
+    "137.56",
+    "0.32",
+    "9.32",
+    "0",
+    "147.2"
+   ],
+   [
+    "Norway",
+    "101.6",
+    "0",
+    "0.3",
+    "4.9",
+    "106.8"
+   ],
+   [
+    "Türkiye",
+    "823.49",
+    "4.17",
+    "0.59",
+    "15.77",
+    "844.02"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-288.svg",
+  "552": "/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-552.svg",
+  "600": "/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-600.svg",
+  "852": "/chart-examples/ex-stacked/fichiers/ex-stacked.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-stacked/fichiers/ex-stacked.png",
+  "svg": "/chart-examples/ex-stacked/fichiers/ex-stacked.svg",
+  "csv": "/chart-examples/ex-stacked/fichiers/ex-stacked.csv",
+  "pdf": "/chart-examples/ex-stacked/fichiers/ex-stacked.pdf",
+  "copy": "/chart-examples/ex-stacked/fichiers/ex-stacked.copie.png",
+  "copyNight": "/chart-examples/ex-stacked/fichiers/ex-stacked.copie-nuit.png"
+ }
+}

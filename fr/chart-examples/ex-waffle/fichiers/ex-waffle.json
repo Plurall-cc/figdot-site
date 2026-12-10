@@ -1,0 +1,110 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "15",
+  "slug": "ex-waffle"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-waffle/",
+  "embed": "/fr/chart-examples/embed/ex-waffle/"
+ },
+ "framing": {
+  "title": "Les fromages AOP sont presque tous au lait de vache",
+  "subtitle": {
+   "html": "Tonnes de fromage AOP vendues en 2024, selon le lait.",
+   "text": "Tonnes de fromage AOP vendues en 2024, selon le lait."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Lait de vache 88 %",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Lait de brebis 9 %",
+    "fill": "#EE6677"
+   },
+   {
+    "label": "Lait de chèvre 3 %",
+    "fill": "#999933"
+   }
+  ],
+  "notes": [
+   "Un carré par centième ; parts arrondies au plus fort reste, pour faire 100."
+  ],
+  "perimeter": "les 46 fromages AOP, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO et ODG laitiers, Chiffres clés 2024 des produits sous SIQO, produits laitiers AOP et IGP, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "milk",
+   "t"
+  ],
+  "rows": [
+   [
+    "Lait de vache",
+    "177 141"
+   ],
+   [
+    "Lait de brebis",
+    "18 920"
+   ],
+   [
+    "Lait de chèvre",
+    "6 442"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.png",
+  "svg": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.svg",
+  "csv": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.csv",
+  "pdf": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.pdf",
+  "copy": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.copie.png",
+  "copyNight": "/fr/chart-examples/ex-waffle/fichiers/ex-waffle.copie-nuit.png"
+ }
+}

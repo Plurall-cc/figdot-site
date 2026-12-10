@@ -1,0 +1,127 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "4",
+  "slug": "ex-bullet"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-bullet/",
+  "embed": "/chart-examples/embed/ex-bullet/"
+ },
+ "framing": {
+  "title": "British cheddar is still saltier than planned",
+  "subtitle": {
+   "html": "<b>5</b> of <b>6</b> makers are above the 1.75 g of salt per 100 g target.",
+   "text": "5 of 6 makers are above the 1.75 g of salt per 100 g target."
+  }
+ },
+ "variables": {
+  "unit": "g salt per 100 g",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Salt, g per 100 g",
+    "fill": "#111111"
+   },
+   {
+    "label": "2017 target",
+    "stroke": "#2457A6",
+    "shape": "line",
+    "width": 2
+   }
+  ],
+  "notes": [
+   "Target: the salt target set for cheddar by Public Health England."
+  ],
+  "perimeter": "the six cheddar makers named in the report, sales-weighted average"
+ },
+ "sources": [
+  {
+   "words": "Public Health England, Salt targets 2017: second progress report, September 2020, p. 23, Open Government Licence v3.0",
+   "date": "September 2020",
+   "link": "https://www.gov.uk/government/publications/salt-targets-2017-second-progress-report",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "business",
+   "g salt / 100 g",
+   "target"
+  ],
+  "rows": [
+   [
+    "Arla Foods",
+    "1.82",
+    "1.75"
+   ],
+   [
+    "Dairy Crest Ltd",
+    "1.8",
+    "1.75"
+   ],
+   [
+    "Fromagerie Bel",
+    "1.8",
+    "1.75"
+   ],
+   [
+    "Kerry Foods",
+    "1.95",
+    "1.75"
+   ],
+   [
+    "Marks and Spencer",
+    "1.68",
+    "1.75"
+   ],
+   [
+    "Ornua Foods",
+    "1.78",
+    "1.75"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-bullet/fichiers/ex-bullet.dessin-288.svg",
+  "552": "/chart-examples/ex-bullet/fichiers/ex-bullet.dessin-552.svg",
+  "600": "/chart-examples/ex-bullet/fichiers/ex-bullet.dessin-600.svg",
+  "852": "/chart-examples/ex-bullet/fichiers/ex-bullet.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-bullet/fichiers/ex-bullet.png",
+  "svg": "/chart-examples/ex-bullet/fichiers/ex-bullet.svg",
+  "csv": "/chart-examples/ex-bullet/fichiers/ex-bullet.csv",
+  "pdf": "/chart-examples/ex-bullet/fichiers/ex-bullet.pdf",
+  "copy": "/chart-examples/ex-bullet/fichiers/ex-bullet.copie.png",
+  "copyNight": "/chart-examples/ex-bullet/fichiers/ex-bullet.copie-nuit.png"
+ }
+}

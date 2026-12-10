@@ -1,0 +1,234 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "20",
+  "slug": "ex-dorling"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-dorling/",
+  "embed": "/chart-examples/embed/ex-dorling/"
+ },
+ "framing": {
+  "title": "Four countries make over half of Europe’s cheese",
+  "subtitle": {
+   "html": "One circle per country, its area by cheese made in 2024.",
+   "text": "One circle per country, its area by cheese made in 2024."
+  }
+ },
+ "variables": {
+  "unit": "thousand tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Circles are moved to avoid overlap: positions are approximate."
+  ],
+  "essential": [
+   "Circles are moved to avoid overlap: positions are approximate."
+  ],
+  "perimeter": "countries reporting cheese production to Eurostat, 2024"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, apro_mk_pobta (milk collection and dairy products obtained), cheese, thousand tonnes; demo_pjan (population on 1 January 2024), CC BY 4.0",
+   "date": "November 2026",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/apro_mk_pobta/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "ISO3",
+   "country",
+   "kt 2024"
+  ],
+  "rows": [
+   [
+    "DEU",
+    "Germany",
+    "2,433.32"
+   ],
+   [
+    "FRA",
+    "France",
+    "1,920.57"
+   ],
+   [
+    "ITA",
+    "Italy",
+    "1,358.59"
+   ],
+   [
+    "POL",
+    "Poland",
+    "1,024.1"
+   ],
+   [
+    "NLD",
+    "Netherlands",
+    "1,009.16"
+   ],
+   [
+    "TUR",
+    "Türkiye",
+    "844.02"
+   ],
+   [
+    "ESP",
+    "Spain",
+    "538.31"
+   ],
+   [
+    "DNK",
+    "Denmark",
+    "517.9"
+   ],
+   [
+    "IRL",
+    "Ireland",
+    "271.2"
+   ],
+   [
+    "GRC",
+    "Greece",
+    "255.72"
+   ],
+   [
+    "AUT",
+    "Austria",
+    "234.89"
+   ],
+   [
+    "CHE",
+    "Switzerland",
+    "205.04"
+   ],
+   [
+    "CZE",
+    "Czechia",
+    "183.03"
+   ],
+   [
+    "BEL",
+    "Belgium",
+    "147.2"
+   ],
+   [
+    "ROU",
+    "Romania",
+    "109.95"
+   ],
+   [
+    "NOR",
+    "Norway",
+    "106.8"
+   ],
+   [
+    "LTU",
+    "Lithuania",
+    "101.76"
+   ],
+   [
+    "BGR",
+    "Bulgaria",
+    "91.3"
+   ],
+   [
+    "HUN",
+    "Hungary",
+    "91.17"
+   ],
+   [
+    "PRT",
+    "Portugal",
+    "87.06"
+   ],
+   [
+    "SWE",
+    "Sweden",
+    "82.24"
+   ],
+   [
+    "EST",
+    "Estonia",
+    "65.85"
+   ],
+   [
+    "LVA",
+    "Latvia",
+    "56.7"
+   ],
+   [
+    "SRB",
+    "Serbia",
+    "52.38"
+   ],
+   [
+    "SVK",
+    "Slovakia",
+    "45.85"
+   ],
+   [
+    "CYP",
+    "Cyprus",
+    "42.55"
+   ],
+   [
+    "HRV",
+    "Croatia",
+    "31.55"
+   ],
+   [
+    "SVN",
+    "Slovenia",
+    "16.83"
+   ],
+   [
+    "ALB",
+    "Albania",
+    "10.49"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-dorling/fichiers/ex-dorling.dessin-288.svg",
+  "552": "/chart-examples/ex-dorling/fichiers/ex-dorling.dessin-552.svg",
+  "600": "/chart-examples/ex-dorling/fichiers/ex-dorling.dessin-600.svg",
+  "852": "/chart-examples/ex-dorling/fichiers/ex-dorling.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-dorling/fichiers/ex-dorling.png",
+  "svg": "/chart-examples/ex-dorling/fichiers/ex-dorling.svg",
+  "csv": "/chart-examples/ex-dorling/fichiers/ex-dorling.csv",
+  "pdf": "/chart-examples/ex-dorling/fichiers/ex-dorling.pdf",
+  "copy": "/chart-examples/ex-dorling/fichiers/ex-dorling.copie.png",
+  "copyNight": "/chart-examples/ex-dorling/fichiers/ex-dorling.copie-nuit.png"
+ }
+}

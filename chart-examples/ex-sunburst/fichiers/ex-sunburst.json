@@ -1,0 +1,327 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "17",
+  "slug": "ex-sunburst"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-sunburst/",
+  "embed": "/chart-examples/embed/ex-sunburst/"
+ },
+ "framing": {
+  "title": "Cow’s milk first, then Comté",
+  "subtitle": {
+   "html": "Tonnes sold in 2024, by milk then by cheese; the smallest grouped.",
+   "text": "Tonnes sold in 2024, by milk then by cheese; the smallest grouped."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Cow’s milk",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Ewe’s milk",
+    "fill": "#EE6677"
+   },
+   {
+    "label": "Goat’s milk",
+    "fill": "#999933"
+   }
+  ],
+  "notes": [],
+  "perimeter": "the 46 French PDO cheeses, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO and dairy ODGs, Key figures 2024 for products under official quality signs, PDO and PGI dairy products, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "milk",
+   "AOP",
+   "t"
+  ],
+  "rows": [
+   [
+    "Cow’s milk",
+    "Comté",
+    "65,251"
+   ],
+   [
+    "Cow’s milk",
+    "Reblochon",
+    "15,775"
+   ],
+   [
+    "Ewe’s milk",
+    "Roquefort",
+    "13,990"
+   ],
+   [
+    "Cow’s milk",
+    "Saint-Nectaire",
+    "13,803"
+   ],
+   [
+    "Cow’s milk",
+    "Cantal",
+    "10,840"
+   ],
+   [
+    "Cow’s milk",
+    "Morbier",
+    "10,796"
+   ],
+   [
+    "Cow’s milk",
+    "Brie de Meaux",
+    "6,489"
+   ],
+   [
+    "Cow’s milk",
+    "Munster",
+    "5,590"
+   ],
+   [
+    "Cow’s milk",
+    "Mont d'Or",
+    "5,471"
+   ],
+   [
+    "Cow’s milk",
+    "Fourme d'Ambert",
+    "5,464"
+   ],
+   [
+    "Cow’s milk",
+    "Bleu d'Auvergne",
+    "5,398"
+   ],
+   [
+    "Cow’s milk",
+    "Camembert de Normandie",
+    "5,340"
+   ],
+   [
+    "Cow’s milk",
+    "Beaufort",
+    "5,211"
+   ],
+   [
+    "Cow’s milk",
+    "Maroilles",
+    "4,543"
+   ],
+   [
+    "Ewe’s milk",
+    "Ossau-Iraty",
+    "4,499"
+   ],
+   [
+    "Cow’s milk",
+    "Abondance",
+    "3,624"
+   ],
+   [
+    "Cow’s milk",
+    "Chaource",
+    "2,445"
+   ],
+   [
+    "Cow’s milk",
+    "Pont-l'Évêque",
+    "2,127"
+   ],
+   [
+    "Goat’s milk",
+    "Sainte-Maure de Touraine",
+    "1,829"
+   ],
+   [
+    "Cow’s milk",
+    "Neufchâtel",
+    "1,575"
+   ],
+   [
+    "Cow’s milk",
+    "Époisses",
+    "1,457"
+   ],
+   [
+    "Goat’s milk",
+    "Rocamadour",
+    "1,261"
+   ],
+   [
+    "Cow’s milk",
+    "Salers",
+    "1,050"
+   ],
+   [
+    "Goat’s milk",
+    "Selles-sur-Cher",
+    "1,017"
+   ],
+   [
+    "Cow’s milk",
+    "Tome des Bauges",
+    "875"
+   ],
+   [
+    "Cow’s milk",
+    "Livarot",
+    "674"
+   ],
+   [
+    "Goat’s milk",
+    "Chavignol",
+    "656"
+   ],
+   [
+    "Cow’s milk",
+    "Langres",
+    "643"
+   ],
+   [
+    "Cow’s milk",
+    "Fourme de Montbrison",
+    "614"
+   ],
+   [
+    "Cow’s milk",
+    "Laguiole",
+    "611"
+   ],
+   [
+    "Cow’s milk",
+    "Bleu du Vercors-Sassenage",
+    "517"
+   ],
+   [
+    "Goat’s milk",
+    "Picodon",
+    "439"
+   ],
+   [
+    "Ewe’s milk",
+    "Brocciu",
+    "431"
+   ],
+   [
+    "Cow’s milk",
+    "Bleu de Gex Haut-Jura",
+    "430"
+   ],
+   [
+    "Cow’s milk",
+    "Bleu des Causses",
+    "355"
+   ],
+   [
+    "Goat’s milk",
+    "Valençay",
+    "300"
+   ],
+   [
+    "Goat’s milk",
+    "Pélardon",
+    "254"
+   ],
+   [
+    "Goat’s milk",
+    "Chabichou du Poitou",
+    "188"
+   ],
+   [
+    "Cow’s milk",
+    "Brie de Melun",
+    "173"
+   ],
+   [
+    "Goat’s milk",
+    "Pouligny-Saint-Pierre",
+    "153"
+   ],
+   [
+    "Goat’s milk",
+    "Charolais",
+    "89"
+   ],
+   [
+    "Goat’s milk",
+    "Chevrotin",
+    "82"
+   ],
+   [
+    "Goat’s milk",
+    "Banon",
+    "74"
+   ],
+   [
+    "Goat’s milk",
+    "Mâconnais",
+    "52"
+   ],
+   [
+    "Goat’s milk",
+    "Rigotte de Condrieu",
+    "32"
+   ],
+   [
+    "Goat’s milk",
+    "Brousse du Rove",
+    "16"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.dessin-288.svg",
+  "552": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.dessin-552.svg",
+  "600": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.dessin-600.svg",
+  "852": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.png",
+  "svg": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.svg",
+  "csv": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.csv",
+  "pdf": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.pdf",
+  "copy": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.copie.png",
+  "copyNight": "/chart-examples/ex-sunburst/fichiers/ex-sunburst.copie-nuit.png"
+ }
+}

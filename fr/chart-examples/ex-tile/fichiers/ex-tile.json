@@ -1,0 +1,219 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "21",
+  "slug": "ex-tile"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-tile/",
+  "embed": "/fr/chart-examples/embed/ex-tile/"
+ },
+ "framing": {
+  "title": "Le Danemark produit 87 kg de fromage par habitant, la France 28",
+  "subtitle": {
+   "html": "Fromage produit en 2024 rapporté à la population au 1er janvier.",
+   "text": "Fromage produit en 2024 rapporté à la population au 1er janvier."
+  }
+ },
+ "variables": {
+  "unit": "kg par habitant",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "moins de 10 kg",
+    "fill": "#EEEEEE"
+   },
+   {
+    "label": "10 à 19 kg",
+    "fill": "#C6D3E8"
+   },
+   {
+    "label": "20 à 29 kg",
+    "fill": "#91ABD2"
+   },
+   {
+    "label": "30 à 49 kg",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "50 kg ou plus",
+    "fill": "#123366"
+   }
+  ],
+  "notes": [
+   "Carte en tuiles : chaque aire est un carré de même taille ; les positions sont approchées.",
+   "Grille : Countries of Europe, d’après World Bank Official Boundaries (version 3, 2026), CC BY 4.0, faite le 2026-12-07."
+  ],
+  "perimeter": "les pays qui déclarent leur production de fromage à Eurostat, 2024"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, apro_mk_pobta (lait collecté et produits laitiers obtenus), fromage, milliers de tonnes ; demo_pjan (population au 1er janvier 2024), CC BY 4.0",
+   "date": "novembre 2026",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/apro_mk_pobta/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "country",
+   "kg per inhabitant"
+  ],
+  "rows": [
+   [
+    "Danemark",
+    "86,9"
+   ],
+   [
+    "Pays-Bas",
+    "56,2"
+   ],
+   [
+    "Irlande",
+    "50,7"
+   ],
+   [
+    "Estonie",
+    "47,9"
+   ],
+   [
+    "Chypre",
+    "44"
+   ],
+   [
+    "Lituanie",
+    "35,3"
+   ],
+   [
+    "Lettonie",
+    "30,2"
+   ],
+   [
+    "Allemagne",
+    "29,2"
+   ],
+   [
+    "France",
+    "28"
+   ],
+   [
+    "Pologne",
+    "28"
+   ],
+   [
+    "Autriche",
+    "25,6"
+   ],
+   [
+    "Grèce",
+    "24,6"
+   ],
+   [
+    "Italie",
+    "23"
+   ],
+   [
+    "Suisse",
+    "22,9"
+   ],
+   [
+    "Norvège",
+    "19,2"
+   ],
+   [
+    "Tchéquie",
+    "16,8"
+   ],
+   [
+    "Bulgarie",
+    "14,2"
+   ],
+   [
+    "Belgique",
+    "12,5"
+   ],
+   [
+    "Espagne",
+    "11,1"
+   ],
+   [
+    "Turquie",
+    "9,9"
+   ],
+   [
+    "Hongrie",
+    "9,5"
+   ],
+   [
+    "Slovaquie",
+    "8,5"
+   ],
+   [
+    "Croatie",
+    "8,2"
+   ],
+   [
+    "Serbie",
+    "7,9"
+   ],
+   [
+    "Slovénie",
+    "7,9"
+   ],
+   [
+    "Suède",
+    "7,8"
+   ],
+   [
+    "Portugal",
+    "7,8"
+   ],
+   [
+    "Roumanie",
+    "5,8"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-tile/fichiers/ex-tile.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-tile/fichiers/ex-tile.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-tile/fichiers/ex-tile.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-tile/fichiers/ex-tile.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-tile/fichiers/ex-tile.png",
+  "svg": "/fr/chart-examples/ex-tile/fichiers/ex-tile.svg",
+  "csv": "/fr/chart-examples/ex-tile/fichiers/ex-tile.csv",
+  "pdf": "/fr/chart-examples/ex-tile/fichiers/ex-tile.pdf",
+  "copy": "/fr/chart-examples/ex-tile/fichiers/ex-tile.copie.png",
+  "copyNight": "/fr/chart-examples/ex-tile/fichiers/ex-tile.copie-nuit.png"
+ }
+}

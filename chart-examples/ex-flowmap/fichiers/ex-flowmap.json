@@ -1,0 +1,164 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "25",
+  "slug": "ex-flowmap"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-flowmap/",
+  "embed": "/chart-examples/embed/ex-flowmap/"
+ },
+ "framing": {
+  "title": "Germany is still the first buyer of French cheese",
+  "subtitle": {
+   "html": "<b>691</b> thousand tonnes exported in 2024, <b>75</b>% of it to the EU; <b>116</b> to Germany.",
+   "text": "691 thousand tonnes exported in 2024, 75% of it to the EU; 116 to Germany."
+  }
+ },
+ "variables": {
+  "unit": "thousand tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "sign": "flow",
+    "label": "Flow of 116 thousand tonnes",
+    "shape": "arrow",
+    "stroke": "#2457A6",
+    "width": 16,
+    "swW": 36
+   },
+   {
+    "sign": "flow",
+    "label": "Flow of 29 thousand tonnes",
+    "shape": "arrow",
+    "stroke": "#2457A6",
+    "width": 4,
+    "swW": 36
+   }
+  ],
+  "notes": [
+   "Outlines: World Bank Official Boundaries, CC BY 4.0."
+  ],
+  "essential": [
+   "Outlines: World Bank Official Boundaries, CC BY 4.0."
+  ],
+  "perimeter": "the twelve largest European buyers; arrows to the centre of the visible part of each country"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, Comext DS-045409, French cheese exports (HS 0406), 2024, CC BY 4.0",
+   "date": "November 2026",
+   "link": "https://ec.europa.eu/eurostat/comext/newxtweb/",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  },
+  {
+   "words": "World Bank, Official Boundaries, CC BY 4.0",
+   "date": "November 2026",
+   "link": "https://datacatalog.worldbank.org/search/dataset/0038272",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "destination",
+   "kt 2024"
+  ],
+  "rows": [
+   [
+    "Germany",
+    "116"
+   ],
+   [
+    "Netherlands",
+    "97"
+   ],
+   [
+    "Spain",
+    "95"
+   ],
+   [
+    "Belgium",
+    "73"
+   ],
+   [
+    "United Kingdom",
+    "59"
+   ],
+   [
+    "Italy",
+    "39"
+   ],
+   [
+    "Luxembourg",
+    "35"
+   ],
+   [
+    "Denmark",
+    "15"
+   ],
+   [
+    "Switzerland",
+    "13"
+   ],
+   [
+    "Portugal",
+    "13"
+   ],
+   [
+    "Poland",
+    "10"
+   ],
+   [
+    "Sweden",
+    "7"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.dessin-288.svg",
+  "552": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.dessin-552.svg",
+  "600": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.dessin-600.svg",
+  "852": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.png",
+  "svg": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.svg",
+  "csv": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.csv",
+  "pdf": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.pdf",
+  "copy": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.copie.png",
+  "copyNight": "/chart-examples/ex-flowmap/fichiers/ex-flowmap.copie-nuit.png"
+ }
+}

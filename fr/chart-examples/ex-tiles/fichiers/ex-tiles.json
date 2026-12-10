@@ -1,0 +1,104 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "23",
+  "slug": "ex-tiles"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-tiles/",
+  "embed": "/fr/chart-examples/embed/ex-tiles/"
+ },
+ "framing": {
+  "title": "Les fromages AOP en quatre nombres",
+  "subtitle": {
+   "html": "Chiffres de 2024.",
+   "text": "Chiffres de 2024."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "les 46 fromages AOP, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO et ODG laitiers, Chiffres clés 2024 des produits sous SIQO, produits laitiers AOP et IGP, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "t",
+   "d",
+   "v"
+  ],
+  "rows": [
+   [
+    "46",
+    "fromages AOP dans la liste de 2024",
+    "fromages AOP"
+   ],
+   [
+    "202 503",
+    "tonnes vendues en 2024, tous fromages AOP",
+    "tonnes"
+   ],
+   [
+    "65 251",
+    "tonnes de Comté, le premier d’entre eux",
+    "Comté"
+   ],
+   [
+    "18 244",
+    "tonnes faites à la ferme",
+    "fermier"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.png",
+  "svg": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.svg",
+  "csv": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.csv",
+  "pdf": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.pdf",
+  "copy": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.copie.png",
+  "copyNight": "/fr/chart-examples/ex-tiles/fichiers/ex-tiles.copie-nuit.png"
+ }
+}

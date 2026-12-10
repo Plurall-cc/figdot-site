@@ -1,0 +1,104 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "23",
+  "slug": "ex-tiles"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-10",
+  "updated": "2026-12-10"
+ },
+ "address": {
+  "page": "/chart-examples/ex-tiles/",
+  "embed": "/chart-examples/embed/ex-tiles/"
+ },
+ "framing": {
+  "title": "French PDO cheese in four numbers",
+  "subtitle": {
+   "html": "2024 figures.",
+   "text": "2024 figures."
+  }
+ },
+ "variables": {
+  "unit": "tonnes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "the 46 French PDO cheeses, 2024"
+ },
+ "sources": [
+  {
+   "words": "CNAOL, INAO and dairy ODGs, Key figures 2024 for products under official quality signs, PDO and PGI dairy products, p. 4",
+   "date": "2024",
+   "link": "https://www.inao.gouv.fr/sites/default/files/2025-09/CNAOL_CHIFFRESCLES2024_VF.pdf",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "4a7ac4540d0b82874507be4701524aeb1f5d8a5b0a72b7cca3a436f333f9636f"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "t",
+   "d",
+   "v"
+  ],
+  "rows": [
+   [
+    "46",
+    "French PDO cheeses on the 2024 list",
+    "PDO cheeses"
+   ],
+   [
+    "202,503",
+    "tonnes sold in 2024, all PDO cheeses",
+    "tonnes"
+   ],
+   [
+    "65,251",
+    "tonnes of Comté, the first of them",
+    "Comté"
+   ],
+   [
+    "18,244",
+    "tonnes made on the farm",
+    "farmhouse"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-288.svg",
+  "552": "/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-552.svg",
+  "600": "/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-600.svg",
+  "852": "/chart-examples/ex-tiles/fichiers/ex-tiles.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-tiles/fichiers/ex-tiles.png",
+  "svg": "/chart-examples/ex-tiles/fichiers/ex-tiles.svg",
+  "csv": "/chart-examples/ex-tiles/fichiers/ex-tiles.csv",
+  "pdf": "/chart-examples/ex-tiles/fichiers/ex-tiles.pdf",
+  "copy": "/chart-examples/ex-tiles/fichiers/ex-tiles.copie.png",
+  "copyNight": "/chart-examples/ex-tiles/fichiers/ex-tiles.copie-nuit.png"
+ }
+}
