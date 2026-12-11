@@ -10,6 +10,7 @@
 // helpers fmtN and fillTemplate, the values at the end of bars, the values in
 // matrix cells. Formatting only: nothing here counts, filters or divides.
 
+
 export const LABELS = {
   en: {
     unit: "Unit", option: "Option", perimeter: "Perimeter", source: "Source", sources: "Sources",
@@ -123,6 +124,36 @@ function dateEn(stamp) {
   return d ? `${Number(d)} ${MONTHS_EN[Number(mo) - 1]} ${y}` : `${MONTHS_EN[Number(mo) - 1]} ${y}`;
 }
 
+// The other languages of the register: their labels from the engine's catalogues (engine/lib/i18n/labels/<tag>.json), a label they lack in
+// English (counted by labelFallbacks); numbers and dates by Intl, with the ICU of the runtime (its version is checked by the tests).
+const fallbackCount = new Map();
+export const labelFallbacks = () => Object.fromEntries(fallbackCount);
+// a language's labels, given by its catalogue (engine/lib/i18n/labels.mjs reads them in Node; the widget gives none)
+// format: the ICU formatter (engine/lib/i18n/icu.mjs), for the labels that count in languages with more plural forms than two
+let icuFormat = null;
+export function addLabels(tag, cat, { format } = {}) {
+  if (tag === "en" || tag === "fr") throw new Error(`labels: English and French are written in this file`);
+  if (format) icuFormat = format;
+  const out = {}; let gone = 0;
+  for (const k of Object.keys(LABELS.en)) { if (typeof cat[k] === "string" && cat[k].trim()) out[k] = cat[k]; else { out[k] = LABELS.en[k]; gone++; } }
+  if (gone) fallbackCount.set(tag, gone); else fallbackCount.delete(tag);
+  LABELS[tag] = out;
+}
+const intlDates = new Map();
+const dtf = (tag, o) => { const k = `${tag}|${JSON.stringify(o)}`; if (!intlDates.has(k)) intlDates.set(k, new Intl.DateTimeFormat(tag, { timeZone: "UTC", ...o })); return intlDates.get(k); };
+const utc = (y, m = 1, d = 1) => new Date(Date.UTC(y, m - 1, d));
+function dateIntl(tag) {
+  return stamp => {
+    const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?/.exec(String(stamp));
+    if (!m) throw new Error(`date not understood: ${stamp}`);
+    const [, y, mo, d] = m;
+    if (!mo) return y;
+    return d ? dtf(tag, { day: "numeric", month: "long", year: "numeric" }).format(utc(+y, +mo, +d)) : dtf(tag, { month: "long", year: "numeric" }).format(utc(+y, +mo));
+  };
+}
+const monthsShortOf = tag => Array.from({ length: 12 }, (_, i) => dtf(tag, { month: "short" }).format(utc(2026, i + 1, 1)));
+const weekdaysShortOf = tag => Array.from({ length: 7 }, (_, i) => dtf(tag, { weekday: "short" }).format(utc(2026, 6, 1 + i)));   // 1 June 2026 is a Monday
+
 // conf: undefined | "en" | "fr" | { lang, numbers?, labels? }. A language the
 // engine does not ship must give every label and its number format.
 export function makeLocale(conf) {
@@ -133,7 +164,7 @@ export function makeLocale(conf) {
   const labels = { ...(base || {}), ...(c.labels || {}) };
   const missing = Object.keys(LABELS.en).filter(k => !labels[k] || !String(labels[k]).trim());
   if (missing.length) throw new Error(`locale ${lang}: missing labels ${missing.join(", ")}`);
-  const numbers = c.numbers || NUMBERS[lang];
+  const numbers = c.numbers || NUMBERS[lang] || (LABELS[lang] ? lang : null);
   if (!numbers) throw new Error(`locale ${lang}: no number format (give "numbers", for example "de-DE")`);
   const plain = new Intl.NumberFormat(numbers);
   const fixed = new Map();
@@ -144,19 +175,28 @@ export function makeLocale(conf) {
     if (!fixed.has(decimals)) fixed.set(decimals, new Intl.NumberFormat(numbers, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }));
     return minus(fixed.get(decimals).format(Number(v)));
   };
-  const fr = lang === "fr";
+  const fr = lang === "fr", other = lang !== "en" && !fr && !!LABELS[lang], dateOther = other ? dateIntl(lang) : null;
   // la phrase de date d'une source ; une année ou un mois seuls ont leur propre tournure quand la langue en a une (« Données de 2025. »,
   // jamais « Données au 2025. »)
-  const asOf = stamp => (labels.as_of_period && !/^\d{4}-\d{2}-\d{2}/.test(String(stamp)) ? labels.as_of_period : labels.as_of).replace("{date}", (fr ? dateFr : dateEn)(stamp));
+  const dateLong = fr ? dateFr : other ? dateOther : dateEn;
+  const asOf = stamp => (labels.as_of_period && !/^\d{4}-\d{2}-\d{2}/.test(String(stamp)) ? labels.as_of_period : labels.as_of).replace("{date}", dateLong(stamp));
+  // a label that counts: « {n} file » / « {n} files » in English and French ; in the other languages the « _other » label may be an ICU
+  // plural message ({n, plural, one {…} few {…} other {…}}), chosen by the CLDR rules of the language
+  const countLabel = (base, n, extra = {}) => {
+    const one = labels[`${base}_one`], many = labels[`${base}_other`] ?? labels[base];
+    if (other && icuFormat && /\{n, *plural,/.test(many)) return icuFormat(many, { ...extra, n }, { lang, num: formatNumber });
+    return (n === 1 && one ? one : many).replace("{n}", formatNumber(n));
+  };
   return Object.freeze({
     asOf,
     lang, numbers, labels: Object.freeze(labels),
     formatNumber,
-    formatDate: fr ? dateFr : dateEn,
-    formatDateShort: stamp => dateShort(stamp, fr ? SHORT_FR : SHORT_EN),
+    formatDate: dateLong,
+    countLabel,
+    formatDateShort: other ? (stamp => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(stamp)); if (!m) throw new Error(`date not understood: ${stamp}`); return dtf(lang, { day: "numeric", month: "short", year: "numeric" }).format(utc(+m[1], +m[2], +m[3])).replace(/ /g, NBSP); }) : stamp => dateShort(stamp, fr ? SHORT_FR : SHORT_EN),
     // les mois et les jours abrégés, du lundi au dimanche : les têtes d'un calendrier
-    monthsShort: Object.freeze(fr ? SHORT_FR : SHORT_EN),
-    weekdaysShort: Object.freeze(fr ? ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]),
+    monthsShort: Object.freeze(other ? monthsShortOf(lang) : fr ? SHORT_FR : SHORT_EN),
+    weekdaysShort: Object.freeze(other ? weekdaysShortOf(lang) : fr ? ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]),
     typo: fr ? typoFr : s => String(s),
     // "Unit: x" / "Unité : x"
     colon: fr ? NBSP + ": " : ": ",

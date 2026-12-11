@@ -68,8 +68,8 @@ export const sourceName = s => String(s.issuer && s.title ? `${s.issuer} \u2014 
 export function sourceLine(s, locale = EN) {
   const L = locale.labels, n = k => locale.formatNumber(k);
   const date = s.as_of ? locale.asOf(s.as_of) : s.undated === "reading" ? L.source_access_undated : L.undated;
-  const addresses = s.page_links?.length ? L[s.page_links.length === 1 ? "source_links_one" : "source_links"].replace("{n}", n(s.page_links.length)) : "";
-  const files = s.links?.length ? stop(L[s.links.length === 1 ? "source_files_one" : "source_files_other"].replace("{n}", n(s.links.length))) : "";
+  const addresses = s.page_links?.length ? locale.countLabel("source_links", s.page_links.length) : "";
+  const files = s.links?.length ? stop(locale.countLabel("source_files", s.links.length)) : "";
   const frozen = s.frozen ? L.frozen_on.replace("{date}", locale.formatDateShort(s.frozen)) : "";
   // un fond de carte : la mention que sa licence exige, mot pour mot, puis sa catégorie et sa fraîcheur en clair
   const said = s.attribution ? stop(s.attribution) : "";
