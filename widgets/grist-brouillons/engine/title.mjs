@@ -3,12 +3,26 @@
 // The title of a figure, dressed by its charter: its typeface and weight, capitals or small capitals, colour, letter-spacing, size, a line above it
 // (the eyebrow), and a line or a band under words that the figure names. The words stay the figure's: what is read aloud, copied or searched is
 // the title as it is written. A charter that says nothing here (composition.title beyond its colour, style.type.title) draws as it always did.
-import { readableOn } from "./color.mjs";
+import { mix, readableOn } from "./color.mjs";
 import { esc, n1, rect } from "./svg.mjs";
 import { rolesOf } from "./theme-core.mjs";
 
 export const CASES = ["normal", "uppercase", "small_caps"], SMALL = 0.8;   // a small capital is 0.8 of the capital
 export const MARKS = { under: 0.08, behind: 0.42 };                        // the thickness of a mark, in parts of the size, when the charter gives none
+// sans style : la marque de la charte (titre), le souligné (phrase)
+export const MARK_STYLES = { underline: { position: "under", thickness: MARKS.under }, highlight: { position: "behind", thickness: 0.9 }, half_highlight: { position: "behind", thickness: MARKS.behind } };
+export const markText = m => (typeof m === "string" ? m : m?.text);
+export const markStyleOf = m => (typeof m === "string" ? null : m?.style ?? null);
+// l'encre : celle de la charte, sinon l'accent
+export function markInk(T, style) {
+  const own = T.title?.mark, pos = MARK_STYLES[style]?.position ?? "under", accent = rolesOf(T).accent;
+  if (own?.color && (own.position ?? "behind") === pos) return own.color;
+  return pos === "under" ? readableOn(accent, T.color.paper) : mix(accent, T.color.paper, 0.62);
+}
+export function markBox(style, base, size, thickness = MARK_STYLES[style].thickness, position = MARK_STYLES[style].position) {
+  const h = thickness * size;
+  return { y: position === "under" ? base + 0.1 * size : base + 0.14 * size - h, h };
+}
 
 // what the charter asks for, completed; null when it asks for nothing
 export function titleStyle(T) {
@@ -26,20 +40,13 @@ export function titleStyle(T) {
 export const eyebrowInk = T => T.title?.eyebrow?.color ?? (titleStyle(T) ? T.color.title : readableOn(rolesOf(T).accent, T.color.paper));
 export const eyebrowStyle = T => ({ color: eyebrowInk(T), case: T.title?.eyebrow?.case ?? "uppercase", spacing: T.title?.eyebrow?.letter_spacing ?? 0 });
 
-// The short line and the marked words of a figure, as its file gives them: what is wrong with them, or null. An import refuses them before anything is drawn.
-export function headProblem({ title, eyebrow, title_marks, title_keys }, name = "figure") {
-  if (eyebrow != null && (typeof eyebrow !== "string" || !eyebrow.trim() || eyebrow.length > 60)) return `${name}: eyebrow is a short text (60 characters at most)`;
-  if (title_keys != null) try { keyRanges(String(title ?? ""), title_keys, name); } catch (e) { return e.message; }
-  if (title_marks == null) return null;
-  if (!Array.isArray(title_marks) || title_marks.length > 6 || title_marks.some(m => typeof m !== "string" || !m.trim())) return `${name}: title_marks is a list of words of the title (six at most)`;
-  try { markRanges(String(title ?? ""), title_marks, name); return null; } catch (e) { return e.message; }
-}
 // the words of the title that the figure marks, as ranges of characters; a phrase that the title does not have is an error
 export function markRanges(title, marks, name = "figure") {
   const letter = c => c != null && /[\p{L}\p{N}]/u.test(c), out = [];
-  for (const m of marks || []) {
+  for (const mk of marks || []) {
+    const m = markText(mk), style = markStyleOf(mk);
     let at = -1, found = false;
-    while ((at = title.indexOf(m, at + 1)) >= 0) if (!letter(title[at - 1]) && !letter(title[at + m.length])) { out.push([at, at + m.length]); found = true; }
+    while ((at = title.indexOf(m, at + 1)) >= 0) if (!letter(title[at - 1]) && !letter(title[at + m.length])) { out.push(style ? [at, at + m.length, style] : [at, at + m.length]); found = true; }
     if (!found) throw new Error(`${name}: title_marks « ${m} » is not in the title « ${title} »`);
   }
   if (out.length > 12) throw new Error(`${name}: title_marks marks ${out.length} places of the title; twelve at most`);
@@ -73,7 +80,7 @@ function runsOf(st, text, ranges, lang, keys = []) {
   let i = 0;
   for (const ch of text) {
     const small = st.case === "small_caps" && ch !== ch.toLocaleUpperCase(lang) && ch === ch.toLocaleLowerCase(lang), shown = st.case === "normal" ? ch : ch.toLocaleUpperCase(lang);
-    const size = small ? st.size * SMALL : st.size, marked = ranges.some(([a, b]) => i >= a && i < b), space = isSpace(ch), key = keys.findIndex(k => i >= k.range[0] && i < k.range[1]);
+    const size = small ? st.size * SMALL : st.size, marked = (rg => (rg ? rg[2] ?? true : false))(ranges.find(([a, b]) => i >= a && i < b)), space = isSpace(ch), key = keys.findIndex(k => i >= k.range[0] && i < k.range[1]);
     let w = 0; for (const c of shown) w += (M[c] ?? M._fallback ?? M.n) / 1000 * size + st.spacing * st.size;
     const last = out.at(-1);
     if (last && last.size === size && last.marked === marked && last.space === space && last.key === key) { last.text += space ? "" : shown; if (!space) last.w += w; } else out.push({ text: space ? " " : shown, size, marked, space, w, key });
@@ -111,7 +118,8 @@ export function titleSvg(T, text, marks, { x, y, room, lang, keys = [] }) {
   };
   lines.forEach((runs, k) => {
     const basel = y + st.size + k * lead;
-    if (st.mark) bands(runs, basel, r => r.marked, () => st.mark.color, st.mark.position, st.mark.thickness);
+    if (st.mark) bands(runs, basel, r => r.marked === true, () => st.mark.color, st.mark.position, st.mark.thickness);
+    for (const [s, k] of Object.entries(MARK_STYLES)) bands(runs, basel, r => r.marked === s, () => markInk(T, s), k.position, k.thickness);
     if (keys.length) {
       const look = r => (r.key >= 0 ? keys[r.key].look : null);
       bands(runs, basel, r => look(r)?.mode === "mark", r => look(r).color, "behind", T.title?.mark?.position === "behind" ? st.mark.thickness : MARKS.behind);
@@ -127,7 +135,7 @@ export function titleSvg(T, text, marks, { x, y, room, lang, keys = [] }) {
 // ---------- on a page ----------
 // the title as it is written, its marked words in a span; capitals are a matter of style
 export const titleHtml = (text, ranges, esc, keys = []) => {
-  const spans = [...(ranges || []).map(([a, b]) => ({ a, b, open: '<span class="fd-tm">' })), ...keys.map(k => ({ a: k.range[0], b: k.range[1], open: k.look.mode === "text"
+  const spans = [...(ranges || []).map(([a, b, s]) => ({ a, b, open: s ? `<span class="fd-ts fd-ts-${s}">` : '<span class="fd-tm">' })), ...keys.map(k => ({ a: k.range[0], b: k.range[1], open: k.look.mode === "text"
     ? `<span class="fd-tk" style="color:${k.look.color};text-decoration:underline;text-decoration-color:${k.look.color};text-decoration-thickness:${MARKS.under}em;text-underline-offset:.1em">`
     : `<span class="fd-tk" style="background:linear-gradient(${k.look.color},${k.look.color}) 0 calc(50% + ${Math.round((0.49 - MARKS.behind / 2) * 1000) / 1000}em)/100% ${MARKS.behind}em no-repeat">` }))].sort((p, q) => p.a - q.a);
   let out = "", at = 0;
@@ -143,3 +151,19 @@ export function titleCss(T, scope = ".fd") {
       : `${scope} .fd-tm{background:linear-gradient(${m.color},${m.color}) 0 calc(50% + ${em(0.49 - m.thickness / 2)})/100% ${em(m.thickness)} no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}`);
 }
 export const eyebrowCss = (T, scope = ".fd") => { const e = eyebrowStyle(T); return `\n${scope} .fd-num{font-size:${T.type.size.label}px;font-weight:${T.type.weight.bold};${caseCss(e.case)}${e.spacing ? `letter-spacing:${e.spacing}em;` : ""}color:${e.color};margin:0 0 ${T.space.inline / 4}px}`; };
+
+// les runs d'une phrase recoupés à ses mots marqués ; un mot absent ne se marque pas
+export function markRuns(runs, marks, typo = x => x) {
+  if (!marks?.length) return runs;
+  const text = runs.map(r => r.text).join(""), letter = c => c != null && /[\p{L}\p{N}]/u.test(c), at = new Array(text.length).fill(null);
+  for (const mk of marks.slice(0, 6)) {
+    const m = typo(markText(mk) ?? ""), style = markStyleOf(mk) ?? "underline"; if (!m.trim()) continue;
+    let i = -1; while ((i = text.indexOf(m, i + 1)) >= 0) if (!letter(text[i - 1]) && !letter(text[i + m.length])) for (let k = i; k < i + m.length; k++) at[k] ??= style;
+  }
+  const out = []; let p = 0;
+  for (const r of runs) for (let k = 0; k < r.text.length; k++, p++) {
+    const mark = at[p], last = out.at(-1);
+    if (last && last.bold === r.bold && last.mark === mark && last.from === r) last.text += r.text[k]; else out.push({ text: r.text[k], bold: r.bold, mark, from: r });
+  }
+  return out.map(({ from, mark, ...r }) => (mark ? { ...r, mark } : r));
+}

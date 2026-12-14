@@ -15,5 +15,6 @@ for(const w of want){const c=alts[w]?w:alts[w.split("-")[0]]?w.split("-")[0]:nul
 if(!pick||shut.includes(pick))return;const tag=Object.keys(W).find(t=>t.toLowerCase()===pick)||"en",[say,read,close]=W[tag];
 const b=document.createElement("div");b.className="svc-hint";b.lang=tag;b.innerHTML='<div class="in"><span></span><a class="button"></a><button type="button"></button></div>';
 b.querySelector("span").textContent=say;const a=b.querySelector("a");a.textContent=read+" \u2192";a.href=alts[pick];a.hreflang=tag;
-const x=b.querySelector("button");x.textContent="\u00d7";x.setAttribute("aria-label",close);x.addEventListener("click",()=>{b.remove();try{shut.push(pick);localStorage.setItem(K,JSON.stringify(shut))}catch{}});
-document.body.prepend(b);});})();
+const x=b.querySelector("button");x.textContent="\u00d7";x.setAttribute("aria-label",close);x.addEventListener("click",()=>{b.remove();room("");try{shut.push(pick);localStorage.setItem(K,JSON.stringify(shut))}catch{}});
+const room=v=>{d.style.scrollPaddingBottom=v;document.body.style.paddingBottom=v;};
+document.body.prepend(b);room(b.offsetHeight+"px");});})();

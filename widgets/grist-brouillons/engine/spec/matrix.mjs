@@ -75,8 +75,10 @@ export function drawMatrix(encoded, spec, theme, { width, target = "internal", l
       ? text(cx, headH - S.inline, c, { "font-size": fsSmall, fill: C[X.secondary], "text-anchor": "middle", "data-fit": n1(colRoom) })
       : text(0, 0, c, { "font-size": fsSmall, fill: C[X.secondary], transform: `translate(${n1(cx + fsSmall / 3)},${n1(headH - S.inline / 2)}) rotate(-90)` }));
   });
+  const anchors = [];   // où se pose une note ancrée à une rangée : sa dernière case
   rows.forEach((r, i) => {
     const y = headH + i * cellH;
+    anchors.push({ x: labelW + (cols.length - 1) * cellW + gap, y: y + gap, w: cellW - 2 * gap, h: cellH - 2 * gap, row: r });
     const label = ellipsis(T, r, labelRoom, fs, W.regular);
     parts.push(text(0, y + cellH / 2 + fs * 0.35, label, { "font-size": fs, fill: C[X.label], "data-fit": n1(labelRoom) }));
     cols.forEach((c, j) => {
@@ -105,5 +107,5 @@ export function drawMatrix(encoded, spec, theme, { width, target = "internal", l
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${n1(height)}" `
     + `viewBox="0 0 ${n1(width)} ${n1(height)}" font-family="${esc(familyFor(T, target))}">`
     + parts.join("") + `</svg>`;
-  return { svg, width, height, legend, ramp: spec.scale.palette !== "theme:data.diverging" };
+  return { svg, width, height, legend, ramp: spec.scale.palette !== "theme:data.diverging", anchors };
 }

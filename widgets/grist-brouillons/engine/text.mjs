@@ -51,7 +51,7 @@ export function wrapRuns(theme, runs, room, size, weights = { regular: 400, bold
   const words = [];
   for (const r of runs) {
     const parts = String(r.text).split(/([ \t\n\r]+)/);
-    for (const p of parts) if (p !== "") words.push({ text: p, bold: !!r.bold, space: /^[ \t\n\r]+$/.test(p) });
+    for (const p of parts) if (p !== "") words.push({ text: p, bold: !!r.bold, space: /^[ \t\n\r]+$/.test(p), ...(r.mark ? { mark: r.mark } : {}) });
   }
   // un mot va jusqu'à l'espace suivante, même quand sa graisse change en route : « 59 % », « (−23 %) » ne se coupent pas après le nombre en gras
   const glued = words.map((x, i) => !x.space && i > 0 && !words[i - 1].space);
@@ -59,7 +59,7 @@ export function wrapRuns(theme, runs, room, size, weights = { regular: 400, bold
   let line = [], width = 0;
   const w = x => textWidth(theme, x.space ? " " : x.text, size, x.bold ? weights.bold : weights.regular);
   for (const [i, x] of words.entries()) {
-    if (x.space) { if (line.length) { line.push({ text: " ", bold: x.bold, space: true }); width += w(x); } continue; }
+    if (x.space) { if (line.length) { line.push({ text: " ", bold: x.bold, space: true, ...(x.mark ? { mark: x.mark } : {}) }); width += w(x); } continue; }
     const ww = w(x); let whole = ww; for (let k = i + 1; glued[k]; k++) whole += w(words[k]);
     // une tolérance d'arrondi : un texte dont la colonne a été mesurée sur lui-même (barres empilées) ne passe plus à la ligne pour un millième de pixel
     if (line.length && !glued[i] && width + whole > room + 1e-6) {
@@ -73,7 +73,7 @@ export function wrapRuns(theme, runs, room, size, weights = { regular: 400, bold
   // merge adjacent runs of the same weight
   return lines.map(l => l.reduce((acc, x) => {
     const last = acc[acc.length - 1];
-    if (last && last.bold === x.bold) last.text += x.text; else acc.push({ text: x.text, bold: x.bold });
+    if (last && last.bold === x.bold && last.mark === x.mark) last.text += x.text; else acc.push({ text: x.text, bold: x.bold, ...(x.mark ? { mark: x.mark } : {}) });
     return acc;
   }, []));
 }

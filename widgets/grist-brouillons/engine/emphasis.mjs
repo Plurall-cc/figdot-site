@@ -15,7 +15,10 @@ import { contrast, mix } from "./color.mjs";
 export const OTHERS = [15, 25, 40];
 export const POINTS_MAX = 12;
 export const EMPHASIS_KEYS = ["highlight", "colors", "points"];
-export const EMPHASIS_FORMS = ["scatter", "bars", "slope"];
+export const EMPHASIS_FORMS = ["scatter", "bars", "slope", "timeseries", "grouped", "stacked", "pie", "waffle", "treemap", "sunburst", "seats", "range", "interval", "bullet",
+  "arrow", "multiples", "box", "violin", "circle_grid", "map", "symbol_map", "dorling"];
+// les formes où la couleur porte une valeur : une couleur déclarée y ferait mentir la figure ; la mise en valeur y est un contour et un nom
+export const VALUE_COLOUR_FORMS = ["map", "tile_map", "matrix", "calendar", "histogram", "waterfall"];
 
 // la couleur d'un rôle de la charte : un rôle des données (data.<rôle>), ou un rang de la palette catégorielle (palette.<n>, à partir de 1)
 export function roleColor(T, role) {
@@ -70,3 +73,14 @@ export function emphasisLegend(E, kept, T) {
   if (E.highlight.others_label) out.push([E.highlight.others_label, mix(T.color.paper, T.color.ink_4 ?? kept, E.highlight.others / 100)]);
   return out;
 }
+// une marque qui tient à plusieurs lignes (une barre d'un groupe et d'une série, une part d'un ensemble) : gardée si l'une d'elles l'est ;
+// la couleur déclarée de la première ligne désignée. Sans mise en valeur, la couleur de la forme, telle quelle
+export function tinter(E, T, typo = x => x) {
+  if (!E) return (labels, c) => c;
+  return (labels, c) => {
+    const looks = [].concat(labels).filter(l => l != null).map(l => lookOf(E, { label: l }, c, T, typo));
+    return (looks.find(x => !x.faded && x.fill !== c) ?? looks.find(x => !x.faded) ?? looks[0] ?? { fill: c }).fill;
+  };
+}
+// une ligne que la mise en valeur ou une couleur désigne
+export const named = (E, label, typo = x => x) => !!E && ((!!E.highlight && selects(E.highlight.select, { label }, typo)) || (E.colors ?? []).some(c => selects(c.select, { label }, typo)));

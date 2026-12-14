@@ -18,7 +18,7 @@
  "publicity": {
   "state": "public",
   "since": "2026-12-09",
-  "updated": "2026-12-09"
+  "updated": "2026-12-14"
  },
  "address": {
   "page": "/cobre-panama/ores-and-metals-economies/",
@@ -47,16 +47,16 @@
    "date": "11 November 2026",
    "link": "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN",
    "licence": null,
-   "frozen": "2026-12-09T10:30:00Z",
+   "frozen": "2026-12-14T10:30:00Z",
    "fingerprints": [
     {
      "sha256": "f73bc5dbc3baea8fe939e75c12cac587e72a1fd6099c2e3ea8e107e9c4b7eb48"
     },
     {
-     "sha256": "7634468bea0e248bd35fc7f39bbc68afe096b96500e18c233c0bf335de22dfaf"
+     "sha256": "b6c96b5c2b8467e9282c63b8e29d776798647c5fa1ac939d0b4f08ea0d5e3732"
     },
     {
-     "sha256": "1a6acdb7fcb3a8d15a8b254579b1c0739aa18dc26eeed7d813fc437c5575010b"
+     "sha256": "f817f4fb823d9ff45ec1ffc8dcc124fc75d3501a328fce770730dd8c647ec97f"
     }
    ]
   }

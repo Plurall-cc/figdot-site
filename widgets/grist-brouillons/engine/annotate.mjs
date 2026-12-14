@@ -148,12 +148,18 @@ function positioned(ax, ay, w, h, gap, pos, off, size) {
   const x = dx > 0 ? ax + d : dx < 0 ? ax - d - w : ax - w / 2, y = dy > 0 ? ay + d : dy < 0 ? ay - d - h : ay - h / 2;
   return { p: [x, y], leader: off > 0 };
 }
+// pointe de flèche en (x, y) venue de (fx, fy), ou point
+export function leaderTip(kind, x, y, fx, fy, ink, sw) {
+  if (kind === "dot") return `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(1.6, sw * 2.2))}" fill="${ink}" data-annotation="tip"/>`;
+  const d = Math.hypot(x - fx, y - fy) || 1, ux = (x - fx) / d, uy = (y - fy) / d, L = Math.max(5, sw * 6), H = L * 0.45, bx = x - ux * L, by = y - uy * L;
+  return `<path d="M${n1(x)} ${n1(y)}L${n1(bx - uy * H)} ${n1(by + ux * H)}L${n1(bx + uy * H)} ${n1(by - ux * H)}Z" fill="${ink}" data-annotation="tip"/>`;
+}
 const leaderEnd = (b, ax, ay) => [Math.min(Math.max(ax, b.x), b.x + b.w), Math.min(Math.max(ay, b.y), b.y + b.h)];
 
 // Les annotations et les repères, posés sur le dessin rendu. `decl` : { annotations, marks, scaleEnds } tels que la figure les déclare
 // (déjà validés contre sa table) ; rend le dessin complété : le SVG, les notes (essentielles), les boîtes des étiquettes, et ce que le texte
 // alternatif doit dire.
-export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
+export function decorate(drawing, decl, theme, { locale, name = "figure", editor = false }) {
   const anns = decl.annotations || [], marks = decl.marks || [], ends = decl.scaleEnds || null;
   if (!anns.length && !marks.length && !ends) return drawing;
   const T = theme, C = T.color, F = T.figure, Z = T.type.size, W = T.type.weight, S = T.space;
@@ -228,9 +234,10 @@ export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
     }
   }
   // ---- les annotations ----
-  for (const a of anns) {
-    const at = drawing.anchorOf?.(a.anchor);
-    if (!drawing.anchorOf) throw new Error(`${name}: annotations are anchored to a datum, and this shape does not place them (annotations: bars, time series, scatter plot, slope, waterfall, range bars, dual axis)`);
+  const anchorOf = anns.length ? drawing.anchorOf ?? anchorFromHovers(drawing, locale) : null;
+  for (const [ni, a] of anns.entries()) {
+    if (!anchorOf) throw new Error(`${name}: annotations are anchored to a mark, and this drawing has none to anchor them to`);
+    const at = anchorOf(a.anchor);
     if (!at) throw new Error(`${name}: the annotation « ${a.text} » is anchored to ${JSON.stringify(a.anchor)}, which is not drawn in the figure`);
     const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), w = textWidth(T, label, fsS, weight), h = leadS;
     const [ax, ay] = at, tries = a.position ? [positioned(ax, ay, w, h, gap, a.position, a.offset ?? 0, fsS), ...candidates(ax, ay, w, h, gap)] : candidates(ax, ay, w, h, gap);
@@ -243,10 +250,13 @@ export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
       if (found.leader) {
         const [lx, ly] = leaderEnd(b, ax, ay);
         // en équerre : d'abord à la verticale de la donnée, puis à l'horizontale jusqu'à la note
-        if (a.connector === "elbow" && Math.abs(lx - ax) > 1 && Math.abs(ly - ay) > 1) above.push(`<path d="M${n1(ax)} ${n1(ay)}V${n1(ly)}H${n1(lx)}" fill="none" stroke="${look.stroke}" stroke-width="${look["stroke-width"]}" data-annotation="leader"/>`);
+        const elbow = a.connector === "elbow" && Math.abs(lx - ax) > 1 && Math.abs(ly - ay) > 1;
+        if (elbow) above.push(`<path d="M${n1(ax)} ${n1(ay)}V${n1(ly)}H${n1(lx)}" fill="none" stroke="${look.stroke}" stroke-width="${look["stroke-width"]}" data-annotation="leader"/>`);
         else above.push(line(ax, ay, lx, ly, look));
+        // le bout du trait, sur la donnée
+        if (a.connector_end === "arrow" || a.connector_end === "dot") above.push(leaderTip(a.connector_end, ax, ay, elbow ? ax : lx, ly, C[F.text.secondary], T.stroke.hairline));
       }
-      above.push(text(n1(b.x), n1(b.y + fsS), label, { ...sec, fill: C[F.text.label], ...(a.strong ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", "data-fit": n1(w + 1) }));
+      above.push(text(n1(b.x), n1(b.y + fsS), label, { ...sec, fill: C[F.text.label], ...(a.strong ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(w + 1) }));
       placed.push(b); spoken.push({ kind: "annotation", a });
     } else if (a.small_screens === "hide") spoken.push({ kind: "annotation", a });
     else pending.push({ text: label, at, annotation: a });
@@ -274,6 +284,41 @@ export function decorate(drawing, decl, theme, { locale, name = "figure" }) {
   out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
     : locale.typo(locale.labels[s.kind === "band" ? "band_said" : s.kind === "box" ? "box_said" : "mark_said"].replace("{label}", () => s.m.label).replace("{at}", () => String(s.m.at ?? "")).replace("{from}", () => String(s.m.from ?? "")).replace("{to}", () => String(s.m.to ?? "")))))];
   return out;
+}
+// Une forme qui ne place pas ses notes : la marque qu'elle dit être la ligne (la boîte de son survol, donnée par la forme ou lue sur ses
+// marques titrées), dont le texte commence par le libellé ; avec une date, celle qui la porte ; sinon la plus à droite (la fin d'une série).
+// La note se pose au milieu du haut de la boîte.
+// les marques titrées d'un dessin (<rect>, <circle> ou <path> qui portent un <title>) : leur boîte et leur texte, comme le survol les lit
+const attrOf = (a, k) => { const m = new RegExp(`\\s${k}="([^"]*)"`).exec(a); return m ? m[1] : null; };
+const unesc = t => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+function titledMarks(svg) {
+  const out = [];
+  for (const [, tag, a, t] of String(svg).matchAll(/<(rect|circle|path)\b([^>]*)><title>([^<]*)<\/title><\/\1>/g)) {
+    const num = k => Number(attrOf(a, k) ?? 0); let b;
+    if (tag === "rect") b = { x: num("x"), y: num("y"), w: num("width"), h: num("height") };
+    else if (tag === "circle") { const r = num("r"); b = { x: num("cx") - r, y: num("cy") - r, w: 2 * r, h: 2 * r }; }
+    else { const pts = pathPoints(attrOf(a, "d") ?? "").flatMap(sp => sp.pts); if (!pts.length) continue; const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); b = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; }
+    out.push({ ...b, text: unesc(t) });
+  }
+  return out;
+}
+function anchorFromHovers(drawing, locale) {
+  const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);
+  if (!hs.length) return null;
+  return a => {
+    const key = a?.row ?? a?.column, date = a?.date != null ? String(a.date) : null;
+    if (key == null && date == null) return null;
+    const l = key == null ? null : locale.typo(String(key)), low = l?.toLowerCase();
+    // un libellé donné par la forme (row, une chaîne) fait foi ; sinon le début du texte, la meilleure suite d'abord : « Korea: 2 » avant
+    // « Korea, Rep.: 4 », avant « Korea (North): 1 » ; un rang entier est celui d'une vue combinée, jamais un libellé
+    const rank = t => { if (typeof t !== "string" || !t.startsWith(l)) return 9; const r = t.slice(l.length); return /^(?:$|\s*[:›→])/.test(r) ? 0 : /^\s*,/.test(r) ? 1 : /^\s*\(/.test(r) ? 2 : 9; };
+    const byRow = l == null ? [] : hs.filter(h => typeof h.row === "string" && h.row.toLowerCase() === low), best = l == null ? 9 : Math.min(...hs.map(h => rank(h.text)));
+    const own = l == null ? hs : byRow.length ? byRow : best < 9 ? hs.filter(h => typeof h.row !== "string" && rank(h.text) === best) : [];
+    const dated = date != null ? own.filter(h => h.date === date || String(h.text).includes(locale.typo(date))) : own;
+    if (date != null && !dated.length && l == null) return null;
+    const h = (dated.length ? dated : own).reduce((m, x) => (!m || x.x + x.w > m.x + m.w ? x : m), null);
+    return h ? [h.x + h.w / 2, h.y] : null;
+  };
 }
 const anchorWords = a => [a.row, a.date, a.column].filter(x => x != null).join(", ");
 function leaderBlocked(b, ax, ay, occ, placed) {

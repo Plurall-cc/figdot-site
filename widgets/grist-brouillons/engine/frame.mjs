@@ -8,7 +8,7 @@
 // theme token; every label comes from the collection's locale.
 import { textWidth, wrapRuns, wrapText, htmlToRuns } from "./text.mjs";
 import { familyFor } from "./theme-core.mjs";
-import { eyebrowStyle, titleStyle, titleSvg } from "./title.mjs";
+import { eyebrowStyle, markBox, markInk, markRuns, titleStyle, titleSvg } from "./title.mjs";
 import { esc, n1, rect, line, attrs } from "./svg.mjs";
 import { EN } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
@@ -187,7 +187,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
         if (e.spacing) F.bits.push("</g>");
         F.y += S.inline / 4;
       }
-      if (titleStyle(T) || keys?.length) { const t = titleSvg(T, title, marks, { x: F.x, y: F.y, room: F.inner, lang: locale.lang, keys: keys ?? [] }); F.bits.push(t.svg); F.y += t.height; }
+      if (titleStyle(T) || keys?.length || marks?.some(m => m[2])) { const t = titleSvg(T, title, marks, { x: F.x, y: F.y, room: F.inner, lang: locale.lang, keys: keys ?? [] }); F.bits.push(t.svg); F.y += t.height; }
       else lineBlock(F, wrapRuns(T, [{ text: title, bold: true }], F.inner, Z.title, W), Z.title, titleLead, C.title,
         { regular: W.bold, bold: W.bold });
       if (!ST.plain) { const m = Math.min(S.inline / 2, F.x); F.bits.push(ST.cartouche(F.x - m, top - S.inline / 2, F.inner + 2 * m, F.y - top + S.inline)); }
@@ -195,7 +195,16 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     },
     sentence(F) {
       const sentLead = Math.round(Z.sentence * L.text);
-      const sentence = wrapRuns(T, htmlToRuns(result.subtitle.html), F.inner, Z.sentence, W);
+      const sentence = wrapRuns(T, markRuns(htmlToRuns(result.subtitle.html), meta.sentence_marks, locale.typo), F.inner, Z.sentence, W);
+      // les mots marqués (sentence_marks), derrière le texte
+      sentence.forEach((runs, i) => {
+        let x = F.x; const base = F.y + Z.sentence + i * sentLead;
+        for (const r of runs) {
+          const w = textWidth(T, r.text, Z.sentence, r.bold ? W.bold : W.regular);
+          if (r.mark && r.text.trim()) { const b = markBox(r.mark, base, Z.sentence); F.bits.push(rect(x, b.y, w, b.h, { fill: markInk(T, r.mark) })); }
+          x += w;
+        }
+      });
       // le soulignement d'accent de la charte, sous les nombres en gras de la phrase (derrière le texte) ; une charte qui n'en déclare pas n'en dessine pas
       const u = T.data?.accent_underline;
       if (u) sentence.forEach((runs, i) => {
