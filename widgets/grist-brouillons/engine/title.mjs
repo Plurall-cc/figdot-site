@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// The title of a figure, dressed by its charter: its typeface and weight, capitals or small capitals, colour, letter-spacing, size, a line above it
-// (the eyebrow), and a line or a band under words that the figure names. The words stay the figure's: what is read aloud, copied or searched is
-// the title as it is written. A charter that says nothing here (composition.title beyond its colour, style.type.title) draws as it always did.
+// The title of a figure, dressed by its charter; its words stay the figure's.
 import { mix, readableOn } from "./color.mjs";
 import { esc, n1, rect } from "./svg.mjs";
 import { rolesOf } from "./theme-core.mjs";
@@ -53,8 +51,7 @@ export function markRanges(title, marks, name = "figure") {
   return out.sort((a, b) => a[0] - b[0]);
 }
 
-// Les mots du titre liés à une série (title_keys : [{ words, series }]) : chaque extrait est écrit tel quel dans le titre, une fois et une
-// seule (deux occurrences : on ne saurait laquelle colorer) ; deux extraits ne se chevauchent pas ; six au plus. Rend [{ range, series }].
+// title_keys : [{ words, series }], chaque extrait une seule fois, sans chevauchement, six au plus -> [{ range, series }]
 export function keyRanges(title, keys, name = "figure") {
   if (!Array.isArray(keys) || !keys.length || keys.length > 6) throw new Error(`${name}: title_keys is a list of one to six { words, series }`);
   const letter = c => c != null && /[\p{L}\p{N}]/u.test(c), out = [];

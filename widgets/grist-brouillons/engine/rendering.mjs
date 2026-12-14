@@ -5,7 +5,7 @@
 // Three rules hold whatever the charter says. A texture never carries data: the grain of the paper is the same everywhere, and a hatching is the same for
 // every class, unless it is what tells classes apart, and then the legend shows it. The irregular comes from a seed, the figure and the charter: the same
 // inputs give the same image, to the byte. Nothing here is an image or a noise filter: short SVG patterns and shapes, which a PDF writes too.
-import { BLACK, contrast, dE, lab, mix, simulate } from "./color.mjs";
+import { BLACK, contrast, dE, lab, mix, simulate, toOklab } from "./color.mjs";
 import { mergeTheme } from "./theme-core.mjs";
 import { n1 } from "./svg.mjs";
 import { pathOf } from "./pathdata.mjs";
@@ -15,14 +15,14 @@ import { darkOf, greyOf, greyPlan } from "./output/tone.mjs";
 
 export const RENDER_DEFAULTS = {
   paper: { grain: "none", ink: "ink", opacity: 0.06, step: 9 },
-  fill: { kind: "flat", layers: 2, opacity: [0.8, 0.95], edge: 0, jitter: 0.6, small: 60, lines: "/", step: 5, width: 0.8 },
+  fill: { kind: "flat", layers: 2, opacity: [0.8, 0.95], edge: 0, jitter: 0.6, small: 60, lines: "/", step: 5, width: 0.8, stroke_len: 13, pressure: 0.6 },
   stroke: { kind: "regular", rough: 0.5 },
   ornament: { frame: "none", cartouche: false },
 };
-export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey"], stroke: ["regular", "rough", "double"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"] };
+export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey", "pencil"], stroke: ["regular", "rough", "double", "pencil"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"] };
 const INKS = ["ink", "ink_2", "ink_3", "ink_4", "accent", "line"];
 // [path, lowest, highest] of each number a charter may give
-const RANGES = [["paper.opacity", 0, 0.12], ["paper.step", 4, 24], ["fill.layers", 1, 3], ["fill.edge", 0, 2], ["fill.jitter", 0, 1.5], ["fill.small", 0, 400], ["fill.step", 3, 16], ["fill.width", 0.3, 3], ["stroke.rough", 0, 2]];
+const RANGES = [["paper.opacity", 0, 0.12], ["paper.step", 4, 24], ["fill.layers", 1, 3], ["fill.edge", 0, 2], ["fill.jitter", 0, 1.5], ["fill.small", 0, 400], ["fill.step", 3, 16], ["fill.width", 0.3, 3], ["stroke.rough", 0, 2], ["fill.stroke_len", 6, 20], ["fill.pressure", 0, 1]];
 export const renderOf = T => mergeTheme(RENDER_DEFAULTS, T.render ?? {});
 // what a drawing reads: every value of its place and kind, else the default. A charter loaded from a file may carry any JSON, and these values go
 // into the attributes of an SVG: a choice is one of its list, a number a finite number in its range, nothing else ever gets through
@@ -57,11 +57,13 @@ export function renderProblems(T) {
   if (r.paper.grain !== "none") {
     const D2 = darkOf(T).theme.color, seen = Math.max(contrast(mix(paper, C[r.paper.ink], r.paper.opacity * 2.5), paper), contrast(mix(D2.paper, D2[r.paper.ink] ?? D2.ink, r.paper.opacity * 2.5), D2.paper));   // by day and by night
     if (seen > 1.6) out.push(["error", "render.grain_seen", { ratio: seen.toFixed(2) }]);
-    if ((r.paper.grain === "dots" && ["dots", "ink"].includes(r.fill.kind)) || (r.paper.grain === "fibre" && r.fill.kind === "hatch")) out.push(["error", "render.grain_like", { grain: r.paper.grain, fill: r.fill.kind }]);
+    if ((r.paper.grain === "dots" && ["dots", "ink"].includes(r.fill.kind)) || (r.paper.grain === "fibre" && ["hatch", "pencil"].includes(r.fill.kind))) out.push(["error", "render.grain_like", { grain: r.paper.grain, fill: r.fill.kind }]);
   }
   // a wash lightens every colour: what a figure puts forward still stands out, and colours told apart stay apart, by the same thresholds
-  if (r.fill.kind === "wash") {
-    const at = c => mix(paper, c, o[0]), hi = contrast(at(D.highlight), paper);
+  // un lavis ou un crayon : la couleur vue est celle de l'aplat mêlé au papier (l'opacité du lavis ; pour le crayon, son fond teinté et ses traits,
+  // environ 62 % de la couleur) ; trop claire, la mise en avant se perd ; deux classes qui ne se distinguent plus que par la densité des traits sont refusées
+  if (r.fill.kind === "wash" || r.fill.kind === "pencil") {
+    const share = r.fill.kind === "pencil" ? PENCIL_SHARE : o[0], at = c => mix(paper, c, share), hi = contrast(at(D.highlight), paper);
     if (hi < THRESHOLDS.graphic) out.push(["error", "render.faint", { color: D.highlight, ratio: hi.toFixed(2), need: THRESHOLDS.graphic }]);
     const cat = [...new Set(D.categorical.map(c => c.toUpperCase()))];
     for (let i = 0; i < cat.length; i++) for (let j = i + 1; j < cat.length; j++) {
@@ -85,7 +87,7 @@ const attrsOf = s => Object.fromEntries([...s.matchAll(/([\w:-]+)="([^"]*)"/g)].
 const isHex = v => /^#[0-9a-fA-F]{6}$/.test(v ?? "");
 export const areaColours = svgs => [...new Set(svgs.flatMap(s => [...s.matchAll(AREA)].map(m => attrsOf(m[2]).fill).filter(isHex).map(c => c.toUpperCase())))];
 
-export const WASH_SHARE = 0.08, ROUGH_MAX = 1500;   // a long line (all the boundaries of a map) stays regular: wavering it would double its weight
+export const WASH_SHARE = 0.08, ROUGH_MAX = 1500, PENCIL_SHARE = 0.62;   // a long line (all the boundaries of a map) stays regular: wavering it would double its weight
 const GEO = { rect: ["x", "y", "width", "height", "rx", "ry"], path: ["d"], polygon: ["points"] }, KEEP = ["fill-rule", "clip-path", "transform"];
 const write = o => Object.entries(o).filter(([, v]) => v != null).map(([k, v]) => ` ${k}="${v}"`).join("");
 const dOf = list => list.map(([c, ...p]) => `${c}${p.map(n1).join(" ")}`).join("");
@@ -117,6 +119,43 @@ export function styler(T, { seed = "", colours = [] } = {}) {
     }
     return `url(#${defs.get(key).pid})`;
   };
+  // Le crayon de couleur : des traits courts, effilés aux deux bouts (des chemins fermés, jamais une épaisseur de trait), légèrement courbes,
+  // posés à graine fixe sur une tuile ; le papier reste visible entre eux. Le grain est le même pour toutes les couleurs d'une figure (il ne
+  // porte aucune donnée) : ses traits sont écrits une fois, en trois jeux (A, B : la passe principale ; C : la passe croisée, plus claire), et
+  // chaque couleur les appelle par référence. Une couleur foncée prend A et B (plus serrée : sa valeur), une claire A seul. `lines` : des hachures.
+  // sur un petit dessin, moins de traits : le grain ne coûte jamais plus d'environ 6 % du dessin (R7 : +20 % compressé au plus)
+  const PEN = 36, sets = new Map();
+  let thin = 1;
+  const strokesOf = (n, angle) => {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const ang = (angle + shake(8)) * Math.PI / 180, len = F.stroke_len * (0.7 + 0.6 * rnd()), w = 0.35 + 0.8 * F.pressure * (0.5 + 0.5 * rnd()), bend = shake(len * 0.05);
+      const cx = PEN * rnd(), cy = PEN * rnd(), ux = Math.cos(ang) * len / 2, uy = Math.sin(ang) * len / 2, nx = -Math.sin(ang), ny = Math.cos(ang);
+      for (const ox of [-PEN, 0, PEN]) for (const oy of [-PEN, 0, PEN]) {
+        const x = cx + ox, y = cy + oy, h = len / 2;
+        if (x + h < 0 || x - h > PEN || y + h < 0 || y - h > PEN) continue;
+        // départ, contrôle et arrivée relatifs : un trait tient en une trentaine de caractères
+        out.push(`M${n1(x - ux)} ${n1(y - uy)}q${n1(ux + nx * (w + bend))} ${n1(uy + ny * (w + bend))} ${n1(2 * ux)} ${n1(2 * uy)}q${n1(-ux - nx * (w - bend))} ${n1(-uy - ny * (w - bend))} ${n1(-2 * ux)} ${n1(-2 * uy)}z`);
+      }
+    }
+    return out.join("");
+  };
+  const set = (name, n, angle) => {
+    if (!sets.has(name)) { const sid = `${id}-p${name}`; sets.set(name, sid); defs.set(`set-${name}`, { pid: sid, svg: `<path id="${sid}" d="${strokesOf(Math.max(2, Math.round(n * thin)), angle)}"/>` }); }
+    return sets.get(name);
+  };
+  const pencil = (fill, lines = null) => {
+    const key = `pen-${fill}-${lines ?? ""}`;
+    if (!defs.has(key)) {
+      const L = Math.min(1, Math.max(0, toOklab(fill)[0])), base = lines ? { "/": -45, "\\": 45, "-": 0, "|": 90 }[lines] ?? -45 : -58, tag = lines ? `h${"/\\-|".indexOf(lines)}` : "";
+      const uses = [`<use href="#${set(`a${tag}`, 32, base)}" fill="${fill}"/>`];
+      if (L < 0.72) uses.push(`<use href="#${set(`b${tag}`, 22, base)}" fill="${fill}"/>`);
+      if (!lines && F.layers > 1) uses.push(`<use href="#${set("c", 6 * (F.layers - 1), base + 90)}" fill="${mix(paper, fill, 0.6)}"/>`);
+      const pid = `${id}-${defs.size + 1}`, ground = lines ? mix(paper, fill, 0.1) : mix(paper, fill, 0.45 + 0.15 * (1 - L));
+      defs.set(key, { pid, svg: `<pattern id="${pid}" data-pencil="1" data-step="${PEN}" data-color="${fill}" data-ground="${ground}" patternUnits="userSpaceOnUse" width="${PEN}" height="${PEN}"><rect x="0" y="0" width="${PEN}" height="${PEN}" fill="${ground}"/>${uses.join("")}</pattern>` });
+    }
+    return `url(#${defs.get(key).pid})`;
+  };
   // the geometry of a shape moved: every point by up to `a`, or all of it by (dx, dy); a rectangle only shrinks, so that a bar never grows
   const moved = (tag, a, { amp = 0, dx = 0, dy = 0 }) => {
     if (tag === "rect") { const x = +a.x || 0, y = +a.y || 0, w = +a.width, h = +a.height, m = Math.min(amp || Math.hypot(dx, dy), w / 4, h / 4), l = m * rnd(), t = m * rnd(); return { x: n1(x + l), y: n1(y + t), width: n1(Math.max(0, w - l - m * rnd())), height: n1(Math.max(0, h - t - m * rnd())), rx: a.rx, ry: a.ry }; }
@@ -143,6 +182,7 @@ export function styler(T, { seed = "", colours = [] } = {}) {
     const n = at++, a = attrsOf(s), fill = a.fill?.toUpperCase();
     if (!isHex(fill) || fill === paper || a["data-texture"]) return whole;
     if (F.kind === "hatch" || F.kind === "dots") return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${pattern(fill, { ground: mix(paper, fill, 0.3), color: fill, lines: F.lines, step: F.step, width: F.width, dots: F.kind === "dots" })}"`);
+    if (F.kind === "pencil") return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${pencil(fill, KINDS.lines.includes(a["data-pencil-lines"]) ? a["data-pencil-lines"] : null)}"`);
     if (F.kind === "grey") { const g = greys.of(fill); return whole.replace(/ stroke="(#[0-9a-fA-F]{6})"/, (m, c) => ` stroke="${greyOf(c)}"`).replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${g.lines ? pattern(`grey-${fill}`, { ground: g.grey, color: contrast(g.grey, BLACK) > 7 ? mix(BLACK, paper, 0.25) : mix(paper, BLACK, 0.05), lines: g.lines, step: g.step, width: 1.1 }) : g.grey}"`); }
     if (F.kind === "ink") {
       const k = ranks.get(fill) ?? LADDER[0], to = k.solid ? ink : k.blank ? paper : pattern(`ink-${fill}`, { ground: paper, color: ink, lines: k.lines ?? "/", step: k.step, width: k.dots ? 0.9 : 0.8, dots: k.dots });
@@ -152,7 +192,9 @@ export function styler(T, { seed = "", colours = [] } = {}) {
     const len = (a.d ?? a.points ?? "").length, long = len > SHORT, small = box(tag, a) < F.small, rich = chosen.has(n), under = [], top = [];
     // the shape itself, translucent; and, on a long one with few parts, an edge that dries darker
     const edge = rich && long && F.edge > 0 && !a.stroke && subpaths(a.d) <= 8 ? ` stroke="${dark(fill)}" stroke-width="${F.edge}" stroke-opacity="0.5" stroke-linejoin="round"` : "";
-    let own = whole.replace(/ fill="#[0-9a-fA-F]{6}"/, m => `${m} fill-opacity="${between(...F.opacity)}"${edge}`);
+    // une forme déjà translucide (un cartouche) : les deux opacités se multiplient, un seul attribut
+    const op = between(...F.opacity), had = a["fill-opacity"];
+    let own = (had == null ? whole : whole.replace(/ fill-opacity="[^"]*"/, "")).replace(/ fill="#[0-9a-fA-F]{6}"/, m => `${m} fill-opacity="${had == null ? op : Math.round(+had * op * 100) / 100}"${edge}`);
     if (!rich) return own;
     if (long) {
       // repeated by reference, shifted: the shape needs a name
@@ -167,16 +209,27 @@ export function styler(T, { seed = "", colours = [] } = {}) {
     // an element with children (a title for hover) keeps them: its edge would go inside it, so it has none
     return `${under.join("")}${own}${close ? top.join("") : ""}`;
   }
+  // le double au graphite d'un trait : plus fin, plus clair, décalé de 0,6 px au plus (dans sa géométrie), interrompu de loin en loin
+  const twinOf = (a, st, w, tag = "path") => {
+    const dx = shake(0.6) / Math.SQRT2, dy = shake(0.6) / Math.SQRT2, look = ` fill="none" stroke="${mix(paper, st, 0.55)}" stroke-width="${n1(Math.min(between(0.5, 1.4), Math.max(w, 0.5)))}" stroke-dasharray="${n1(between(40, 120))} ${n1(between(1.5, 4))}" stroke-linecap="round" pointer-events="none" aria-hidden="true"`;
+    if (tag === "line") return `<line x1="${n1(+a.x1 + dx)}" y1="${n1(+a.y1 + dy)}" x2="${n1(+a.x2 + dx)}" y2="${n1(+a.y2 + dy)}"${look}/>`;
+    return `<path d="${moved("path", a, { dx, dy }).d}"${look}/>`;
+  };
   // a line drawn by a figure (a road, a boundary, a trace): rough or double
   function strokes(svg) {
     if (r.stroke.kind === "regular" && F.kind !== "ink" && F.kind !== "grey") return svg;
     return svg.replace(/<(path|line)\b([^>]*?)\/>/g, (whole, tag, s) => {
       const a = attrsOf(s), st = a.stroke, w = Number(a["stroke-width"] ?? 1);
-      if (!isHex(st) || (tag === "path" && a.fill !== "none")) return whole;
+      if (!isHex(st)) return whole;
+      // le contour d'une aire, au graphite : son double seul, sans remplissage, après elle
+      if (tag === "path" && a.fill !== "none") return r.stroke.kind === "pencil" && F.kind !== "ink" && F.kind !== "grey" && (a.d ?? "").length <= ROUGH_MAX * 4 && (left -= (a.d ?? "").length + 80) >= 0 ? whole + twinOf(a, st, w) : whole;
       let out = whole;
       if (F.kind === "ink") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${contrast(st, paper) < 1.6 ? paper : ink}"`);
       if (F.kind === "grey") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${greyOf(st)}"`);
       if (r.stroke.kind === "rough" && tag === "path" && (a.d ?? "").length <= ROUGH_MAX && (left -= (a.d ?? "").length) >= 0) out = out.replace(/ d="[^"]*"/, ` d="${moved("path", a, { amp: r.stroke.rough }).d}"`);
+      // le graphite : le trait, puis un second plus fin et plus clair, décalé de 0,6 px au plus, d'une épaisseur qui change d'un trait à l'autre et
+      // interrompu de loin en loin ; à graine fixe. La géométrie du trait principal ne bouge pas
+      if (r.stroke.kind === "pencil" && (left -= (a.d ?? "").length + 80) >= 0) out += twinOf(a, st, w, tag);
       if (r.stroke.kind === "double" && w >= 2) { const outer = out.replace(/ stroke-width="[^"]*"/, ` stroke-width="${n1(w + 2 * Math.max(0.6, w * 0.3))}"`).replace(/ (id|data-[\w-]+)="[^"]*"/g, ""); out = outer + out.replace(/ stroke="[^"]*"/, ` stroke="${mix(paper, F.kind === "ink" ? paper : st, F.kind === "ink" ? 0 : 0.25)}"`); }
       return out;
     });
@@ -185,7 +238,7 @@ export function styler(T, { seed = "", colours = [] } = {}) {
   // the ground of a map says what each of its layers is (data-layer): in ink alone, each layer takes the pattern of an engraved map, and a legend
   // swatch of the same colour, drawn after it, the same
   const layers = svg => { if (F.kind === "ink") for (const m of svg.matchAll(AREA)) { const a = attrsOf(m[2]), k = INK_LAYERS[a["data-layer"]], f = a.fill?.toUpperCase(); if (k && isHex(f) && f !== paper) ranks.set(f, k); } };
-  const dress = svg => { left = svg.length * WASH_SHARE; layers(svg); if (F.kind === "wash") { chosen = choose(svg); at = 0; } return texts(strokes(svg.replace(AREA, (whole, tag, s, close) => area(whole, tag, s, close)))); };
+  const dress = svg => { left = svg.length * WASH_SHARE; if (F.kind === "pencil" && !sets.size) thin = Math.min(1, Math.max(0.55, svg.length * 0.05 / 2800)); if (r.stroke.kind === "pencil") left = svg.length * WASH_SHARE / 3; layers(svg); if (F.kind === "wash") { chosen = choose(svg); at = 0; } return texts(strokes(svg.replace(AREA, (whole, tag, s, close) => area(whole, tag, s, close)))); };
   return {
     plain: false,
     drawing: dress,

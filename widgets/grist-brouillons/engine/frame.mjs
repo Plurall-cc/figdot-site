@@ -13,12 +13,11 @@ import { esc, n1, rect, line, attrs } from "./svg.mjs";
 import { EN } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
 import { areaColours, styler } from "./rendering.mjs";
+import { darkPaper } from "./color.mjs";
 
 // What may go with the drawing. The drawing always stays. Two vocabularies name the same atoms:
 //  - the modules (`show`), the four of the contract and the two ends of the figure: cadrage, variables, legende, sources, link, badge;
-//  - the parts (`parts`), one by one: title, sentence, options (the switch of a page), legend (the key of the colours), notes (the essential
-//    ones), sources (the compact line: issuers and years, unit, option), details (the fold: the other notes, the perimeter, the sources in
-//    full), link (the readable address of the figure's page), badge (the short « See in FigDot » mention with the service's mark).
+//  - the parts (`parts`), one by one: see docs/public/reference/embed-parameters.md.
 // An address or a command that asks for modules keeps giving what it gave. An image has no switch and no fold: `options` and `details` ask
 // nothing of it. Without a list, the defaults of the collection's visibility: the link and the mention as soon as the collection's pages
 // exist at their address (open by link, or public), since the page is reachable only then.
@@ -260,7 +259,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
             F.bits.push(`<rect ${attrs({ x: n1(x - 2), y: n1(y), width: n1(sw + 4), height: n1(sw), rx: 2, fill: e.fill, stroke: e.stroke, "stroke-width": T.stroke.regular })}/>`, `<text x="${n1(x + sw / 2)}" y="${n1(y + sw * 0.78)}" font-size="${n1(sw * 0.7)}" font-weight="${W.bold}" fill="${e.stroke}" text-anchor="middle">${esc(e.text)}</text>`);
           } else if (e.shape === "zone") {
             // une zone : son fond, sa trame (hachures ou points) et son contour en tirets, à la taille de la case
-            F.bits.push(rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e, T.stroke), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
+            F.bits.push(e.pencil ? ST.swatch(rect(x, y, sw, sw, { fill: e.fill, "data-pencil-lines": e.pencil })) : rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e, T.stroke), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
           } else if (e.shape === "arrow") {
             // un itinéraire ou un flux : le trait et sa pointe
             const w = e.width ?? T.stroke.strong, ew = e.swW ?? sw;
@@ -317,10 +316,13 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       if (legendPosition === "top") F.y += S.inline;   // un peu d'air entre la légende et le dessin qui la suit
     },
     // the compact line, then the essential notes; the rest is in the fold of the page, never in the image
-    line(F) {
+    line(F, corner = false) {
       const line0 = compactLine(result, locale, { licence }).filter(x => has(x.atom)); if (!line0.length) return;
       const label = { bold: true, fill: I(X.mention_label) }, runs = line0.flatMap((x, i) => [{ ...label, text: x.label }, { text: `${x.key === "frozen" ? "\u00a0" : " "}${x.text}${i < line0.length - 1 ? " \u00b7 " : ""}` }]);
-      lineBlock(F, wrapRuns(T, runs, F.inner, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, Math.round(Z.small * L.text), I(X.mention_text), W);
+      // le logo de la charte : à droite de la source, haut de deux lignes
+      const lg = darkPaper(T) || corner ? null : T.logoWeb, lh = Math.round(Z.small * L.text), lgH = lh * 2, lgW = lg ? Math.min(lgH * lg.w / lg.h, F.inner / 4) : 0, room = lg ? F.inner - lgW - S.inline : F.inner, top = F.y;
+      lineBlock(F, wrapRuns(T, runs, room, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, lh, I(X.mention_text), W);
+      if (lg) { F.bits.push(`<g data-fd="logo">${lg.svg(F.x + F.inner - lgW, top, lgW)}</g>`); F.y = Math.max(F.y, top + lgW * lg.h / lg.w); }
       F.y += S.inline;
     },
     notes(F) {
@@ -330,8 +332,8 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       }
     },
     // le lien à gauche (lisible, sans https://), la mention à droite : le logo du service, puis les mots
-    link(F, { showLink = true, showBadge = true } = {}) {
-      const smallLead = Math.round(Z.small * L.text);
+    link(F, { showLink = true, showBadge = true, corner = false } = {}) {
+      const smallLead = Math.round(Z.small * L.text), lg = corner ? T.logoWeb : null, lgW = lg ? Math.min(smallLead * 2 * lg.w / lg.h, F.inner / 4) : 0;
       F.y += S.inline / 2;
       const markH = Math.round(Z.small * 1.25), gap = Math.round(S.inline / 2);
       const badgeText = typo(locale.labels.badge), badgeW = showBadge ? markH + gap + textWidth(T, badgeText, Z.small, W.regular) : 0;
@@ -339,7 +341,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       // côte à côte quand l'adresse tient à côté de la mention ; sinon la mention passe sous le lien, toujours alignée à droite
       const tooWide = ls => ls.some(t => textWidth(T, t, Z.small, W.regular) > (F.inner - badgeW - S.block) + 1e-6);
       const beside = showBadge && showLink && !tooWide(wrapText(T, linkText, F.inner - badgeW - S.block, Z.small, W.regular));
-      const room = showBadge && showLink && beside ? F.inner - badgeW - S.block : F.inner;
+      const room = showBadge && showLink && beside ? F.inner - badgeW - S.block : F.inner - (lg ? lgW + S.inline : 0);
       const lines = showLink ? breakAddress(T, wrapText(T, linkText, room, Z.small, W.regular), room, Z.small, W.regular) : [];
       const linkH = lines.length ? Z.small + (lines.length - 1) * smallLead : 0;
       const stacked = showBadge && showLink && !beside;
@@ -350,6 +352,8 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
         F.bits.push(`<g data-badge="figdot"><svg x="${n1(bx)}" y="${n1(by)}" width="${markH}" height="${markH}" viewBox="0 0 100 100">${markSvg(C.ink, C.paper)}</svg>`
           + `<text x="${n1(F.x + F.inner)}" y="${n1(by + markH / 2 + Z.small * 0.35)}" font-size="${Z.small}" fill="${I(X.credit)}" text-anchor="end">${esc(badgeText)}</text></g>`);
       }
+      // sans la mention, le logo de la charte prend le coin
+      if (lg) { const lgH = lgW * lg.h / lg.w, top = F.y + rowH - lgH; F.bits.push(`<g data-fd="logo">${lg.svg(F.x + F.inner - lgW, top, lgW)}</g>`); }
       F.y += rowH;
     },
   };
@@ -386,9 +390,10 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   if (legendPosition !== "top") B.drawings(F);
   if (has("legend")) B.legend(F);
   if (legendPosition === "top") B.drawings(F);
-  B.line(F);
+  const corner = showLink && !showBadge && !!T.logoWeb && !darkPaper(T);
+  B.line(F, corner);
   if (has("notes")) B.notes(F);
-  if (showLink || showBadge) B.link(F, { showLink, showBadge });
+  if (showLink || showBadge) B.link(F, { showLink, showBadge, corner });
   F.y += S.block;
   F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar }));
   const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale, said });

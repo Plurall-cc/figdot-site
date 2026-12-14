@@ -77,3 +77,5 @@ export function readableOn(hex, bg, target = 4.5) {
   for (let k = 0; k < 24; k++) { const t = (lo + hi) / 2; if (contrast(at(t, end), bg) >= target) hi = t; else lo = t; }
   return at(hi, end);
 }
+// un papier sombre (la nuit d'une charte) : le logo n'y va pas
+export const darkPaper = T => toOklab(T.color.paper)[0] < 0.5;

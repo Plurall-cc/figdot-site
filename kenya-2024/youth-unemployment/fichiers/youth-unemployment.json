@@ -18,7 +18,7 @@
  "publicity": {
   "state": "public",
   "since": "2026-12-09",
-  "updated": "2026-12-09"
+  "updated": "2026-12-14"
  },
  "address": {
   "page": "/kenya-2024/youth-unemployment/",
@@ -27,8 +27,8 @@
  "framing": {
   "title": "Youth unemployment has more than doubled since 2010",
   "subtitle": {
-   "html": "Youth unemployment in Kenya went from <b>7.0</b>% in 2010 to <b>15.2</b>% in 2025.",
-   "text": "Youth unemployment in Kenya went from 7.0% in 2010 to 15.2% in 2025."
+   "html": "Youth unemployment in Kenya went from <b>7.0</b>% in 2010 to <b>15.2</b>% in 2025, <b>5.1</b> points above Sub-Saharan Africa.",
+   "text": "Youth unemployment in Kenya went from 7.0% in 2010 to 15.2% in 2025, 5.1 points above Sub-Saharan Africa."
   }
  },
  "variables": {
@@ -37,7 +37,28 @@
   "options": []
  },
  "legend": {
-  "entries": [],
+  "entries": [
+   {
+    "label": "Kenya",
+    "shape": "line",
+    "stroke": "#D62B1F",
+    "width": 2,
+    "group": "The lines"
+   },
+   {
+    "label": "Sub-Saharan Africa",
+    "shape": "line",
+    "stroke": "#EE6677",
+    "width": 2,
+    "group": "The lines"
+   },
+   {
+    "label": "Kenya above the regional average",
+    "shape": "box",
+    "fill": "#FAC0B0",
+    "group": "The areas"
+   }
+  ],
   "notes": [
    "These are ILO modelled estimates, not survey counts."
   ],
@@ -49,16 +70,19 @@
    "date": "11 November 2026",
    "link": "https://data.worldbank.org/indicator/SL.UEM.1524.ZS",
    "licence": null,
-   "frozen": "2026-12-09T05:10:00Z",
+   "frozen": "2026-12-14T12:15:00Z",
    "fingerprints": [
     {
      "sha256": "cca69fcddc036ccfd328f6dfc1844153dfbe83eb46afc0ff200e340006c7ed5e"
     },
     {
-     "sha256": "6adca709b1c0d3d05f70cc1896e4ebc8d7e8b0ddd8cf90bd259d0204775416d0"
+     "sha256": "40b6a848528d8fb12d9e7952218c03d34179938ba894ec1682786ea0b925af02"
     },
     {
-     "sha256": "bc60df7382e4e6e317ef7a463ec85591fb2ba505b397aceba99662e9c9ef7a41"
+     "sha256": "113e8b54e8d4ef69e682b06025428ddce5b93b4a62da17258b4e8fb63dc7df48"
+    },
+    {
+     "sha256": "712b3f8e482f43ea89c853acfb3727a1a3259f0190f5f7b7e996c70a54a11a49"
     }
    ]
   }
@@ -152,6 +176,14 @@
    ]
   ]
  },
+ "counts": [
+  {
+   "key": "gap_2025",
+   "value": "5.1",
+   "unit": "points",
+   "label": "Kenya minus Sub-Saharan Africa, 2025"
+  }
+ ],
  "theme": {
   "name": "presse",
   "family": "Georgia, \"Times New Roman\", serif"

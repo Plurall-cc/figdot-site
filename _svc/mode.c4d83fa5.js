@@ -17,4 +17,4 @@ const b=document.createElement("div");b.className="svc-hint";b.lang=tag;b.innerH
 b.querySelector("span").textContent=say;const a=b.querySelector("a");a.textContent=read+" \u2192";a.href=alts[pick];a.hreflang=tag;
 const x=b.querySelector("button");x.textContent="\u00d7";x.setAttribute("aria-label",close);x.addEventListener("click",()=>{b.remove();room("");try{shut.push(pick);localStorage.setItem(K,JSON.stringify(shut))}catch{}});
 const room=v=>{d.style.scrollPaddingBottom=v;document.body.style.paddingBottom=v;};
-document.body.prepend(b);room(b.offsetHeight+"px");});})();
+document.body.prepend(b);room(b.offsetHeight+32+"px");});})();
