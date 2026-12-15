@@ -17,9 +17,11 @@ export const RENDER_DEFAULTS = {
   paper: { grain: "none", ink: "ink", opacity: 0.06, step: 9 },
   fill: { kind: "flat", layers: 2, opacity: [0.8, 0.95], edge: 0, jitter: 0.6, small: 60, lines: "/", step: 5, width: 0.8, stroke_len: 13, pressure: 0.6 },
   stroke: { kind: "regular", rough: 0.5 },
-  ornament: { frame: "none", cartouche: false },
+  ornament: { frame: "none", cartouche: false, acacia: false },
+  // light : le poids tenu (au plus un cinquième de plus, compressé) ; editorial : le graphisme à pleine puissance, sans plafond, pour l'impression
+  edition: "light",
 };
-export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey", "pencil"], stroke: ["regular", "rough", "double", "pencil"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"] };
+export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey", "pencil", "inkwash"], stroke: ["regular", "rough", "double", "pencil", "pen"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"], edition: ["light", "editorial"] };
 const INKS = ["ink", "ink_2", "ink_3", "ink_4", "accent", "line"];
 // [path, lowest, highest] of each number a charter may give
 const RANGES = [["paper.opacity", 0, 0.12], ["paper.step", 4, 24], ["fill.layers", 1, 3], ["fill.edge", 0, 2], ["fill.jitter", 0, 1.5], ["fill.small", 0, 400], ["fill.step", 3, 16], ["fill.width", 0.3, 3], ["stroke.rough", 0, 2], ["fill.stroke_len", 6, 20], ["fill.pressure", 0, 1]];
@@ -28,14 +30,15 @@ export const renderOf = T => mergeTheme(RENDER_DEFAULTS, T.render ?? {});
 // into the attributes of an SVG: a choice is one of its list, a number a finite number in its range, nothing else ever gets through
 export function safeRender(r) {
   const out = structuredClone(RENDER_DEFAULTS), put = (p, v) => { const ks = p.split("."); ks.slice(0, -1).reduce((x, k) => x[k], out)[ks.at(-1)] = v; };
-  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (list.includes(get(r, p))) put(p, get(r, p));
+  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS], ["edition", KINDS.edition]]) if (list.includes(get(r, p))) put(p, get(r, p));
   for (const [p, lo, hi] of RANGES) { const v = get(r, p); if (typeof v === "number" && v >= lo && v <= hi && (p !== "fill.layers" || Number.isInteger(v))) put(p, v); }
   const o = r?.fill?.opacity; if (Array.isArray(o) && o.length === 2 && o.every(v => typeof v === "number" && v >= 0.35 && v <= 1) && o[0] <= o[1]) put("fill.opacity", [...o]);
   if (typeof r?.ornament?.cartouche === "boolean") put("ornament.cartouche", r.ornament.cartouche);
+  if (typeof r?.ornament?.acacia === "boolean") put("ornament.acacia", r.ornament.acacia);
   return out;
 }
 // the errors of place and kind, which a drawing would not follow
-export const renderShapeProblems = T => (T.render == null ? [] : renderProblems(T).filter(([, k]) => ["render.choice", "render.range", "render.opacity", "render.cartouche"].includes(k)));
+export const renderShapeProblems = T => (T.render == null ? [] : renderProblems(T).filter(([, k]) => ["render.choice", "render.range", "render.opacity", "render.cartouche", "render.acacia"].includes(k)));
 export const isPlain = r => r.fill.kind === "flat" && r.stroke.kind === "regular" && r.paper.grain === "none" && r.ornament.frame === "none" && !r.ornament.cartouche;
 
 // ---------- the seed ----------
@@ -47,11 +50,12 @@ const get = (o, p) => p.split(".").reduce((x, k) => x?.[k], o);
 export function renderProblems(T) {
   if (T.render == null) return [];
   const out = [], r = renderOf(T), C = T.color, D = T.data, paper = C.paper;
-  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (!list.includes(get(r, p))) out.push(["error", "render.choice", { path: p, v: String(get(r, p)), list: list.join(", ") }]);
+  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS], ["edition", KINDS.edition]]) if (!list.includes(get(r, p))) out.push(["error", "render.choice", { path: p, v: String(get(r, p)), list: list.join(", ") }]);
   for (const [p, lo, hi] of RANGES) { const v = get(r, p); if (typeof v !== "number" || !(v >= lo && v <= hi) || (p === "fill.layers" && !Number.isInteger(v))) out.push(["error", "render.range", { path: p, v: String(v), lo, hi }]); }
   const o = r.fill.opacity;
   if (!Array.isArray(o) || o.length !== 2 || !o.every(v => typeof v === "number" && v >= 0.35 && v <= 1) || o[0] > o[1]) out.push(["error", "render.opacity", { v: JSON.stringify(o) }]);
   if (typeof r.ornament.cartouche !== "boolean") out.push(["error", "render.cartouche", {}]);
+  if (typeof r.ornament.acacia !== "boolean") out.push(["error", "render.acacia", {}]);
   if (out.length) return out;
   // the grain of the paper stays below what could be read as a class: faint, and of another kind than the fill of areas
   if (r.paper.grain !== "none") {
@@ -60,9 +64,8 @@ export function renderProblems(T) {
     if ((r.paper.grain === "dots" && ["dots", "ink"].includes(r.fill.kind)) || (r.paper.grain === "fibre" && ["hatch", "pencil"].includes(r.fill.kind))) out.push(["error", "render.grain_like", { grain: r.paper.grain, fill: r.fill.kind }]);
   }
   // a wash lightens every colour: what a figure puts forward still stands out, and colours told apart stay apart, by the same thresholds
-  // un lavis ou un crayon : la couleur vue est celle de l'aplat mêlé au papier (l'opacité du lavis ; pour le crayon, son fond teinté et ses traits,
-  // environ 62 % de la couleur) ; trop claire, la mise en avant se perd ; deux classes qui ne se distinguent plus que par la densité des traits sont refusées
-  if (r.fill.kind === "wash" || r.fill.kind === "pencil") {
+  // lavis ou crayon : la couleur vue, l'aplat mêlé au papier ; la mise en avant et l'écart entre classes doivent tenir
+  if (r.fill.kind === "wash" || r.fill.kind === "pencil" || r.fill.kind === "inkwash") {
     const share = r.fill.kind === "pencil" ? PENCIL_SHARE : o[0], at = c => mix(paper, c, share), hi = contrast(at(D.highlight), paper);
     if (hi < THRESHOLDS.graphic) out.push(["error", "render.faint", { color: D.highlight, ratio: hi.toFixed(2), need: THRESHOLDS.graphic }]);
     const cat = [...new Set(D.categorical.map(c => c.toUpperCase()))];
@@ -119,10 +122,8 @@ export function styler(T, { seed = "", colours = [] } = {}) {
     }
     return `url(#${defs.get(key).pid})`;
   };
-  // Le crayon de couleur : des traits courts, effilés aux deux bouts (des chemins fermés, jamais une épaisseur de trait), légèrement courbes,
-  // posés à graine fixe sur une tuile ; le papier reste visible entre eux. Le grain est le même pour toutes les couleurs d'une figure (il ne
-  // porte aucune donnée) : ses traits sont écrits une fois, en trois jeux (A, B : la passe principale ; C : la passe croisée, plus claire), et
-  // chaque couleur les appelle par référence. Une couleur foncée prend A et B (plus serrée : sa valeur), une claire A seul. `lines` : des hachures.
+  // Le crayon de couleur : des traits effilés (chemins fermés), un grain écrit une fois par figure (jeux A, B, C) et appelé par chaque couleur ;
+  // une couleur foncée prend A et B (sa valeur). `lines` : des hachures.
   // sur un petit dessin, moins de traits : le grain ne coûte jamais plus d'environ 6 % du dessin (R7 : +20 % compressé au plus)
   const PEN = 36, sets = new Map();
   let thin = 1;
@@ -143,6 +144,36 @@ export function styler(T, { seed = "", colours = [] } = {}) {
   const set = (name, n, angle) => {
     if (!sets.has(name)) { const sid = `${id}-p${name}`; sets.set(name, sid); defs.set(`set-${name}`, { pid: sid, svg: `<path id="${sid}" d="${strokesOf(Math.max(2, Math.round(n * thin)), angle)}"/>` }); }
     return sets.get(name);
+  };
+  // L'encre et le lavis : un lavis (la teinte de la couleur) et, par-dessus, des coups de pinceau sec, des faisceaux de trois à six soies effilées
+  // d'une encre plus sombre, écrits une fois par figure et appelés par chaque couleur ; la couleur foncée en reçoit deux jeux
+  const INK = 112, brushOf = (n, angle) => {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const cx = INK * rnd(), cy = INK * rnd(), ang = (angle + shake(25)) * Math.PI / 180, len = 10 + 18 * rnd(), wd = 3 + 4 * rnd(), ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux;
+      for (let j = 0, m = 3 + Math.floor(4 * rnd()); j < m; j++) {
+        const off = shake(wd / 2), t0 = 0.25 * rnd(), t1 = 0.6 + 0.4 * rnd(), w = 0.3 + 0.5 * rnd(), bend = shake(1);
+        const ax = cx + ux * len * t0 + nx * off, ay = cy + uy * len * t0 + ny * off, bx = cx + ux * len * t1 + nx * off, by = cy + uy * len * t1 + ny * off, mx = (ax + bx) / 2, my = (ay + by) / 2;
+        
+        out.push(`M${n1(ax)} ${n1(ay)}Q${n1(mx + nx * (w + bend))} ${n1(my + ny * (w + bend))} ${n1(bx)} ${n1(by)}Q${n1(mx - nx * (w - bend))} ${n1(my - ny * (w - bend))} ${n1(ax)} ${n1(ay)}Z`);
+      }
+    }
+    return out.join("");
+  };
+  const brushSet = (name, n, angle) => {
+    if (!sets.has(name)) { const sid = `${id}-p${name}`; sets.set(name, sid); defs.set(`set-${name}`, { pid: sid, svg: `<path id="${sid}" d="${brushOf(Math.max(4, Math.round(n * thin)), angle)}"/>` }); }
+    return sets.get(name);
+  };
+  const inkTile = fill => {
+    const key = `ink-${fill}`;
+    if (!defs.has(key)) {
+      const L = Math.min(1, Math.max(0, toOklab(fill)[0])), brush = mix(fill, C.ink, 0.7);
+      const uses = [`<use href="#${brushSet("i", 6, -35)}" fill="${brush}" fill-opacity="0.85"/>`];
+      if (L < 0.7 && ED) uses.push(`<use href="#${brushSet("j", 3, 50)}" fill="${brush}" fill-opacity="0.6"/>`);
+      const pid = `${id}-${defs.size + 1}`;
+      defs.set(key, { pid, svg: `<pattern id="${pid}" data-pencil="1" data-step="${INK}" data-color="${fill}" data-ground="${fill}" patternUnits="userSpaceOnUse" width="${INK}" height="${INK}"><rect x="0" y="0" width="${INK}" height="${INK}" fill="${fill}"/>${uses.join("")}</pattern>` });
+    }
+    return `url(#${defs.get(key).pid})`;
   };
   const pencil = (fill, lines = null) => {
     const key = `pen-${fill}-${lines ?? ""}`;
@@ -178,7 +209,15 @@ export function styler(T, { seed = "", colours = [] } = {}) {
     for (const x of list.sort((p, q) => q.size - p.size || p.i - q.i)) { if (x.cost > left) continue; left -= x.cost; out.add(x.i); }
     return out;
   }
+  // l'encre et le lavis : le lavis de l'aquarelle, dont chaque couche est peinte d'une tuile (la couleur, et des coups de pinceau sec d'une encre
+  // plus sombre) au lieu de la couleur seule : aucun tracé de plus ; une couleur très claire (la terre d'une carte, un fond) reste un lavis seul
   function area(whole, tag, s, close) {
+    const out = areaOf(whole, tag, s, close);
+    if (F.kind !== "inkwash") return out;
+    const fill = attrsOf(s).fill;
+    return !isHex(fill) || fill.toUpperCase() === paper || toOklab(fill)[0] > 0.86 ? out : out.split(` fill="${fill}"`).join(` fill="${inkTile(fill.toUpperCase())}"`);
+  }
+  function areaOf(whole, tag, s, close) {
     const n = at++, a = attrsOf(s), fill = a.fill?.toUpperCase();
     if (!isHex(fill) || fill === paper || a["data-texture"]) return whole;
     if (F.kind === "hatch" || F.kind === "dots") return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${pattern(fill, { ground: mix(paper, fill, 0.3), color: fill, lines: F.lines, step: F.step, width: F.width, dots: F.kind === "dots" })}"`);
@@ -188,7 +227,7 @@ export function styler(T, { seed = "", colours = [] } = {}) {
       const k = ranks.get(fill) ?? LADDER[0], to = k.solid ? ink : k.blank ? paper : pattern(`ink-${fill}`, { ground: paper, color: ink, lines: k.lines ?? "/", step: k.step, width: k.dots ? 0.9 : 0.8, dots: k.dots });
       return whole.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${ink}"`).replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${to}"${k.blank && !k.bare && !a.stroke ? ` stroke="${ink}" stroke-width="${T.stroke.hairline}"` : ""}`);
     }
-    if (F.kind !== "wash") return whole;
+    if (F.kind !== "wash" && F.kind !== "inkwash") return whole;
     const len = (a.d ?? a.points ?? "").length, long = len > SHORT, small = box(tag, a) < F.small, rich = chosen.has(n), under = [], top = [];
     // the shape itself, translucent; and, on a long one with few parts, an edge that dries darker
     const edge = rich && long && F.edge > 0 && !a.stroke && subpaths(a.d) <= 8 ? ` stroke="${dark(fill)}" stroke-width="${F.edge}" stroke-opacity="0.5" stroke-linejoin="round"` : "";
@@ -222,7 +261,7 @@ export function styler(T, { seed = "", colours = [] } = {}) {
       const a = attrsOf(s), st = a.stroke, w = Number(a["stroke-width"] ?? 1);
       if (!isHex(st)) return whole;
       // le contour d'une aire, au graphite : son double seul, sans remplissage, après elle
-      if (tag === "path" && a.fill !== "none") return r.stroke.kind === "pencil" && F.kind !== "ink" && F.kind !== "grey" && (a.d ?? "").length <= ROUGH_MAX * 4 && (left -= (a.d ?? "").length + 80) >= 0 ? whole + twinOf(a, st, w) : whole;
+      if (tag === "path" && a.fill !== "none") return r.stroke.kind === "pen" && F.kind !== "ink" && F.kind !== "grey" && ED && (a.d ?? "").length <= ROUGH_MAX * 4 && (left -= (a.d ?? "").length + 80) >= 0 ? whole + `<path d="${moved("path", a, { amp: 0.7 }).d}" fill="none" stroke="${st}" stroke-width="${n1(Math.max(0.4, w * 0.7))}" stroke-opacity="0.7" stroke-linejoin="round" pointer-events="none" aria-hidden="true"/>` : r.stroke.kind === "pencil" && F.kind !== "ink" && F.kind !== "grey" && (a.d ?? "").length <= ROUGH_MAX * 4 && (left -= (a.d ?? "").length + 80) >= 0 ? whole + twinOf(a, st, w) : whole;
       let out = whole;
       if (F.kind === "ink") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${contrast(st, paper) < 1.6 ? paper : ink}"`);
       if (F.kind === "grey") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${greyOf(st)}"`);
@@ -230,6 +269,8 @@ export function styler(T, { seed = "", colours = [] } = {}) {
       // le graphite : le trait, puis un second plus fin et plus clair, décalé de 0,6 px au plus, d'une épaisseur qui change d'un trait à l'autre et
       // interrompu de loin en loin ; à graine fixe. La géométrie du trait principal ne bouge pas
       if (r.stroke.kind === "pencil" && (left -= (a.d ?? "").length + 80) >= 0) out += twinOf(a, st, w, tag);
+      // la plume : deux tracés de plus, de la même encre, un peu décalés et d'épaisseur changeante (un contour nerveux)
+      if (r.stroke.kind === "pen" && tag === "path" && (ED || (a.d ?? "").length <= ROUGH_MAX) && (left -= (ED ? 2 : 1) * (a.d ?? "").length + 160) >= 0) for (let k = 0; k < (ED ? 2 : 1); k++) out += `<path d="${moved("path", a, { amp: 0.7 }).d}" fill="none" stroke="${st}" stroke-width="${n1(Math.max(0.4, w * between(0.4, 0.9)))}" stroke-opacity="${between(0.5, 0.85)}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" aria-hidden="true"/>`;
       if (r.stroke.kind === "double" && w >= 2) { const outer = out.replace(/ stroke-width="[^"]*"/, ` stroke-width="${n1(w + 2 * Math.max(0.6, w * 0.3))}"`).replace(/ (id|data-[\w-]+)="[^"]*"/g, ""); out = outer + out.replace(/ stroke="[^"]*"/, ` stroke="${mix(paper, F.kind === "ink" ? paper : st, F.kind === "ink" ? 0 : 0.25)}"`); }
       return out;
     });
@@ -238,7 +279,9 @@ export function styler(T, { seed = "", colours = [] } = {}) {
   // the ground of a map says what each of its layers is (data-layer): in ink alone, each layer takes the pattern of an engraved map, and a legend
   // swatch of the same colour, drawn after it, the same
   const layers = svg => { if (F.kind === "ink") for (const m of svg.matchAll(AREA)) { const a = attrsOf(m[2]), k = INK_LAYERS[a["data-layer"]], f = a.fill?.toUpperCase(); if (k && isHex(f) && f !== paper) ranks.set(f, k); } };
-  const dress = svg => { left = svg.length * WASH_SHARE; if (F.kind === "pencil" && !sets.size) thin = Math.min(1, Math.max(0.55, svg.length * 0.05 / 2800)); if (r.stroke.kind === "pencil") left = svg.length * WASH_SHARE / 3; layers(svg); if (F.kind === "wash") { chosen = choose(svg); at = 0; } return texts(strokes(svg.replace(AREA, (whole, tag, s, close) => area(whole, tag, s, close)))); };
+  // l'édition éditoriale : traits et soies plus serrés, et aucun plafond à ce que le style ajoute ; le dessin le dit (data-edition)
+  const ED = r.edition === "editorial";
+  const dress = svg => { left = ED ? Infinity : svg.length * WASH_SHARE; if ((F.kind === "pencil" || F.kind === "inkwash") && !sets.size) thin = ED ? 1.6 : Math.min(1, Math.max(0.55, svg.length * 0.05 / 2800)); if (r.stroke.kind === "pencil" && !ED) left = svg.length * WASH_SHARE / 3; layers(svg); if (F.kind === "wash" || F.kind === "inkwash") { chosen = choose(svg); at = 0; } const out = texts(strokes(svg.replace(AREA, (whole, tag, s, close) => area(whole, tag, s, close)))); return ED ? out.replace(/^<svg\b/, '<svg data-edition="editorial"') : out; };
   return {
     plain: false,
     drawing: dress,

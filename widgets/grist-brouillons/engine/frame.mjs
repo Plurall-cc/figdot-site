@@ -248,7 +248,8 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       };
       // la case d'une entrée, à sa place
       const swatchAt = (e, x, y) => {
-          if (e.shape === "symbol") {
+          if (e.shape === "glyph") F.bits.push(e.glyphAt(x + sw / 2, y + sw / 2, sw));
+          else if (e.shape === "symbol") {
             // un pictogramme de carte de localisation : sa pastille, réduite à la taille de la case
             F.bits.push(`<circle ${attrs({ cx: n1(x + sw / 2), cy: n1(y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>${e.glyphAt(x + sw / 2, y + sw / 2, sw / 18)}`);
           } else if (e.shape === "mark") {
