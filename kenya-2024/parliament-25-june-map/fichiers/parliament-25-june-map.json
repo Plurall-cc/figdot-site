@@ -86,7 +86,7 @@
    },
    {
     "sign": "outline",
-    "label": "Buildings named in the sources",
+    "label": "Buildings",
     "shape": "zone",
     "fill": "#FEE1D4",
     "stroke": "#D62B1F",
