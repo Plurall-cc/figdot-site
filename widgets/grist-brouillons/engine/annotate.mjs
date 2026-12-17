@@ -239,7 +239,9 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     for (const c of rings) {
       const b = boxOf?.(c.anchor); if (!b) throw new Error(`${name}: the circle around ${JSON.stringify(c.anchor)} has no mark of that row to ring`);
       const pad = Math.max(3, T.stroke.strong * 2), rx = b.w / 2 + pad, ry = Math.max(b.h / 2 + pad, rx > 40 ? b.h / 2 + pad : rx);
-      above.push(`<ellipse cx="${n1(b.x + b.w / 2)}" cy="${n1(b.y + b.h / 2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="none" stroke="${T.data.highlight}" stroke-width="${T.stroke.strong}" data-annotation="circle"/>`);
+      // a box: the same mark framed by a rectangle, a little away from it, its corners slightly rounded
+      if (c.shape === "box") above.push(`<rect x="${n1(b.x - pad)}" y="${n1(b.y - pad)}" width="${n1(b.w + 2 * pad)}" height="${n1(b.h + 2 * pad)}" rx="2" fill="none" stroke="${T.data.highlight}" stroke-width="${T.stroke.strong}" data-annotation="box"/>`);
+      else above.push(`<ellipse cx="${n1(b.x + b.w / 2)}" cy="${n1(b.y + b.h / 2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="none" stroke="${T.data.highlight}" stroke-width="${T.stroke.strong}" data-annotation="circle"/>`);
       spoken.push({ kind: "circle", c });
     }
   }
@@ -250,11 +252,13 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     const at = anchorOf(a.anchor);
     if (!at) throw new Error(`${name}: the annotation « ${a.text} » is anchored to ${JSON.stringify(a.anchor)}, which is not drawn in the figure`);
     const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), w = textWidth(T, label, fsS, weight), h = leadS;
-    const [ax, ay] = at, tries = a.position ? [positioned(ax, ay, w, h, gap, a.position, a.offset ?? 0, fsS), ...candidates(ax, ay, w, h, gap)] : candidates(ax, ay, w, h, gap);
-    const own = a.position ? positioned(ax, ay, w, h, gap, a.position, a.offset ?? 0, fsS) : null, ownBox = own && { x: own.p[0], y: own.p[1], w, h };
+    // an arrow or a dot asked for is a line to the mark: the note stands far enough from it for the line to be seen
+    const tipped = a.connector !== "none" && (a.connector_end === "arrow" || a.connector_end === "dot"), off = Math.max(a.offset ?? 0, tipped ? 1.5 : 0);
+    const [ax, ay] = at, tries = a.position ? [positioned(ax, ay, w, h, gap, a.position, off, fsS), ...candidates(ax, ay, w, h, gap)] : candidates(ax, ay, w, h, gap);
+    const own = a.position ? positioned(ax, ay, w, h, gap, a.position, off, fsS) : null, ownBox = own && { x: own.p[0], y: own.p[1], w, h };
     // une note que l'auteur a placée tient à sa place dès qu'elle ne touche aucun autre texte (cernée du papier sur les marques)
-    const found = own && freeOfTexts(ownBox, occ, placed, bounds) ? { ...own, leader: a.connector === "none" ? false : own.leader || (a.connector != null), box: ownBox, halo: true }
-      : tries.map(c => ({ ...c, leader: a.connector === "none" ? false : c.leader || (a.connector != null && a.connector !== "none"), box: { x: c.p[0], y: c.p[1], w, h } })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, placed)));
+    const found = own && freeOfTexts(ownBox, occ, placed, bounds) ? { ...own, leader: a.connector === "none" ? false : own.leader || a.connector != null || tipped, box: ownBox, halo: true }
+      : tries.map(c => ({ ...c, leader: a.connector === "none" ? false : c.leader || (a.connector != null && a.connector !== "none") || tipped, box: { x: c.p[0], y: c.p[1], w, h } })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, placed)));
     if (found) {
       const b = found.box, look = { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" };
       if (found.leader) {

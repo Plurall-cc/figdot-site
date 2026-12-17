@@ -53,8 +53,8 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   const tailRoom = Math.max(textWidth(T, spec.tail_header || "", fsSmall, W.regular),
                             ...tailTexts.map(s => textWidth(T, s, fs, VW, { numeric: true })), 10);
   const tailW = tailRoom + S.inline * 2;
-  // la seconde colonne, son en-tête et son unité (sur une seconde ligne d'en-tête)
-  const X = spec.extra ? { ...spec.extra, unit: spec.extra.unit?.toLowerCase() === spec.extra.header.toLowerCase() ? undefined : spec.extra.unit } : null, xdec = X?.decimals, asExtra = xdec == null ? same((encoded.rows || []).map(r => r.extra)) : { decimals: xdec };   // une unité qui répète l'en-tête ne s'écrit pas deux fois
+  // la seconde colonne, son en-tête et son unité (sur une seconde ligne d'en-tête, entre parenthèses)
+  const X = spec.extra ? { ...spec.extra, unit: !spec.extra.unit || spec.extra.unit.toLowerCase() === spec.extra.header.toLowerCase() ? undefined : `(${spec.extra.unit})` } : null, xdec = X?.decimals, asExtra = xdec == null ? same((encoded.rows || []).map(r => r.extra)) : { decimals: xdec };   // une unité qui répète l'en-tête ne s'écrit pas deux fois
   const extraText = r => (r.extra == null ? null : locale.formatNumber(r.extra, asExtra));
   if (X) for (const r of rows) if (r.extra !== undefined && r.extra !== null && !Number.isFinite(r.extra)) throw new Error(`bars: row "${r.label}": extra is not a number (null when it is not measured)`);
   const extraRoom = X ? Math.max(textWidth(T, X.header, fsSmall, W.regular), X.unit ? textWidth(T, X.unit, fsSmall, W.regular) : 0,
