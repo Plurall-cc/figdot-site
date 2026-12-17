@@ -160,8 +160,8 @@ const leaderEnd = (b, ax, ay) => [Math.min(Math.max(ax, b.x), b.x + b.w), Math.m
 // (déjà validés contre sa table) ; rend le dessin complété : le SVG, les notes (essentielles), les boîtes des étiquettes, et ce que le texte
 // alternatif doit dire.
 export function decorate(drawing, decl, theme, { locale, name = "figure", editor = false }) {
-  const anns = decl.annotations || [], marks = decl.marks || [], ends = decl.scaleEnds || null;
-  if (!anns.length && !marks.length && !ends) return drawing;
+  const anns = decl.annotations || [], marks = decl.marks || [], ends = decl.scaleEnds || null, rings = decl.circles || [];
+  if (!anns.length && !marks.length && !ends && !rings.length) return drawing;
   const T = theme, C = T.color, F = T.figure, Z = T.type.size, W = T.type.weight, S = T.space;
   const fsS = Z.small, leadS = Math.ceil(fsS * T.type.line_height.text), gap = S.inline / 2;
   const out = { ...drawing }, behind = [], above = [], notes = [], spoken = [], placed = [...(drawing.labelBoxes || [])], pending = [];
@@ -233,6 +233,16 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
       pending.push({ text: label, at: anchorPt, mark: m });
     }
   }
+  // ---- the circles: a ring around the mark of a row, in the highlight of the design system, said in the alternative text ----
+  if (rings.length) {
+    const boxOf = ringBoxes(drawing, locale);
+    for (const c of rings) {
+      const b = boxOf?.(c.anchor); if (!b) throw new Error(`${name}: the circle around ${JSON.stringify(c.anchor)} has no mark of that row to ring`);
+      const pad = Math.max(3, T.stroke.strong * 2), rx = b.w / 2 + pad, ry = Math.max(b.h / 2 + pad, rx > 40 ? b.h / 2 + pad : rx);
+      above.push(`<ellipse cx="${n1(b.x + b.w / 2)}" cy="${n1(b.y + b.h / 2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="none" stroke="${T.data.highlight}" stroke-width="${T.stroke.strong}" data-annotation="circle"/>`);
+      spoken.push({ kind: "circle", c });
+    }
+  }
   // ---- les annotations ----
   const anchorOf = anns.length ? drawing.anchorOf ?? anchorFromHovers(drawing, locale) : null;
   for (const [ni, a] of anns.entries()) {
@@ -281,7 +291,7 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   out.labelBoxes = placed;
   out.notes = [...(drawing.notes || []), ...notes];
   out.essential = [...(drawing.essential || []), ...notes];
-  out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
+  out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "circle" ? locale.typo(locale.labels.circle_said.replace("{row}", () => s.c.anchor.row)) : s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
     : locale.typo(locale.labels[s.kind === "band" ? "band_said" : s.kind === "box" ? "box_said" : "mark_said"].replace("{label}", () => s.m.label).replace("{at}", () => String(s.m.at ?? "")).replace("{from}", () => String(s.m.from ?? "")).replace("{to}", () => String(s.m.to ?? "")))))];
   return out;
 }
@@ -301,6 +311,14 @@ function titledMarks(svg) {
     out.push({ ...b, text: unesc(t) });
   }
   return out;
+}
+// the box of the mark of a row, for a circle: the hover box the shape gives for that row (the widest when several)
+function ringBoxes(drawing, locale) {
+  const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);
+  if (!hs.length) return null;
+  return a => { const l = locale.typo(String(a?.row ?? "")), low = l.toLowerCase(); if (!l) return null;
+    const own = hs.filter(h => (typeof h.row === "string" ? h.row.toLowerCase() === low : typeof h.text === "string" && (h.text === l || h.text.startsWith(`${l}:`) || h.text.startsWith(`${l},`))) && Number.isFinite(h.w));
+    return own.reduce((m, x) => (!m || x.w * x.h > m.w * m.h ? x : m), null); };
 }
 function anchorFromHovers(drawing, locale) {
   const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);

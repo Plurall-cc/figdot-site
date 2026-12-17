@@ -96,6 +96,8 @@ export function footerMentions(result, locale = EN) {
 // in full (title, link, date) are in the fold of the page, in the notice and in the figure's page.
 // The short name of an issuer: the one the source gives (`short`), else the acronym its name gives in brackets (« Institut … (INAO) »), else its name without what is in brackets.
 export function issuerOf(s) {
+  // OpenStreetMap: the credit its licence (ODbL) asks, word for word, whatever words the source gives
+  if (/^(©\s*)?openstreetmap\b/i.test(String(s.short ?? s.issuer ?? s.words ?? "").trim())) return "© OpenStreetMap contributors";
   if (s.short) return s.short;
   const full = String(s.issuer ?? String(s.words ?? "").split(/,|\s\u2014\s/)[0]).replace(/\s+/g, " ").trim().slice(0, 300).trim(), acronym = /\(([A-Z][A-Z0-9&.-]{1,11})\)/.exec(full)?.[1];
   return acronym ?? (full.replace(/\s*\([^)]*\)/g, "").trim() || full);

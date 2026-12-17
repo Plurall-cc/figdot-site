@@ -199,9 +199,9 @@ export function applyPrecision(name, spec, meta) {
 
 // Ce qu'une figure déclare en plus de sa forme (annotations, repères, extrémités d'une échelle ordonnée) n'est pas lu par la forme : il est
 // retiré du spec, puis posé sur le dessin qu'elle rend (annotate.mjs). Sans ces clés, le dessin est celui de la forme, à l'octet.
-export const DECLARED_KEYS = ["annotations", "marks", "scale_ends", "emphasize"];
+export const DECLARED_KEYS = ["annotations", "marks", "scale_ends", "emphasize", "circles"];
 export function drawSpec(name, encoded, spec0, T, { width, target, locale, palettes, shapes = BASE }) {
-  const { annotations, marks, scale_ends, emphasize, ...spec } = spec0;
+  const { annotations, marks, scale_ends, emphasize, circles, ...spec } = spec0;
   const shape = shapes[spec.kind];
   if (!shape) throw new Error(`${name}: unknown spec form ${spec.kind} (forms: ${Object.keys(shapes).join(", ")})`);
   const bad = schemaErrors(shape.schema, spec);
@@ -219,7 +219,7 @@ export function drawSpec(name, encoded, spec0, T, { width, target, locale, palet
   // colours that alone tell marks apart, and that a vision confuses: the shape draws again with its recourse (direct labels), or says it has none
   const pairs = confusable(d.colours);
   if (pairs.length) d = shape.direct ? { ...shape.draw(encoded, sp, T, { width, target, locale, direct: true, emphasize: E }), cvd: { pairs, fallback: "direct labels" } } : { ...d, cvd: { pairs, fallback: null } };
-  if (annotations == null && marks == null && scale_ends == null) return d;
+  if (annotations == null && marks == null && scale_ends == null && circles == null) return d;
   if (spec.kind === "swarm" && marks != null) throw new Error(`${name}: the swarm draws no mark: no case has asked for one yet; say the threshold in a note`);
-  return decorate(d, { annotations, marks, scaleEnds: scale_ends }, T, { locale: locale ?? EN, name, editor: target === "internal" });
+  return decorate(d, { annotations, marks, scaleEnds: scale_ends, circles }, T, { locale: locale ?? EN, name, editor: target === "internal" });
 }
