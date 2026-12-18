@@ -389,16 +389,23 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   if (show && PAGE_ONLY.some(m => show.has(m)) && !link) throw new Error("le lien et la mention demandent l'adresse de la figure complète : donnez-la (--site)");
   const showLink = !!link && has("link"), showBadge = !!link && has("badge"), T = theme, S = T.space, C = T.color, pad = S.pad, inner = width - pad * 2;
   const B = blocksOf({ meta, result, drawings, theme, locale, link, legendPosition, eyebrow, marks, keys, has }), F = { x: pad, y: pad, inner, margin: pad, bits: [] };
+  // the design system's logo: where the figure says (meta.logo: a corner, or "none" to leave it out), else where the design system says;
+  // beside the sources at the bottom right, as it always was; elsewhere on a row of its own, its height kept clear around it
+  const place = !T.logoWeb || darkPaper(T) ? "none" : meta?.logo === "none" ? "none" : ["bottom-right", "top-right", "bottom-left", "top-left"].includes(meta?.logo) ? meta.logo : T.logoPosition ?? "bottom-right";
+  const logoRow = left => { const lg = T.logoWeb, h = Math.round(T.type.size.small * T.type.line_height.text) * 2, w = Math.min(h * lg.w / lg.h, inner / 4);
+    F.bits.push(`<g data-fd="logo">${lg.svg(left ? pad : pad + inner - w, F.y, w)}</g>`); F.y += w * lg.h / lg.w + h / 2; };
+  if (place === "top-right" || place === "top-left") logoRow(place === "top-left");
   if (has("title")) B.title(F);
   if (has("sentence")) B.sentence(F);
   // la légende au-dessus du dessin quand la figure ou sa collection le déclarent (legendPosition « top »), sinon au-dessous
   if (legendPosition !== "top") B.drawings(F);
   if (has("legend")) B.legend(F);
   if (legendPosition === "top") B.drawings(F);
-  const corner = showLink && !showBadge && !!T.logoWeb && !darkPaper(T);
-  B.line(F, corner);
+  const home = place === "bottom-right", corner = home && showLink && !showBadge;
+  B.line(F, corner || !home);
   if (has("notes")) B.notes(F);
   if (showLink || showBadge) B.link(F, { showLink, showBadge, corner });
+  if (place === "bottom-left") { F.y += S.inline; logoRow(true); }
   F.y += S.block;
   F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar }));
   const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale, said });

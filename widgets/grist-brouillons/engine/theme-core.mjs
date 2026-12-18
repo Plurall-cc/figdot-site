@@ -71,6 +71,7 @@ export const PLACES = [
   ["frame.rule_height", "composition.rule_bar.height"],
   ["frame.footer", "composition.footer"],
   ["frame.logo_on_web", "composition.logo_on_web"],
+  ["frame.logo_position", "composition.logo_position"],
   ["frame.narrow", "composition.narrow"],
   ["frame.text", "composition.text"],
   ["brand", "composition.brand"],
