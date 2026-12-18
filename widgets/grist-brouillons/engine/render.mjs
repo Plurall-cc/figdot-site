@@ -10,7 +10,7 @@ import { confusable } from "./cvd.mjs";
 import { BASE } from "./shapes/registry.mjs";
 import { schemaErrors } from "./profile-check.mjs";
 import { composeExport } from "./frame.mjs";
-import { decorate } from "./annotate.mjs";
+import { decorate, ACCENT_SERIES_MAX, ACCENT_LINE_FORMS } from "./annotate.mjs";
 import { EN } from "./locale.mjs";
 export { composeExport };
 
@@ -219,6 +219,9 @@ export function drawSpec(name, encoded, spec0, T, { width, target, locale, palet
   // colours that alone tell marks apart, and that a vision confuses: the shape draws again with its recourse (direct labels), or says it has none
   const pairs = confusable(d.colours);
   if (pairs.length) d = shape.direct ? { ...shape.draw(encoded, sp, T, { width, target, locale, direct: true, emphasize: E }), cvd: { pairs, fallback: "direct labels" } } : { ...d, cvd: { pairs, fallback: null } };
+  // readability: on a chart of lines, two series at most stand forward; more is said to the editor (the figure is drawn as declared)
+  const lit = E?.highlight?.select?.rows?.length ?? 0;
+  if (ACCENT_LINE_FORMS.includes(spec.kind) && lit > ACCENT_SERIES_MAX) d = { ...d, readability: [...(d.readability || []), { rule: "accent", n: lit, max: ACCENT_SERIES_MAX }] };
   if (annotations == null && marks == null && scale_ends == null && circles == null) return d;
   if (spec.kind === "swarm" && marks != null) throw new Error(`${name}: the swarm draws no mark: no case has asked for one yet; say the threshold in a note`);
   return decorate(d, { annotations, marks, scaleEnds: scale_ends, circles }, T, { locale: locale ?? EN, name, editor: target === "internal" });

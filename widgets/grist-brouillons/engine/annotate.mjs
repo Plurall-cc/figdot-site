@@ -19,6 +19,27 @@ export const MARK_LABEL_MAX = 60;      // ceux du libellé d'un repère
 export const SCALE_END_MAX = 24;       // ceux d'une extrémité d'échelle
 export const ANNOTATIONS_MAX = 8, MARKS_MAX = 6;
 
+// ---------- readability rules ----------
+// Applied when the figure is drawn, and said to the editor (drawing.readability: [{ rule, … }]); each one is in Docs › Readability.
+// - notes: on a narrow drawing, fewer notes sit on the marks; the others become numbers, their text under the figure;
+// - overlap: no text ever covers another text, a mark or an axis label: it moves, or it becomes a number (said);
+// - wrap: a note longer than the line width breaks into lines, never cut;
+// - arrow: a note that stands far from its mark gets a line with an arrow, even when none was asked;
+// - contrast: the text of a note keeps 4.5 to 1 on the paper (WCAG AA), or takes the ink of the design system;
+// - size: a note is never written under its minimum size (11 px on a screen, 7 pt in print);
+// - accent: two series at most stand forward on a chart of lines (the eye follows two; three is a legend again).
+export const NOTES_ON_DRAWING = width => (width < 400 ? 3 : width < 600 ? 5 : 8);
+export const NOTE_LINE = width => Math.max(120, Math.min(260, Math.round(width * 0.42)));
+export const FAR = 2.5;                   // in lines of text: farther than this from its mark, a note gets an arrow
+export const MIN_TEXT = { screen: 11, print: 7 * 96 / 72 };
+export const ACCENT_SERIES_MAX = 2, ACCENT_LINE_FORMS = ["timeseries", "multiples", "dual_axis", "slope", "bump"];
+// the words of a note in lines no wider than `room`; a word longer than the room stays whole on its own line
+export function wrapWords(T, label, size, weight, room) {
+  const lines = [];
+  for (const word of label.split(/\s+/).filter(Boolean)) { const last = lines.at(-1); if (last != null && textWidth(T, `${last} ${word}`, size, weight) <= room) lines[lines.length - 1] = `${last} ${word}`; else lines.push(word); }
+  return lines.length ? lines : [label];
+}
+
 // ---------- ce que le dessin occupe déjà ----------
 // Le SVG d'une forme est écrit par le moteur (svg.mjs) : des rect, line, circle, text et path, sans transformation. On en relève les boîtes
 // (rect, cercle, texte) et les segments (traits, contours) ; un chemin plein est un polygone. Les filets de graduation (line au trait fin)
@@ -163,8 +184,12 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   const anns = decl.annotations || [], marks = decl.marks || [], ends = decl.scaleEnds || null, rings = decl.circles || [];
   if (!anns.length && !marks.length && !ends && !rings.length) return drawing;
   const T = theme, C = T.color, F = T.figure, Z = T.type.size, W = T.type.weight, S = T.space;
-  const fsS = Z.small, leadS = Math.ceil(fsS * T.type.line_height.text), gap = S.inline / 2;
+  const found_ = [], fsS = Math.max(Z.small, MIN_TEXT.screen), leadS = Math.ceil(fsS * T.type.line_height.text), gap = S.inline / 2;
+  if (fsS !== Z.small) found_.push({ rule: "size", from: Z.small, to: fsS });
   const out = { ...drawing }, behind = [], above = [], notes = [], spoken = [], placed = [...(drawing.labelBoxes || [])], pending = [];
+  // the ink of a note: the label colour when it keeps 4.5 to 1 on the paper, else the darkest ink of the design system
+  const noteInk = contrast(C[F.text.label], C.paper) >= 4.5 ? C[F.text.label] : [C.ink, C[F.text.label]].sort((x, y) => contrast(y, C.paper) - contrast(x, C.paper))[0];
+  if (noteInk !== C[F.text.label]) found_.push({ rule: "contrast", ratio: Math.round(contrast(C[F.text.label], C.paper) * 10) / 10 });
   if (ends) {
     if (!drawing.ramp) throw new Error(`${name}: scale_ends writes words at both ends of an ordered colour scale, and this drawing has none: it is for a map, a matrix or ordered stacked bars`);
     out.scaleEnds = ends;
@@ -247,11 +272,17 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   }
   // ---- les annotations ----
   const anchorOf = anns.length ? drawing.anchorOf ?? anchorFromHovers(drawing, locale) : null;
-  for (const [ni, a] of anns.entries()) {
+  const cap = NOTES_ON_DRAWING(drawing.width), room = NOTE_LINE(drawing.width);
+  let onDrawing = 0;
+  for (let [ni, a] of anns.entries()) {
     if (!anchorOf) throw new Error(`${name}: annotations are anchored to a mark, and this drawing has none to anchor them to`);
     const at = anchorOf(a.anchor);
     if (!at) throw new Error(`${name}: the annotation « ${a.text} » is anchored to ${JSON.stringify(a.anchor)}, which is not drawn in the figure`);
-    const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), w = textWidth(T, label, fsS, weight), h = leadS;
+    const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), lines = textWidth(T, label, fsS, weight) > room ? wrapWords(T, label, fsS, weight, room) : [label];
+    const w = Math.max(...lines.map(l => textWidth(T, l, fsS, weight))), h = leadS * lines.length;
+    if (lines.length > 1) found_.push({ rule: "wrap", note: ni + 1, lines: lines.length });
+    // more notes than the width holds: this one becomes a number, its text under the figure
+    if (onDrawing >= cap) { found_.push({ rule: "notes", note: ni + 1, max: cap }); pending.push({ text: label, at: anchorOf(a.anchor) ?? [0, 0], annotation: a }); continue; }
     // an arrow or a dot asked for is a line to the mark: the note stands far enough from it for the line to be seen
     const tipped = a.connector !== "none" && (a.connector_end === "arrow" || a.connector_end === "dot"), off = Math.max(a.offset ?? 0, tipped ? 1.5 : 0);
     const [ax, ay] = at, tries = a.position ? [positioned(ax, ay, w, h, gap, a.position, off, fsS), ...candidates(ax, ay, w, h, gap)] : candidates(ax, ay, w, h, gap);
@@ -261,6 +292,9 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
       : tries.map(c => ({ ...c, leader: a.connector === "none" ? false : c.leader || (a.connector != null && a.connector !== "none") || tipped, box: { x: c.p[0], y: c.p[1], w, h } })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, placed)));
     if (found) {
       const b = found.box, look = { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" };
+      // far from its mark: a line, and an arrow at its end, so the eye finds the mark
+      const far = Math.hypot(...((([lx0, ly0]) => [lx0 - ax, ly0 - ay])(leaderEnd(b, ax, ay)))) > FAR * leadS;
+      if (far && (!found.leader || (a.connector_end !== "arrow" && a.connector_end !== "dot"))) { found.leader = true; a = { ...a, connector: a.connector === "none" ? "straight" : a.connector, connector_end: "arrow" }; found_.push({ rule: "arrow", note: ni + 1 }); }
       if (found.leader) {
         const [lx, ly] = leaderEnd(b, ax, ay);
         // en équerre : d'abord à la verticale de la donnée, puis à l'horizontale jusqu'à la note
@@ -270,10 +304,10 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
         // le bout du trait, sur la donnée
         if (a.connector_end === "arrow" || a.connector_end === "dot") above.push(leaderTip(a.connector_end, ax, ay, elbow ? ax : lx, ly, C[F.text.secondary], T.stroke.hairline));
       }
-      above.push(text(n1(b.x), n1(b.y + fsS), label, { ...sec, fill: C[F.text.label], ...(a.strong ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(w + 1) }));
-      placed.push(b); spoken.push({ kind: "annotation", a });
+      lines.forEach((l, k) => above.push(text(n1(b.x), n1(b.y + fsS + k * leadS), l, { ...sec, "font-size": fsS, fill: noteInk, ...(a.strong ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(textWidth(T, l, fsS, weight) + 1) })));
+      placed.push(b); spoken.push({ kind: "annotation", a }); onDrawing++;
     } else if (a.small_screens === "hide") spoken.push({ kind: "annotation", a });
-    else pending.push({ text: label, at, annotation: a });
+    else { pending.push({ text: label, at, annotation: a }); found_.push({ rule: "overlap", note: ni + 1 }); }
   }
   // ---- ce qui n'a pas tenu : un numéro sur le dessin, le texte sous la figure, dans l'ordre de lecture ----
   const row = Math.max(leadS, 1);
@@ -293,6 +327,7 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   // les bandes derrière tout, juste après l'ouverture du SVG ; les traits et les textes par-dessus
   out.svg = drawing.svg.replace(/^(<svg[^>]*>)/, `$1${behind.join("")}`).replace(/<\/svg>$/, `${above.join("")}</svg>`);
   out.labelBoxes = placed;
+  if (found_.length) out.readability = [...(drawing.readability || []), ...found_];
   out.notes = [...(drawing.notes || []), ...notes];
   out.essential = [...(drawing.essential || []), ...notes];
   out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "circle" ? locale.typo(locale.labels.circle_said.replace("{row}", () => (Array.isArray(s.c.anchor.rows) ? s.c.anchor.rows.join(", ") : s.c.anchor.to != null ? `${s.c.anchor.row}, ${s.c.anchor.date}–${s.c.anchor.to}` : s.c.anchor.date != null ? `${s.c.anchor.row}, ${s.c.anchor.date}` : s.c.anchor.row))) : s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
