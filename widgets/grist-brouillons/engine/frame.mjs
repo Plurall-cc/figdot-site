@@ -154,8 +154,8 @@ export function ruleLine(result, locale = EN) {
   return locale.typo(ms.map(m => m.label + locale.colon + m.lines.join(m.key === "sources" || m.key === "source" ? " " : locale.listSep)).join(". "));
 }
 
-function runsSvg(lines, x, y0, size, lead, fill, weights) {
-  return lines.map((runs, i) => `<text x="${n1(x)}" y="${n1(y0 + i * lead)}" font-size="${size}" fill="${fill}">`
+function runsSvg(lines, x, y0, size, lead, fill, weights, family = null) {
+  return lines.map((runs, i) => `<text x="${n1(x)}" y="${n1(y0 + i * lead)}"${family ? ` font-family="${esc(family)}"` : ""} font-size="${size}" fill="${fill}">`
     + runs.map(r => `<tspan font-weight="${r.bold ? weights.bold : weights.regular}"${r.fill ? ` fill="${r.fill}"` : ""}>${esc(r.text)}</tspan>`).join("")
     + `</text>`).join("");
 }
@@ -169,9 +169,11 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
   const typo = locale.typo, title = typo(meta.title);
   // how the charter renders areas and strokes (style.render), the same in the drawing and in its legend; nothing for a charter that says nothing
   const ST = drawingStyler(T, meta, drawings);   // worked out only for a charter that renders
-  const lineBlock = (F, lines, size, lead, fill, weights, x = F.x) => {
+  // the line of sources and the notes: in the design system's note typeface when it has one (a display face does not read at the smallest size)
+  const NT = T.type.note?.family && T.type.note?.metrics ? { ...T, type: { ...T.type, metrics: T.type.note.metrics } } : T, noteFamily = NT === T ? null : T.type.note.family;
+  const lineBlock = (F, lines, size, lead, fill, weights, x = F.x, family = null) => {
     F.y += size;                                   // baseline of the first line
-    F.bits.push(runsSvg(lines, x, F.y, size, lead, fill, weights));
+    F.bits.push(runsSvg(lines, x, F.y, size, lead, fill, weights, family));
     F.y += (lines.length - 1) * lead + (lead - size);
   };
   const B = {
@@ -324,13 +326,13 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       const label = { bold: true, fill: I(X.mention_label) }, runs = line0.flatMap((x, i) => [{ ...label, text: x.label }, { text: `${x.key === "frozen" ? "\u00a0" : " "}${x.text}${i < line0.length - 1 ? " \u00b7 " : ""}` }]);
       // le logo de la charte : à droite de la source, haut de deux lignes
       const lg = darkPaper(T) || corner ? null : T.logoWeb, lh = Math.round(Z.small * L.text), lgH = lh * 2, lgW = lg ? Math.min(lgH * lg.w / lg.h, F.inner / 4) : 0, room = lg ? F.inner - lgW - S.inline : F.inner, top = F.y;
-      lineBlock(F, wrapRuns(T, runs, room, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, lh, I(X.mention_text), W);
+      lineBlock(F, wrapRuns(NT, runs, room, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, lh, I(X.mention_text), W, F.x, noteFamily);
       if (lg) { F.bits.push(`<g data-fd="logo">${lg.svg(F.x + F.inner - lgW, top, lgW)}</g>`); F.y = Math.max(F.y, top + lgW * lg.h / lg.w); }
       F.y += S.inline;
     },
     notes(F) {
       for (const n of notesOf(result, locale).essential) {
-        lineBlock(F, wrapText(T, typo(n), F.inner, Z.small, W.regular).map(t => [{ text: t }]), Z.small, Math.round(Z.small * L.text), I(X.note), W);
+        lineBlock(F, wrapText(NT, typo(n), F.inner, Z.small, W.regular).map(t => [{ text: t }]), Z.small, Math.round(Z.small * L.text), I(X.note), W, F.x, noteFamily);
         F.y += S.inline;
       }
     },

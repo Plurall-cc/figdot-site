@@ -1,0 +1,255 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "kigali",
+  "title": "Kigali",
+  "credit": "",
+  "licence": {
+   "id": "ODbL-1.0",
+   "label": "ODbL 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  }
+ },
+ "figure": {
+  "number": "1",
+  "slug": "kigali"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-18",
+  "updated": "2026-12-15"
+ },
+ "address": {
+  "page": "/fr/kigali/kigali/",
+  "embed": "/fr/kigali/embed/kigali/"
+ },
+ "framing": {
+  "title": "Kigali",
+  "subtitle": {
+   "html": "La ville, ses quartiers, ses grandes routes, ses collines et quelques repères.",
+   "text": "La ville, ses quartiers, ses grandes routes, ses collines et quelques repères."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Hôtel",
+    "shape": "symbol",
+    "symbol": "hotel",
+    "glyph": "<path  d=\"M-6 -4V5M-6 2H6V5M-2 -1H5A1 1 0 0 1 6 0V2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path  d=\"M-2 -1A1.6 1.6 0 1 1 -5.2 -1A1.6 1.6 0 1 1 -2 -1Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Musée",
+    "shape": "symbol",
+    "symbol": "museum",
+    "glyph": "<path  d=\"M-6 -2L0 -5.5L6 -2ZM-4 -1V4M0 -1V4M4 -1V4M-6 5H6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Monument",
+    "shape": "symbol",
+    "symbol": "monument",
+    "glyph": "<path  d=\"M-1.5 -6H1.5L2.5 3H-2.5ZM-4 3.5H4V6H-4Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Aéroport",
+    "shape": "symbol",
+    "symbol": "airport",
+    "glyph": "<path  d=\"M-0.8 -6H0.8V-1.5L6 1.5V3L0.8 1V4L2.5 5.3V6.5L0 5.8L-2.5 6.5V5.3L-0.8 4V1L-6 3V1.5L-0.8 -1.5Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Marché",
+    "shape": "symbol",
+    "symbol": "market",
+    "glyph": "<path  d=\"M-6 -1L-4 -5H4L6 -1ZM-5 -1V5H5V-1M-2 5V1H2V5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Sommet",
+    "shape": "symbol",
+    "symbol": "peak",
+    "glyph": "<path  d=\"M0 -5L6 5H-6Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Route principale",
+    "shape": "line",
+    "stroke": "#9AB3D9",
+    "casing": "#5E6C81",
+    "width": 6
+   },
+   {
+    "label": "Zone bâtie",
+    "fill": "#D1D1D1"
+   },
+   {
+    "label": "Prés et cultures",
+    "fill": "#DBE5DC"
+   },
+   {
+    "label": "Bois",
+    "fill": "#C6D8C8"
+   },
+   {
+    "label": "Plan d’eau",
+    "fill": "#BFCFE8"
+   },
+   {
+    "label": "Rivière ou ruisseau",
+    "shape": "line",
+    "stroke": "#799ACC",
+    "width": 2.4
+   },
+   {
+    "label": "Courbe de niveau, tous les 50 m",
+    "shape": "line",
+    "stroke": "#8495B0",
+    "width": 1
+   }
+  ],
+  "notes": [
+   "À cette échelle, les sentiers sont omis.",
+   "3 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
+   "Fond et lieux : © les contributeurs d’OpenStreetMap, ODbL, données du 16 déc. 2026."
+  ],
+  "essential": [
+   "À cette échelle, les sentiers sont omis.",
+   "3 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
+   "Fond et lieux : © les contributeurs d’OpenStreetMap, ODbL, données du 16 déc. 2026."
+  ],
+  "perimeter": "The city of Kigali"
+ },
+ "sources": [
+  {
+   "words": "OpenStreetMap contributors — OpenStreetMap, through the Overpass API, extract kigali of 15 Dec 2026 (city scale) and landmarks",
+   "date": "15 décembre 2026",
+   "link": "https://www.openstreetmap.org",
+   "licence": "ODbL 1.0",
+   "frozen": "2026-12-15T09:30:00Z",
+   "fingerprints": [
+    {
+     "sha256": "a1e3365fc8f6cbfdfb9418b96f11f7089a1676992423caf283e94fd2c76f1e8d"
+    },
+    {
+     "sha256": "b51817130d25973bc8863e1c66e3d1f00f6a2f494ae12e5261d734b6613b40a3"
+    },
+    {
+     "sha256": "db5d5830ef67f61d1757109e4114b5867c4168120b0e49b9fb16a3ebc3f3bebc"
+    }
+   ]
+  },
+  {
+   "words": "European Space Agency, Copernicus programme — Copernicus DEM GLO-90, relief and contour lines",
+   "date": "1er janvier 2021",
+   "link": "https://registry.opendata.aws/copernicus-dem/",
+   "licence": "Copernicus DEM licence (free basis)"
+  }
+ ],
+ "table": {
+  "headers": [
+   "place",
+   "longitude",
+   "latitude",
+   "symbol",
+   "detail"
+  ],
+  "rows": [
+   [
+    "Hôtel des Mille Collines",
+    "30.0619",
+    "-1.94708",
+    "hotel",
+    "OpenStreetMap w106280233"
+   ],
+   [
+    "Kandt House Museum",
+    "30.05322",
+    "-1.94663",
+    "museum",
+    "OpenStreetMap w173293813"
+   ],
+   [
+    "Kigali Genocide Memorial",
+    "30.06017",
+    "-1.93127",
+    "monument",
+    "OpenStreetMap w25796157"
+   ],
+   [
+    "Kigali International Airport",
+    "30.1395",
+    "-1.96833",
+    "airport",
+    "OpenStreetMap r8278957"
+   ],
+   [
+    "Kimironko Market",
+    "30.12622",
+    "-1.94987",
+    "market",
+    "OpenStreetMap w106506354"
+   ],
+   [
+    "Mount Kigali",
+    "30.03822",
+    "-1.9672",
+    "peak",
+    "OpenStreetMap n14484425042"
+   ],
+   [
+    "Nyanza Genocide Memorial",
+    "30.09259",
+    "-2.00212",
+    "monument",
+    "OpenStreetMap w436739974"
+   ],
+   [
+    "Nyarugenge Market",
+    "30.05702",
+    "-1.94683",
+    "market",
+    "OpenStreetMap w173307644"
+   ],
+   [
+    "Rebero Genocide Memorial",
+    "30.07231",
+    "-1.99438",
+    "monument",
+    "OpenStreetMap w617191747"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/kigali/kigali/f/kigali.dessin-288.svg",
+  "552": "/fr/kigali/kigali/f/kigali.dessin-552.svg",
+  "600": "/fr/kigali/kigali/f/kigali.dessin-600.svg",
+  "852": "/fr/kigali/kigali/f/kigali.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/kigali/kigali/f/kigali.png",
+  "svg": "/fr/kigali/kigali/f/kigali.svg",
+  "csv": "/fr/kigali/kigali/f/kigali.csv",
+  "pdf": "/fr/kigali/kigali/f/kigali.pdf",
+  "copy": "/fr/kigali/kigali/f/kigali.copie.png",
+  "copyNight": "/fr/kigali/kigali/f/kigali.copie-nuit.png"
+ }
+}

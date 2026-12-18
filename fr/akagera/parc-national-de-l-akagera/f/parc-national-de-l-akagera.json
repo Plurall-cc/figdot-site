@@ -1,0 +1,277 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "akagera",
+  "title": "Parc national de l’Akagera",
+  "credit": "",
+  "licence": {
+   "id": "ODbL-1.0",
+   "label": "ODbL 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  }
+ },
+ "figure": {
+  "number": "1",
+  "slug": "parc-national-de-l-akagera"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-18",
+  "updated": "2026-12-15"
+ },
+ "address": {
+  "page": "/fr/akagera/parc-national-de-l-akagera/",
+  "embed": "/fr/akagera/embed/parc-national-de-l-akagera/"
+ },
+ "framing": {
+  "title": "Akagera",
+  "subtitle": {
+   "html": "Parc national de l’Akagera, Rwanda : ses lacs, ses marais, ses pistes, ses entrées et ses camps.",
+   "text": "Parc national de l’Akagera, Rwanda : ses lacs, ses marais, ses pistes, ses entrées et ses camps."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "sign": "zone",
+    "label": "Savane arborée et brousse",
+    "shape": "zone",
+    "stroke": "#2457A6",
+    "fill": "#9AB2D6"
+   },
+   {
+    "sign": "zone",
+    "label": "Prairie",
+    "shape": "zone",
+    "stroke": "#106C6E",
+    "fill": "#9BB9BA"
+   },
+   {
+    "sign": "zone",
+    "label": "Bois et forêt",
+    "shape": "zone",
+    "stroke": "#117733",
+    "fill": "#9CBFA1"
+   },
+   {
+    "sign": "zone",
+    "label": "Marais",
+    "shape": "zone",
+    "stroke": "#3D856C",
+    "fill": "#A8C5B9"
+   },
+   {
+    "sign": "zone",
+    "label": "Zone, nommée sur la carte",
+    "shape": "zone",
+    "stroke": "#5F5F5F",
+    "fill": "#F4F4F4",
+    "dash": "4 3"
+   },
+   {
+    "label": "Rivière ou ruisseau",
+    "shape": "line",
+    "stroke": "#799ACC",
+    "width": 2.4
+   },
+   {
+    "label": "Piste principale",
+    "shape": "line",
+    "stroke": "#1F3E6D",
+    "width": 1.8,
+    "casing": "#F4F4F4"
+   },
+   {
+    "label": "Terrain accidenté (relief)",
+    "shape": "glyph",
+    "fill": "#1F3E6D"
+   },
+   {
+    "label": "Piste",
+    "shape": "line",
+    "stroke": "#1F3E6D",
+    "width": 1.1,
+    "dash": "4 3"
+   },
+   {
+    "label": "Entrée",
+    "shape": "glyph",
+    "fill": "#111111"
+   },
+   {
+    "label": "Hébergement",
+    "shape": "glyph",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Camp",
+    "shape": "glyph",
+    "fill": "#111111"
+   },
+   {
+    "label": "Point de vue",
+    "shape": "glyph",
+    "fill": "#2457A6"
+   }
+  ],
+  "notes": [
+   "Les zones et leurs sources : Parc national de l’Akagera : OpenStreetMap, relation 20127015 (ODbL), situation au 14 déc. 2026 ; Savane arborée et brousse : OpenStreetMap, scrub|heath (ODbL), situation au 15 déc. 2026 ; Prairie : OpenStreetMap, grassland|meadow|grass (ODbL), situation au 15 déc. 2026 ; Bois et forêt : OpenStreetMap, wood|forest (ODbL), situation au 15 déc. 2026 ; Lac Mihindi : OpenStreetMap, relation 22724 (ODbL), situation au 14 déc. 2026 ; Lac Ihema : OpenStreetMap, relation 5512005 (ODbL), situation au 14 déc. 2026 ; Lac Birengero : OpenStreetMap, relation 16162026 (ODbL), situation au 14 déc. 2026 ; Lac Kivumba : OpenStreetMap, relation 16162028 (ODbL), situation au 14 déc. 2026 ; Lac Gishanju : OpenStreetMap, relation 16162030 (ODbL), situation au 14 déc. 2026 ; Lac Rwanyakazinga : OpenStreetMap, relation 16162031 (ODbL), situation au 14 déc. 2026 ; Lac Murambya : OpenStreetMap, relation 16162174 (ODbL), situation au 14 déc. 2026 ; Lac Hago : OpenStreetMap, relation 16162213 (ODbL), situation au 14 déc. 2026 ; Lac Shakani : OpenStreetMap, relation 16162345 (ODbL), situation au 14 déc. 2026 ; Lac Murambi : OpenStreetMap, relation 16162398 (ODbL), situation au 14 déc. 2026 ; Marais : OpenStreetMap, natural=wetland (ODbL), situation au 14 déc. 2026.",
+   "Les zones sont des données : elles partent avec le téléchargement, avec leur source et leur date.",
+   "Les pistes et leurs sources : Pistes principales : OpenStreetMap, highway=tertiary|secondary|unclassified (ODbL), situation au 14 déc. 2026 ; Pistes : OpenStreetMap, highway=track (ODbL), situation au 14 déc. 2026.",
+   "Contours : The World Bank, World Bank Official Boundaries, Economy.",
+   "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
+  ],
+  "essential": [
+   "Les zones et leurs sources : Parc national de l’Akagera : OpenStreetMap, relation 20127015 (ODbL), situation au 14 déc. 2026 ; Savane arborée et brousse : OpenStreetMap, scrub|heath (ODbL), situation au 15 déc. 2026 ; Prairie : OpenStreetMap, grassland|meadow|grass (ODbL), situation au 15 déc. 2026 ; Bois et forêt : OpenStreetMap, wood|forest (ODbL), situation au 15 déc. 2026 ; Lac Mihindi : OpenStreetMap, relation 22724 (ODbL), situation au 14 déc. 2026 ; Lac Ihema : OpenStreetMap, relation 5512005 (ODbL), situation au 14 déc. 2026 ; Lac Birengero : OpenStreetMap, relation 16162026 (ODbL), situation au 14 déc. 2026 ; Lac Kivumba : OpenStreetMap, relation 16162028 (ODbL), situation au 14 déc. 2026 ; Lac Gishanju : OpenStreetMap, relation 16162030 (ODbL), situation au 14 déc. 2026 ; Lac Rwanyakazinga : OpenStreetMap, relation 16162031 (ODbL), situation au 14 déc. 2026 ; Lac Murambya : OpenStreetMap, relation 16162174 (ODbL), situation au 14 déc. 2026 ; Lac Hago : OpenStreetMap, relation 16162213 (ODbL), situation au 14 déc. 2026 ; Lac Shakani : OpenStreetMap, relation 16162345 (ODbL), situation au 14 déc. 2026 ; Lac Murambi : OpenStreetMap, relation 16162398 (ODbL), situation au 14 déc. 2026 ; Marais : OpenStreetMap, natural=wetland (ODbL), situation au 14 déc. 2026.",
+   "Les zones sont des données : elles partent avec le téléchargement, avec leur source et leur date.",
+   "Les pistes et leurs sources : Pistes principales : OpenStreetMap, highway=tertiary|secondary|unclassified (ODbL), situation au 14 déc. 2026 ; Pistes : OpenStreetMap, highway=track (ODbL), situation au 14 déc. 2026.",
+   "Contours : The World Bank, World Bank Official Boundaries, Economy.",
+   "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
+  ],
+  "perimeter": "Akagera National Park and its surroundings"
+ },
+ "sources": [
+  {
+   "words": "OpenStreetMap contributors — OpenStreetMap, through the Overpass API, extract of 14 Dec 2026 (gates, lodges, camps, viewpoint)",
+   "date": "14 décembre 2026",
+   "link": "https://www.openstreetmap.org",
+   "licence": "ODbL 1.0",
+   "frozen": "2026-12-15T02:20:00Z",
+   "fingerprints": [
+    {
+     "sha256": "0d4abfbbad41293d3282b0c34698cb6d9092a506b6564117ff016b8c71b315f7"
+    },
+    {
+     "sha256": "7db73a01b2318c813237aa2522bef0c11d421279cecf6d06bac08752dd844a74"
+    },
+    {
+     "sha256": "c1bbdb1ac8d69d660f02229b9f8aa2db9859efd70367d87c50f7928cbd7afe01"
+    },
+    {
+     "sha256": "d1f7367d56ba5406414f02619fab9ef8ce5d4f00ec757e44841dcdbed97c4b98"
+    }
+   ]
+  },
+  {
+   "words": "The World Bank — World Bank Official Boundaries, Economy",
+   "date": "14 juillet 2026",
+   "link": "https://datacatalog.worldbank.org/search/dataset/0038272",
+   "licence": "CC BY 4.0",
+   "fingerprints": [
+    {
+     "sha256": "cbde0ccfbb0350e5f2edb7fb22606fec6f49972dacba23bbb0281c411eecee5f"
+    }
+   ]
+  },
+  {
+   "words": "Natural Earth — Natural Earth, lakes and rivers, 1:10 million",
+   "date": "8 décembre 2021",
+   "link": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+   "licence": "Public domain"
+  },
+  {
+   "words": "European Space Agency, Copernicus programme — Copernicus DEM GLO-90, relief and contour lines",
+   "date": "1er janvier 2021",
+   "link": "https://registry.opendata.aws/copernicus-dem/",
+   "licence": "Copernicus DEM licence (free basis)"
+  }
+ ],
+ "table": {
+  "headers": [
+   "place",
+   "longitude",
+   "latitude",
+   "symbol",
+   "detail"
+  ],
+  "rows": [
+   [
+    "Akagera North Gate - Exit Only",
+    "30.54563",
+    "-1.44851",
+    "entrance",
+    "OpenStreetMap node 1819498868"
+   ],
+   [
+    "Akagera South Gate",
+    "30.68178",
+    "-1.89912",
+    "entrance",
+    "OpenStreetMap node 6335210163"
+   ],
+   [
+    "Bweya",
+    "30.70692",
+    "-1.68388",
+    "camp",
+    "OpenStreetMap node 2498226575"
+   ],
+   [
+    "Kajumbura Lookout",
+    "30.66501",
+    "-1.54991",
+    "viewpoint",
+    "OpenStreetMap node 2317169309"
+   ],
+   [
+    "Karenge Bush Camp",
+    "30.57146",
+    "-1.43714",
+    "lodge",
+    "OpenStreetMap node 10796835727"
+   ],
+   [
+    "Mihindi",
+    "30.70657",
+    "-1.53663",
+    "camp",
+    "OpenStreetMap node 10796835724"
+   ],
+   [
+    "Muyumbu",
+    "30.72101",
+    "-1.84979",
+    "camp",
+    "OpenStreetMap node 2498226596"
+   ],
+   [
+    "Ruzizi Tented Lodge",
+    "30.71707",
+    "-1.90655",
+    "lodge",
+    "OpenStreetMap node 2317062328"
+   ],
+   [
+    "Shakani",
+    "30.74465",
+    "-1.87169",
+    "camp",
+    "OpenStreetMap node 2317062329"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.dessin-288.svg",
+  "552": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.dessin-552.svg",
+  "600": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.dessin-600.svg",
+  "852": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.png",
+  "svg": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.svg",
+  "csv": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.csv",
+  "pdf": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.pdf",
+  "copy": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.copie.png",
+  "copyNight": "/fr/akagera/parc-national-de-l-akagera/f/parc-national-de-l-akagera.copie-nuit.png"
+ }
+}
