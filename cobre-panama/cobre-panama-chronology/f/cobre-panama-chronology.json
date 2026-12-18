@@ -1,0 +1,211 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá: one mine in a national economy",
+  "credit": "Open data of the World Bank (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "6",
+  "slug": "cobre-panama-chronology"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-14"
+ },
+ "address": {
+  "page": "/cobre-panama/cobre-panama-chronology/",
+  "embed": "/cobre-panama/embed/cobre-panama-chronology/"
+ },
+ "framing": {
+  "title": "Two rulings, then talks: the life of Cobre Panamá since 2018",
+  "subtitle": {
+   "html": "A contract struck down twice, in 2018 and 2023; talks on the mine opened in 2026.",
+   "text": "A contract struck down twice, in 2018 and 2023; talks on the mine opened in 2026."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "the Supreme Court rulings on the Cobre Panamá concession and the mine's operation, from September 2018 to November 2026"
+ },
+ "sources": [
+  {
+   "words": "Chambers and Partners — Mining 2025, Panama: trends and developments",
+   "date": "2025",
+   "link": "https://practiceguides.chambers.com/practice-guides/mining-2025/panama",
+   "licence": null,
+   "frozen": "2026-12-14T11:45:00Z",
+   "fingerprints": [
+    {
+     "sha256": "555a85585b7b6a4e66a68456bb02766062b3c27e0f2eb2fdd365e2978f98af61"
+    },
+    {
+     "sha256": "43005c52bbaecd455e4d4de7fe94bbfee064e526ae8c4504bf4d8e09a867d53f"
+    },
+    {
+     "sha256": "df373d7828b925c833e0d75bbbd4dc7ffa605fa1587cde63b5f616e1cd781779"
+    }
+   ]
+  },
+  {
+   "words": "Bloomberg — First Quantum Falls as Panama Court Casts Uncertainty on Project",
+   "date": "25 September 2018",
+   "link": "https://www.bloomberg.com/news/articles/2018-09-25/first-quantum-studies-panama-ruling-on-legal-approval-of-project",
+   "licence": null,
+   "frozen": "2026-12-14T11:45:00Z",
+   "fingerprints": [
+    {
+     "sha256": "555a85585b7b6a4e66a68456bb02766062b3c27e0f2eb2fdd365e2978f98af61"
+    },
+    {
+     "sha256": "43005c52bbaecd455e4d4de7fe94bbfee064e526ae8c4504bf4d8e09a867d53f"
+    },
+    {
+     "sha256": "df373d7828b925c833e0d75bbbd4dc7ffa605fa1587cde63b5f616e1cd781779"
+    }
+   ]
+  },
+  {
+   "words": "Mining Weekly — Cobre Panama hits commercial output",
+   "date": "23 October 2019",
+   "link": "https://www.miningweekly.com/article/cobre-panama-hits-commerical-output-2019-10-23",
+   "licence": null,
+   "frozen": "2026-12-14T11:45:00Z",
+   "fingerprints": [
+    {
+     "sha256": "555a85585b7b6a4e66a68456bb02766062b3c27e0f2eb2fdd365e2978f98af61"
+    },
+    {
+     "sha256": "43005c52bbaecd455e4d4de7fe94bbfee064e526ae8c4504bf4d8e09a867d53f"
+    },
+    {
+     "sha256": "df373d7828b925c833e0d75bbbd4dc7ffa605fa1587cde63b5f616e1cd781779"
+    }
+   ]
+  },
+  {
+   "words": "JURIST — Panama Supreme Court rules 20-year concession for Canada copper mine unconstitutional",
+   "date": "28 November 2023",
+   "link": "https://www.jurist.org/news/2023/11/panamas-supreme-court-ruled-that-a-20-year-concession-for-a-canadian-copper-mine-was-unconstitutional",
+   "licence": null,
+   "frozen": "2026-12-14T11:45:00Z",
+   "fingerprints": [
+    {
+     "sha256": "555a85585b7b6a4e66a68456bb02766062b3c27e0f2eb2fdd365e2978f98af61"
+    },
+    {
+     "sha256": "43005c52bbaecd455e4d4de7fe94bbfee064e526ae8c4504bf4d8e09a867d53f"
+    },
+    {
+     "sha256": "df373d7828b925c833e0d75bbbd4dc7ffa605fa1587cde63b5f616e1cd781779"
+    }
+   ]
+  },
+  {
+   "words": "Bloomberg — Panama Signals It's Ready to Negotiate on Shuttered Copper Mine",
+   "date": "13 March 2025",
+   "link": "https://www.bloomberg.com/news/articles/2025-03-13/panama-clears-first-quantum-to-ship-stockpiled-copper-from-mine",
+   "licence": null,
+   "frozen": "2026-12-14T11:45:00Z",
+   "fingerprints": [
+    {
+     "sha256": "555a85585b7b6a4e66a68456bb02766062b3c27e0f2eb2fdd365e2978f98af61"
+    },
+    {
+     "sha256": "43005c52bbaecd455e4d4de7fe94bbfee064e526ae8c4504bf4d8e09a867d53f"
+    },
+    {
+     "sha256": "df373d7828b925c833e0d75bbbd4dc7ffa605fa1587cde63b5f616e1cd781779"
+    }
+   ]
+  },
+  {
+   "words": "Mining Weekly — Panama to start talks to assess reopening Cobre Panama mine",
+   "date": "17 November 2026",
+   "link": "https://www.miningweekly.com/article/panama-to-start-talks-to-assess-reopening-cobre-panama-mine-2026-11-17",
+   "licence": null,
+   "frozen": "2026-12-14T11:45:00Z",
+   "fingerprints": [
+    {
+     "sha256": "555a85585b7b6a4e66a68456bb02766062b3c27e0f2eb2fdd365e2978f98af61"
+    },
+    {
+     "sha256": "43005c52bbaecd455e4d4de7fe94bbfee064e526ae8c4504bf4d8e09a867d53f"
+    },
+    {
+     "sha256": "df373d7828b925c833e0d75bbbd4dc7ffa605fa1587cde63b5f616e1cd781779"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "track",
+   "date",
+   "event"
+  ],
+  "rows": [
+   [
+    "Courts",
+    "2018-09",
+    "Law 9 of 1997 struck down"
+   ],
+   [
+    "Courts",
+    "2023-11-28",
+    "Law 406 struck down"
+   ],
+   [
+    "The mine",
+    "2019-09",
+    "Production starts"
+   ],
+   [
+    "The mine",
+    "2023-11",
+    "Production stops"
+   ],
+   [
+    "The mine",
+    "2025-03",
+    "Stockpile may leave"
+   ],
+   [
+    "The mine",
+    "2026-11",
+    "Talks"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.dessin-288.svg",
+  "552": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.dessin-552.svg",
+  "600": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.dessin-600.svg",
+  "852": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.png",
+  "svg": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.svg",
+  "csv": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.csv",
+  "pdf": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.pdf",
+  "copy": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.copie.png",
+  "copyNight": "/cobre-panama/cobre-panama-chronology/f/cobre-panama-chronology.copie-nuit.png"
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "sustaining-dpgs-2026",
+  "title": "Sustaining digital public goods for digital public infrastructure: interim findings",
+  "credit": "",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+  }
+ },
+ "figure": {
+  "number": "1",
+  "slug": "figure-1"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-01",
+  "updated": "2026-12-02"
+ },
+ "address": {
+  "page": "/sustaining-dpgs-2026/figure-1/",
+  "embed": "/sustaining-dpgs-2026/embed/figure-1/"
+ },
+ "framing": {
+  "title": "Do the DPGs used in the most countries have the largest teams?",
+  "subtitle": {
+   "html": "Half the code of a DPG is written by <b>2</b> to <b>29</b> people. A DPG present in dozens of countries can rest on fewer developers than one present in a handful.",
+   "text": "Half the code of a DPG is written by 2 to 29 people. A DPG present in dozens of countries can rest on fewer developers than one present in a handful."
+  }
+ },
+ "variables": {
+  "unit": "countries",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "On record (declared or confirmed)",
+    "fill": "#E8EBFA",
+    "stroke": "#374AC8"
+   },
+   {
+    "label": "Confirmed by a source other than the product owner",
+    "fill": "#374AC8"
+   },
+   {
+    "label": "Counted under the DPGA's DPG for DPI definition, live",
+    "fill": "#E2B23A"
+   }
+  ],
+  "notes": [
+   "Where each DPG is on record, what confirms it, and what the DPGA counts as live, against the people who write half its code.",
+   "Three layers, never added together."
+  ],
+  "essential": [
+   "Where each DPG is on record, what confirms it, and what the DPGA counts as live, against the people who write half its code.",
+   "Three layers, never added together."
+  ],
+  "definitions": [
+   "On record: countries where a deployment record or the product owner's own declaration places the DPG.",
+   "Confirmed: those that a source other than the product owner establishes.",
+   "Counted under the DPGA's DPG for DPI definition, live: countries where the DPGA's deployment census (version of 2 Nov 2026) counts a deployment as Live or Live at scale. That census rests mostly on product owner declarations, so this layer is not a subset of the confirmed one. Seven DPGs are not in the census.",
+   "The three layers are never added together.",
+   "People who write half its code: the fewest contributors whose commits make up half of all commits (data as of 22 Sep 2026).",
+   "Madagascar is kept under X-Road while the identity of its system is being verified."
+  ],
+  "perimeter": "19 DPGs"
+ },
+ "sources": [
+  {
+   "words": "DPG Sustainability and Business Models Knowledge Product — Country records and commit harvest",
+   "date": "16 November 2026",
+   "link": null,
+   "no_link": "study records, not published",
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "6d190149c1bd9292df9835f29f6078808bdb06646e41780b2a7265b8b0c402e0"
+    },
+    {
+     "sha256": "92aaac6d3b7e4806dd2f57f26db7cec7b32a8d44965cf2a1cb0f53cb86fec3e0"
+    },
+    {
+     "sha256": "e9e6281d7a0181efe66ed6c96249b03252a33b4f40d0b9761ada7c251614e92c"
+    },
+    {
+     "sha256": "79bfcfd09392eed97ea8e468e204954f901be829e4e9f813112ddae1adcd0b9c"
+    }
+   ]
+  },
+  {
+   "words": "Digital Public Goods Alliance — Deployment census, version of 2 November 2026",
+   "date": "17 October 2026",
+   "link": null,
+   "no_link": "working file of the DPGA, not published",
+   "licence": null,
+   "frozen": "2026-12-02T19:48:05.348Z",
+   "fingerprints": [
+    {
+     "sha256": "6d190149c1bd9292df9835f29f6078808bdb06646e41780b2a7265b8b0c402e0"
+    },
+    {
+     "sha256": "92aaac6d3b7e4806dd2f57f26db7cec7b32a8d44965cf2a1cb0f53cb86fec3e0"
+    },
+    {
+     "sha256": "e9e6281d7a0181efe66ed6c96249b03252a33b4f40d0b9761ada7c251614e92c"
+    },
+    {
+     "sha256": "79bfcfd09392eed97ea8e468e204954f901be829e4e9f813112ddae1adcd0b9c"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "dpg",
+   "countries_on_record",
+   "countries_confirmed",
+   "countries_counted_live_by_the_dpga",
+   "people_writing_half_of_the_code"
+  ],
+  "rows": [
+   [
+    "OpenFn",
+    "44",
+    "0",
+    "8",
+    "3"
+   ],
+   [
+    "Mifos X",
+    "41",
+    "1",
+    "1",
+    "15"
+   ],
+   [
+    "Apache Fineract",
+    "41",
+    "0",
+    "",
+    "7"
+   ],
+   [
+    "Janssen Project",
+    "40",
+    "0",
+    "",
+    "2"
+   ],
+   [
+    "MOSIP",
+    "32",
+    "10",
+    "6",
+    "20"
+   ],
+   [
+    "X-Road",
+    "21",
+    "3",
+    "8",
+    "7"
+   ],
+   [
+    "OpenCRVS",
+    "13",
+    "4",
+    "7",
+    "6"
+   ],
+   [
+    "Mojaloop",
+    "11",
+    "4",
+    "4",
+    "9"
+   ],
+   [
+    "DIGIT",
+    "11",
+    "3",
+    "7",
+    "27"
+   ],
+   [
+    "OpenG2P",
+    "10",
+    "2",
+    "3",
+    "3"
+   ],
+   [
+    "Mifos Payment Hub EE",
+    "7",
+    "0",
+    "",
+    "6"
+   ],
+   [
+    "WSO2 Identity Server",
+    "6",
+    "3",
+    "",
+    "22"
+   ],
+   [
+    "OpenSPP",
+    "6",
+    "0",
+    "1",
+    "3"
+   ],
+   [
+    "Sunbird",
+    "6",
+    "0",
+    "1",
+    "29"
+   ],
+   [
+    "Inji",
+    "5",
+    "0",
+    "3",
+    "11"
+   ],
+   [
+    "CREDEBL",
+    "3",
+    "0",
+    "",
+    "5"
+   ],
+   [
+    "Tazama",
+    "3",
+    "0",
+    "",
+    "6"
+   ],
+   [
+    "Rafiki",
+    "0",
+    "0",
+    "",
+    "9"
+   ],
+   [
+    "DHIS2",
+    "85",
+    "12",
+    "73",
+    "15"
+   ]
+  ]
+ },
+ "counts": [
+  {
+   "key": "people_min",
+   "value": "2",
+   "unit": "people",
+   "label": "Fewest people who write half the code of a DPG"
+  },
+  {
+   "key": "people_max",
+   "value": "29",
+   "unit": "people",
+   "label": "Most people who write half the code of a DPG"
+  },
+  {
+   "key": "countries_live_set_apart",
+   "value": "73",
+   "unit": "countries",
+   "label": "Countries where the DPGA's census counts a deployment of the DPG shown apart as Live or Live at scale"
+  },
+  {
+   "key": "census_records_set_apart",
+   "value": "80",
+   "unit": "records",
+   "label": "Records of the DPG shown apart in the DPGA's census"
+  },
+  {
+   "key": "dpgs_not_in_the_census",
+   "value": "7",
+   "unit": "DPGs",
+   "label": "DPGs of the figure that are not in the DPGA's census"
+  }
+ ],
+ "theme": {
+  "name": "plurall",
+  "family": "\"Figtree\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/sustaining-dpgs-2026/figure-1/f/figure-1.dessin-288.svg",
+  "552": "/sustaining-dpgs-2026/figure-1/f/figure-1.dessin-552.svg",
+  "600": "/sustaining-dpgs-2026/figure-1/f/figure-1.dessin-600.svg",
+  "852": "/sustaining-dpgs-2026/figure-1/f/figure-1.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/sustaining-dpgs-2026/figure-1/f/figure-1.png",
+  "svg": "/sustaining-dpgs-2026/figure-1/f/figure-1.svg",
+  "csv": "/sustaining-dpgs-2026/figure-1/f/figure-1.csv",
+  "pdf": "/sustaining-dpgs-2026/figure-1/f/figure-1.pdf"
+ }
+}
