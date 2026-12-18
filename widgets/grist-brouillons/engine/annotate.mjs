@@ -295,7 +295,7 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   out.labelBoxes = placed;
   out.notes = [...(drawing.notes || []), ...notes];
   out.essential = [...(drawing.essential || []), ...notes];
-  out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "circle" ? locale.typo(locale.labels.circle_said.replace("{row}", () => s.c.anchor.row)) : s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
+  out.spoken = [...(drawing.spoken || []), ...spoken.map(s => (s.kind === "circle" ? locale.typo(locale.labels.circle_said.replace("{row}", () => (Array.isArray(s.c.anchor.rows) ? s.c.anchor.rows.join(", ") : s.c.anchor.to != null ? `${s.c.anchor.row}, ${s.c.anchor.date}–${s.c.anchor.to}` : s.c.anchor.date != null ? `${s.c.anchor.row}, ${s.c.anchor.date}` : s.c.anchor.row))) : s.kind === "annotation" ? locale.typo(locale.labels.annotation_said.replace("{anchor}", () => anchorWords(s.a.anchor)).replace("{text}", () => String(s.a.text).replace(/[.\s]+$/, "")))
     : locale.typo(locale.labels[s.kind === "band" ? "band_said" : s.kind === "box" ? "box_said" : "mark_said"].replace("{label}", () => s.m.label).replace("{at}", () => String(s.m.at ?? "")).replace("{from}", () => String(s.m.from ?? "")).replace("{to}", () => String(s.m.to ?? "")))))];
   return out;
 }
@@ -319,10 +319,20 @@ function titledMarks(svg) {
 // the box of the mark of a row, for a circle: the hover box the shape gives for that row (the widest when several)
 function ringBoxes(drawing, locale) {
   const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);
-  if (!hs.length) return null;
-  return a => { const l = locale.typo(String(a?.row ?? "")), low = l.toLowerCase(); if (!l) return null;
+  if (!hs.length && !drawing.anchorOf) return null;
+  const one = a => {
+    // a point of a line, by its date (and its series): the shape says where it is
+    if (a?.date != null && drawing.anchorOf) { const p = drawing.anchorOf(a); return p ? { x: p[0] - 3, y: p[1] - 3, w: 6, h: 6 } : null; }
+    const l = locale.typo(String(a?.row ?? "")), low = l.toLowerCase(); if (!l) return null;
     const own = hs.filter(h => (typeof h.row === "string" ? h.row.toLowerCase() === low : typeof h.text === "string" && (h.text === l || h.text.startsWith(`${l}:`) || h.text.startsWith(`${l},`))) && Number.isFinite(h.w));
     return own.reduce((m, x) => (!m || x.w * x.h > m.w * m.h ? x : m), null); };
+  // a group of points: several rows ({ rows }), or the points of a line between two dates ({ row, date, to }); one ring round them all
+  const union = bs => (bs.length && bs.every(Boolean) ? bs.reduce((m, b) => { const x0 = Math.min(m.x, b.x), y0 = Math.min(m.y, b.y); return { x: x0, y: y0, w: Math.max(m.x + m.w, b.x + b.w) - x0, h: Math.max(m.y + m.h, b.y + b.h) - y0 }; }) : null);
+  return a => {
+    if (Array.isArray(a?.rows)) return union(a.rows.map(r => one({ row: r })));
+    if (a?.to != null && a.date != null) { const ds = hs.map(h => h.point).filter(p => p && p.column === (a.column ?? a.row) && String(p.date) >= String(a.date) && String(p.date) <= String(a.to)).map(p => p.date); return union((ds.length ? ds : [a.date, a.to]).map(d => one({ row: a.row, column: a.column ?? a.row, date: d }))); }
+    return one(a);
+  };
 }
 function anchorFromHovers(drawing, locale) {
   const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);
