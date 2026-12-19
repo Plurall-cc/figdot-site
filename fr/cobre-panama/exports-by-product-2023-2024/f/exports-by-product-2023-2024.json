@@ -1,0 +1,142 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "cobre-panama",
+  "title": "Cobre Panamá : une mine dans une économie nationale",
+  "credit": "Données ouvertes de la Banque mondiale (World Development Indicators, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "8",
+  "slug": "exports-by-product-2023-2024"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-14"
+ },
+ "address": {
+  "page": "/fr/cobre-panama/exports-by-product-2023-2024/",
+  "embed": "/fr/cobre-panama/embed/exports-by-product-2023-2024/"
+ },
+ "framing": {
+  "title": "Qu’exportait le Panama, avant et après le cuivre ?",
+  "subtitle": {
+   "html": "Le minerai de cuivre était le premier des <b>8</b> groupes de produits en 2023, avec <b>2 792</b> millions de dollars ; il est tombé à <b>24</b> millions un an plus tard.",
+   "text": "Le minerai de cuivre était le premier des 8 groupes de produits en 2023, avec 2 792 millions de dollars ; il est tombé à 24 millions un an plus tard."
+  }
+ },
+ "variables": {
+  "unit": null,
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2023",
+    "fill": "#B5541C"
+   },
+   {
+    "label": "2024",
+    "fill": "#EE6677"
+   }
+  ],
+  "notes": [
+   "Produits : minerai de cuivre (SH 2603), navires (8901, 8905, 8906), bananes (0803), produits pétroliers (2710), poisson (0302 à 0304, 0306), médicaments (3004), or (7108), et le reste."
+  ],
+  "perimeter": "marchandises exportées par le Panama en 2023 et 2024, par groupe de produits ; les réexportations de la zone franche de Colón ne sont pas comptées"
+ },
+ "sources": [
+  {
+   "words": "CEPII — BACI, international trade database at the product level, HS 2022, version 202601 (from UN Comtrade), Licence Ouverte 2.0",
+   "date": "20 janvier 2026",
+   "link": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+   "licence": null,
+   "frozen": "2026-12-14T10:00:00Z",
+   "fingerprints": [
+    {
+     "sha256": "5b68372163fe5b642bea4446f94e50b543ce8b948533087a1479a4701fe5c124"
+    },
+    {
+     "sha256": "8b7923ae436fe2f5ef4b215951dc51e1aec166183f917494d553bbd9cc81cec7"
+    },
+    {
+     "sha256": "262a44cef7d0c600f0479a58abb2e9208534290e2a2884311ab36ee9d8eb1dec"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "product",
+   "y2023",
+   "y2024"
+  ],
+  "rows": [
+   [
+    "Minerai de cuivre",
+    "2792",
+    "24"
+   ],
+   [
+    "Autres produits",
+    "1699",
+    "2005"
+   ],
+   [
+    "Navires",
+    "818",
+    "648"
+   ],
+   [
+    "Produits pétroliers",
+    "286",
+    "206"
+   ],
+   [
+    "Bananes",
+    "274",
+    "264"
+   ],
+   [
+    "Poisson",
+    "248",
+    "287"
+   ],
+   [
+    "Médicaments",
+    "144",
+    "149"
+   ],
+   [
+    "Or",
+    "109",
+    "122"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "cuivre",
+  "family": "\"DM Sans\", system-ui, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.dessin-288.svg",
+  "552": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.dessin-552.svg",
+  "600": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.dessin-600.svg",
+  "852": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.png",
+  "svg": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.svg",
+  "csv": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.csv",
+  "pdf": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.pdf",
+  "copy": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.copie.png",
+  "copyNight": "/fr/cobre-panama/exports-by-product-2023-2024/f/exports-by-product-2023-2024.copie-nuit.png"
+ }
+}

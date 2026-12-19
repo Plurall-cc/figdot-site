@@ -1,0 +1,135 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "kenya-2024",
+  "title": "Kenya, la loi de finances 2024",
+  "credit": "Données ouvertes de la Banque mondiale (World Development Indicators et International Debt Statistics, CC BY 4.0).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "2",
+  "slug": "external-debt-service-by-creditor"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-09",
+  "updated": "2026-12-09"
+ },
+ "address": {
+  "page": "/fr/kenya-2024/external-debt-service-by-creditor/",
+  "embed": "/fr/kenya-2024/embed/external-debt-service-by-creditor/"
+ },
+ "framing": {
+  "title": "Où sont allés les paiements de la dette extérieure du Kenya en 2024",
+  "subtitle": {
+   "html": "Les porteurs d’obligations ont reçu <b>2 485</b> millions de dollars du service de la dette extérieure publique du Kenya, la Chine <b>1 000</b> millions.",
+   "text": "Les porteurs d’obligations ont reçu 2 485 millions de dollars du service de la dette extérieure publique du Kenya, la Chine 1 000 millions."
+  }
+ },
+ "variables": {
+  "unit": "US$ million",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Le service de la dette, c’est le principal et les intérêts ensemble."
+  ],
+  "perimeter": "dette extérieure publique et garantie par l’État du Kenya, service de la dette (principal et intérêts) payé en 2024, par créancier ; les dix plus grands, puis les autres ensemble"
+ },
+ "sources": [
+  {
+   "words": "World Bank — International Debt Statistics, debt service on PPG external debt by creditor (DT.TDS.DPPG.CD)",
+   "date": "5 novembre 2026",
+   "link": "https://datacatalog.worldbank.org/search/dataset/0038015",
+   "licence": null,
+   "frozen": "2026-12-09T05:10:00Z",
+   "fingerprints": [
+    {
+     "sha256": "83ca8a70feffe604c273fc4e05050d8b72977c069c2dbbd17b00349e35da6b6b"
+    },
+    {
+     "sha256": "fa25a88c1eb0c523c7f79233f17753d3b2f533d80f188abb135e34d127ee92cb"
+    },
+    {
+     "sha256": "0b374fa90a57dfcde0a16bf14b338398b5600f1ac01cc1f0c3e2826e71aa1d91"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "creditor",
+   "paid"
+  ],
+  "rows": [
+   [
+    "Porteurs d’obligations",
+    "2485"
+   ],
+   [
+    "Chine",
+    "1000"
+   ],
+   [
+    "Banque de commerce et de développement d’Afrique orientale et australe",
+    "581"
+   ],
+   [
+    "Banque mondiale, AID",
+    "449"
+   ],
+   [
+    "Banque africaine de développement",
+    "177"
+   ],
+   [
+    "France",
+    "121"
+   ],
+   [
+    "Banque mondiale, BIRD",
+    "93"
+   ],
+   [
+    "Italie",
+    "93"
+   ],
+   [
+    "Japon",
+    "60"
+   ],
+   [
+    "Allemagne",
+    "40"
+   ],
+   [
+    "Autres créanciers",
+    "158"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "presse",
+  "family": "Georgia, \"Times New Roman\", serif"
+ },
+ "drawings": {
+  "288": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.dessin-288.svg",
+  "552": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.dessin-552.svg",
+  "600": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.dessin-600.svg",
+  "852": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.png",
+  "svg": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.svg",
+  "csv": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.csv",
+  "pdf": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.pdf",
+  "copy": "/fr/kenya-2024/external-debt-service-by-creditor/f/external-debt-service-by-creditor.copie.png"
+ }
+}

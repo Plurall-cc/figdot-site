@@ -3,9 +3,11 @@ User-agent: *
 Allow: /chart-examples/
 Allow: /fr/chart-examples/
 Allow: /cobre-panama/
+Allow: /fr/cobre-panama/
 Allow: /fr/fromages-auvergne/
 Allow: /fromages-auvergne/
 Allow: /kenya-2024/
+Allow: /fr/kenya-2024/
 Allow: /_svc/
 Allow: /_fonts/
 Allow: /logo/
