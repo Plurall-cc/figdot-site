@@ -229,7 +229,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     drawings(F) {
       for (const d of drawings) {
         if (d.width > F.inner + 0.5) throw new Error(`drawing ${d.width}px wider than the frame's ${F.inner}px`);
-        const inside = ST.drawing(d.svg).replace(/^<svg /, `<svg x="${n1(F.x)}" y="${n1(F.y)}" `);
+        const inside = (d.plain ? d.svg : ST.drawing(d.svg)).replace(/^<svg /, `<svg x="${n1(F.x)}" y="${n1(F.y)}" `);
         F.bits.push(inside);
         F.y += d.height + S.block;
       }

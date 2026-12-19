@@ -70,6 +70,7 @@ export const PLACES = [
   ["space.pad", "composition.pad"],
   ["frame.rule_height", "composition.rule_bar.height"],
   ["frame.rule", "composition.rule_bar.style"],
+  ["frame.map_style", "composition.map_style"],
   ["frame.footer", "composition.footer"],
   ["frame.logo_on_web", "composition.logo_on_web"],
   ["frame.logo_position", "composition.logo_position"],
