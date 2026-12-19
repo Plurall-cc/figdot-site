@@ -1,0 +1,1 @@
+(()=>{const s=document.currentScript,to=s.dataset.to,want=s.dataset.want;let pm=null;try{pm=parent.document.documentElement.dataset.mode||null}catch(e){}const dark=pm?pm==="night":matchMedia("(prefers-color-scheme: dark)").matches;if((want==="dark")===dark)location.replace(to);})();

@@ -221,6 +221,8 @@ export function styler(T, { seed = "", colours = [] } = {}) {
     if (F.kind === "pencil") return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${pencil(fill, KINDS.lines.includes(a["data-pencil-lines"]) ? a["data-pencil-lines"] : null)}"`);
     if (F.kind === "grey") { const g = greys.of(fill); return whole.replace(/ stroke="(#[0-9a-fA-F]{6})"/, (m, c) => ` stroke="${greyOf(c)}"`).replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${g.lines ? pattern(`grey-${fill}`, { ground: g.grey, color: contrast(g.grey, BLACK) > 7 ? mix(BLACK, paper, 0.25) : mix(paper, BLACK, 0.05), lines: g.lines, step: g.step, width: 1.1 }) : g.grey}"`); }
     if (F.kind === "ink") {
+      // an arrowhead (a small filled triangle: M, L, L, Z) is a sign, not an area: solid ink, never a pattern, so a route reads on a busy map
+      if (tag === "path" && /^M[-\d. ]+L[-\d. ]+L[-\d. ]+Z$/.test(a.d ?? "")) return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${ink}"`);
       const k = ranks.get(fill) ?? LADDER[0], to = k.solid ? ink : k.blank ? paper : pattern(`ink-${fill}`, { ground: paper, color: ink, lines: k.lines ?? "/", step: k.step, width: k.dots ? 0.9 : 0.8, dots: k.dots });
       return whole.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${ink}"`).replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${to}"${k.blank && !k.bare && !a.stroke ? ` stroke="${ink}" stroke-width="${T.stroke.hairline}"` : ""}`);
     }
@@ -261,6 +263,8 @@ export function styler(T, { seed = "", colours = [] } = {}) {
       if (tag === "path" && a.fill !== "none") return r.stroke.kind === "pencil" && F.kind !== "ink" && F.kind !== "grey" && (a.d ?? "").length <= ROUGH_MAX * 4 && (left -= (a.d ?? "").length + 80) >= 0 ? whole + twinOf(a, st, w) : whole;
       let out = whole;
       if (F.kind === "ink") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${contrast(st, paper) < 1.6 ? paper : ink}"`);
+      // in ink alone, a route (an itinerary) is stronger than the streets it follows: a paper casing under it, the line four-fifths thicker
+      if (F.kind === "ink" && a["data-layer"] === "itinerary") { const wide = n1(w * 1.8); out = out.replace(/ stroke-width="[^"]*"/, ` stroke-width="${wide}"`); out = out.replace(/ stroke="[^"]*"/, ` stroke="${paper}"`).replace(/ stroke-width="[^"]*"/, ` stroke-width="${n1(w * 1.8 + 4)}"`).replace(/ data-layer="[^"]*"/, "") + out; }
       if (F.kind === "grey") out = out.replace(/ stroke="#[0-9a-fA-F]{6}"/, ` stroke="${greyOf(st)}"`);
       if (r.stroke.kind === "rough" && tag === "path" && (a.d ?? "").length <= ROUGH_MAX && (left -= (a.d ?? "").length) >= 0) out = out.replace(/ d="[^"]*"/, ` d="${moved("path", a, { amp: r.stroke.rough }).d}"`);
       // le graphite : le trait, puis un second plus fin et plus clair, décalé de 0,6 px au plus, d'une épaisseur qui change d'un trait à l'autre et
