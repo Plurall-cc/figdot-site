@@ -6,7 +6,7 @@
 //   devant les données (au-delà de 3:1, le seuil d'une marque) ;
 // - les séries : deux couleurs de séries que l'on distingue de jour (écart d'au moins 10, sous les quatre visions) restent distinctes la nuit.
 // Rend [{ level: "error" | "warning", code, say }]. Les erreurs ne bloquent qu'au passage en « publié » (profile-check.mjs, verdict).
-import { contrast, dE, simulate } from "./color.mjs";
+import { contrast, dE, simulate, toOklab, fromOklab } from "./color.mjs";
 import { THRESHOLDS } from "./derive.mjs";
 import { darkOf } from "./output/tone.mjs";
 
@@ -46,4 +46,23 @@ export function nightChecks(T, { lang = "en" } = {}) {
     if (gd >= THRESHOLDS.step_difference && g < THRESHOLDS.step_difference) add("error", "series", { a: night[i], b: night[j], da: day[i], db: day[j], g: r2(g), gd: r2(gd) });
   }
   return out;
+}
+
+// A correction to offer when series can no longer be told apart at night: each colour that clashes with one before it moves the least it
+// needs (lighter or darker, then round the hue), until every pair is told apart again and stays readable on the night paper. Returns the
+// night palette proposed, or null when nothing near enough passes.
+export function proposeNight(T) {
+  const N = darkOf(T).theme, paper = N.color.paper, day = T.data.categorical ?? [], night = [...(N.data.categorical ?? [])];
+  const must = (i, j) => gap(day[i], day[j]) >= THRESHOLDS.step_difference;
+  const fine = (c, j) => contrast(c, paper) >= THRESHOLDS.graphic && night.slice(0, j).every((x, i) => !must(i, j) || gap(x, c) >= THRESHOLDS.step_difference);
+  let changed = false;
+  for (let j = 1; j < Math.min(day.length, night.length); j++) {
+    if (fine(night[j], j)) continue;
+    const [l, a, b] = toOklab(night[j]), C = Math.hypot(a, b), h = Math.atan2(b, a), tries = [];
+    for (const dl of [0, 0.04, -0.04, 0.08, -0.08, 0.12, -0.12, 0.16, -0.16]) for (const dh of [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6, 0.9, -0.9]) for (const k of [1, 1.2, 0.8]) tries.push([Math.abs(dl) * 4 + Math.abs(dh) + Math.abs(k - 1), [l + dl, C * k * Math.cos(h + dh), C * k * Math.sin(h + dh)]]);
+    const hit = tries.sort((p, q) => p[0] - q[0]).map(([, o]) => fromOklab(o)).find(c => /^#[0-9A-F]{6}$/i.test(c) && fine(c, j));
+    if (!hit) return null;
+    night[j] = hit.toUpperCase(); changed = true;
+  }
+  return changed ? night : null;
 }
