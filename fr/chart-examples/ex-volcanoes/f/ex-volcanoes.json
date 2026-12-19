@@ -61,6 +61,19 @@
     "label": "Sommet, et son altitude",
     "shape": "glyph",
     "fill": "#1F3E6D"
+   },
+   {
+    "label": "Courbe de niveau, tous les 100 m",
+    "shape": "line",
+    "stroke": "#8495B0",
+    "width": 1
+   },
+   {
+    "sign": "mark",
+    "label": "Repères",
+    "shape": "mark",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
    }
   ],
   "notes": [
@@ -71,7 +84,7 @@
    "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
    "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
   ],
-  "perimeter": "le département du Cantal ; relief tiré d’un modèle d’altitude à 90 m"
+  "perimeter": "le département du Cantal ; courbes de niveau tous les 100 m, tirées d’un modèle d’altitude à 90 m"
  },
  "sources": [
   {
@@ -81,7 +94,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   },
@@ -92,29 +105,29 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   },
   {
-   "words": "contributeurs d’OpenStreetMap, ODbL (sommets, routes, villages, lacs)",
+   "words": "contributeurs d’OpenStreetMap, ODbL (sommets, rivières)",
    "date": "décembre 2026",
    "link": "https://www.openstreetmap.org/copyright",
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   },
   {
-   "words": "Natural Earth, rivières 1:10m, domaine public",
-   "date": "novembre 2026",
-   "link": "https://www.naturalearthdata.com",
+   "words": "IGN, BD TOPO, par le service WFS de la Géoplateforme, Licence Ouverte 2.0 (le zoom sur Salers)",
+   "date": "décembre 2026",
+   "link": "https://geoservices.ign.fr/bdtopo",
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   }
@@ -155,6 +168,41 @@
     "45,08",
     "peak",
     "1 690"
+   ],
+   [
+    "Église Saint-Mathieu",
+    "2,495",
+    "45,139",
+    "landmark",
+    "null"
+   ],
+   [
+    "Grand-Place",
+    "2,494",
+    "45,138",
+    "landmark",
+    "null"
+   ],
+   [
+    "Maison des Templiers, musée",
+    "2,494",
+    "45,137",
+    "landmark",
+    "null"
+   ],
+   [
+    "Chapelle Notre-Dame de Lorette",
+    "2,497",
+    "45,14",
+    "landmark",
+    "null"
+   ],
+   [
+    "Esplanade de Barrouze",
+    "2,493",
+    "45,137",
+    "landmark",
+    "null"
    ]
   ]
  },

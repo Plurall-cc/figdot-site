@@ -61,6 +61,19 @@
     "label": "Summit, with its height",
     "shape": "glyph",
     "fill": "#1F3E6D"
+   },
+   {
+    "label": "Contour line, every 100 m",
+    "shape": "line",
+    "stroke": "#8495B0",
+    "width": 1
+   },
+   {
+    "sign": "mark",
+    "label": "Key places",
+    "shape": "mark",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
    }
   ],
   "notes": [
@@ -71,7 +84,7 @@
    "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
    "Outlines simplified and smoothed for legibility: the shapes are not exact."
   ],
-  "perimeter": "the Cantal department; relief from a 90 m elevation model"
+  "perimeter": "the Cantal department; contour lines every 100 m from a 90 m elevation model"
  },
  "sources": [
   {
@@ -81,7 +94,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   },
@@ -92,29 +105,29 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   },
   {
-   "words": "OpenStreetMap contributors, ODbL (peaks, roads, villages, lakes)",
+   "words": "OpenStreetMap contributors, ODbL (peaks, rivers)",
    "date": "December 2026",
    "link": "https://www.openstreetmap.org/copyright",
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   },
   {
-   "words": "Natural Earth, rivers 1:10m, public domain",
-   "date": "November 2026",
-   "link": "https://www.naturalearthdata.com",
+   "words": "IGN, BD TOPO, through the Géoplateforme WFS service, Licence Ouverte 2.0 (the zoom on Salers)",
+   "date": "December 2026",
+   "link": "https://geoservices.ign.fr/bdtopo",
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+     "sha256": "3dfe890ba53c53fbe02304f7be4fe7b8b17c5b29022df9b6abe50dfd17bd29b3"
     }
    ]
   }
@@ -155,6 +168,41 @@
     "45.08",
     "peak",
     "1,690"
+   ],
+   [
+    "Église Saint-Mathieu",
+    "2.495",
+    "45.139",
+    "landmark",
+    "null"
+   ],
+   [
+    "Grand-Place",
+    "2.494",
+    "45.138",
+    "landmark",
+    "null"
+   ],
+   [
+    "Maison des Templiers, musée",
+    "2.494",
+    "45.137",
+    "landmark",
+    "null"
+   ],
+   [
+    "Chapelle Notre-Dame de Lorette",
+    "2.497",
+    "45.14",
+    "landmark",
+    "null"
+   ],
+   [
+    "Esplanade de Barrouze",
+    "2.493",
+    "45.137",
+    "landmark",
+    "null"
    ]
   ]
  },
