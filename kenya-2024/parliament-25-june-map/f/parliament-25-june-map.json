@@ -121,6 +121,13 @@
     "dash": "2 2"
    },
    {
+    "label": "Railway",
+    "shape": "line",
+    "stroke": "#444444",
+    "width": 2.4,
+    "dash": "4 2"
+   },
+   {
     "label": "Buildings",
     "fill": "#B7B1AA"
    },
