@@ -49,10 +49,10 @@
    }
   ],
   "notes": [
-   "Each area is drawn in proportion to its value, its neighbours kept (cartogram); the surfaces stand 0.5 % from their values on average."
+   "Each area is redrawn in proportion to its value, its neighbours kept (cartogram); 0.2 % of the surface is still out of place."
   ],
   "essential": [
-   "Each area is drawn in proportion to its value, its neighbours kept (cartogram); the surfaces stand 0.5 % from their values on average."
+   "Each area is redrawn in proportion to its value, its neighbours kept (cartogram); 0.2 % of the surface is still out of place."
   ],
   "perimeter": "countries reporting cheese production to Eurostat, 2024"
  },

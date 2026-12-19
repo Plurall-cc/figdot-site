@@ -1,0 +1,127 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "es",
+ "collection": {
+  "id": "elecciones-espana",
+  "title": "Elecciones generales en España",
+  "credit": "Ministerio del Interior (resultados) e IGN (límites municipales).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "2",
+  "slug": "congreso-2023-escanos"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-19",
+  "updated": "2026-12-19"
+ },
+ "address": {
+  "page": "/es/elecciones-espana/congreso-2023-escanos/",
+  "embed": "/es/elecciones-espana/embed/congreso-2023-escanos/"
+ },
+ "framing": {
+  "title": "Ni el PP ni el PSOE llegan solos a la mayoría absoluta",
+  "subtitle": {
+   "html": "El PP gana 137 escaños y el PSOE 121, de 350: la mayoría absoluta está en 176.",
+   "text": "El PP gana 137 escaños y el PSOE 121, de 350: la mayoría absoluta está en 176."
+  }
+ },
+ "variables": {
+  "unit": "escaños",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "los 350 escaños del Congreso de los Diputados elegidos el 23 de julio de 2023"
+ },
+ "sources": [
+  {
+   "words": "Wikipedia, «2023 Spanish general election»: escaños proclamados por la Junta Electoral Central, orden y colores del diagrama del Congreso",
+   "date": "19 de diciembre de 2026",
+   "link": "https://en.wikipedia.org/wiki/2023_Spanish_general_election",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "cd8c3c1ea46026a54cfa5ac74f4c9c9d20bc62772d171a8592ff8b2dcd015dec"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "partido",
+   "escaños"
+  ],
+  "rows": [
+   [
+    "EH Bildu",
+    "6"
+   ],
+   [
+    "BNG",
+    "1"
+   ],
+   [
+    "Sumar",
+    "31"
+   ],
+   [
+    "ERC",
+    "7"
+   ],
+   [
+    "PSOE",
+    "121"
+   ],
+   [
+    "Junts",
+    "7"
+   ],
+   [
+    "CC",
+    "1"
+   ],
+   [
+    "PNV",
+    "5"
+   ],
+   [
+    "UPN",
+    "1"
+   ],
+   [
+    "PP",
+    "137"
+   ],
+   [
+    "Vox",
+    "33"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-288.svg",
+  "552": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-552.svg",
+  "600": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-600.svg",
+  "852": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.png",
+  "svg": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.svg",
+  "csv": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.csv",
+  "pdf": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.pdf",
+  "copy": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.copie.png",
+  "copyNight": "/es/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.copie-nuit.png"
+ }
+}

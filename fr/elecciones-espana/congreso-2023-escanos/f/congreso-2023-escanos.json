@@ -1,0 +1,127 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "elecciones-espana",
+  "title": "Élections générales en Espagne",
+  "credit": "Ministerio del Interior (résultats) et IGN (limites communales).",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "2",
+  "slug": "congreso-2023-escanos"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-19",
+  "updated": "2026-12-19"
+ },
+ "address": {
+  "page": "/fr/elecciones-espana/congreso-2023-escanos/",
+  "embed": "/fr/elecciones-espana/embed/congreso-2023-escanos/"
+ },
+ "framing": {
+  "title": "Ni le PP ni le PSOE n’atteignent seuls la majorité absolue",
+  "subtitle": {
+   "html": "Le PP obtient 137 sièges et le PSOE 121, sur 350 : la majorité absolue est à 176.",
+   "text": "Le PP obtient 137 sièges et le PSOE 121, sur 350 : la majorité absolue est à 176."
+  }
+ },
+ "variables": {
+  "unit": "sièges",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "les 350 sièges du Congrès des députés élus le 23 juillet 2023"
+ },
+ "sources": [
+  {
+   "words": "Wikipédia, « 2023 Spanish general election » : sièges proclamés par la Junte électorale centrale, ordre et couleurs du diagramme du Congrès",
+   "date": "19 décembre 2026",
+   "link": "https://en.wikipedia.org/wiki/2023_Spanish_general_election",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "cd8c3c1ea46026a54cfa5ac74f4c9c9d20bc62772d171a8592ff8b2dcd015dec"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "parti",
+   "sièges"
+  ],
+  "rows": [
+   [
+    "EH Bildu",
+    "6"
+   ],
+   [
+    "BNG",
+    "1"
+   ],
+   [
+    "Sumar",
+    "31"
+   ],
+   [
+    "ERC",
+    "7"
+   ],
+   [
+    "PSOE",
+    "121"
+   ],
+   [
+    "Junts",
+    "7"
+   ],
+   [
+    "CC",
+    "1"
+   ],
+   [
+    "PNV",
+    "5"
+   ],
+   [
+    "UPN",
+    "1"
+   ],
+   [
+    "PP",
+    "137"
+   ],
+   [
+    "Vox",
+    "33"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-288.svg",
+  "552": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-552.svg",
+  "600": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-600.svg",
+  "852": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.png",
+  "svg": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.svg",
+  "csv": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.csv",
+  "pdf": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.pdf",
+  "copy": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.copie.png",
+  "copyNight": "/fr/elecciones-espana/congreso-2023-escanos/f/congreso-2023-escanos.copie-nuit.png"
+ }
+}
