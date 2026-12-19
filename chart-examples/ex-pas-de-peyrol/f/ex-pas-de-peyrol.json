@@ -1,0 +1,258 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "29",
+  "slug": "ex-pas-de-peyrol"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-19",
+  "updated": "2026-12-19"
+ },
+ "address": {
+  "page": "/chart-examples/ex-pas-de-peyrol/",
+  "embed": "/chart-examples/embed/ex-pas-de-peyrol/"
+ },
+ "framing": {
+  "title": "At the Pas de Peyrol, camper vans go up in the morning from Mandailles and the Col de Serre",
+  "subtitle": {
+   "html": "For camper vans, coaches and lorries under 9 t, the three roads to the pass are one way: in the morning, up from Mandailles and the Col de Serre and down towards Le Falgoux and Salers; in the afternoon, from 12:45 to midnight, the other way round.",
+   "text": "For camper vans, coaches and lorries under 9 t, the three roads to the pass are one way: in the morning, up from Mandailles and the Col de Serre and down towards Le Falgoux and Salers; in the afternoon, from 12:45 to midnight, the other way round."
+  }
+ },
+ "variables": {
+  "unit": "places",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "sign": "zone",
+    "label": "Massif Cantalien listed site (DREAL Auvergne 2014, through OpenStreetMap, as of 19 Dec 2026)",
+    "shape": "zone",
+    "stroke": "#117733",
+    "fill": "#D2E0D4",
+    "pattern": "/",
+    "dash": "4 3",
+    "group": "Zones"
+   },
+   {
+    "sign": "line",
+    "label": "In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t",
+    "shape": "line",
+    "stroke": "#2457A6",
+    "casing": "#FFFFFF",
+    "width": 4.5,
+    "group": "Movements"
+   },
+   {
+    "label": "Pass",
+    "shape": "symbol",
+    "symbol": "saddle",
+    "glyph": "<path  d=\"M-6 -3C-3 3 3 3 6 -3M-6 5C-3 0 3 0 6 5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF",
+    "group": "Places"
+   },
+   {
+    "label": "Cheese shop",
+    "shape": "symbol",
+    "symbol": "cheese_shop",
+    "glyph": "<path  d=\"M-6 1L4 -4L6 -1.5V4.5H-6ZM-1 2.5A1.1 1.1 0 1 1 -3.2 2.5A1.1 1.1 0 1 1 -1 2.5ZM3.6 1.2A0.8 0.8 0 1 1 2 1.2A0.8 0.8 0 1 1 3.6 1.2Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF",
+    "group": "Places"
+   },
+   {
+    "label": "Farm shop",
+    "shape": "symbol",
+    "symbol": "farm_shop",
+    "glyph": "<path  d=\"M-5 -2H5L4 5.5H-4ZM0 -2V-5M0 -4C1.5 -6 3.5 -5.5 3.5 -5.5C3.5 -3.5 1.5 -3 0 -3.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF",
+    "group": "Places"
+   },
+   {
+    "label": "River or stream",
+    "shape": "line",
+    "stroke": "#799ACC",
+    "width": 2.4,
+    "group": "Base map"
+   },
+   {
+    "label": "Rough ground (relief)",
+    "shape": "glyph",
+    "fill": "#1F3E6D",
+    "group": "Base map"
+   },
+   {
+    "label": "Summit, with its height",
+    "shape": "glyph",
+    "fill": "#1F3E6D",
+    "group": "Base map"
+   },
+   {
+    "label": "Contour line, every 100 m",
+    "shape": "line",
+    "stroke": "#8495B0",
+    "width": 1,
+    "group": "Base map"
+   }
+  ],
+  "notes": [
+   "3 symbols were moved slightly so as not to overlap.",
+   "Zones are data: they go with the download, with their source and date.",
+   "Zones and their sources: In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t: Grand Site Puy Mary, as of 6 May 2022.",
+   "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
+   "Outlines simplified and smoothed for legibility: the shapes are not exact."
+  ],
+  "essential": [
+   "3 symbols were moved slightly so as not to overlap.",
+   "Zones are data: they go with the download, with their source and date.",
+   "Zones and their sources: In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t: Grand Site Puy Mary, as of 6 May 2022.",
+   "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
+   "Outlines simplified and smoothed for legibility: the shapes are not exact."
+  ],
+  "perimeter": "the three roads to the Pas de Peyrol (D 17 and D 680), the Massif Cantalien listed site and the cheese shops OpenStreetMap lists"
+ },
+ "sources": [
+  {
+   "words": "Grand Site de France Puy Mary – Volcan du Cantal, Information D680, 6 May 2022",
+   "date": "6 May 2022",
+   "link": "https://www.puymary.fr/information-d680/",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "c2c746424a6406e1c44b9573731fe08124f24a3b661c94c500007bedd782e8d5"
+    }
+   ]
+  },
+  {
+   "words": "OpenStreetMap contributors, ODbL (roads, cheese shops, passes, listed site)",
+   "date": "19 December 2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "c2c746424a6406e1c44b9573731fe08124f24a3b661c94c500007bedd782e8d5"
+    }
+   ]
+  },
+  {
+   "words": "IGN, ADMIN EXPRESS COG CARTO PE 2026, Licence Ouverte 2.0",
+   "date": "January 2026",
+   "link": "https://geoservices.ign.fr/adminexpress",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "c2c746424a6406e1c44b9573731fe08124f24a3b661c94c500007bedd782e8d5"
+    }
+   ]
+  },
+  {
+   "words": "Copernicus DEM GLO-90, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+   "date": "December 2026",
+   "link": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "c2c746424a6406e1c44b9573731fe08124f24a3b661c94c500007bedd782e8d5"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "place",
+   "longitude",
+   "latitude"
+  ],
+  "rows": [
+   [
+    "Pas de Peyrol, 1,588 m",
+    "2.672",
+    "45.114"
+   ],
+   [
+    "Le Buron",
+    "2.494",
+    "45.138"
+   ],
+   [
+    "La cave à fromages",
+    "2.494",
+    "45.138"
+   ],
+   [
+    "Ferme du Lissart de Miège",
+    "2.595",
+    "45.101"
+   ],
+   [
+    "Fromagerie du Lioran",
+    "2.748",
+    "45.083"
+   ],
+   [
+    "Gaec du Lioran",
+    "2.823",
+    "45.111"
+   ],
+   [
+    "Salers",
+    "2.494",
+    "45.139"
+   ],
+   [
+    "Mandailles-Saint-Julien",
+    "2.657",
+    "45.07"
+   ],
+   [
+    "Le Falgoux",
+    "2.623",
+    "45.155"
+   ],
+   [
+    "Le Claux",
+    "2.706",
+    "45.161"
+   ],
+   [
+    "Le Lioran",
+    "2.749",
+    "45.083"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.dessin-288.svg",
+  "552": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.dessin-552.svg",
+  "600": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.dessin-600.svg",
+  "852": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.png",
+  "svg": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.svg",
+  "csv": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.csv",
+  "pdf": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.pdf",
+  "copy": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.copie.png",
+  "copyNight": "/chart-examples/ex-pas-de-peyrol/f/ex-pas-de-peyrol.copie-nuit.png"
+ }
+}
