@@ -1,0 +1,179 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "28",
+  "slug": "ex-volcanoes"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-19",
+  "updated": "2026-12-19"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-volcanoes/",
+  "embed": "/fr/chart-examples/embed/ex-volcanoes/"
+ },
+ "framing": {
+  "title": "Le volcan du Cantal, et Salers sur son flanc",
+  "subtitle": {
+   "html": "Son point culminant, le Plomb du Cantal, atteint encore 1 855 m.",
+   "text": "Son point culminant, le Plomb du Cantal, atteint encore 1 855 m."
+  }
+ },
+ "variables": {
+  "unit": "mètres",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Mairie",
+    "shape": "symbol",
+    "symbol": "townhall",
+    "glyph": "<path  d=\"M-5 5V-1H5V5M-6 -1L0 -5L6 -1M-2 5V1H2V5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    "fill": "#111111",
+    "stroke": "#FFFFFF"
+   },
+   {
+    "label": "Rivière ou ruisseau",
+    "shape": "line",
+    "stroke": "#799ACC",
+    "width": 2.4
+   },
+   {
+    "label": "Terrain accidenté (relief)",
+    "shape": "glyph",
+    "fill": "#1F3E6D"
+   },
+   {
+    "label": "Sommet, et son altitude",
+    "shape": "glyph",
+    "fill": "#1F3E6D"
+   }
+  ],
+  "notes": [
+   "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
+   "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
+  ],
+  "essential": [
+   "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
+   "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
+  ],
+  "perimeter": "le département du Cantal ; relief tiré d’un modèle d’altitude à 90 m"
+ },
+ "sources": [
+  {
+   "words": "IGN, ADMIN EXPRESS COG CARTO PE 2026, Licence Ouverte 2.0",
+   "date": "janvier 2026",
+   "link": "https://geoservices.ign.fr/adminexpress",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+    }
+   ]
+  },
+  {
+   "words": "Copernicus DEM GLO-90, © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, fourni sous le programme COPERNICUS par l’Union européenne et l’ESA",
+   "date": "décembre 2026",
+   "link": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+    }
+   ]
+  },
+  {
+   "words": "contributeurs d’OpenStreetMap, ODbL (sommets, routes, villages, lacs)",
+   "date": "décembre 2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+    }
+   ]
+  },
+  {
+   "words": "Natural Earth, rivières 1:10m, domaine public",
+   "date": "novembre 2026",
+   "link": "https://www.naturalearthdata.com",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "3c9fa906014a5107d13d22b3ec2dd726827a7050480059b48085ce6e4751462a"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "place",
+   "longitude",
+   "latitude",
+   "kind",
+   "elevation m"
+  ],
+  "rows": [
+   [
+    "Salers",
+    "2,496",
+    "45,139",
+    "town",
+    "null"
+   ],
+   [
+    "Plomb du Cantal",
+    "2,761",
+    "45,059",
+    "peak",
+    "1 855"
+   ],
+   [
+    "Puy Mary",
+    "2,676",
+    "45,109",
+    "peak",
+    "1 783"
+   ],
+   [
+    "Puy Griou",
+    "2,706",
+    "45,08",
+    "peak",
+    "1 690"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.png",
+  "svg": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.svg",
+  "csv": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.csv",
+  "pdf": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.pdf",
+  "copy": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.copie.png",
+  "copyNight": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.copie-nuit.png"
+ }
+}
