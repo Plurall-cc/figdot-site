@@ -49,6 +49,7 @@
     "group": "Zones"
    },
    {
+    "move": true,
     "sign": "line",
     "label": "In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t",
     "shape": "line",

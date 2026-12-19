@@ -49,6 +49,7 @@
     "group": "Zones"
    },
    {
+    "move": true,
     "sign": "line",
     "label": "Le matin, de minuit à 12 h 15 : sens imposé aux camping-cars, cars et camions de moins de 9 t",
     "shape": "line",

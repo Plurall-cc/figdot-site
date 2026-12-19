@@ -17,7 +17,7 @@ export const RENDER_DEFAULTS = {
   paper: { grain: "none", ink: "ink", opacity: 0.06, step: 9 },
   fill: { kind: "flat", layers: 2, opacity: [0.8, 0.95], edge: 0, jitter: 0.6, small: 60, lines: "/", step: 5, width: 0.8, stroke_len: 13, pressure: 0.6 },
   stroke: { kind: "regular", rough: 0.5 },
-  ornament: { frame: "none", cartouche: false, acacia: false },
+  ornament: { frame: "none", cartouche: false, acacia: false, title_rule: "none" },   // title_rule: a rule under the title (single or double), in place of a cartouche
 };
 export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey", "pencil", "inkwash"], stroke: ["regular", "rough", "double", "pencil", "pen"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"] };
 const INKS = ["ink", "ink_2", "ink_3", "ink_4", "accent", "line"];
@@ -28,7 +28,7 @@ export const renderOf = T => mergeTheme(RENDER_DEFAULTS, T.render ?? {});
 // into the attributes of an SVG: a choice is one of its list, a number a finite number in its range, nothing else ever gets through
 export function safeRender(r) {
   const out = structuredClone(RENDER_DEFAULTS), put = (p, v) => { const ks = p.split("."); ks.slice(0, -1).reduce((x, k) => x[k], out)[ks.at(-1)] = v; };
-  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (list.includes(get(r, p))) put(p, get(r, p));
+  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["ornament.title_rule", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (list.includes(get(r, p))) put(p, get(r, p));
   for (const [p, lo, hi] of RANGES) { const v = get(r, p); if (typeof v === "number" && v >= lo && v <= hi && (p !== "fill.layers" || Number.isInteger(v))) put(p, v); }
   const o = r?.fill?.opacity; if (Array.isArray(o) && o.length === 2 && o.every(v => typeof v === "number" && v >= 0.35 && v <= 1) && o[0] <= o[1]) put("fill.opacity", [...o]);
   if (typeof r?.ornament?.cartouche === "boolean") put("ornament.cartouche", r.ornament.cartouche);
@@ -37,7 +37,7 @@ export function safeRender(r) {
 }
 // the errors of place and kind, which a drawing would not follow
 export const renderShapeProblems = T => (T.render == null ? [] : renderProblems(T).filter(([, k]) => ["render.choice", "render.range", "render.opacity", "render.cartouche", "render.acacia"].includes(k)));
-export const isPlain = r => r.fill.kind === "flat" && r.stroke.kind === "regular" && r.paper.grain === "none" && r.ornament.frame === "none" && !r.ornament.cartouche;
+export const isPlain = r => r.fill.kind === "flat" && r.stroke.kind === "regular" && r.paper.grain === "none" && r.ornament.frame === "none" && !r.ornament.cartouche && r.ornament.title_rule === "none";
 
 // ---------- the seed ----------
 const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -97,7 +97,7 @@ const dOf = list => list.map(([c, ...p]) => `${c}${p.map(n1).join(" ")}`).join("
 // the drawing and in the legend.
 export function styler(T, { seed = "", colours = [] } = {}) {
   const r = safeRender(renderOf(T)), C = T.color, paper = C.paper.toUpperCase(), plain = isPlain(r);
-  if (plain) return { plain: true, drawing: s => s, swatch: s => s, grain: () => "", ornament: () => "", cartouche: () => "", defs: () => "" };
+  if (plain) return { plain: true, drawing: s => s, swatch: s => s, grain: () => "", ornament: () => "", cartouche: () => "", titleRule: () => "", defs: () => "" };
   const rnd = seeded(`${seed}|${T.name ?? ""}`), id = `r${hash(`${seed}|${T.name ?? ""}`).toString(36)}`, defs = new Map(), F = r.fill;
   const between = (a, b) => Math.round((a + (b - a) * rnd()) * 100) / 100, shake = a => (rnd() - 0.5) * 2 * a;
   const ink = C.ink, dark = c => mix(c, BLACK, 0.35);
@@ -301,6 +301,8 @@ export function styler(T, { seed = "", colours = [] } = {}) {
       return r.ornament.frame === "double" ? one(pad / 3) + one(pad / 3 + 2.5) : one(pad / 3);
     },
     // a box around the title, in the margin around it
+    // a rule under the title, across the figure: one line, or two close lines (an engraver's double rule)
+    titleRule(x, y, w) { const k = r.ornament.title_rule; if (k === "none") return ""; const l = yy => `<line x1="${n1(x)}" y1="${n1(yy)}" x2="${n1(x + w)}" y2="${n1(yy)}" stroke="${C.ink}" stroke-width="${T.stroke.hairline * (k === "double" ? 1 : 1.4)}"/>`; return k === "double" ? l(y) + l(y + Math.max(2, T.stroke.hairline * 3)) : l(y); },
     cartouche(x, y, w, h) { return r.ornament.cartouche ? `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="none" stroke="${C.ink}" stroke-width="${T.stroke.hairline}"/>` : ""; },
     defs: () => (defs.size ? `<defs>${[...defs.values()].map(d => d.svg).join("")}</defs>` : ""),
   };

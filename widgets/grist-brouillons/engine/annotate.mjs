@@ -224,6 +224,28 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
         }
         pending.push({ text: label, at: anchorPt, mark: m }); continue;
       }
+      // a bracket (type « bracket », axis x): a period named over the plot, a fine line with two ticks and its label above it
+      if (m.type === "bracket") {
+        if (m.axis !== "x") throw new Error(`${name}: the bracket « ${m.label} » names a period: it is on axis x`);
+        const a0 = pos(m.from), b0 = pos(m.to), lv = (pending.filter(x => x.bracket).length + behind.filter(x => x.includes("data-mark=\"bracket\"")).length) % 2, y = P.y0 + h + 4 + lv * (h + 6), x0 = Math.min(a0, b0), x1 = Math.max(a0, b0), tick = 5;
+        const ink = C[F.text.secondary];
+        above.push(`<path d="M${n1(x0)} ${n1(y + tick)}V${n1(y)}H${n1(x1)}V${n1(y + tick)}" fill="none" stroke="${ink}" stroke-width="${n1(T.stroke.regular)}" data-mark="bracket"/>`);
+        const lb = { x: (x0 + x1) / 2 - w / 2, y: y - h - 1, w, h };
+        if (w <= x1 - x0 + 40 && freeOfTexts(lb, occ, placed, bounds)) { above.push(text(n1(lb.x), n1(lb.y + fsS), label, { ...sec, ...halo, "data-fit": n1(w + 1) })); placed.push(lb); spoken.push({ kind: "band", m }); continue; }
+        pending.push({ text: label, at: [(x0 + x1) / 2, y], mark: m }); continue;
+      }
+      // an arrow (type « arrow »): from one point to another in values of the axes, a direction said in a word (a trend, a shift)
+      if (m.type === "arrow") {
+        const X = A.x, Y = A.y; if (!X || !Y) throw new Error(`${name}: the arrow « ${m.label} » goes between points of two axes, and this shape has only one`);
+        const pt = v => { const xv = X.read ? X.read(v[0]) : v[0], yv = Y.read ? Y.read(v[1]) : v[1]; if (![xv, yv].every(Number.isFinite)) throw new Error(`${name}: the arrow « ${m.label} »: ${JSON.stringify(v)} is not a point of the axes`); return [X.at(xv), Y.at(yv)]; };
+        const [x1a, y1a] = pt(m.from), [x2a, y2a] = pt(m.to), ink = T.data.highlight ?? C[F.text.label];
+        above.push(line(x1a, y1a, x2a, y2a, { stroke: ink, "stroke-width": T.stroke.strong, "stroke-linecap": "round", "data-mark": "arrow" }), leaderTip("arrow", x2a, y2a, x1a, y1a, ink, T.stroke.strong));
+        occ.segs.push([x1a, y1a, x2a, y2a, T.stroke.strong + 1]);
+        anchorPt = [(x1a + x2a) / 2, (y1a + y2a) / 2];
+        const lb = [{ x: anchorPt[0] + gap, y: anchorPt[1] - h - gap }, { x: anchorPt[0] - w - gap, y: anchorPt[1] - h - gap }, { x: anchorPt[0] + gap, y: anchorPt[1] + gap }].map(t => ({ ...t, w, h })).find(b => free(b, occ, placed, bounds));
+        if (lb) { above.push(text(n1(lb.x), n1(lb.y + fsS), label, { ...sec, fill: ink, "font-weight": W.bold, ...halo, "data-fit": n1(textWidth(T, label, fsS, W.bold) + 1) })); placed.push(lb); spoken.push({ kind: "line", m }); continue; }
+        pending.push({ text: label, at: anchorPt, mark: m }); continue;
+      }
       if (m.type === "band") {
         const a = pos(m.from), b = pos(m.to); if (!(ax.read ? ax.read(m.from) < ax.read(m.to) : m.from < m.to)) throw new Error(`${name}: the band « ${m.label} » goes from ${m.from} to ${m.to}: from comes before to`);
         const box = m.axis === "x" ? { x: Math.min(a, b), y: P.y0, w: Math.abs(b - a), h: P.y1 - P.y0 } : { x: P.x0, y: Math.min(a, b), w: P.x1 - P.x0, h: Math.abs(b - a) };
@@ -278,10 +300,15 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     if (!anchorOf) throw new Error(`${name}: annotations are anchored to a mark, and this drawing has none to anchor them to`);
     const at = anchorOf(a.anchor);
     if (!at) throw new Error(`${name}: the annotation « ${a.text} » is anchored to ${JSON.stringify(a.anchor)}, which is not drawn in the figure`);
-    const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), lines = textWidth(T, label, fsS, weight) > room ? wrapWords(T, label, fsS, weight, room) : [label];
-    const w = Math.max(...lines.map(l => textWidth(T, l, fsS, weight))), h = leadS * lines.length;
+    // a note may carry a title (in bold) above its text (one or two lines of detail): a block, as a press chart writes it
+    const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), body = textWidth(T, label, fsS, weight) > room ? wrapWords(T, label, fsS, weight, room) : [label];
+    const head = a.title ? (t => (textWidth(T, t, fsS, W.bold) > room ? wrapWords(T, t, fsS, W.bold, room) : [t]))(locale.typo(a.title)) : [];
+    const lines = [...head, ...body], wOf = (l, k) => textWidth(T, l, fsS, k < head.length ? W.bold : weight);
+    const w = Math.max(...lines.map(wOf)), h = leadS * lines.length;
     if (lines.length > 1) found_.push({ rule: "wrap", note: ni + 1, lines: lines.length });
     // more notes than the width holds: this one becomes a number, its text under the figure
+    // numbered (numbered: true): a circled number at the mark, the note under the figure, as a long text reads best there
+    if (a.numbered) { pending.push({ text: a.title ? `${locale.typo(a.title)} ${label}` : label, at, annotation: a, circled: true }); continue; }
     if (onDrawing >= cap) { found_.push({ rule: "notes", note: ni + 1, max: cap }); pending.push({ text: label, at: anchorOf(a.anchor) ?? [0, 0], annotation: a }); continue; }
     // an arrow or a dot asked for is a line to the mark: the note stands far enough from it for the line to be seen
     const tipped = a.connector !== "none" && (a.connector_end === "arrow" || a.connector_end === "dot"), off = Math.max(a.offset ?? 0, tipped ? 1.5 : 0);
@@ -299,12 +326,17 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
         const [lx, ly] = leaderEnd(b, ax, ay);
         // en équerre : d'abord à la verticale de la donnée, puis à l'horizontale jusqu'à la note
         const elbow = a.connector === "elbow" && Math.abs(lx - ax) > 1 && Math.abs(ly - ay) > 1;
+        // courbe : un trait de rappel qui part à la verticale de la donnée et s'infléchit vers la note
+        const curve = a.connector === "curve" && Math.abs(lx - ax) > 1 && Math.abs(ly - ay) > 1;
         if (elbow) above.push(`<path d="M${n1(ax)} ${n1(ay)}V${n1(ly)}H${n1(lx)}" fill="none" stroke="${look.stroke}" stroke-width="${look["stroke-width"]}" data-annotation="leader"/>`);
+        else if (curve) above.push(`<path d="M${n1(ax)} ${n1(ay)}Q${n1(ax)} ${n1(ly)} ${n1(lx)} ${n1(ly)}" fill="none" stroke="${look.stroke}" stroke-width="${look["stroke-width"]}" data-annotation="leader"/>`);
         else above.push(line(ax, ay, lx, ly, look));
         // le bout du trait, sur la donnée
-        if (a.connector_end === "arrow" || a.connector_end === "dot") above.push(leaderTip(a.connector_end, ax, ay, elbow ? ax : lx, ly, C[F.text.secondary], T.stroke.hairline));
+        if (a.connector_end === "arrow" || a.connector_end === "dot") above.push(leaderTip(a.connector_end, ax, ay, elbow || curve ? ax : lx, ly, C[F.text.secondary], T.stroke.hairline));
       }
-      lines.forEach((l, k) => above.push(text(n1(b.x), n1(b.y + fsS + k * leadS), l, { ...sec, "font-size": fsS, fill: noteInk, ...(a.strong ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(textWidth(T, l, fsS, weight) + 1) })));
+      // the point the note is about, marked (marker): a dot of the highlight, ringed with paper
+      if (a.marker) above.push(`<circle cx="${n1(ax)}" cy="${n1(ay)}" r="${n1(Math.max(3, T.stroke.strong * 1.8))}" fill="${T.data.highlight ?? noteInk}" stroke="${C.paper}" stroke-width="${n1(T.stroke.regular)}" data-annotation="marker"/>`);
+      lines.forEach((l, k) => above.push(text(n1(b.x), n1(b.y + fsS + k * leadS), l, { ...sec, "font-size": fsS, fill: noteInk, ...(a.strong || k < head.length ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(wOf(l, k) + 1) })));
       placed.push(b); spoken.push({ kind: "annotation", a }); onDrawing++;
     } else if (a.small_screens === "hide") spoken.push({ kind: "annotation", a });
     else { pending.push({ text: label, at, annotation: a }); found_.push({ rule: "overlap", note: ni + 1 }); }
@@ -319,7 +351,8 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     const spot = around.map(([x, y]) => ({ x, y, w, h })).find(b => free(b, occ, placed, bounds))
       ?? candidates(ax, ay, w, h, gap / 2).slice(0, 8).map(c => ({ x: c.p[0], y: c.p[1], w, h })).find(b => b.x >= 0 && b.y >= 0 && b.x + b.w <= bounds.w && b.y + b.h <= bounds.h && !placed.some(q => boxesTouch(b, q)))
       ?? { x: Math.min(Math.max(ax - w / 2, 0), bounds.w - w), y: Math.min(Math.max(ay - h / 2, 0), bounds.h - h), w, h };
-    above.push(text(n1(spot.x), n1(spot.y + fsS), n, { "font-size": fsS, "font-weight": W.bold, fill: C[F.text.label], "data-annotation": "number" }));
+    if (p.circled) { const r = Math.max(fsS * 0.72, w / 2 + 3), cx = spot.x + w / 2, cy = spot.y + h / 2; above.push(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" fill="${C[F.text.label]}" stroke="${C.paper}" stroke-width="${n1(T.stroke.regular)}" data-annotation="number-disc"/>`, text(n1(cx), n1(cy + fsS * 0.35), n, { "font-size": n1(fsS * 0.85), "font-weight": W.bold, fill: C.paper, "text-anchor": "middle", "data-annotation": "number" })); if (Math.hypot(cx - ax, cy - ay) > r + 2) above.push(line(ax, ay, cx - (cx - ax) * r / Math.hypot(cx - ax, cy - ay), cy - (cy - ay) * r / Math.hypot(cx - ax, cy - ay), { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" })); }
+    else above.push(text(n1(spot.x), n1(spot.y + fsS), n, { "font-size": fsS, "font-weight": W.bold, fill: C[F.text.label], "data-annotation": "number" }));
     placed.push(spot);
     notes.push(locale.typo(locale.labels.annotation_note.replace("{n}", () => n).replace("{text}", () => p.text)));
   });

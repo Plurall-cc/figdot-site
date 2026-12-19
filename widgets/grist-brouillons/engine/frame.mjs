@@ -194,6 +194,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       else lineBlock(F, wrapRuns(T, [{ text: title, bold: true }], F.inner, Z.title, W), Z.title, titleLead, C.title,
         { regular: W.bold, bold: W.bold });
       if (!ST.plain) { const m = Math.min(S.inline / 2, F.x); F.bits.push(ST.cartouche(F.x - m, top - S.inline / 2, F.inner + 2 * m, F.y - top + S.inline)); }
+      if (!ST.plain) { const rl = ST.titleRule(F.x, F.y + S.inline / 2, F.inner); if (rl) { F.bits.push(rl); F.y += S.inline; } }
       F.y += has("sentence") ? S.inline : S.block;
     },
     sentence(F) {
