@@ -407,7 +407,10 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   if (showLink || showBadge) B.link(F, { showLink, showBadge, corner });
   if (place === "bottom-left") { F.y += S.inline; logoRow(true); }
   F.y += S.block;
-  F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar }));
+  // the rule under the figure: the charter's style (composition.rule_bar.style: single, double, none), unless the figure has none (meta.rule: false)
+  const ruleStyle = meta?.rule === false ? "none" : ["double", "none"].includes(T.frame.rule) ? T.frame.rule : "single";
+  if (ruleStyle !== "none") F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar }));
+  if (ruleStyle === "double") { F.y += T.frame.rule_height + 2; F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar })); }
   const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale, said });
   const grain = B.style.grain(width, height), frame = B.style.ornament(width, height, pad);   // before the patterns are written out: the grain is one of them
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${height}" `
