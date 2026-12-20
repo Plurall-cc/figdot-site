@@ -6,41 +6,49 @@
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteRule ^(.*)$ https://figdot.plurall.cc/$1 [R=301,L]
+RewriteRule ^(.*)$ https://www.figdot.org/$1 [R=301,L]
+</IfModule>
+
+# ---- One name: every other one leads to it, the path kept ----
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^www\.figdot\.org(:[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteRule ^(.*)$ https://www.figdot.org/$1 [R=301,L]
 </IfModule>
 
 # ---- Une seule règle de langues : l'anglais à la racine, le français sous /fr/ ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^en(?:/(.*))?$ https://figdot.plurall.cc/$1 [R=301,L]
-RewriteRule ^mentions-legales(?:/(.*))?$ https://figdot.plurall.cc/fr/mentions-legales/ [R=301,L]
-RewriteRule ^examples(?:/(.*))?$ https://figdot.plurall.cc/features/ [R=301,L]
-RewriteRule ^fr/examples(?:/(.*))?$ https://figdot.plurall.cc/fr/features/ [R=301,L]
+RewriteRule ^en(?:/(.*))?$ https://www.figdot.org/$1 [R=301,L]
+RewriteRule ^mentions-legales(?:/(.*))?$ https://www.figdot.org/fr/mentions-legales/ [R=301,L]
+RewriteRule ^examples(?:/(.*))?$ https://www.figdot.org/features/ [R=301,L]
+RewriteRule ^fr/examples(?:/(.*))?$ https://www.figdot.org/fr/features/ [R=301,L]
 </IfModule>
 
 # ---- The files of a figure under f/ (their former folder, fichiers/, leads there) ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^(.+)/fichiers/(.*)$ https://figdot.plurall.cc/$1/f/$2 [R=301,L]
+RewriteRule ^(.+)/fichiers/(.*)$ https://www.figdot.org/$1/f/$2 [R=301,L]
 </IfModule>
 
 # ---- Anciennes adresses des figures ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-15a/(?:f|fichiers)/fig-15a([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-1/f/figure-1$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-15a(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-1/$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-7a/(?:f|fichiers)/fig-7a([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-2/f/figure-2$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-7a(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-2/$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-22/(?:f|fichiers)/fig-22([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-3/f/figure-3$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-22(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-3/$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-8/(?:f|fichiers)/fig-8([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-4/f/figure-4$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-8(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-4/$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-12a/(?:f|fichiers)/fig-12a([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-5/f/figure-5$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-12a(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-5/$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-12b/(?:f|fichiers)/fig-12b([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1where-companies-are-based/f/where-companies-are-based$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-12b(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1where-companies-are-based/$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-100/(?:f|fichiers)/fig-100([._].*)$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-8/f/figure-8$2 [R=301,L]
-RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-100(?:/(.*))?$ https://figdot.plurall.cc/sustaining-dpgs-2026/$1figure-8/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-15a/(?:f|fichiers)/fig-15a([._].*)$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-1/f/figure-1$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-15a(?:/(.*))?$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-1/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-7a/(?:f|fichiers)/fig-7a([._].*)$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-2/f/figure-2$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-7a(?:/(.*))?$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-2/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-22/(?:f|fichiers)/fig-22([._].*)$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-3/f/figure-3$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-22(?:/(.*))?$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-3/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-8/(?:f|fichiers)/fig-8([._].*)$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-4/f/figure-4$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-8(?:/(.*))?$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-4/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-12a/(?:f|fichiers)/fig-12a([._].*)$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-5/f/figure-5$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-12a(?:/(.*))?$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-5/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-12b/(?:f|fichiers)/fig-12b([._].*)$ https://www.figdot.org/sustaining-dpgs-2026/$1where-companies-are-based/f/where-companies-are-based$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-12b(?:/(.*))?$ https://www.figdot.org/sustaining-dpgs-2026/$1where-companies-are-based/$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?)fig-100/(?:f|fichiers)/fig-100([._].*)$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-8/f/figure-8$2 [R=301,L]
+RewriteRule ^sustaining-dpgs-2026/((?:theme/[^/]+/)?(?:embed/)?)fig-100(?:/(.*))?$ https://www.figdot.org/sustaining-dpgs-2026/$1figure-8/$2 [R=301,L]
 </IfModule>
 
 # ---- Fichiers cachés refusés, dossiers jamais listés, barre finale sur l'adresse du site ----
@@ -52,7 +60,7 @@ RewriteCond %{REQUEST_URI} "!^/\.well-known/"
 RewriteRule ^ - [F]
 # un dossier demandé sans barre finale : la barre, sur l'adresse du site
 RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^(.*[^/])$ https://figdot.plurall.cc/$1/ [R=301,L]
+RewriteRule ^(.*[^/])$ https://www.figdot.org/$1/ [R=301,L]
 # un dossier sans index.html : 404, jamais la liste de son contenu
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteCond %{REQUEST_FILENAME}/index.html !-f
@@ -69,7 +77,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1 !-d
 RewriteCond $1 !^(?:docs|fr|en|features|examples|sources|grist|design-systems|about|use-cases|cas-usage|soon|bientot|embed|api|v|_svc|_font|_fonts|_map|_essai|logo|widgets|mentions-legales|legal|credits|feedback|well-known)$
-RewriteRule ^([a-z0-9-]+)/((?:embed/)?[a-z0-9-]+/|embed/[a-z0-9-]+/[A-Za-z0-9_-]+/)$ https://figdot-cdn.plurall.cc/$1/$2 [R=302,L,QSD]
+RewriteRule ^([a-z0-9-]+)/((?:embed/)?[a-z0-9-]+/|embed/[a-z0-9-]+/[A-Za-z0-9_-]+/)$ https://cdn.figdot.org/$1/$2 [R=302,L,QSD]
 </IfModule>
 
 # ---- Fichiers cachés refusés, sans mod_rewrite ----

@@ -5,7 +5,7 @@ f.addEventListener("submit",e=>e.preventDefault());
 const run=()=>{const v=fold(q.value);R.replaceChildren();if(v.length<2){R.hidden=true;I.hidden=false;return;}
 const hit=items.filter(li=>li.dataset.k.split(/[^a-z0-9]+/).some(w=>w.startsWith(v))||li.dataset.k.startsWith(v));R.hidden=false;I.hidden=true;
 const p=el("p");const one=hit.length===1||(document.documentElement.lang==="fr"&&hit.length===0);p.innerHTML=(one?R.dataset.one:R.dataset.many).replace("{n}",()=>hit.length).replace("{q}",()=>q.value.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]));R.append(p);
-for(const kind of ["country","regional","international"]){const hs=hit.filter(li=>li.dataset.kind===kind);if(!hs.length)continue;R.append(el("h2",null,H[kind]));const ul=el("ul","src-tiles");
+for(const kind of ["country","theme","regional","international"]){const hs=hit.filter(li=>li.dataset.kind===kind);if(!hs.length)continue;R.append(el("h2",null,H[kind]));const ul=el("ul","src-tiles");
 for(const li of hs){const it=el("li"),t=li.dataset.href?el("a","src-tile"):el("div","src-tile off");if(li.dataset.href)t.href=li.dataset.href;t.append(el("b",null,li.dataset.n));const s=el("span",null,li.dataset.say||R.dataset.none);
 if(!li.dataset.href&&R.dataset.askHref){s.append(" · ");const a=el("a",null,R.dataset.ask);a.href=R.dataset.askHref;s.append(a);}t.append(s);if(C[li.dataset.c])t.append(el("span","src-cov",C[li.dataset.c]));it.append(t);ul.append(it);}R.append(ul);}};
 q.addEventListener("input",run);if(q.value)run();})();

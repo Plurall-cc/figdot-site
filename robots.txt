@@ -14,4 +14,4 @@ Allow: /_svc/
 Allow: /_fonts/
 Allow: /logo/
 Disallow: /
-Sitemap: https://figdot.plurall.cc/sitemap.xml
+Sitemap: https://www.figdot.org/sitemap.xml

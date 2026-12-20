@@ -121,15 +121,14 @@
    }
   ],
   "notes": [
-   "Zones and their sources: Akagera National Park: OpenStreetMap, relation 20127015 (ODbL), as of 14 Dec 2026 ; Wooded savanna and bush: OpenStreetMap, scrub|heath (ODbL), as of 15 Dec 2026 ; Grassland: OpenStreetMap, grassland|meadow|grass (ODbL), as of 15 Dec 2026 ; Woods and forest: OpenStreetMap, wood|forest (ODbL), as of 15 Dec 2026 ; Lake Mihindi: OpenStreetMap, relation 22724 (ODbL), as of 14 Dec 2026 ; Lake Ihema: OpenStreetMap, relation 5512005 (ODbL), as of 14 Dec 2026 ; Lake Birengero: OpenStreetMap, relation 16162026 (ODbL), as of 14 Dec 2026 ; Lake Kivumba: OpenStreetMap, relation 16162028 (ODbL), as of 14 Dec 2026 ; Lake Gishanju: OpenStreetMap, relation 16162030 (ODbL), as of 14 Dec 2026 ; Lake Rwanyakazinga: OpenStreetMap, relation 16162031 (ODbL), as of 14 Dec 2026 ; Lake Murambya: OpenStreetMap, relation 16162174 (ODbL), as of 14 Dec 2026 ; Lake Hago: OpenStreetMap, relation 16162213 (ODbL), as of 14 Dec 2026 ; Lake Shakani: OpenStreetMap, relation 16162345 (ODbL), as of 14 Dec 2026 ; Lake Murambi: OpenStreetMap, relation 16162398 (ODbL), as of 14 Dec 2026 ; Marsh: OpenStreetMap, natural=wetland (ODbL), as of 14 Dec 2026.",
    "Zones are data: they go with the download, with their source and date.",
-   "The tracks and their sources: Main tracks: OpenStreetMap, highway=tertiary|secondary|unclassified (ODbL), as of 14 Dec 2026 ; Tracks: OpenStreetMap, highway=track (ODbL), as of 14 Dec 2026.",
+   "© OpenStreetMap contributors, ODbL, data of 14 Dec 2026 – 15 Dec 2026.",
    "Outlines: The World Bank, World Bank Official Boundaries, Economy.",
    "Outlines simplified and smoothed for legibility: the shapes are not exact."
   ],
   "essential": [
    "Zones are data: they go with the download, with their source and date.",
-   "The tracks and their sources: Main tracks: OpenStreetMap, highway=tertiary|secondary|unclassified (ODbL), as of 14 Dec 2026 ; Tracks: OpenStreetMap, highway=track (ODbL), as of 14 Dec 2026.",
+   "© OpenStreetMap contributors, ODbL, data of 14 Dec 2026 – 15 Dec 2026.",
    "Outlines: The World Bank, World Bank Official Boundaries, Economy.",
    "Outlines simplified and smoothed for legibility: the shapes are not exact."
   ],
