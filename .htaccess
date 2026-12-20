@@ -17,6 +17,21 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
 RewriteRule ^(.*)$ https://www.figdot.org/$1 [R=301,L]
 </IfModule>
 
+# ---- The language chosen in the menu, kept; the home page in French for who prefers it ----
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{QUERY_STRING} ^lang=(en|fr|bg|cs|da|de|el|es|et|fi|ga|hr|hu|id|it|lt|lv|mt|nl|pl|pt|pt-br|ro|sk|sl|sv|sw)$
+RewriteRule ^(.*)$ https://www.figdot.org/$1 [R=302,L,QSD,CO=figdot_lang:%1:www.figdot.org:525600:/:secure:httponly:Lax,E=FIGDOT_CHOICE:1]
+# not from a page of the site: there, the reader is on their way
+RewriteCond %{HTTP_REFERER} !^https://www\.figdot\.org/
+RewriteCond %{HTTP_COOKIE} "(^|; *)figdot_lang=fr(;|$)"
+RewriteRule ^$ https://www.figdot.org/fr/ [R=302,L,E=FIGDOT_CHOICE:1]
+RewriteCond %{HTTP_REFERER} !^https://www\.figdot\.org/
+RewriteCond %{HTTP_COOKIE} "!(^|; *)figdot_lang="
+RewriteCond %{HTTP:Accept-Language} "^ *fr([-,; ]|$)" [NC]
+RewriteRule ^$ https://www.figdot.org/fr/ [R=302,L,E=FIGDOT_CHOICE:1]
+</IfModule>
+
 # ---- Une seule règle de langues : l'anglais à la racine, le français sous /fr/ ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -116,6 +131,7 @@ SetEnvIf Request_URI "^/(?:[a-z][a-z]/)?[^/]+/theme/[^/]+/embed/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/_essai/[^/]+/[^/]+/embed/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/widgets/grist-brouillons/" FIGDOT_EMBED
 SetEnvIf Request_URI "^/widgets/" FIGDOT_WIDGET
+SetEnvIf Request_URI "^/(index\.html)?$" FIGDOT_HOME
 SetEnvIf Request_URI "^/embed\.js$" FIGDOT_C_EMBEDJS
 SetEnvIf Request_URI "(/|\.html)$" FIGDOT_C_HTML
 SetEnvIf Request_URI "\.woff2$" FIGDOT_C_FONT
@@ -146,6 +162,9 @@ Header set Cache-Control "public, max-age=300" env=FIGDOT_C_HTML
 Header set Cache-Control "public, max-age=31536000, immutable" env=FIGDOT_C_FONT
 Header set Cache-Control "public, max-age=31536000, immutable" env=FIGDOT_C_HASHED
 Header set Cache-Control "no-cache" env=FIGDOT_C_WIDGET
+# the home page depends on the reader's language; a redirection that depends on it is never kept
+Header always merge Vary "Accept-Language, Cookie" env=FIGDOT_HOME
+Header always set Cache-Control "no-store" env=FIGDOT_CHOICE
 </IfModule>
 
 # ---- Page 404 dans l'habillage du service ----
