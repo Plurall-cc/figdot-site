@@ -326,6 +326,9 @@ export function resolveColor(theme, ref) {
 export const familyFor = (theme, target) =>
   target === "public" && !theme.type.public_font_ok ? theme.type.family_public : theme.type.family;
 
+// The target of a file a person downloads: public, unless the figure is not public and its design system has no public version of its font
+// (a private design system whose typeface may not be served on the web): the file is then drawn as the person's own pages draw it.
+export const fileTarget = (theme, visibility) => (visibility !== "public" && familyFor(theme, "public") !== theme.type.family && !theme.type.metrics_public ? "internal" : "public");
 // The theme as one target sees it.
 export function forTarget(theme, target) {
   if (familyFor(theme, target) === theme.type.family) return theme;
