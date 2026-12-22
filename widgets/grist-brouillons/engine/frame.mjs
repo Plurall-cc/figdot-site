@@ -8,7 +8,7 @@
 // theme token; every label comes from the collection's locale.
 import { textWidth, wrapRuns, wrapText, htmlToRuns } from "./text.mjs";
 import { familyFor } from "./theme-core.mjs";
-import { eyebrowStyle, markBox, markInk, markRuns, ruleInk, titleStyle, titleSvg } from "./title.mjs";
+import { eyebrowStyle, markBox, markInk, markRuns, ruleInk, ruleStyleOf, titleStyle, titleSvg } from "./title.mjs";
 import { esc, n1, rect, line, attrs } from "./svg.mjs";
 import { EN, upper } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
@@ -322,18 +322,15 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       if (legendPosition === "top") F.y += S.inline;   // un peu d'air entre la légende et le dessin qui la suit
     },
     // the compact line, then the essential notes; the rest is in the fold of the page, never in the image
-    line(F, corner = false) {
+    line(F, room = F.inner) {
       const line0 = compactLine(result, locale, { licence }).filter(x => has(x.atom)); if (!line0.length) return;
       const label = { bold: true, fill: I(X.mention_label) }, runs = line0.flatMap((x, i) => [{ ...label, text: x.label }, { text: `${x.key === "frozen" ? "\u00a0" : " "}${x.text}${i < line0.length - 1 ? " \u00b7 " : ""}` }]);
-      // le logo de la charte : à droite de la source, haut de deux lignes
-      const lg = darkPaper(T) || corner ? null : T.logoWeb, lh = Math.round(Z.small * L.text), lgH = lh * 2, lgW = lg ? Math.min(lgH * lg.w / lg.h, F.inner / 4) : 0, room = lg ? F.inner - lgW - S.inline : F.inner, top = F.y;
-      lineBlock(F, wrapRuns(NT, runs, room, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, lh, I(X.mention_text), W, F.x, noteFamily);
-      if (lg) { F.bits.push(`<g data-fd="logo">${lg.svg(F.x + F.inner - lgW, top, lgW)}</g>`); F.y = Math.max(F.y, top + lgW * lg.h / lg.w); }
+      lineBlock(F, wrapRuns(NT, runs, room, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, Math.round(Z.small * L.text), I(X.mention_text), W, F.x, noteFamily);
       F.y += S.inline;
     },
-    notes(F) {
+    notes(F, room = F.inner) {
       for (const n of notesOf(result, locale).essential) {
-        lineBlock(F, wrapText(NT, typo(n), F.inner, Z.small, W.regular).map(t => [{ text: t }]), Z.small, Math.round(Z.small * L.text), I(X.note), W, F.x, noteFamily);
+        lineBlock(F, wrapText(NT, typo(n), room, Z.small, W.regular).map(t => [{ text: t }]), Z.small, Math.round(Z.small * L.text), I(X.note), W, F.x, noteFamily);
         F.y += S.inline;
       }
     },
@@ -383,6 +380,23 @@ export const legendOf = drawings => drawings.flatMap(d => d.legend || []).map(e 
 const joinTitle = (title, text) => `${title}${/[.?!…:]$/.test(title.trim()) ? "" : "."} ${text}`;
 export const ariaOf = ({ meta, result, locale = EN, said = [] }) => ({ label: joinTitle(locale.typo(meta.title), locale.typo(result.subtitle.text)), desc: `${locale.typo(result.subtitle.text)} ${ruleLine(result, locale)}${said.length ? ` ${said.join(" ")}` : ""}` });
 
+// ---------- the logo of the design system, in a flow: the words beside it make room for it ----------
+// two lines of small text high, a quarter of the width at most
+const logoHigh = T => Math.round(T.type.size.small * T.type.line_height.text) * 2, wideOf = (F, lg, h) => Math.min(h * lg.w / lg.h, F.inner / 4), put = (F, lg, x, y, w) => F.bits.push(`<g data-fd="logo">${lg.svg(x, y, w)}</g>`);
+// a row of its own (no title to stand beside)
+function logoRow(F, T, lg, left) { const h = logoHigh(T), w = wideOf(F, lg, h); put(F, lg, left ? F.x : F.x + F.inner - w, F.y, w); F.y += w * lg.h / lg.w + h / 2; }
+// at the top, in the band of the title: as tall as the line above the title and the title together, within limits; the words are written once to know their height
+export function logoAtTop(F, { T, lg, left, after, title }) {
+  const least = logoHigh(T), gap = T.space.inline * 1.5, words = (w, y, bits) => { const G = { ...F, x: F.x + (left ? w + gap : 0), y, inner: F.inner - w - gap, bits }; title(G); return G.y - y - after; };
+  const w = wideOf(F, lg, Math.max(least, Math.min(words(wideOf(F, lg, least * 2), F.y, []), least * 2))), h = w * lg.h / lg.w, tall = words(w, F.y, []), band = Math.max(tall, h);
+  words(w, F.y + (band - tall) / 2, F.bits); put(F, lg, left ? F.x : F.x + F.inner - w, F.y + (band - h) / 2, w); F.y += band + after;
+}
+// at the foot, beside the sources and the notes, whose last line it ends with
+export function logoAtFoot(F, { T, lg, left, words }) {
+  const S = T.space, w = wideOf(F, lg, logoHigh(T)), gap = left ? S.inline * 1.5 : S.inline, room = F.inner - w - gap, foot = F.y, G = { ...F, x: F.x + (left ? w + gap : 0) }; words(G, room); F.y = G.y;
+  if (F.y > foot) { const h = w * lg.h / lg.w, y = Math.max(foot, F.y - S.inline - h); put(F, lg, left ? F.x : F.x + F.inner - w, y, w); F.y = Math.max(F.y, y + h + S.inline); }
+}
+
 // show: a Set of MODULES, or null for the four frame modules (and the link and the mention when `link` is given).
 // link: the address of the full figure, for the readable link and the mention.
 export function composeExport({ meta, result, drawings, theme, width, target = "internal", locale = EN, show = null, link = null, legendPosition = "bottom", eyebrow = null, marks = null, keys = null, said = [] }) {
@@ -390,26 +404,20 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   if (show && PAGE_ONLY.some(m => show.has(m)) && !link) throw new Error("le lien et la mention demandent l'adresse de la figure complète : donnez-la (--site)");
   const showLink = !!link && has("link"), showBadge = !!link && has("badge"), T = theme, S = T.space, C = T.color, pad = S.pad, inner = width - pad * 2;
   const B = blocksOf({ meta, result, drawings, theme, locale, link, legendPosition, eyebrow, marks, keys, has }), F = { x: pad, y: pad, inner, margin: pad, bits: [] };
-  // the design system's logo: where the figure says, else where the design system says (forFigure, theme.mjs);
-  // beside the sources at the bottom right, as it always was; elsewhere on a row of its own, its height kept clear around it
-  const place = !T.logoWeb || darkPaper(T) ? "none" : T.logoPosition ?? "bottom-right";
-  const logoRow = left => { const lg = T.logoWeb, h = Math.round(T.type.size.small * T.type.line_height.text) * 2, w = Math.min(h * lg.w / lg.h, inner / 4);
-    F.bits.push(`<g data-fd="logo">${lg.svg(left ? pad : pad + inner - w, F.y, w)}</g>`); F.y += w * lg.h / lg.w + h / 2; };
-  if (place === "top-right" || place === "top-left") logoRow(place === "top-left");
-  if (has("title")) B.title(F);
+  // the design system's logo: where the figure says, else where the design system says (forFigure, theme.mjs)
+  const place = !T.logoWeb || darkPaper(T) ? "none" : T.logoPosition ?? "bottom-right", lg = T.logoWeb, top = place === "top-right" || place === "top-left";
+  if (top && has("title")) logoAtTop(F, { T, lg, left: place === "top-left", after: has("sentence") ? S.inline : S.block, title: B.title });
+  else { if (top) logoRow(F, T, lg, place === "top-left"); if (has("title")) B.title(F); }
   if (has("sentence")) B.sentence(F);
   // la légende au-dessus du dessin quand la figure ou sa collection le déclarent (legendPosition « top »), sinon au-dessous
   if (legendPosition !== "top") B.drawings(F);
   if (has("legend")) B.legend(F);
   if (legendPosition === "top") B.drawings(F);
-  const home = place === "bottom-right", corner = home && showLink && !showBadge;
-  B.line(F, corner || !home);
-  if (has("notes")) B.notes(F);
+  const home = place === "bottom-right", corner = home && showLink && !showBadge, words = (G, w) => { B.line(G, w); if (has("notes")) B.notes(G, w); };
+  if ((home && !corner) || place === "bottom-left") logoAtFoot(F, { T, lg, left: !home, words }); else words(F, inner);
   if (showLink || showBadge) B.link(F, { showLink, showBadge, corner });
-  if (place === "bottom-left") { F.y += S.inline; logoRow(true); }
   F.y += S.block;
-  // the rule under the figure: the charter's style (composition.rule_bar.style: single, double, none), unless the figure has none (meta.rule: false)
-  const ruleStyle = meta?.rule === false ? "none" : ["double", "none"].includes(T.frame.rule) ? T.frame.rule : "single";
+  const ruleStyle = ruleStyleOf(T, meta);
   if (ruleStyle !== "none") F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: ruleInk(T) }));
   if (ruleStyle === "double") { F.y += T.frame.rule_height + 2; F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: ruleInk(T) })); }
   const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale, said });

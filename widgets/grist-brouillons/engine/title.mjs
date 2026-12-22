@@ -21,6 +21,9 @@ export const headColor = (T, role) => (role === "ink" ? T.color.ink : role === "
 export const headChoices = T => [["ink", T.color.ink], ["brand", T.color.accent], ...roleChoices(T)].filter(([, c], i, all) => c && all.findIndex(([, x]) => x.toUpperCase() === c.toUpperCase()) === i);
 export const headOf = v => { const o = Object.fromEntries(HEAD_PARTS.map(k => [k, v?.[k]]).filter(([, r]) => typeof r === "string" && /^[a-z][a-z0-9_.]{0,39}$/.test(r))); return Object.keys(o).length ? o : null; };
 export const withHead = (T, meta) => { const head = headOf(meta?.head_colors); return T && head ? { ...T, head } : T; };
+// The rule under the figure: the charter's style, unless the figure has none (meta.rule: false). A colour the figure gives to its rule draws it, even
+// where the charter draws none: whoever chose the colour asked for the line.
+export const ruleStyleOf = (T, meta) => (meta?.rule === false ? "none" : T.frame.rule === "double" ? "double" : T.frame.rule === "none" && !headColor(T, T.head?.rule) ? "none" : "single");
 export const ruleInk = T => headColor(T, T.head?.rule) ?? T.color.rule_bar;
 const headMark = (T, position) => { const c = headColor(T, T.head?.mark); return !c ? null : position === "under" ? readableOn(c, T.color.paper, 3) : mix(c, T.color.paper, 0.62); };
 
