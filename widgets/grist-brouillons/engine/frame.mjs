@@ -8,9 +8,9 @@
 // theme token; every label comes from the collection's locale.
 import { textWidth, wrapRuns, wrapText, htmlToRuns } from "./text.mjs";
 import { familyFor } from "./theme-core.mjs";
-import { eyebrowStyle, markBox, markInk, markRuns, titleStyle, titleSvg } from "./title.mjs";
+import { eyebrowStyle, markBox, markInk, markRuns, ruleInk, titleStyle, titleSvg } from "./title.mjs";
 import { esc, n1, rect, line, attrs } from "./svg.mjs";
-import { EN } from "./locale.mjs";
+import { EN, upper } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
 import { areaColours, styler } from "./rendering.mjs";
 import { darkPaper } from "./color.mjs";
@@ -183,7 +183,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       const titleLead = Math.round(Z.title * L.title);
       if (eyebrow) {
         // le surtitre : un texte court de la figure, ou son numéro quand la collection le demande ; en capitales, sauf si la charte dit autre chose
-        const e = eyebrowStyle(T), shown = e.case === "normal" ? typo(eyebrow) : typo(eyebrow).toLocaleUpperCase(locale.lang), lead = Math.round(Z.label * L.text);
+        const e = eyebrowStyle(T), shown = e.case === "normal" ? typo(eyebrow) : upper(typo(eyebrow), locale.lang), lead = Math.round(Z.label * L.text);
         const lines = textWidth(T, shown, Z.label, W.bold) + e.spacing * Z.label * shown.length > F.inner ? wrapText(T, shown, F.inner / (1 + e.spacing), Z.label, W.bold) : [shown];
         if (e.spacing) F.bits.push(`<g letter-spacing="${n1(e.spacing * Z.label)}">`);
         lineBlock(F, lines.map(text => [{ text, bold: true }]), Z.label, lead, e.color, W);
@@ -286,7 +286,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
           let rowH = 0;
           groups.slice(g0, g0 + cols).forEach((g, c) => {
             const x0 = F.x + c * (colW + S.block); let y = F.y;
-            if (g) { F.bits.push(`<text x="${n1(x0)}" y="${n1(y + Z.small)}" font-size="${Z.small}" font-weight="${W.bold}" letter-spacing="${n1(Z.small * 0.06)}" fill="${I(T.figure.text.secondary)}">${esc(typo(g).toLocaleUpperCase(locale.lang))}</text>`); y += Z.small + S.inline; }
+            if (g) { F.bits.push(`<text x="${n1(x0)}" y="${n1(y + Z.small)}" font-size="${Z.small}" font-weight="${W.bold}" letter-spacing="${n1(Z.small * 0.06)}" fill="${I(T.figure.text.secondary)}">${esc(upper(typo(g), locale.lang))}</text>`); y += Z.small + S.inline; }
             for (const e of legend.filter(e => (e.group ?? "") === g)) {
               const ew = e.swW ?? sw, ls = wrapText(T, typo(e.label), colW - ew - gapAfter, Z.label, W.regular);
               swatchAt(e, x0, y);
@@ -390,9 +390,9 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   if (show && PAGE_ONLY.some(m => show.has(m)) && !link) throw new Error("le lien et la mention demandent l'adresse de la figure complète : donnez-la (--site)");
   const showLink = !!link && has("link"), showBadge = !!link && has("badge"), T = theme, S = T.space, C = T.color, pad = S.pad, inner = width - pad * 2;
   const B = blocksOf({ meta, result, drawings, theme, locale, link, legendPosition, eyebrow, marks, keys, has }), F = { x: pad, y: pad, inner, margin: pad, bits: [] };
-  // the design system's logo: where the figure says (meta.logo: a corner, or "none" to leave it out), else where the design system says;
+  // the design system's logo: where the figure says, else where the design system says (forFigure, theme.mjs);
   // beside the sources at the bottom right, as it always was; elsewhere on a row of its own, its height kept clear around it
-  const place = !T.logoWeb || darkPaper(T) ? "none" : meta?.logo === "none" ? "none" : ["bottom-right", "top-right", "bottom-left", "top-left"].includes(meta?.logo) ? meta.logo : T.logoPosition ?? "bottom-right";
+  const place = !T.logoWeb || darkPaper(T) ? "none" : T.logoPosition ?? "bottom-right";
   const logoRow = left => { const lg = T.logoWeb, h = Math.round(T.type.size.small * T.type.line_height.text) * 2, w = Math.min(h * lg.w / lg.h, inner / 4);
     F.bits.push(`<g data-fd="logo">${lg.svg(left ? pad : pad + inner - w, F.y, w)}</g>`); F.y += w * lg.h / lg.w + h / 2; };
   if (place === "top-right" || place === "top-left") logoRow(place === "top-left");
@@ -410,8 +410,8 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   F.y += S.block;
   // the rule under the figure: the charter's style (composition.rule_bar.style: single, double, none), unless the figure has none (meta.rule: false)
   const ruleStyle = meta?.rule === false ? "none" : ["double", "none"].includes(T.frame.rule) ? T.frame.rule : "single";
-  if (ruleStyle !== "none") F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar }));
-  if (ruleStyle === "double") { F.y += T.frame.rule_height + 2; F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: C.rule_bar })); }
+  if (ruleStyle !== "none") F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: ruleInk(T) }));
+  if (ruleStyle === "double") { F.y += T.frame.rule_height + 2; F.bits.push(rect(pad, F.y, inner, T.frame.rule_height, { fill: ruleInk(T) })); }
   const height = Math.ceil(F.y + T.frame.rule_height + pad), aria = ariaOf({ meta, result, locale, said });
   const grain = B.style.grain(width, height), frame = B.style.ornament(width, height, pad);   // before the patterns are written out: the grain is one of them
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(width)}" height="${height}" `

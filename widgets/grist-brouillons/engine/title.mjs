@@ -1,9 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Pierre-Louis Rolle
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The title of a figure, dressed by its charter; its words stay the figure's.
+import { upper } from "./locale.mjs";
 import { mix, readableOn } from "./color.mjs";
 import { esc, n1, rect } from "./svg.mjs";
 import { rolesOf } from "./theme-core.mjs";
+import { roleChoices, roleColor } from "./emphasis.mjs";
 
 export const CASES = ["normal", "uppercase", "small_caps"], SMALL = 0.8;   // a small capital is 0.8 of the capital
 export const MARKS = { under: 0.08, behind: 0.42 };                        // the thickness of a mark, in parts of the size, when the charter gives none
@@ -11,9 +13,21 @@ export const MARKS = { under: 0.08, behind: 0.42 };                        // th
 export const MARK_STYLES = { underline: { position: "under", thickness: MARKS.under }, highlight: { position: "behind", thickness: 0.9 }, half_highlight: { position: "behind", thickness: MARKS.behind } };
 export const markText = m => (typeof m === "string" ? m : m?.text);
 export const markStyleOf = m => (typeof m === "string" ? null : m?.style ?? null);
+// The colours a figure gives to its own frame (figure.json, head_colors: { eyebrow, mark, rule }), each one a role of the design system, never a value:
+// "ink", "brand" (the accent of its frame), a role of the data, or a rank of its palette. Kept by name on the theme, so that the same figure at night
+// takes the night's colour; a role the design system does not have leaves its own colour.
+export const HEAD_PARTS = ["eyebrow", "mark", "rule"];
+export const headColor = (T, role) => (role === "ink" ? T.color.ink : role === "brand" ? T.color.accent : typeof role === "string" ? roleColor(T, role) : null);
+export const headChoices = T => [["ink", T.color.ink], ["brand", T.color.accent], ...roleChoices(T)].filter(([, c], i, all) => c && all.findIndex(([, x]) => x.toUpperCase() === c.toUpperCase()) === i);
+export const headOf = v => { const o = Object.fromEntries(HEAD_PARTS.map(k => [k, v?.[k]]).filter(([, r]) => typeof r === "string" && /^[a-z][a-z0-9_.]{0,39}$/.test(r))); return Object.keys(o).length ? o : null; };
+export const withHead = (T, meta) => { const head = headOf(meta?.head_colors); return T && head ? { ...T, head } : T; };
+export const ruleInk = T => headColor(T, T.head?.rule) ?? T.color.rule_bar;
+const headMark = (T, position) => { const c = headColor(T, T.head?.mark); return !c ? null : position === "under" ? readableOn(c, T.color.paper, 3) : mix(c, T.color.paper, 0.62); };
+
 // l'encre : celle de la charte, sinon l'accent
 export function markInk(T, style) {
-  const own = T.title?.mark, pos = MARK_STYLES[style]?.position ?? "under", accent = rolesOf(T).accent;
+  const own = T.title?.mark, pos = MARK_STYLES[style]?.position ?? "under", accent = rolesOf(T).accent, chosen = headMark(T, pos);
+  if (chosen) return chosen;
   if (own?.color && (own.position ?? "behind") === pos) return own.color;
   return pos === "under" ? readableOn(accent, T.color.paper) : mix(accent, T.color.paper, 0.62);
 }
@@ -30,12 +44,13 @@ export function titleStyle(T) {
   return {
     family: own?.family ?? null, metrics: own?.metrics ?? T.type.metrics, weight: t?.weight ?? own?.weight ?? T.type.weight.bold,
     size: Math.round(T.type.size.title * (t?.scale ?? 1) * 10) / 10, case: t?.case ?? "normal", spacing: t?.letter_spacing ?? 0, color: T.color.title,
-    mark: m?.color ? { color: m.color, position: m.position ?? "behind", thickness: m.thickness ?? MARKS[m.position ?? "behind"] } : null,
+    mark: m?.color ? { color: headMark(T, m.position ?? "behind") ?? m.color, position: m.position ?? "behind", thickness: m.thickness ?? MARKS[m.position ?? "behind"] } : null,
   };
 }
 // The line above the title: a short text of the figure, or its number when the collection asks for it. Its ink is the charter's; without one, the ink of titles when
 // the charter dresses them, else the accent, darkened just enough to be read on the paper.
-export const eyebrowInk = T => T.title?.eyebrow?.color ?? (titleStyle(T) ? T.color.title : readableOn(rolesOf(T).accent, T.color.paper));
+export const eyebrowInk = T => { const c = headColor(T, T.head?.eyebrow); return c ? readableOn(c, T.color.paper) : ownEyebrow(T); };
+const ownEyebrow = T => T.title?.eyebrow?.color ?? (titleStyle(T) ? T.color.title : readableOn(rolesOf(T).accent, T.color.paper));
 export const eyebrowStyle = T => ({ color: eyebrowInk(T), case: T.title?.eyebrow?.case ?? "uppercase", spacing: T.title?.eyebrow?.letter_spacing ?? 0 });
 
 // the words of the title that the figure marks, as ranges of characters; a phrase that the title does not have is an error
@@ -76,7 +91,7 @@ function runsOf(st, text, ranges, lang, keys = []) {
   const ws = Object.keys(st.metrics).map(Number), near = ws.reduce((a, k) => (Math.abs(k - st.weight) < Math.abs(a - st.weight) ? k : a), ws[0]), M = st.metrics[near], out = [];
   let i = 0;
   for (const ch of text) {
-    const small = st.case === "small_caps" && ch !== ch.toLocaleUpperCase(lang) && ch === ch.toLocaleLowerCase(lang), shown = st.case === "normal" ? ch : ch.toLocaleUpperCase(lang);
+    const small = st.case === "small_caps" && ch !== upper(ch, lang) && ch === ch.toLowerCase(), shown = st.case === "normal" ? ch : upper(ch, lang);
     const size = small ? st.size * SMALL : st.size, marked = (rg => (rg ? rg[2] ?? true : false))(ranges.find(([a, b]) => i >= a && i < b)), space = isSpace(ch), key = keys.findIndex(k => i >= k.range[0] && i < k.range[1]);
     let w = 0; for (const c of shown) w += (M[c] ?? M._fallback ?? M.n) / 1000 * size + st.spacing * st.size;
     const last = out.at(-1);

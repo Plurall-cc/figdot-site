@@ -13,6 +13,7 @@
 import { textWidth } from "./text.mjs";
 import { esc, n1, text, line, rect } from "./svg.mjs";
 import { contrast, mix } from "./color.mjs";
+import { roleColor } from "./emphasis.mjs";
 
 export const ANNOTATION_MAX = 80;      // les signes d'une annotation : un texte court
 export const MARK_LABEL_MAX = 60;      // ceux du libellé d'un repère
@@ -169,6 +170,12 @@ function positioned(ax, ay, w, h, gap, pos, off, size) {
   const x = dx > 0 ? ax + d : dx < 0 ? ax - d - w : ax - w / 2, y = dy > 0 ? ay + d : dy < 0 ? ay - d - h : ay - h / 2;
   return { p: [x, y], leader: off > 0 };
 }
+// a note placed by hand: its middle at `shift` text sizes from its datum, kept inside the drawing at every width
+function shifted(ax, ay, w, h, gap, [dx, dy], size, b) {
+  const x = Math.max(b.x, Math.min(ax + dx * size - w / 2, b.x + b.w - w)), y = Math.max(b.y, Math.min(ay + dy * size - h / 2, b.y + b.h - h));
+  const [lx, ly] = leaderEnd({ x, y, w, h }, ax, ay);
+  return { p: [x, y], leader: Math.hypot(lx - ax, ly - ay) > gap * 1.5 };
+}
 // pointe de flèche en (x, y) venue de (fx, fy), ou point
 export function leaderTip(kind, x, y, fx, fy, ink, sw) {
   if (kind === "dot") return `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(1.6, sw * 2.2))}" fill="${ink}" data-annotation="tip"/>`;
@@ -180,9 +187,14 @@ const leaderEnd = (b, ax, ay) => [Math.min(Math.max(ax, b.x), b.x + b.w), Math.m
 // Les annotations et les repères, posés sur le dessin rendu. `decl` : { annotations, marks, scaleEnds } tels que la figure les déclare
 // (déjà validés contre sa table) ; rend le dessin complété : le SVG, les notes (essentielles), les boîtes des étiquettes, et ce que le texte
 // alternatif doit dire.
+export const noteSize = T => Math.max(T.type.size.small, MIN_TEXT.screen);
 export function decorate(drawing, decl, theme, { locale, name = "figure", editor = false }) {
   const anns = decl.annotations || [], marks = decl.marks || [], ends = decl.scaleEnds || null, rings = decl.circles || [];
   if (!anns.length && !marks.length && !ends && !rings.length) return drawing;
+  // a colour of the design system by its role, on a mark (3 to 1 on the paper) or in a text (4.5 to 1); one that does not show here (by night,
+  // under another design system) leaves the colour of the shape
+  const inkOf = (role, base, need = 3) => { const c = role ? roleColor(theme, role) : null; return c && contrast(c, theme.color.paper) >= need ? c : base; };
+  const tag = k => (editor ? { "data-an": k } : {}), tagS = k => (editor ? ` data-an="${k}"` : "");
   const T = theme, C = T.color, F = T.figure, Z = T.type.size, W = T.type.weight, S = T.space;
   const found_ = [], fsS = Math.max(Z.small, MIN_TEXT.screen), leadS = Math.ceil(fsS * T.type.line_height.text), gap = S.inline / 2;
   if (fsS !== Z.small) found_.push({ rule: "size", from: Z.small, to: fsS });
@@ -198,21 +210,46 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   const sec = { "font-size": fsS, fill: C[F.text.secondary] }, halo = { stroke: C.paper, "stroke-width": T.stroke.strong * 2, "stroke-linejoin": "round", "paint-order": "stroke" };
   // ---- les repères ----
   if (marks.length) {
-    const A = drawing.axes;
-    if (!A) throw new Error(`${name}: marks are drawn on a continuous axis, and this shape has none to give (marks: bars, time series, scatter plot, slope, waterfall, range bars, dual axis)`);
-    for (const m of marks) {
-      const ax = A[m.axis];
+    const A = drawing.axes, G = drawing.geo;
+    if (!A && !G) throw new Error(`${name}: marks are drawn on a continuous axis, and this shape has none to give (marks: bars, time series, scatter plot, slope, waterfall, range bars, dual axis)`);
+    for (const [mi, m] of marks.entries()) {
+      if (!A && m.type !== "box") throw new Error(`${name}: the mark « ${m.label} » is drawn on an axis, and a map has none: point at an area with an annotation whose line ends in an arrow, or frame a part of the map with a box`);
+      const ax = A?.[m.axis];
       if (!ax && m.type !== "box") throw new Error(`${name}: the mark « ${m.label} » is on the ${m.axis} axis, and this shape has no continuous ${m.axis} axis${A.x ? " (use axis x)" : A.y ? " (use axis y)" : ""}`);
       const pos = v => { const r = ax.read ? ax.read(v) : v; if (r == null || !Number.isFinite(r)) throw new Error(`${name}: the mark « ${m.label} »: « ${v} » is not a ${ax.time ? "date of the axis" : "number"}`); const [lo, hi] = ax.domain; if (r < Math.min(lo, hi) - EPS || r > Math.max(lo, hi) + EPS) throw new Error(`${name}: the mark « ${m.label} » is at ${v}, outside the axis (${ax.show ? ax.show(lo) : lo} to ${ax.show ? ax.show(hi) : hi}): FigDot draws a mark inside the domain only; widen the domain, or remove the mark`); return ax.at(r); };
-      const P = A.plot, label = locale.typo(m.label), w = textWidth(T, label, fsS, W.regular), h = leadS;
+      const P = A?.plot, label = locale.typo(m.label), w = textWidth(T, label, fsS, W.regular), h = leadS;
       let anchorPt;
       if (m.type === "box") {
-        // un encadré en valeurs des axes : un bord absent va au bord du tracé ; il suit l'échelle à toutes les largeurs
-        const P2 = A.plot, ex = (axis, v, lo) => (v == null ? (axis === "x" ? (lo ? P2.x0 : P2.x1) : (lo ? P2.y1 : P2.y0)) : (() => { const r = A[axis]; if (!r) throw new Error(`${name}: the box « ${m.label} » is given on the ${axis} axis, and this shape has none`); return pos2(r, v); })());
-        const pos2 = (r, v) => { const [lo, hi] = r.domain; if (v < Math.min(lo, hi) || v > Math.max(lo, hi)) throw new Error(`${name}: the box « ${m.label} »: ${v} is outside the axis (${lo} to ${hi})`); return r.at(v); };
-        const xa = ex("x", m.x_from, true), xb = ex("x", m.x_to, false), ya = ex("y", m.y_from, true), yb = ex("y", m.y_to, false);
-        const box = { x: Math.min(xa, xb), y: Math.min(ya, yb), w: Math.abs(xb - xa), h: Math.abs(yb - ya) };
-        above.push(rect(n1(box.x), n1(box.y), n1(box.w), n1(box.h), { fill: "none", stroke: C[F.text.label], "stroke-width": T.stroke.regular, ...(m.stroke === "solid" ? {} : { "stroke-dasharray": F.mark.dash }), "data-mark": "box" }));
+        // a frame in values of the axes: a side not given goes to the edge of the plot; on a map, the longitudes and latitudes of two corners.
+        // `rows`: on a shape with one axis (bars), the rows it covers across the other
+        let box;
+        if (G) {
+          const [nw, se] = [[m.x_from, m.y_to], [m.x_to, m.y_from]].map(p => (p.every(Number.isFinite) ? G.at(p) : null));
+          if (!nw?.every(Number.isFinite) || !se?.every(Number.isFinite)) throw new Error(`${name}: the box « ${m.label} » on a map is given by its two corners (x_from, x_to: longitudes; y_from, y_to: latitudes)`);
+          const [x0, x1] = [nw[0], se[0]].sort((a, b) => a - b).map(v => Math.min(Math.max(v, 0), G.w)), [y0, y1] = [nw[1], se[1]].sort((a, b) => a - b).map(v => Math.min(Math.max(v, 0), G.h));
+          if (x1 - x0 < 1 || y1 - y0 < 1) throw new Error(`${name}: the box « ${m.label} » is outside the map`);
+          box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+        } else {
+          const at = (axis, v) => { const r = A[axis]; if (!r) throw new Error(`${name}: the box « ${m.label} » is given on the ${axis} axis, and this shape has none`);
+            const n = r.read ? r.read(String(v)) ?? (typeof v === "number" ? v : null) : v, [lo, hi] = r.domain;
+            if (n == null || !Number.isFinite(n) || n < Math.min(lo, hi) || n > Math.max(lo, hi)) throw new Error(`${name}: the box « ${m.label} »: ${v} is outside the axis (${r.show ? r.show(lo) : lo} to ${r.show ? r.show(hi) : hi})`); return r.at(n); };
+          const ex = (axis, v, edge) => (v == null ? edge : at(axis, v)), xa = ex("x", m.x_from, P.x0), xb = ex("x", m.x_to, P.x1), ya = ex("y", m.y_from, P.y1), yb = ex("y", m.y_to, P.y0);
+          box = { x: Math.min(xa, xb), y: Math.min(ya, yb), w: Math.abs(xb - xa), h: Math.abs(yb - ya) };
+          if (m.rows?.length) { const b = ringBoxes(drawing, locale)?.({ rows: m.rows }); if (!b) throw new Error(`${name}: the box « ${m.label} » covers rows the figure does not draw: ${m.rows.join(", ")}`); if (A.y) { box.x = b.x - 2; box.w = b.w + 4; } else { box.y = b.y - 2; box.h = b.h + 4; } }
+        }
+        const line_ = inkOf(m.color, C[F.text.label]), look = { stroke: line_, "stroke-width": m.color || m.label_place === "above" ? T.stroke.strong : T.stroke.regular, ...(m.stroke === "solid" ? {} : { "stroke-dasharray": F.mark.dash }), "data-mark": "box", ...tag(`m${mi}`) };
+        const shapeOf = o => (m.shape === "ellipse" ? `<ellipse ${Object.entries({ cx: n1(box.x + box.w / 2), cy: n1(box.y + box.h / 2), rx: n1(box.w / 2), ry: n1(box.h / 2), ...o }).map(([k, v]) => `${k}="${esc(v)}"`).join(" ")}/>` : rect(n1(box.x), n1(box.y), n1(box.w), n1(box.h), o));
+        // its fill: a share of a colour of the design system; behind the marks of a chart (so that they stay readable), over the areas of a map
+        const fill = m.fill ? inkOf(m.fill, null, 0) : null, share = (m.fill_opacity ?? 20) / 100;
+        if (fill && G) above.push(shapeOf({ fill, "fill-opacity": share, "data-mark": "fill" })); else if (fill) behind.push(shapeOf({ fill: mix(C.paper, fill, share), "data-mark": "fill" }));
+        above.push(shapeOf({ fill: "none", ...look }));
+        // its label over its top left corner, in bold, in its colour; under it, or inside, where the drawing leaves no room above
+        if (m.label_place === "above") {
+          const bw = textWidth(T, label, fsS, W.bold), x = Math.max(0, Math.min(box.x, bounds.w - bw));
+          const spot = [{ x, y: box.y - gap / 2 - h }, { x, y: box.y + box.h + gap / 2 }, { x: Math.min(box.x + gap, bounds.w - bw), y: box.y + gap / 2 }].map(p => ({ ...p, w: bw, h })).find(b => freeOfTexts(b, occ, placed, bounds));
+          if (spot) { above.push(text(n1(spot.x), n1(spot.y + fsS), label, { ...sec, fill: inkOf(m.color, C[F.text.label], 4.5), "font-weight": W.bold, ...halo, ...tag(`m${mi}`), "data-fit": n1(bw + 1) })); placed.push(spot); spoken.push({ kind: "box", m }); continue; }
+          pending.push({ text: label, at: [box.x + gap, box.y + gap], mark: m }); continue;
+        }
         anchorPt = [box.x + gap, box.y + gap];
         // le libellé en haut à gauche de l'encadré, sur trois lignes au plus quand l'encadré est étroit
         const room = box.w - 2 * gap, lines = [];
@@ -238,8 +275,8 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
       if (m.type === "arrow") {
         const X = A.x, Y = A.y; if (!X || !Y) throw new Error(`${name}: the arrow « ${m.label} » goes between points of two axes, and this shape has only one`);
         const pt = v => { const xv = X.read ? X.read(v[0]) : v[0], yv = Y.read ? Y.read(v[1]) : v[1]; if (![xv, yv].every(Number.isFinite)) throw new Error(`${name}: the arrow « ${m.label} »: ${JSON.stringify(v)} is not a point of the axes`); return [X.at(xv), Y.at(yv)]; };
-        const [x1a, y1a] = pt(m.from), [x2a, y2a] = pt(m.to), ink = T.data.highlight ?? C[F.text.label];
-        above.push(line(x1a, y1a, x2a, y2a, { stroke: ink, "stroke-width": T.stroke.strong, "stroke-linecap": "round", "data-mark": "arrow" }), leaderTip("arrow", x2a, y2a, x1a, y1a, ink, T.stroke.strong));
+        const [x1a, y1a] = pt(m.from), [x2a, y2a] = pt(m.to), ink = inkOf(m.color, T.data.highlight ?? C[F.text.label]);
+        above.push(line(x1a, y1a, x2a, y2a, { stroke: ink, "stroke-width": T.stroke.strong, "stroke-linecap": "round", "data-mark": "arrow", ...tag(`m${mi}`) }), leaderTip("arrow", x2a, y2a, x1a, y1a, ink, T.stroke.strong));
         occ.segs.push([x1a, y1a, x2a, y2a, T.stroke.strong + 1]);
         anchorPt = [(x1a + x2a) / 2, (y1a + y2a) / 2];
         const lb = [{ x: anchorPt[0] + gap, y: anchorPt[1] - h - gap }, { x: anchorPt[0] - w - gap, y: anchorPt[1] - h - gap }, { x: anchorPt[0] + gap, y: anchorPt[1] + gap }].map(t => ({ ...t, w, h })).find(b => free(b, occ, placed, bounds));
@@ -253,29 +290,29 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
         // jusqu'à 12 %, sur laquelle le texte secondaire garde un contraste de 4,5
         let tint = C.paper;
         for (let t = 0.12; t > 0.02; t -= 0.01) { const c = mix(C.paper, C[F.mark.color], t); if (contrast(C[F.text.secondary], c) >= 4.5) { tint = c; break; } }
-        behind.push(rect(n1(box.x), n1(box.y), n1(box.w), n1(box.h), { fill: tint, "data-mark": "band" }));
+        behind.push(rect(n1(box.x), n1(box.y), n1(box.w), n1(box.h), { fill: tint, "data-mark": "band", ...tag(`m${mi}`) }));
         // le numéro d'une plage dont le libellé n'a pas tenu se pose dans la plage, loin des graduations du bord
         anchorPt = [box.x + box.w / 2, box.y + box.h / 2];
         // dans la bande, en haut à gauche, quand il y tient ; sinon à côté
         const inside = m.axis === "x" ? { x: box.x + gap, y: P.y0 + gap / 2, w, h } : { x: P.x0 + gap, y: box.y + gap / 2, w, h };
         if (free(inside, occ, placed, bounds) && (m.axis === "x" ? w + 2 * gap <= box.w : h + gap <= box.h)) { above.push(text(n1(inside.x), n1(inside.y + fsS), label, { ...sec, "data-fit": n1(w + 1) })); placed.push(inside); spoken.push({ kind: "band", m }); continue; }
       } else {
-        const p = pos(m.at), dash = m.style === "solid" ? null : F.mark.dash;
+        const p = pos(m.at), ink = inkOf(m.color, C[F.mark.color]), dash = m.style === "solid" ? null : F.mark.dash;
         // le trait s'interrompt à chaque texte de la forme qu'il traverserait (un nom, « not measured ») : il passe sans le barrer
         const along = m.axis === "x" ? [P.y0, P.y1] : [P.x0, P.x1], cuts = occ.texts.filter(b => (m.axis === "x" ? p > b.x - 1 && p < b.x + b.w + 1 : p > b.y - 1 && p < b.y + b.h + 1))
           .map(b => (m.axis === "x" ? [b.y - 1, b.y + b.h + 1] : [b.x - 1, b.x + b.w + 1])).sort((u, v) => u[0] - v[0]);
         const pieces = []; let from = along[0];
         for (const [a, b] of cuts) { if (b <= from) continue; if (a > from) pieces.push([from, Math.min(a, along[1])]); from = Math.max(from, b); if (from >= along[1]) break; }
         if (from < along[1]) pieces.push([from, along[1]]);
-        for (const [a, b] of pieces.filter(([a, b]) => b - a > 1)) above.push(m.axis === "x" ? line(p, a, p, b, { stroke: C[F.mark.color], "stroke-width": T.stroke.regular, ...(dash ? { "stroke-dasharray": dash } : {}), "data-mark": "line" })
-          : line(a, p, b, p, { stroke: C[F.mark.color], "stroke-width": T.stroke.regular, ...(dash ? { "stroke-dasharray": dash } : {}), "data-mark": "line" }));
+        for (const [a, b] of pieces.filter(([a, b]) => b - a > 1)) above.push(m.axis === "x" ? line(p, a, p, b, { stroke: ink, "stroke-width": T.stroke.regular, ...(dash ? { "stroke-dasharray": dash } : {}), "data-mark": "line", ...tag(`m${mi}`) })
+          : line(a, p, b, p, { stroke: ink, "stroke-width": T.stroke.regular, ...(dash ? { "stroke-dasharray": dash } : {}), "data-mark": "line", ...tag(`m${mi}`) }));
         occ.segs.push(m.axis === "x" ? [p, P.y0, p, P.y1, T.stroke.regular / 2 + 1] : [P.x0, p, P.x1, p, T.stroke.regular / 2 + 1]);
         anchorPt = m.axis === "x" ? [p, P.y0] : [P.x1, p];
         // le libellé au bout du trait : à droite du trait en haut (axe x), au-dessus du trait à droite (axe y), sinon de l'autre côté
         const tries = m.axis === "x" ? [{ x: p + gap, y: P.y0 }, { x: p - gap - w, y: P.y0 }, { x: p + gap, y: P.y1 - h }, { x: p - gap - w, y: P.y1 - h }]
           : [{ x: P.x1 - w, y: p - gap / 2 - h }, { x: P.x1 - w, y: p + gap / 2 }, { x: P.x0 + gap, y: p - gap / 2 - h }, { x: P.x0 + gap, y: p + gap / 2 }];
         const ok = tries.map(t => ({ ...t, w, h })).find(b => free(b, occ, placed, bounds));
-        if (ok) { above.push(text(n1(ok.x), n1(ok.y + fsS), label, { ...sec, "data-fit": n1(w + 1) })); placed.push(ok); spoken.push({ kind: "line", m }); continue; }
+        if (ok) { above.push(text(n1(ok.x), n1(ok.y + fsS), label, { ...sec, ...(m.color ? { fill: inkOf(m.color, sec.fill, 4.5) } : {}), "data-fit": n1(w + 1) })); placed.push(ok); spoken.push({ kind: "line", m }); continue; }
       }
       pending.push({ text: label, at: anchorPt, mark: m });
     }
@@ -283,13 +320,20 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   // ---- the circles: a ring around the mark of a row, in the highlight of the design system, said in the alternative text ----
   if (rings.length) {
     const boxOf = ringBoxes(drawing, locale);
-    for (const c of rings) {
-      const b = boxOf?.(c.anchor); if (!b) throw new Error(`${name}: the circle around ${JSON.stringify(c.anchor)} has no mark of that row to ring`);
-      const pad = Math.max(3, T.stroke.strong * 2), rx = b.w / 2 + pad, ry = Math.max(b.h / 2 + pad, rx > 40 ? b.h / 2 + pad : rx);
+    for (const [ci, c] of rings.entries()) {
+      const b = (c.anchor.rows ? null : drawing.areaBox?.(c.anchor)) ?? boxOf?.(c.anchor); if (!b) throw new Error(`${name}: the circle around ${JSON.stringify(c.anchor)} has no mark of that row to ring`);
+      const ink = inkOf(c.color, T.data.highlight), pad = Math.max(3, T.stroke.strong * 2), rx = b.w / 2 + pad, ry = Math.max(b.h / 2 + pad, rx > 40 ? b.h / 2 + pad : rx);
       // a box: the same mark framed by a rectangle, a little away from it, its corners slightly rounded
-      if (c.shape === "box") above.push(`<rect x="${n1(b.x - pad)}" y="${n1(b.y - pad)}" width="${n1(b.w + 2 * pad)}" height="${n1(b.h + 2 * pad)}" rx="2" fill="none" stroke="${T.data.highlight}" stroke-width="${T.stroke.strong}" data-annotation="box"/>`);
-      else above.push(`<ellipse cx="${n1(b.x + b.w / 2)}" cy="${n1(b.y + b.h / 2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="none" stroke="${T.data.highlight}" stroke-width="${T.stroke.strong}" data-annotation="circle"/>`);
+      if (c.shape === "box") above.push(`<rect x="${n1(b.x - pad)}" y="${n1(b.y - pad)}" width="${n1(b.w + 2 * pad)}" height="${n1(b.h + 2 * pad)}" rx="2" fill="none" stroke="${ink}" stroke-width="${T.stroke.strong}" data-annotation="box"${tagS(`c${ci}`)}/>`);
+      else above.push(`<ellipse cx="${n1(b.x + b.w / 2)}" cy="${n1(b.y + b.h / 2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="none" stroke="${ink}" stroke-width="${T.stroke.strong}" data-annotation="circle"${tagS(`c${ci}`)}/>`);
       spoken.push({ kind: "circle", c });
+      // its label beside it, in its colour: at its right, a little above, then around it; a number when nothing holds
+      if (c.label) {
+        const label = locale.typo(c.label), w = textWidth(T, label, fsS, W.bold), h = leadS, out_ = c.shape === "box" ? [b.w / 2 + pad, b.h / 2 + pad] : [rx, ry], [mx, my] = [b.x + b.w / 2, b.y + b.h / 2];
+        const spot = [[mx + out_[0] + gap, my - out_[1] - h / 2], [mx + out_[0] + gap, my - h / 2], [mx - w / 2, my - out_[1] - gap / 2 - h], [mx - w / 2, my + out_[1] + gap / 2], [mx - out_[0] - gap - w, my - h / 2]].map(([x, y]) => ({ x, y, w, h })).find(q => freeOfTexts(q, occ, placed, bounds));
+        if (spot) { above.push(text(n1(spot.x), n1(spot.y + fsS), label, { ...sec, fill: inkOf(c.color, contrast(ink, C.paper) >= 4.5 ? ink : noteInk, 4.5), "font-weight": W.bold, ...halo, ...tag(`c${ci}`), "data-fit": n1(w + 1) })); placed.push(spot); }
+        else pending.push({ text: label, at: [mx, my - out_[1]], ring: c });
+      }
     }
   }
   // ---- les annotations ----
@@ -298,7 +342,8 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
   let onDrawing = 0;
   for (let [ni, a] of anns.entries()) {
     if (!anchorOf) throw new Error(`${name}: annotations are anchored to a mark, and this drawing has none to anchor them to`);
-    const at = anchorOf(a.anchor);
+    // placed by hand (`shift`, in text sizes from its datum to the middle of the note): on a map, its datum is the middle of the area
+    const at = (a.shift || a.anchor.lon != null ? drawing.centreOf?.(a.anchor) : null) ?? anchorOf(a.anchor);
     if (!at) throw new Error(`${name}: the annotation « ${a.text} » is anchored to ${JSON.stringify(a.anchor)}, which is not drawn in the figure`);
     // a note may carry a title (in bold) above its text (one or two lines of detail): a block, as a press chart writes it
     const weight = a.strong ? W.bold : W.regular, label = locale.typo(a.text), body = textWidth(T, label, fsS, weight) > room ? wrapWords(T, label, fsS, weight, room) : [label];
@@ -313,15 +358,15 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     // an arrow or a dot asked for is a line to the mark: the note stands far enough from it for the line to be seen
     const tipped = a.connector !== "none" && (a.connector_end === "arrow" || a.connector_end === "dot"), off = Math.max(a.offset ?? 0, tipped ? 1.5 : 0);
     const [ax, ay] = at, tries = a.position ? [positioned(ax, ay, w, h, gap, a.position, off, fsS), ...candidates(ax, ay, w, h, gap)] : candidates(ax, ay, w, h, gap);
-    const own = a.position ? positioned(ax, ay, w, h, gap, a.position, off, fsS) : null, ownBox = own && { x: own.p[0], y: own.p[1], w, h };
+    const own = a.shift ? shifted(ax, ay, w, h, gap, a.shift, fsS, bounds) : a.position ? positioned(ax, ay, w, h, gap, a.position, off, fsS) : null, ownBox = own && { x: own.p[0], y: own.p[1], w, h };
     // une note que l'auteur a placée tient à sa place dès qu'elle ne touche aucun autre texte (cernée du papier sur les marques)
-    const found = own && freeOfTexts(ownBox, occ, placed, bounds) ? { ...own, leader: a.connector === "none" ? false : own.leader || a.connector != null || tipped, box: ownBox, halo: true }
+    const found = own && freeOfTexts(ownBox, occ, placed, bounds) ? { ...own, leader: a.connector === "none" ? false : own.leader || (!a.shift && (a.connector != null || tipped)), box: ownBox, halo: true }
       : tries.map(c => ({ ...c, leader: a.connector === "none" ? false : c.leader || (a.connector != null && a.connector !== "none") || tipped, box: { x: c.p[0], y: c.p[1], w, h } })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, placed)));
     if (found) {
-      const b = found.box, look = { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" };
+      const b = found.box, look = { stroke: a.shift ? inkOf(a.color, noteInk) : inkOf(a.color, C[F.text.secondary]), "stroke-width": a.shift ? T.stroke.regular : T.stroke.hairline, "data-annotation": "leader" };
       // far from its mark: a line, and an arrow at its end, so the eye finds the mark
       const far = Math.hypot(...((([lx0, ly0]) => [lx0 - ax, ly0 - ay])(leaderEnd(b, ax, ay)))) > FAR * leadS;
-      if (far && (!found.leader || (a.connector_end !== "arrow" && a.connector_end !== "dot"))) { found.leader = true; a = { ...a, connector: a.connector === "none" ? "straight" : a.connector, connector_end: "arrow" }; found_.push({ rule: "arrow", note: ni + 1 }); }
+      if (far && !(a.shift && a.connector === "none") && (!found.leader || (a.connector_end !== "arrow" && a.connector_end !== "dot"))) { found.leader = true; a = { ...a, connector: a.connector === "none" ? "straight" : a.connector, connector_end: "arrow" }; found_.push({ rule: "arrow", note: ni + 1 }); }
       if (found.leader) {
         const [lx, ly] = leaderEnd(b, ax, ay);
         // en équerre : d'abord à la verticale de la donnée, puis à l'horizontale jusqu'à la note
@@ -332,11 +377,11 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
         else if (curve) above.push(`<path d="M${n1(ax)} ${n1(ay)}Q${n1(ax)} ${n1(ly)} ${n1(lx)} ${n1(ly)}" fill="none" stroke="${look.stroke}" stroke-width="${look["stroke-width"]}" data-annotation="leader"/>`);
         else above.push(line(ax, ay, lx, ly, look));
         // le bout du trait, sur la donnée
-        if (a.connector_end === "arrow" || a.connector_end === "dot") above.push(leaderTip(a.connector_end, ax, ay, elbow || curve ? ax : lx, ly, C[F.text.secondary], T.stroke.hairline));
+        if (a.connector_end === "arrow" || a.connector_end === "dot") above.push(leaderTip(a.connector_end, ax, ay, elbow || curve ? ax : lx, ly, look.stroke, a.shift ? T.stroke.strong : T.stroke.hairline));
       }
       // the point the note is about, marked (marker): a dot of the highlight, ringed with paper
       if (a.marker) above.push(`<circle cx="${n1(ax)}" cy="${n1(ay)}" r="${n1(Math.max(3, T.stroke.strong * 1.8))}" fill="${T.data.highlight ?? noteInk}" stroke="${C.paper}" stroke-width="${n1(T.stroke.regular)}" data-annotation="marker"/>`);
-      lines.forEach((l, k) => above.push(text(n1(b.x), n1(b.y + fsS + k * leadS), l, { ...sec, "font-size": fsS, fill: noteInk, ...(a.strong || k < head.length ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(wOf(l, k) + 1) })));
+      lines.forEach((l, k) => above.push(text(n1(b.x), n1(b.y + fsS + k * leadS), l, { ...sec, "font-size": fsS, fill: inkOf(a.color, noteInk, 4.5), ...(a.strong || k < head.length ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(wOf(l, k) + 1) })));
       placed.push(b); spoken.push({ kind: "annotation", a }); onDrawing++;
     } else if (a.small_screens === "hide") spoken.push({ kind: "annotation", a });
     else { pending.push({ text: label, at, annotation: a }); found_.push({ rule: "overlap", note: ni + 1 }); }
@@ -356,7 +401,7 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     placed.push(spot);
     notes.push(locale.typo(locale.labels.annotation_note.replace("{n}", () => n).replace("{text}", () => p.text)));
   });
-  for (const p of pending) spoken.push(p.annotation ? { kind: "annotation", a: p.annotation } : { kind: p.mark.type, m: p.mark });
+  for (const p of pending) if (!p.ring) spoken.push(p.annotation ? { kind: "annotation", a: p.annotation } : { kind: p.mark.type, m: p.mark });
   // les bandes derrière tout, juste après l'ouverture du SVG ; les traits et les textes par-dessus
   out.svg = drawing.svg.replace(/^(<svg[^>]*>)/, `$1${behind.join("")}`).replace(/<\/svg>$/, `${above.join("")}</svg>`);
   out.labelBoxes = placed;
@@ -402,6 +447,8 @@ function ringBoxes(drawing, locale) {
     return one(a);
   };
 }
+// where a datum is on a drawing: what the shape says, else the box of its mark
+export const anchorIn = (drawing, anchor, locale) => (drawing.anchorOf ?? anchorFromHovers(drawing, locale))?.(anchor) ?? null;
 function anchorFromHovers(drawing, locale) {
   const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);
   if (!hs.length) return null;
@@ -420,7 +467,7 @@ function anchorFromHovers(drawing, locale) {
     return h ? [h.x + h.w / 2, h.y] : null;
   };
 }
-const anchorWords = a => [a.row, a.date, a.column].filter(x => x != null).join(", ");
+const anchorWords = a => (a.lon != null ? `${a.lat}, ${a.lon}` : "") + [a.row, a.date, a.column].filter(x => x != null).join(", ");
 function leaderBlocked(b, ax, ay, occ, placed) {
   const [lx, ly] = leaderEnd(b, ax, ay), seg = [ax, ay, lx, ly, 0];
   // un trait de rappel ne traverse aucune étiquette posée (il part de sa donnée, qu'il peut toucher)
