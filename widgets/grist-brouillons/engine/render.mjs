@@ -211,7 +211,7 @@ export function drawSpec(name, encoded, spec0, T, { width, target, locale, palet
   // la mise en valeur déclarée (emphasis.mjs) : la forme la porte, ou la refuse
   if (emphasize != null && !EMPHASIS_FORMS.includes(spec.kind)) throw new Error(`${name}: highlight, colors and points are drawn by ${EMPHASIS_FORMS.join(", ")}; the ${spec.kind} shape does not take them yet`);
   if (emphasize?.colors?.length && VALUE_COLOUR_FORMS.includes(spec.kind)) throw new Error(`${name}: in a ${spec.kind}, colour carries the values: a colour of its own would change what an element says; put it forward with highlight, which draws its outline and its name`);
-  if (emphasize != null && spec.kind === "symbol_map" && (spec.background || encoded?.places)) throw new Error(`${name}: a locator map puts a place forward by its pictogram and its callout, not with highlight, colors or points`);
+  if (emphasize != null && (["locator_map", "flow_map"].includes(spec.kind) || (spec.kind === "symbol_map" && (spec.background || encoded?.places)))) throw new Error(`${name}: a locator map puts a place forward by its pictogram and its callout, not with highlight, colors or points`);
   if (emphasize?.points && !["scatter", "slope"].includes(spec.kind)) throw new Error(`${name}: points are drawn larger or ringed in a scatter plot or a slope; in a ${spec.kind}, put the element forward with highlight`);
   if (emphasize?.colors) for (const c of emphasize.colors) checkRole(T, c.role, `${name}: colors`);
   const E = emphasize ?? undefined;

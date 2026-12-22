@@ -16,7 +16,7 @@ export const OTHERS = [15, 25, 40];
 export const POINTS_MAX = 12;
 export const EMPHASIS_KEYS = ["highlight", "colors", "points"];
 export const EMPHASIS_FORMS = ["scatter", "bars", "slope", "timeseries", "grouped", "stacked", "pie", "waffle", "treemap", "sunburst", "seats", "range", "interval", "bullet",
-  "arrow", "multiples", "box", "violin", "circle_grid", "map", "symbol_map", "dorling"];
+  "arrow", "multiples", "box", "violin", "circle_grid", "map", "symbol_map", "dorling", "squares_map"];
 // les formes où la couleur porte une valeur : une couleur déclarée y ferait mentir la figure ; la mise en valeur y est un contour et un nom
 export const VALUE_COLOUR_FORMS = ["map", "tile_map", "matrix", "calendar", "histogram", "waterfall"];
 

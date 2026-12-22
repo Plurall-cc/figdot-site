@@ -106,6 +106,7 @@ const yearOf = d => /^\d{4}/.exec(String(d ?? ""))?.[0] ?? null;
 export function sourceGroups(result) {
   const list = result.sources ?? [{ words: result.source_words, as_of: /\b(1[5-9]|20)\d\d\b/.exec(result.dating ?? "")?.[0] ?? null }], out = [];
   list.forEach((s, i) => {
+    if (s.boundaries) return;   // the boundaries of a map have their own line
     const name = issuerOf(s); let g = out.find(x => x.name === name);
     if (!g) out.push(g = { name, years: [], refs: [] });
     const y = yearOf(s.as_of); if (y && !g.years.includes(y)) g.years.push(y);
@@ -126,8 +127,18 @@ export function shortLicence(text) {
   if (/\bODbL\b/i.test(t)) return "ODbL";
   return t.length <= 40 ? t : null;
 }
+// the boundaries a map is drawn on: which division, of when, whose, under what licence. « regions, Dec 2021 – Dec 2024, Central Statistics Agency,
+// via OCHA, CC BY-IGO »
+export function boundariesLine(s, locale = EN) {
+  const b = s.boundaries, L = locale.labels, month = d => { const m = /^(\d{4})-(\d{2})/.exec(d ?? ""); return m ? `${locale.monthsShort[m[2] - 1]} ${m[1]}` : String(d); }, name = b.label[locale.lang] ?? b.label.en;
+  // an edition ends the day the next one starts: its last month is the one before
+  const last = d => { const m = /^(\d{4})-(\d{2})-01$/.exec(d); return m ? (m[2] === "01" ? `${m[1] - 1}-12` : `${m[1]}-${String(m[2] - 1).padStart(2, "0")}`) : d; };
+  const when = b.valid_from && b.valid_to ? `${month(b.valid_from)} \u2013 ${month(last(b.valid_to))}` : b.valid_from ? L.boundaries_since.replace("{date}", month(b.valid_from)) : null;
+  if (b.words) return [locale.lang === "de" ? name : name.charAt(0).toLowerCase() + name.slice(1), when, b.words].filter(Boolean).join(", ");   // a mention its licence asks for word for word
+  return [locale.lang === "de" ? name : name.charAt(0).toLowerCase() + name.slice(1), when, String(s.issuer).replace(/\s*\([^)]*\)/g, "").trim(), b.via ? `via ${b.via}` : null, /^CC BY-IGO/.test(s.licence ?? "") ? "CC BY-IGO" : shortLicence(s.licence)].filter(Boolean).join(", ");
+}
 export function compactLine(result, locale = EN, { licence = false } = {}) {
-  const L = locale.labels, groups = sourceGroups(result), n = (result.sources ?? [1]).length, out = [];
+  const L = locale.labels, groups = sourceGroups(result), n = (result.sources ?? [1]).filter(s => !s.boundaries).length, out = [];
   out.push({ atom: "line-sources", key: "sources", label: n > 1 ? L.sources : L.source, text: groups.map(g => `${g.name}${g.years.length ? ` (${g.years.join(", ")})` : ""}${g.refs.length ? ` [${g.refs.join(", ")}]` : ""}`).join(", ") });
   // la date à laquelle les données ont été figées, la plus récente quand la figure en a plusieurs (toutes sont dans le dépliant)
   const frozen = frozenOf(result);
@@ -135,6 +146,7 @@ export function compactLine(result, locale = EN, { licence = false } = {}) {
   // chaque licence une fois ; une forme sans version se tait devant la même avec sa version
   const said = licence ? [...new Set((result.sources ?? []).map(x => shortLicence(x.licence)).filter(Boolean))] : [], licences = said.filter(x => !said.some(y => y !== x && y.startsWith(`${x} `)));
   if (licences.length) out.push({ atom: "line-sources", key: "licence", label: L.licence, text: licences.join(", ") });
+  for (const s of result.sources ?? []) if (s.boundaries) out.push({ atom: "line-sources", key: "boundaries", label: L.boundaries, text: boundariesLine(s, locale) });
   if (result.unit) out.push({ atom: "line-unit", key: "unit", label: L.unit, text: result.unit });
   if (result.option_label) out.push({ atom: "line-unit", key: "option", label: L.option, text: result.option_label });
   return out.map(({ bare, ...x }) => ({ ...x, label: locale.typo(bare ? x.label : x.label + locale.colon.trimEnd()), text: locale.typo(x.text) }));
@@ -324,8 +336,10 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     // the compact line, then the essential notes; the rest is in the fold of the page, never in the image
     line(F, room = F.inner) {
       const line0 = compactLine(result, locale, { licence }).filter(x => has(x.atom)); if (!line0.length) return;
-      const label = { bold: true, fill: I(X.mention_label) }, runs = line0.flatMap((x, i) => [{ ...label, text: x.label }, { text: `${x.key === "frozen" ? "\u00a0" : " "}${x.text}${i < line0.length - 1 ? " \u00b7 " : ""}` }]);
-      lineBlock(F, wrapRuns(NT, runs, room, Z.small, W).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, Math.round(Z.small * L.text), I(X.mention_text), W, F.x, noteFamily);
+      const label = { bold: true, fill: I(X.mention_label) }, own = x => x.key === "boundaries", runsOf = l => l.flatMap((x, i) => [{ ...label, text: x.label }, { text: `${x.key === "frozen" ? "\u00a0" : " "}${x.text}${i < l.length - 1 ? " \u00b7 " : ""}` }]);
+      // the boundaries go under the rest, on a line of their own
+      const flows = [line0.filter(x => !own(x)), ...line0.filter(own).map(x => [x])].filter(l => l.length);
+      lineBlock(F, flows.flatMap(l => wrapRuns(NT, runsOf(l), room, Z.small, W)).map(l => l.map(r => (r.bold ? { ...r, fill: label.fill } : r))), Z.small, Math.round(Z.small * L.text), I(X.mention_text), W, F.x, noteFamily);
       F.y += S.inline;
     },
     notes(F, room = F.inner) {
