@@ -4,6 +4,7 @@
 // lightness, their hue kept, each one readable on the new ground, and the result says that it was worked out. Grey: what only a colour told apart is told apart
 // by lightness, then by lines; what cannot be is said.
 import { BLACK, WHITE, contrast, fromOklab, lab, mix, readableOn, toOklab } from "../color.mjs";
+import { HATCH_TURN } from "../svg.mjs";
 import { mergeTheme } from "../theme-core.mjs";
 
 const isHex = v => typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v), isDark = c => toOklab(c)[0] < 0.5;
@@ -46,6 +47,6 @@ export function greySvg(svg, plan) {
   const defs = new Map(); let k = 0;
   const out = svg.replace(/ (fill|stroke)="(#[0-9a-fA-F]{6})"/g, (m, a, c) => { const g = plan.of(c); if (a === "fill" && g.lines) { const id = defs.get(c.toUpperCase())?.id ?? `lines-${++k}`; defs.set(c.toUpperCase(), { id, ...g }); return ` fill="url(#${id})"`; } return ` ${a}="${g.grey}"`; });
   if (!defs.size) return out;
-  const tile = ({ id, grey, lines, step }) => { const s = step * Math.SQRT2, ink = contrast(mix(BLACK, WHITE, 0.24), grey) > 3 ? mix(BLACK, WHITE, 0.29) : mix(WHITE, BLACK, 0.04), w = 1.1; return `<pattern id="${id}" data-lines="${lines}" data-step="${step}" data-width="${w}" data-color="${ink}" data-ground="${grey}" patternUnits="userSpaceOnUse" width="${step}" height="${step}" patternTransform="rotate(${{ "/": 45, "\\": -45, "-": 0, "|": 90 }[lines]})"><rect x="0" y="0" width="${step}" height="${step}" fill="${grey}"/><line x1="0" y1="${step / 2}" x2="${step}" y2="${step / 2}" stroke="${ink}" stroke-width="${w}"/></pattern>`; };
+  const tile = ({ id, grey, lines, step }) => { const s = step * Math.SQRT2, ink = contrast(mix(BLACK, WHITE, 0.24), grey) > 3 ? mix(BLACK, WHITE, 0.29) : mix(WHITE, BLACK, 0.04), w = 1.1; return `<pattern id="${id}" data-lines="${lines}" data-step="${step}" data-width="${w}" data-color="${ink}" data-ground="${grey}" patternUnits="userSpaceOnUse" width="${step}" height="${step}" patternTransform="rotate(${HATCH_TURN[lines]})"><rect x="0" y="0" width="${step}" height="${step}" fill="${grey}"/><line x1="0" y1="${step / 2}" x2="${step}" y2="${step / 2}" stroke="${ink}" stroke-width="${w}"/></pattern>`; };
   return out.replace(/(<desc>[^<]*<\/desc>)/, (m, d) => `${d}<defs>${[...defs.values()].map(tile).join("")}</defs>`);
 }

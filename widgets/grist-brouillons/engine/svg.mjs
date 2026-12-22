@@ -5,6 +5,10 @@ export const esc = s => String(s ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
+// The turn, in degrees, that a horizontal line of a pattern takes to be drawn as its sign says. A page counts its angles clockwise: "/" turns
+// back. The PDF and the PNG read the sign (data-lines), the page reads the turn: both must say the same lines
+export const HATCH_TURN = { "/": -45, "\\": 45, "-": 0, "|": 90 };
+
 export const n1 = v => (Math.round(v * 10) / 10).toString();
 
 export function attrs(o) {

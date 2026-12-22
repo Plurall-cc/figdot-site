@@ -424,9 +424,14 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
     + grain + F.bits.join("") + frame + `</svg>`;
 }
 
-// la trame d'une zone dans une case de légende : des hachures à 45° ou des points, de la couleur du contour
+// a zone's hatching or dots in a square of the legend, in the colour of its outline; the lines run as on the map ("/", "\\", "-" or "|")
 export function zoneMarks(x, y, s, e, K) {
-  if (e.pattern && e.pattern !== ".") return [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map(k => { const a = k * s; return `<line x1="${n1(x + Math.max(0, a - s))}" y1="${n1(y + Math.min(s, a))}" x2="${n1(x + Math.min(s, a))}" y2="${n1(y + Math.max(0, a - s))}" stroke="${e.stroke}" stroke-width="${K.hairline}"/>`; }).join("");
+  if (e.pattern && e.pattern !== ".") {
+    const mark = (x1, y1, x2, y2) => `<line x1="${n1(x + x1)}" y1="${n1(y + y1)}" x2="${n1(x + x2)}" y2="${n1(y + y2)}" stroke="${e.stroke}" stroke-width="${K.hairline}"/>`;
+    if (e.pattern === "-" || e.pattern === "|") return [0.25, 0.5, 0.75].map(k => (e.pattern === "-" ? mark(0, k * s, s, k * s) : mark(k * s, 0, k * s, s))).join("");
+    const over = e.pattern === "\\" ? v => s - v : v => v;
+    return [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map(k => { const a = k * s; return mark(over(Math.max(0, a - s)), Math.min(s, a), over(Math.min(s, a)), Math.max(0, a - s)); }).join("");
+  }
   if (e.pattern === ".") return [0.25, 0.75].flatMap(i => [0.25, 0.75].map(j => `<circle cx="${n1(x + i * s)}" cy="${n1(y + j * s)}" r="${K.regular}" fill="${e.stroke}"/>`)).join("");
   return "";
 }

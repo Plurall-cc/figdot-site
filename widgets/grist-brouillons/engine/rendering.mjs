@@ -7,7 +7,7 @@
 // inputs give the same image, to the byte. Nothing here is an image or a noise filter: short SVG patterns and shapes, which a PDF writes too.
 import { BLACK, contrast, dE, lab, mix, simulate, toOklab } from "./color.mjs";
 import { mergeTheme } from "./theme-core.mjs";
-import { n1 } from "./svg.mjs";
+import { HATCH_TURN, n1 } from "./svg.mjs";
 import { pathOf } from "./pathdata.mjs";
 import { THRESHOLDS } from "./derive.mjs";
 import { VISIONS } from "./cvd.mjs";
@@ -115,7 +115,7 @@ export function styler(T, { seed = "", colours = [] } = {}) {
   const ranks = new Map([...told.filter(c => !data.includes(c)).map(c => [c, ground(c)]), ...data.map((c, i) => [c, LADDER[data.length <= 1 ? 0 : Math.round(i * Math.min(LADDER.length - 1, data.length - 1) / (data.length - 1))]])]);
   const pattern = (key, { ground, color, lines, step, width, dots }) => {
     if (!defs.has(key)) {
-      const pid = `${id}-${defs.size + 1}`, rot = { "/": 45, "\\": -45, "-": 0, "|": 90 }[lines] ?? 0, mark = dots ? `<circle cx="${n1(step / 2)}" cy="${n1(step / 2)}" r="${n1(width)}" fill="${color}"/>` : `<line x1="0" y1="${n1(step / 2)}" x2="${n1(step)}" y2="${n1(step / 2)}" stroke="${color}" stroke-width="${n1(width)}"/>`;
+      const pid = `${id}-${defs.size + 1}`, rot = HATCH_TURN[lines] ?? 0, mark = dots ? `<circle cx="${n1(step / 2)}" cy="${n1(step / 2)}" r="${n1(width)}" fill="${color}"/>` : `<line x1="0" y1="${n1(step / 2)}" x2="${n1(step)}" y2="${n1(step / 2)}" stroke="${color}" stroke-width="${n1(width)}"/>`;
       defs.set(key, { pid, svg: `<pattern id="${pid}" data-${dots ? "dots" : "lines"}="${dots ? 1 : lines}" data-step="${step}" data-width="${width}" data-color="${color}" data-ground="${ground}" patternUnits="userSpaceOnUse" width="${step}" height="${step}"${rot ? ` patternTransform="rotate(${rot})"` : ""}><rect x="0" y="0" width="${step}" height="${step}" fill="${ground}"/>${mark}</pattern>` });
     }
     return `url(#${defs.get(key).pid})`;
@@ -175,7 +175,7 @@ export function styler(T, { seed = "", colours = [] } = {}) {
   const pencil = (fill, lines = null) => {
     const key = `pen-${fill}-${lines ?? ""}`;
     if (!defs.has(key)) {
-      const L = Math.min(1, Math.max(0, toOklab(fill)[0])), base = lines ? { "/": -45, "\\": 45, "-": 0, "|": 90 }[lines] ?? -45 : -58, tag = lines ? `h${"/\\-|".indexOf(lines)}` : "";
+      const L = Math.min(1, Math.max(0, toOklab(fill)[0])), base = lines ? HATCH_TURN[lines] ?? HATCH_TURN["/"] : -58, tag = lines ? `h${"/\\-|".indexOf(lines)}` : "";
       const uses = [`<use href="#${set(`a${tag}`, 32, base)}" fill="${fill}"/>`];
       if (L < 0.72) uses.push(`<use href="#${set(`b${tag}`, 22, base)}" fill="${fill}"/>`);
       if (!lines && F.layers > 1) uses.push(`<use href="#${set("c", 6 * (F.layers - 1), base + 90)}" fill="${mix(paper, fill, 0.6)}"/>`);
