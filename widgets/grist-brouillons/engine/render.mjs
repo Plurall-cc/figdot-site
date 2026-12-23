@@ -117,10 +117,14 @@ export function linkMessage(title, missing, total) {
 export const blockersOf = r => (Array.isArray(r.blockers) ? r.blockers.filter(b => !blank(b)) : []);
 export const blockersMessage = (title, blockers) => `« ${title} » : ${blockers.join(" ; ")} ; une figure publiée n'en porte aucun : repassez la figure en brouillon, ou faites porter ce qui manque par l'export`;
 
+// What FigDot writes while nobody has said better, and which tells a reader nothing: how many rows the table had, that no address was given. The
+// author is asked for them; the figure, its page and its files leave them out.
+export const ROWS_ONLY = /^(the )?[\d,.\s]+ rows?( of the (Grist )?table( \S+)?)?$|^(les )?[\d,.\s]+ lignes?( (du tableau|de la table)( \S+)?)?$/i;
+const unsaid = r => { if (typeof r.perimeter === "string" && ROWS_ONLY.test(r.perimeter.trim())) r.perimeter = null; const none = s => /^no address given$/i.test(String(s ?? "").trim()); if (none(r.source_no_link)) r.source_no_link = null; if (r.sources?.some(s => none(s.no_link))) r.sources = r.sources.map(s => (none(s.no_link) ? { ...s, no_link: null } : s)); };
 // The locale's typography on every text the result carries. English
 // leaves them untouched.
 function polish(r, locale) {
-  const t = locale.typo;
+  const t = locale.typo; unsaid(r);
   r.subtitle = { html: t(r.subtitle.html), text: t(r.subtitle.text) };
   for (const k of ["perimeter", "unit", "option_label", "source_words", "source_no_link", "source_licence", "dating"]) if (r[k] != null) r[k] = t(r[k]);
   if (r.notes) r.notes = r.notes.map(t);

@@ -88,6 +88,9 @@ export function keyRanges(title, keys, name = "figure") {
 // le titre d'une charte qui ne le dresse pas, pour y porter des mots liés : la police, la graisse et la taille des titres ordinaires
 export const plainTitleStyle = T => ({ family: null, metrics: T.type.metrics, weight: T.type.weight.bold, size: T.type.size.title, case: "normal", spacing: 0, color: T.color.title, mark: null });
 
+// a digit set small, above or below the line (CO₂, m²), that the typeface was not measured on: two thirds of the digit, not the width of a letter,
+// which would push the mark of the words that follow
+const smallDigit = (M, c) => { const d = c.normalize("NFKD"); return d !== c && /^[0-9]$/.test(d) && M[d] ? M[d] * 0.66 : null; };
 const isSpace = c => /[ \t\n\r]/.test(c);
 // The title in runs: [{ text (as drawn), size, marked, space }], each measured with the advance widths of its own typeface.
 function runsOf(st, text, ranges, lang, keys = []) {
@@ -96,7 +99,7 @@ function runsOf(st, text, ranges, lang, keys = []) {
   for (const ch of text) {
     const small = st.case === "small_caps" && ch !== upper(ch, lang) && ch === ch.toLowerCase(), shown = st.case === "normal" ? ch : upper(ch, lang);
     const size = small ? st.size * SMALL : st.size, marked = (rg => (rg ? rg[2] ?? true : false))(ranges.find(([a, b]) => i >= a && i < b)), space = isSpace(ch), key = keys.findIndex(k => i >= k.range[0] && i < k.range[1]);
-    let w = 0; for (const c of shown) w += (M[c] ?? M._fallback ?? M.n) / 1000 * size + st.spacing * st.size;
+    let w = 0; for (const c of shown) w += (M[c] ?? smallDigit(M, c) ?? M._fallback ?? M.n) / 1000 * size + st.spacing * st.size;
     const last = out.at(-1);
     if (last && last.size === size && last.marked === marked && last.space === space && last.key === key) { last.text += space ? "" : shown; if (!space) last.w += w; } else out.push({ text: space ? " " : shown, size, marked, space, w, key });
     i += ch.length;
