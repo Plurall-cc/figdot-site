@@ -1,0 +1,111 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "38",
+  "slug": "ex-cumulative"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/chart-examples/ex-cumulative/",
+  "embed": "/chart-examples/embed/ex-cumulative/"
+ },
+ "framing": {
+  "title": "Regions where one worker in ten looks for work have gone from common to rare in Europe",
+  "subtitle": {
+   "html": "Under 10% of people looking for work: <b>57</b>% of the regions in 2013, <b>90</b>% in 2025.",
+   "text": "Under 10% of people looking for work: 57% of the regions in 2013, 90% in 2025."
+  }
+ },
+ "variables": {
+  "unit": "%",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2013, n = 231",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "2025, n = 231",
+    "fill": "#EE6677"
+   }
+  ],
+  "notes": [
+   "At each value, the share of the group at or below it; no smoothing."
+  ],
+  "perimeter": "the {n} NUTS 2 regions of the European Union that have the same code and a rate in both years; every region counts the same"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, lfst_r_lfu3rt (unemployment, 15 to 74 years, by NUTS 2 region), 2013 and 2025, CC BY 4.0",
+   "date": "2025",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "group",
+   "number of values",
+   "lowest",
+   "median",
+   "highest"
+  ],
+  "rows": [
+   [
+    "2013",
+    "231",
+    "2.5",
+    "9.4",
+    "36.2"
+   ],
+   [
+    "2025",
+    "231",
+    "1.5",
+    "5.1",
+    "24.9"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-cumulative/f/ex-cumulative.dessin-288.svg",
+  "552": "/chart-examples/ex-cumulative/f/ex-cumulative.dessin-552.svg",
+  "600": "/chart-examples/ex-cumulative/f/ex-cumulative.dessin-600.svg",
+  "852": "/chart-examples/ex-cumulative/f/ex-cumulative.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-cumulative/f/ex-cumulative.png",
+  "svg": "/chart-examples/ex-cumulative/f/ex-cumulative.svg",
+  "csv": "/chart-examples/ex-cumulative/f/ex-cumulative.csv",
+  "pdf": "/chart-examples/ex-cumulative/f/ex-cumulative.pdf",
+  "copy": "/chart-examples/ex-cumulative/f/ex-cumulative.copie.png",
+  "copyNight": "/chart-examples/ex-cumulative/f/ex-cumulative.copie-nuit.png"
+ }
+}

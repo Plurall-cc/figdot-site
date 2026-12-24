@@ -1,0 +1,575 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "42",
+  "slug": "ex-bivariate-map"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/chart-examples/ex-bivariate-map/",
+  "embed": "/chart-examples/embed/ex-bivariate-map/"
+ },
+ "framing": {
+  "title": "In half of the French departments where deaths outnumber births, newcomers more than fill the gap",
+  "subtitle": {
+   "html": "Deaths outnumber births in <b>74</b> departments out of <b>96</b>, and arrivals more than fill the gap in <b>37</b> of them. In plain blue, the departments where both are strongest.",
+   "text": "Deaths outnumber births in 74 departments out of 96, and arrivals more than fill the gap in 37 of them. In plain blue, the departments where both are strongest."
+  }
+ },
+ "variables": {
+  "unit": "per 1,000 people",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [],
+  "perimeter": "the 96 departments of metropolitan France, 2024; net migration includes the statistical adjustment"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, demo_r_gind3 (natural change and net migration by NUTS 3 region), 2024, CC BY 4.0",
+   "date": "2024",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_gind3/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  },
+  {
+   "words": "Boundaries: IGN, ADMIN EXPRESS COG CARTO PE, edition 2026, simplified, Licence Ouverte 2.0",
+   "date": "2026",
+   "link": "https://geoservices.ign.fr/adminexpress",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "department",
+   "net migration per 1,000 people",
+   "births minus deaths per 1,000 people"
+  ],
+  "rows": [
+   [
+    "Ain",
+    "8",
+    "1.2"
+   ],
+   [
+    "Aisne",
+    "−2.9",
+    "−1.9"
+   ],
+   [
+    "Allier",
+    "3",
+    "−6"
+   ],
+   [
+    "Alpes-de-Haute-Provence",
+    "8.8",
+    "−4.5"
+   ],
+   [
+    "Hautes-Alpes",
+    "8.4",
+    "−2.7"
+   ],
+   [
+    "Alpes-Maritimes",
+    "9.5",
+    "−2.1"
+   ],
+   [
+    "Ardèche",
+    "8.1",
+    "−4.7"
+   ],
+   [
+    "Ardennes",
+    "−2.8",
+    "−2.6"
+   ],
+   [
+    "Ariège",
+    "8.8",
+    "−6.1"
+   ],
+   [
+    "Aube",
+    "−0.6",
+    "−2.7"
+   ],
+   [
+    "Aude",
+    "7.3",
+    "−5.6"
+   ],
+   [
+    "Aveyron",
+    "4.8",
+    "−6.6"
+   ],
+   [
+    "Bouches-du-Rhône",
+    "3.2",
+    "1.7"
+   ],
+   [
+    "Calvados",
+    "6.4",
+    "−2.6"
+   ],
+   [
+    "Cantal",
+    "6.9",
+    "−7.8"
+   ],
+   [
+    "Charente",
+    "4.6",
+    "−4.7"
+   ],
+   [
+    "Charente-Maritime",
+    "12.7",
+    "−6"
+   ],
+   [
+    "Cher",
+    "1.7",
+    "−5.3"
+   ],
+   [
+    "Corrèze",
+    "7.5",
+    "−6.5"
+   ],
+   [
+    "Côte-d'Or",
+    "3",
+    "−1.7"
+   ],
+   [
+    "Côtes-d'Armor",
+    "8.6",
+    "−5.6"
+   ],
+   [
+    "Creuse",
+    "8.9",
+    "−11.1"
+   ],
+   [
+    "Dordogne",
+    "10.3",
+    "−7.7"
+   ],
+   [
+    "Doubs",
+    "−0.2",
+    "−0.3"
+   ],
+   [
+    "Drôme",
+    "3.6",
+    "−0.8"
+   ],
+   [
+    "Eure",
+    "1",
+    "−0.7"
+   ],
+   [
+    "Eure-et-Loir",
+    "0.7",
+    "−1.1"
+   ],
+   [
+    "Finistère",
+    "8.2",
+    "−4.2"
+   ],
+   [
+    "Corse-du-Sud",
+    "15.9",
+    "−2.4"
+   ],
+   [
+    "Haute-Corse",
+    "9",
+    "−3.1"
+   ],
+   [
+    "Gard",
+    "8.6",
+    "−2"
+   ],
+   [
+    "Haute-Garonne",
+    "8.1",
+    "2.6"
+   ],
+   [
+    "Gers",
+    "6.4",
+    "−7"
+   ],
+   [
+    "Gironde",
+    "8.3",
+    "0.3"
+   ],
+   [
+    "Hérault",
+    "9.8",
+    "−0.8"
+   ],
+   [
+    "Ille-et-Vilaine",
+    "6.6",
+    "1.4"
+   ],
+   [
+    "Indre",
+    "2.4",
+    "−7.7"
+   ],
+   [
+    "Indre-et-Loire",
+    "3.3",
+    "−0.7"
+   ],
+   [
+    "Isère",
+    "2.8",
+    "1.6"
+   ],
+   [
+    "Jura",
+    "1.5",
+    "−4.2"
+   ],
+   [
+    "Landes",
+    "14.2",
+    "−4.7"
+   ],
+   [
+    "Loir-et-Cher",
+    "2.2",
+    "−4.2"
+   ],
+   [
+    "Loire",
+    "2.2",
+    "−1"
+   ],
+   [
+    "Haute-Loire",
+    "5.1",
+    "−4.2"
+   ],
+   [
+    "Loire-Atlantique",
+    "6.1",
+    "1.4"
+   ],
+   [
+    "Loiret",
+    "2.2",
+    "0.4"
+   ],
+   [
+    "Lot",
+    "9.6",
+    "−7.9"
+   ],
+   [
+    "Lot-et-Garonne",
+    "6.5",
+    "−4.8"
+   ],
+   [
+    "Lozère",
+    "5.1",
+    "−5.9"
+   ],
+   [
+    "Maine-et-Loire",
+    "3.4",
+    "0.4"
+   ],
+   [
+    "Manche",
+    "4.9",
+    "−4.4"
+   ],
+   [
+    "Marne",
+    "−3.4",
+    "−0.5"
+   ],
+   [
+    "Haute-Marne",
+    "−2.2",
+    "−5.6"
+   ],
+   [
+    "Mayenne",
+    "−0.7",
+    "−1.3"
+   ],
+   [
+    "Meurthe-et-Moselle",
+    "0.2",
+    "−1.6"
+   ],
+   [
+    "Meuse",
+    "−1.2",
+    "−4.9"
+   ],
+   [
+    "Morbihan",
+    "10.5",
+    "−4.2"
+   ],
+   [
+    "Moselle",
+    "1.4",
+    "−2"
+   ],
+   [
+    "Nièvre",
+    "5.5",
+    "−8.6"
+   ],
+   [
+    "Nord",
+    "−1.8",
+    "1.3"
+   ],
+   [
+    "Oise",
+    "−2.8",
+    "1.7"
+   ],
+   [
+    "Orne",
+    "0.6",
+    "−5.5"
+   ],
+   [
+    "Pas-de-Calais",
+    "−1.3",
+    "−0.8"
+   ],
+   [
+    "Puy-de-Dôme",
+    "1.8",
+    "−1.8"
+   ],
+   [
+    "Pyrénées-Atlantiques",
+    "10.7",
+    "−3.1"
+   ],
+   [
+    "Hautes-Pyrénées",
+    "7.1",
+    "−5.8"
+   ],
+   [
+    "Pyrénées-Orientales",
+    "12.5",
+    "−4.1"
+   ],
+   [
+    "Bas-Rhin",
+    "2.8",
+    "0.1"
+   ],
+   [
+    "Haut-Rhin",
+    "0.9",
+    "−1"
+   ],
+   [
+    "Rhône",
+    "−0.3",
+    "4.1"
+   ],
+   [
+    "Haute-Saône",
+    "0.8",
+    "−3.6"
+   ],
+   [
+    "Saône-et-Loire",
+    "3.3",
+    "−4.9"
+   ],
+   [
+    "Sarthe",
+    "0.2",
+    "−1.6"
+   ],
+   [
+    "Savoie",
+    "5.7",
+    "−0.3"
+   ],
+   [
+    "Haute-Savoie",
+    "5.5",
+    "3.1"
+   ],
+   [
+    "Paris",
+    "−12.9",
+    "3.6"
+   ],
+   [
+    "Seine-Maritime",
+    "0.6",
+    "−0.4"
+   ],
+   [
+    "Seine-et-Marne",
+    "2.7",
+    "4.8"
+   ],
+   [
+    "Yvelines",
+    "1.7",
+    "4.6"
+   ],
+   [
+    "Deux-Sèvres",
+    "3.3",
+    "−4.3"
+   ],
+   [
+    "Somme",
+    "−1.3",
+    "−1.7"
+   ],
+   [
+    "Tarn",
+    "8.2",
+    "−4.1"
+   ],
+   [
+    "Tarn-et-Garonne",
+    "4.8",
+    "−2.8"
+   ],
+   [
+    "Var",
+    "11.6",
+    "−2.9"
+   ],
+   [
+    "Vaucluse",
+    "4.8",
+    "−0.6"
+   ],
+   [
+    "Vendée",
+    "11.7",
+    "−4.1"
+   ],
+   [
+    "Vienne",
+    "0.6",
+    "−2.6"
+   ],
+   [
+    "Haute-Vienne",
+    "3.1",
+    "−4"
+   ],
+   [
+    "Vosges",
+    "−0.3",
+    "−5.2"
+   ],
+   [
+    "Yonne",
+    "2.1",
+    "−4.5"
+   ],
+   [
+    "Territoire de Belfort",
+    "0.7",
+    "−1.1"
+   ],
+   [
+    "Essonne",
+    "0.3",
+    "6.1"
+   ],
+   [
+    "Hauts-de-Seine",
+    "−1.5",
+    "5.6"
+   ],
+   [
+    "Seine-Saint-Denis",
+    "−1.2",
+    "9"
+   ],
+   [
+    "Val-de-Marne",
+    "−3.5",
+    "6.3"
+   ],
+   [
+    "Val-d'Oise",
+    "−1.5",
+    "7.4"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.dessin-288.svg",
+  "552": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.dessin-552.svg",
+  "600": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.dessin-600.svg",
+  "852": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.png",
+  "svg": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.svg",
+  "csv": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.csv",
+  "pdf": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.pdf",
+  "copy": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.copie.png",
+  "copyNight": "/chart-examples/ex-bivariate-map/f/ex-bivariate-map.copie-nuit.png"
+ }
+}

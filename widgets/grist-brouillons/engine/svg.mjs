@@ -24,3 +24,5 @@ export const rect = (x, y, w, h, a = {}) =>
 
 export const line = (x1, y1, x2, y2, a = {}) =>
   `<line${attrs({ x1: n1(x1), y1: n1(y1), x2: n1(x2), y2: n1(y2), ...a })}/>`;
+// the hand of a design system without a rendering style: the drawing as it is (rendering.mjs draws the others)
+export const PLAIN_HAND = { plain: true, drawing: s => s, swatch: s => s, grain: () => "", ornament: () => "", cartouche: () => "", titleRule: () => "", defs: () => "" };

@@ -1,0 +1,299 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "43",
+  "slug": "ex-dot-map"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-dot-map/",
+  "embed": "/fr/chart-examples/embed/ex-dot-map/"
+ },
+ "framing": {
+  "title": "Hors de Madrid, l’Espagne vit le long de ses côtes",
+  "subtitle": {
+   "html": "Sans la province de Madrid, <b>69</b> habitants sur 100 vivent dans une province qui a une côte. Soria et Teruel ensemble comptent <b>226 000</b> habitants.",
+   "text": "Sans la province de Madrid, 69 habitants sur 100 vivent dans une province qui a une côte. Soria et Teruel ensemble comptent 226 000 habitants."
+  }
+ },
+ "variables": {
+  "unit": "habitants",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Les points sont placés au hasard dans chaque zone : ils ne disent pas où exactement."
+  ],
+  "essential": [
+   "Les points sont placés au hasard dans chaque zone : ils ne disent pas où exactement."
+  ],
+  "perimeter": "les provinces d’Espagne au 1er janvier 2025, sans les îles Canaries"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, demo_r_pjangrp3 (population au 1er janvier par région NUTS 3), 2025, CC BY 4.0",
+   "date": "2025",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjangrp3/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  },
+  {
+   "words": "Obra derivada de BDLJE 2026 CC-BY 4.0 ign.es",
+   "date": "2026",
+   "link": "https://www.ign.es/wfs-inspire/unidades-administrativas",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "province",
+   "habitants"
+  ],
+  "rows": [
+   [
+    "Madrid",
+    "7 113 886"
+   ],
+   [
+    "Barcelona",
+    "5 959 941"
+   ],
+   [
+    "València/Valencia",
+    "2 763 996"
+   ],
+   [
+    "Alacant/Alicante",
+    "2 033 566"
+   ],
+   [
+    "Sevilla",
+    "1 977 664"
+   ],
+   [
+    "Málaga",
+    "1 791 183"
+   ],
+   [
+    "Murcia",
+    "1 586 989"
+   ],
+   [
+    "Cádiz",
+    "1 261 420"
+   ],
+   [
+    "Illes Balears",
+    "1 249 844"
+   ],
+   [
+    "Bizkaia",
+    "1 167 233"
+   ],
+   [
+    "A Coruña",
+    "1 135 623"
+   ],
+   [
+    "Asturias",
+    "1 015 128"
+   ],
+   [
+    "Zaragoza",
+    "998 443"
+   ],
+   [
+    "Pontevedra",
+    "947 818"
+   ],
+   [
+    "Granada",
+    "945 797"
+   ],
+   [
+    "Tarragona",
+    "875 530"
+   ],
+   [
+    "Girona",
+    "830 429"
+   ],
+   [
+    "Córdoba",
+    "773 163"
+   ],
+   [
+    "Almería",
+    "770 554"
+   ],
+   [
+    "Toledo",
+    "755 081"
+   ],
+   [
+    "Gipuzkoa",
+    "733 149"
+   ],
+   [
+    "Navarra",
+    "683 854"
+   ],
+   [
+    "Badajoz",
+    "665 155"
+   ],
+   [
+    "Castelló/Castellón",
+    "627 620"
+   ],
+   [
+    "Jaén",
+    "618 143"
+   ],
+   [
+    "Cantabria",
+    "593 623"
+   ],
+   [
+    "Huelva",
+    "538 789"
+   ],
+   [
+    "Valladolid",
+    "528 644"
+   ],
+   [
+    "Ciudad Real",
+    "494 848"
+   ],
+   [
+    "Lleida",
+    "458 226"
+   ],
+   [
+    "León",
+    "448 030"
+   ],
+   [
+    "Albacete",
+    "390 751"
+   ],
+   [
+    "Cáceres",
+    "388 190"
+   ],
+   [
+    "Burgos",
+    "362 663"
+   ],
+   [
+    "Araba/Álava",
+    "341 961"
+   ],
+   [
+    "Salamanca",
+    "328 446"
+   ],
+   [
+    "La Rioja",
+    "326 803"
+   ],
+   [
+    "Lugo",
+    "326 022"
+   ],
+   [
+    "Ourense",
+    "305 278"
+   ],
+   [
+    "Guadalajara",
+    "285 839"
+   ],
+   [
+    "Huesca",
+    "230 087"
+   ],
+   [
+    "Cuenca",
+    "199 859"
+   ],
+   [
+    "Zamora",
+    "165 564"
+   ],
+   [
+    "Ávila",
+    "160 738"
+   ],
+   [
+    "Palencia",
+    "158 702"
+   ],
+   [
+    "Segovia",
+    "158 251"
+   ],
+   [
+    "Teruel",
+    "136 091"
+   ],
+   [
+    "Soria",
+    "90 183"
+   ],
+   [
+    "Melilla",
+    "87 067"
+   ],
+   [
+    "Ceuta",
+    "83 567"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.png",
+  "svg": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.svg",
+  "csv": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.csv",
+  "pdf": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.pdf",
+  "copy": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.copie.png",
+  "copyNight": "/fr/chart-examples/ex-dot-map/f/ex-dot-map.copie-nuit.png"
+ }
+}

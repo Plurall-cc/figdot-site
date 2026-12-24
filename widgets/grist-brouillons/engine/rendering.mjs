@@ -7,7 +7,7 @@
 // inputs give the same image, to the byte. Nothing here is an image or a noise filter: short SVG patterns and shapes, which a PDF writes too.
 import { BLACK, contrast, dE, lab, mix, simulate, toOklab } from "./color.mjs";
 import { mergeTheme } from "./theme-core.mjs";
-import { HATCH_TURN, n1 } from "./svg.mjs";
+import { HATCH_TURN, n1, PLAIN_HAND } from "./svg.mjs";
 import { pathOf } from "./pathdata.mjs";
 import { THRESHOLDS } from "./derive.mjs";
 import { VISIONS } from "./cvd.mjs";
@@ -18,17 +18,20 @@ export const RENDER_DEFAULTS = {
   fill: { kind: "flat", layers: 2, opacity: [0.8, 0.95], edge: 0, jitter: 0.6, small: 60, lines: "/", step: 5, width: 0.8, stroke_len: 13, pressure: 0.6 },
   stroke: { kind: "regular", rough: 0.5 },
   ornament: { frame: "none", cartouche: false, acacia: false, title_rule: "none" },   // title_rule: a rule under the title (single or double), in place of a cartouche
+  outline: { ink: "none", width: 0.9 },   // the edge of every bar, part, area, cell and zone, in one ink: a pale colour keeps its limit
+  legend: { swatch: "square" },
 };
-export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey", "pencil", "inkwash"], stroke: ["regular", "rough", "double", "pencil", "pen"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"] };
+export const KINDS = { grain: ["none", "fibre", "dots"], fill: ["flat", "wash", "hatch", "dots", "ink", "grey", "pencil", "inkwash"], stroke: ["regular", "rough", "double", "pencil", "pen"], frame: ["none", "single", "double"], lines: ["/", "\\", "-", "|"], swatch: ["square", "round"] };
+const OUTLINE_MANY = 60, OUTLINE_SMALL = 2 / 3;   // from that many areas in a drawing (a map of communes), the outline is thinner
 const INKS = ["ink", "ink_2", "ink_3", "ink_4", "accent", "line"];
 // [path, lowest, highest] of each number a charter may give
-const RANGES = [["paper.opacity", 0, 0.12], ["paper.step", 4, 24], ["fill.layers", 1, 3], ["fill.edge", 0, 2], ["fill.jitter", 0, 1.5], ["fill.small", 0, 400], ["fill.step", 3, 16], ["fill.width", 0.3, 3], ["stroke.rough", 0, 2], ["fill.stroke_len", 6, 20], ["fill.pressure", 0, 1]];
+const RANGES = [["paper.opacity", 0, 0.12], ["paper.step", 4, 24], ["fill.layers", 1, 3], ["fill.edge", 0, 2], ["fill.jitter", 0, 1.5], ["fill.small", 0, 400], ["fill.step", 3, 16], ["fill.width", 0.3, 3], ["stroke.rough", 0, 2], ["fill.stroke_len", 6, 20], ["fill.pressure", 0, 1], ["outline.width", 0.3, 2]];
 export const renderOf = T => mergeTheme(RENDER_DEFAULTS, T.render ?? {});
 // what a drawing reads: every value of its place and kind, else the default. A charter loaded from a file may carry any JSON, and these values go
 // into the attributes of an SVG: a choice is one of its list, a number a finite number in its range, nothing else ever gets through
 export function safeRender(r) {
   const out = structuredClone(RENDER_DEFAULTS), put = (p, v) => { const ks = p.split("."); ks.slice(0, -1).reduce((x, k) => x[k], out)[ks.at(-1)] = v; };
-  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["ornament.title_rule", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (list.includes(get(r, p))) put(p, get(r, p));
+  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["ornament.title_rule", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS], ["outline.ink", ["none", ...INKS]], ["legend.swatch", KINDS.swatch]]) if (list.includes(get(r, p))) put(p, get(r, p));
   for (const [p, lo, hi] of RANGES) { const v = get(r, p); if (typeof v === "number" && v >= lo && v <= hi && (p !== "fill.layers" || Number.isInteger(v))) put(p, v); }
   const o = r?.fill?.opacity; if (Array.isArray(o) && o.length === 2 && o.every(v => typeof v === "number" && v >= 0.35 && v <= 1) && o[0] <= o[1]) put("fill.opacity", [...o]);
   if (typeof r?.ornament?.cartouche === "boolean") put("ornament.cartouche", r.ornament.cartouche);
@@ -37,7 +40,7 @@ export function safeRender(r) {
 }
 // the errors of place and kind, which a drawing would not follow
 export const renderShapeProblems = T => (T.render == null ? [] : renderProblems(T).filter(([, k]) => ["render.choice", "render.range", "render.opacity", "render.cartouche", "render.acacia"].includes(k)));
-export const isPlain = r => r.fill.kind === "flat" && r.stroke.kind === "regular" && r.paper.grain === "none" && r.ornament.frame === "none" && !r.ornament.cartouche && r.ornament.title_rule === "none";
+export const isPlain = r => r.fill.kind === "flat" && r.stroke.kind === "regular" && r.paper.grain === "none" && r.ornament.frame === "none" && !r.ornament.cartouche && r.ornament.title_rule === "none" && r.outline.ink === "none" && r.legend.swatch === "square";
 
 // ---------- the seed ----------
 const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -48,13 +51,14 @@ const get = (o, p) => p.split(".").reduce((x, k) => x?.[k], o);
 export function renderProblems(T) {
   if (T.render == null) return [];
   const out = [], r = renderOf(T), C = T.color, D = T.data, paper = C.paper;
-  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS]]) if (!list.includes(get(r, p))) out.push(["error", "render.choice", { path: p, v: String(get(r, p)), list: list.join(", ") }]);
+  for (const [p, list] of [["paper.grain", KINDS.grain], ["fill.kind", KINDS.fill], ["stroke.kind", KINDS.stroke], ["ornament.frame", KINDS.frame], ["fill.lines", KINDS.lines], ["paper.ink", INKS], ["outline.ink", ["none", ...INKS]], ["legend.swatch", KINDS.swatch]]) if (!list.includes(get(r, p))) out.push(["error", "render.choice", { path: p, v: String(get(r, p)), list: list.join(", ") }]);
   for (const [p, lo, hi] of RANGES) { const v = get(r, p); if (typeof v !== "number" || !(v >= lo && v <= hi) || (p === "fill.layers" && !Number.isInteger(v))) out.push(["error", "render.range", { path: p, v: String(v), lo, hi }]); }
   const o = r.fill.opacity;
   if (!Array.isArray(o) || o.length !== 2 || !o.every(v => typeof v === "number" && v >= 0.35 && v <= 1) || o[0] > o[1]) out.push(["error", "render.opacity", { v: JSON.stringify(o) }]);
   if (typeof r.ornament.cartouche !== "boolean") out.push(["error", "render.cartouche", {}]);
   if (typeof r.ornament.acacia !== "boolean") out.push(["error", "render.acacia", {}]);
   if (out.length) return out;
+  if (r.outline.ink !== "none" && contrast(C[r.outline.ink] ?? paper, paper) < THRESHOLDS.graphic) out.push(["error", "render.outline_faint", { color: C[r.outline.ink], ratio: contrast(C[r.outline.ink] ?? paper, paper).toFixed(2), need: THRESHOLDS.graphic }]);
   // the grain of the paper stays below what could be read as a class: faint, and of another kind than the fill of areas
   if (r.paper.grain !== "none") {
     const D2 = darkOf(T).theme.color, seen = Math.max(contrast(mix(paper, C[r.paper.ink], r.paper.opacity * 2.5), paper), contrast(mix(D2.paper, D2[r.paper.ink] ?? D2.ink, r.paper.opacity * 2.5), D2.paper));   // by day and by night
@@ -97,7 +101,7 @@ const dOf = list => list.map(([c, ...p]) => `${c}${p.map(n1).join(" ")}`).join("
 // the drawing and in the legend.
 export function styler(T, { seed = "", colours = [] } = {}) {
   const r = safeRender(renderOf(T)), C = T.color, paper = C.paper.toUpperCase(), plain = isPlain(r);
-  if (plain) return { plain: true, drawing: s => s, swatch: s => s, grain: () => "", ornament: () => "", cartouche: () => "", titleRule: () => "", defs: () => "" };
+  if (plain) return PLAIN_HAND;
   const rnd = seeded(`${seed}|${T.name ?? ""}`), id = `r${hash(`${seed}|${T.name ?? ""}`).toString(36)}`, defs = new Map(), F = r.fill;
   const between = (a, b) => Math.round((a + (b - a) * rnd()) * 100) / 100, shake = a => (rnd() - 0.5) * 2 * a;
   const ink = C.ink, dark = c => mix(c, BLACK, 0.35);
@@ -277,16 +281,25 @@ export function styler(T, { seed = "", colours = [] } = {}) {
       return out;
     });
   }
+  // the outline: a shape that shows data (a bar, a part, a zone) is edged in the ink of the charter, whatever edge it had; never the paper, a rule, a see-through
+  // band, the ground of a location map (data-layer) or the head of an arrow
+  const O = r.outline, edgeInk = O.ink === "none" ? null : C[O.ink], isShape = (tag, a) => isHex(a.fill) && ![paper, ...rules].includes(a.fill.toUpperCase()) && !a["data-texture"] && !a["data-layer"] && !a["fill-opacity"] && !a["data-annotation"] && !(tag === "path" && /^M[-\d. ]+L[-\d. ]+L[-\d. ]+Z$/.test(a.d ?? ""));
+  function outlined(svg) {
+    if (!edgeInk) return svg;
+    const n = [...svg.matchAll(AREA)].filter(m => isShape(m[1], attrsOf(m[2]))).length, w = n1(O.width * (n > OUTLINE_MANY ? OUTLINE_SMALL : 1));
+    return svg.replace(AREA, (whole, tag, s, close) => (isShape(tag, attrsOf(s)) ? `<${tag}${s.replace(/ stroke(?:-width|-linejoin|-opacity)?="[^"]*"/g, "").trimEnd()} stroke="${edgeInk}" stroke-width="${w}" stroke-linejoin="round"${close}>` : whole));
+  }
   const texts = svg => (F.kind === "ink" ? svg.replace(/(<text\b[^>]*?) fill="(#[0-9a-fA-F]{6})"/g, (m, head, c) => `${head} fill="${contrast(c, paper) < 1.6 ? paper : ink}"`) : F.kind === "grey" ? svg.replace(/(<text\b[^>]*?) fill="(#[0-9a-fA-F]{6})"/g, (m, head, c) => `${head} fill="${greyOf(c)}"`) : svg);
   // the ground of a map says what each of its layers is (data-layer): in ink alone, each layer takes the pattern of an engraved map, and a legend
   // swatch of the same colour, drawn after it, the same
   const layers = svg => { if (F.kind === "ink") for (const m of svg.matchAll(AREA)) { const a = attrsOf(m[2]), k = INK_LAYERS[a["data-layer"]], f = a.fill?.toUpperCase(); if (k && isHex(f) && f !== paper) ranks.set(f, k); } };
   // un seul rendu, dans le poids tenu (au plus un cinquième de plus, compressé) : une version sans plafond ne se voyait pas à l'œil
-  const dress = svg => { left = svg.length * WASH_SHARE; if ((F.kind === "pencil" || F.kind === "inkwash") && !sets.size) thin = Math.min(1, Math.max(0.55, svg.length * 0.05 / 2800)); if (r.stroke.kind === "pencil") left = svg.length * WASH_SHARE / 3; layers(svg); if (F.kind === "wash" || F.kind === "inkwash") { chosen = choose(svg); at = 0; } const out = texts(strokes(svg.replace(AREA, (whole, tag, s, close) => area(whole, tag, s, close)))); return out; };
+  const dress = raw => { const svg = outlined(raw); left = svg.length * WASH_SHARE; if ((F.kind === "pencil" || F.kind === "inkwash") && !sets.size) thin = Math.min(1, Math.max(0.55, svg.length * 0.05 / 2800)); if (r.stroke.kind === "pencil") left = svg.length * WASH_SHARE / 3; layers(svg); if (F.kind === "wash" || F.kind === "inkwash") { chosen = choose(svg); at = 0; } const out = texts(strokes(svg.replace(AREA, (whole, tag, s, close) => area(whole, tag, s, close)))); return out; };
   return {
     plain: false,
     drawing: dress,
-    swatch: dress,
+    // the swatch of a name (`one`), as a disc when the charter asks for it; colours that touch, in a scale, stay cells
+    swatch: (svg, one = false) => dress(one && r.legend.swatch === "round" ? svg.replace(/^<rect x="([^"]*)" y="([^"]*)" width="([^"]*)" height="\3"/, (m, x, y, w) => { const h = w / 2; return `<path d="M${n1(+x)} ${n1(+y + h)}a${n1(h)} ${n1(h)} 0 1 1 ${n1(+w)} 0a${n1(h)} ${n1(h)} 0 1 1 ${n1(-w)} 0Z"`; }) : svg),
     // the grain of the paper: a short tile of marks, the same over the whole figure
     grain(width, height) {
       if (r.paper.grain === "none") return "";

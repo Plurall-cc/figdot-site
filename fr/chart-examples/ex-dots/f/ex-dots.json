@@ -1,0 +1,196 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "32",
+  "slug": "ex-dots"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-dots/",
+  "embed": "/fr/chart-examples/embed/ex-dots/"
+ },
+ "framing": {
+  "title": "Dans l’Union européenne, huit ans de vie séparent l’Espagne de la Bulgarie",
+  "subtitle": {
+   "html": "Espérance de vie à la naissance en 2024 : <b>84</b> ans en Espagne, <b>75,8</b> en Bulgarie.",
+   "text": "Espérance de vie à la naissance en 2024 : 84 ans en Espagne, 75,8 en Bulgarie."
+  }
+ },
+ "variables": {
+  "unit": "ans",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "1. Union européenne, 81,5"
+  ],
+  "essential": [
+   "1. Union européenne, 81,5"
+  ],
+  "perimeter": "les 27 pays de l’Union européenne ; valeurs estimées ou provisoires pour la France, la Pologne et la Roumanie"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, demo_mlexpec (espérance de vie par âge et sexe), à la naissance, femmes et hommes ensemble, 2024, CC BY 4.0",
+   "date": "2024",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "pays",
+   "espérance de vie, ans"
+  ],
+  "rows": [
+   [
+    "Espagne",
+    "84"
+   ],
+   [
+    "Suède",
+    "83,8"
+   ],
+   [
+    "Italie",
+    "83,7"
+   ],
+   [
+    "Chypre",
+    "83,5"
+   ],
+   [
+    "Luxembourg",
+    "83,2"
+   ],
+   [
+    "Irlande",
+    "83,1"
+   ],
+   [
+    "France",
+    "83"
+   ],
+   [
+    "Malte",
+    "83"
+   ],
+   [
+    "Portugal",
+    "82,8"
+   ],
+   [
+    "Belgique",
+    "82,4"
+   ],
+   [
+    "Finlande",
+    "82,2"
+   ],
+   [
+    "Autriche",
+    "82,1"
+   ],
+   [
+    "Slovénie",
+    "82,1"
+   ],
+   [
+    "Danemark",
+    "82"
+   ],
+   [
+    "Grèce",
+    "81,9"
+   ],
+   [
+    "Pays-Bas",
+    "81,9"
+   ],
+   [
+    "Allemagne",
+    "81,2"
+   ],
+   [
+    "Tchéquie",
+    "80,1"
+   ],
+   [
+    "Estonie",
+    "79,4"
+   ],
+   [
+    "Croatie",
+    "78,9"
+   ],
+   [
+    "Pologne",
+    "78,5"
+   ],
+   [
+    "Slovaquie",
+    "78,4"
+   ],
+   [
+    "Lituanie",
+    "77,5"
+   ],
+   [
+    "Hongrie",
+    "76,8"
+   ],
+   [
+    "Roumanie",
+    "76,5"
+   ],
+   [
+    "Lettonie",
+    "76,4"
+   ],
+   [
+    "Bulgarie",
+    "75,8"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-dots/f/ex-dots.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-dots/f/ex-dots.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-dots/f/ex-dots.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-dots/f/ex-dots.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-dots/f/ex-dots.png",
+  "svg": "/fr/chart-examples/ex-dots/f/ex-dots.svg",
+  "csv": "/fr/chart-examples/ex-dots/f/ex-dots.csv",
+  "pdf": "/fr/chart-examples/ex-dots/f/ex-dots.pdf",
+  "copy": "/fr/chart-examples/ex-dots/f/ex-dots.copie.png",
+  "copyNight": "/fr/chart-examples/ex-dots/f/ex-dots.copie-nuit.png"
+ }
+}

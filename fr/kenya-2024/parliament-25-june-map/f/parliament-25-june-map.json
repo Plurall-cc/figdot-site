@@ -54,32 +54,32 @@
    },
    {
     "label": "Enceinte franchie",
-    "shape": "symbol",
     "symbol": "breach",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-6.5 -5V5M-3.5 -5V5M3.5 -5V5M6.5 -5V5M-6.5 -1.5H-3.5M3.5 -1.5H6.5M-6.5 2H-3.5M3.5 2H6.5M-1.5 1.5L1.5 -1.5M0.5 -1.5H1.5V-0.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#D62B1F",
     "stroke": "#FFF7EC"
    },
    {
     "label": "Rassemblement",
-    "shape": "symbol",
     "symbol": "crowd",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-6 -2A2 2 0 1 0 -2 -2A2 2 0 1 0 -6 -2ZM2 -2A2 2 0 1 0 6 -2A2 2 0 1 0 2 -2ZM-2 -4.5A2 2 0 1 0 2 -4.5A2 2 0 1 0 -2 -4.5Z\" fill=\"#FFF7EC\" fill-rule=\"evenodd\"/><path  d=\"M-7 5.5C-7 2.5 -6 1 -4 1C-2 1 -1 2.5 -1 5.5M1 5.5C1 2.5 2 1 4 1C6 1 7 2.5 7 5.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#111111",
     "stroke": "#FFF7EC"
    },
    {
     "label": "Incendie",
-    "shape": "symbol",
     "symbol": "set_on_fire",
+    "shape": "symbol",
     "glyph": "<path  d=\"M0 -6.5C2 -3.5 4.5 -1.5 4.5 1.5A4.5 4.5 0 0 1 -4.5 1.5C-4.5 -1 -2.5 -2.5 -1.5 -4.5C-1 -2.5 0 -2 0.5 -1.5C1 -3.5 0.5 -5 0 -6.5Z\" fill=\"#FFF7EC\" fill-rule=\"evenodd\"/><path  d=\"M-5.5 6.5H5.5\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#D62B1F",
     "stroke": "#FFF7EC"
    },
    {
     "label": "Tirs",
-    "shape": "symbol",
     "symbol": "gunfire",
+    "shape": "symbol",
     "glyph": "<path  d=\"M0 -6.5V-2.5M0 2.5V6.5M-6.5 0H-2.5M2.5 0H6.5M-4.6 -4.6L-1.8 -1.8M1.8 1.8L4.6 4.6M-4.6 4.6L-1.8 1.8M1.8 -1.8L4.6 -4.6\" fill=\"none\" stroke=\"#FFF7EC\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#D62B1F",
     "stroke": "#FFF7EC"

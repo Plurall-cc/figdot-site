@@ -1,0 +1,176 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "40",
+  "slug": "ex-pyramid"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/chart-examples/ex-pyramid/",
+  "embed": "/chart-examples/embed/ex-pyramid/"
+ },
+ "framing": {
+  "title": "Italy has more than twice as many people in their late fifties as children under five",
+  "subtitle": {
+   "html": "<b>4.83</b> million people aged 55 to 59, <b>1.98</b> million under five: <b>2.4</b> times as many.",
+   "text": "4.83 million people aged 55 to 59, 1.98 million under five: 2.4 times as many."
+  }
+ },
+ "variables": {
+  "unit": "thousand people",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Both sides have the same scale."
+  ],
+  "perimeter": "people living in Italy on 1 January 2025, by classes of five years"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, demo_pjangroup (population on 1 January by age group and sex), Italy, 2025, CC BY 4.0",
+   "date": "2025",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjangroup/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "age",
+   "men (thousands)",
+   "women (thousands)"
+  ],
+  "rows": [
+   [
+    "Under 5",
+    "1,020",
+    "963"
+   ],
+   [
+    "5 to 9",
+    "1,205",
+    "1,139"
+   ],
+   [
+    "10 to 14",
+    "1,387",
+    "1,307"
+   ],
+   [
+    "15 to 19",
+    "1,521",
+    "1,406"
+   ],
+   [
+    "20 to 24",
+    "1,567",
+    "1,417"
+   ],
+   [
+    "25 to 29",
+    "1,599",
+    "1,438"
+   ],
+   [
+    "30 to 34",
+    "1,644",
+    "1,553"
+   ],
+   [
+    "35 to 39",
+    "1,692",
+    "1,651"
+   ],
+   [
+    "40 to 44",
+    "1,815",
+    "1,802"
+   ],
+   [
+    "45 to 49",
+    "2,095",
+    "2,116"
+   ],
+   [
+    "50 to 54",
+    "2,346",
+    "2,400"
+   ],
+   [
+    "55 to 59",
+    "2,373",
+    "2,461"
+   ],
+   [
+    "60 to 64",
+    "2,158",
+    "2,291"
+   ],
+   [
+    "65 to 69",
+    "1,791",
+    "1,958"
+   ],
+   [
+    "70 to 74",
+    "1,527",
+    "1,732"
+   ],
+   [
+    "75 to 79",
+    "1,358",
+    "1,631"
+   ],
+   [
+    "80 to 84",
+    "922",
+    "1,250"
+   ],
+   [
+    "85 and over",
+    "853",
+    "1,557"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-pyramid/f/ex-pyramid.dessin-288.svg",
+  "552": "/chart-examples/ex-pyramid/f/ex-pyramid.dessin-552.svg",
+  "600": "/chart-examples/ex-pyramid/f/ex-pyramid.dessin-600.svg",
+  "852": "/chart-examples/ex-pyramid/f/ex-pyramid.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-pyramid/f/ex-pyramid.png",
+  "svg": "/chart-examples/ex-pyramid/f/ex-pyramid.svg",
+  "csv": "/chart-examples/ex-pyramid/f/ex-pyramid.csv",
+  "pdf": "/chart-examples/ex-pyramid/f/ex-pyramid.pdf",
+  "copy": "/chart-examples/ex-pyramid/f/ex-pyramid.copie.png",
+  "copyNight": "/chart-examples/ex-pyramid/f/ex-pyramid.copie-nuit.png"
+ }
+}

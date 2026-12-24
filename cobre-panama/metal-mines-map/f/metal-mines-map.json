@@ -64,16 +64,16 @@
    },
    {
     "label": "Metal mine",
-    "shape": "symbol",
     "symbol": "mine",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-5 5.5L4.5 -4M-6 -3C-3.5 -6.5 1 -7 4.5 -5.5M5 5.5L-1 -0.5M-4.5 -5L-2 -2.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#1F2933",
     "stroke": "#FFFFFF"
    },
    {
     "label": "Port or ferry",
-    "shape": "symbol",
     "symbol": "port",
+    "shape": "symbol",
     "glyph": "<path  d=\"M0 -3V6M-5 2C-5 5 -2.5 6 0 6C2.5 6 5 5 5 2M-3 -1H3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path  d=\"M1.5 -4.5A1.5 1.5 0 1 1 -1.5 -4.5A1.5 1.5 0 1 1 1.5 -4.5Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
     "fill": "#1F2933",
     "stroke": "#FFFFFF"

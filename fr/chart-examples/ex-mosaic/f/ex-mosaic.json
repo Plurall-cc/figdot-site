@@ -1,0 +1,161 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "41",
+  "slug": "ex-mosaic"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-mosaic/",
+  "embed": "/fr/chart-examples/embed/ex-mosaic/"
+ },
+ "framing": {
+  "title": "À eux seuls, les réacteurs français font près d’un cinquième de l’électricité de six grands producteurs",
+  "subtitle": {
+   "html": "Le nucléaire fait <b>67</b> % de l’électricité de la France ; le charbon, le gaz et le pétrole, <b>68</b> % de celle de la Pologne.",
+   "text": "Le nucléaire fait 67 % de l’électricité de la France ; le charbon, le gaz et le pétrole, 68 % de celle de la Pologne."
+  }
+ },
+ "variables": {
+  "unit": "GWh",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Nucléaire",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "Hydraulique",
+    "fill": "#EE6677"
+   },
+   {
+    "label": "Vent et soleil",
+    "fill": "#999933"
+   },
+   {
+    "label": "Biomasse, déchets et autres",
+    "fill": "#CC79A7"
+   },
+   {
+    "label": "Charbon, gaz et pétrole",
+    "fill": "#AA3377"
+   }
+  ],
+  "notes": [
+   "La hauteur d’une rangée est sa part du tout ; la largeur d’une couleur, sa part de la rangée."
+  ],
+  "essential": [
+   "La hauteur d’une rangée est sa part du tout ; la largeur d’une couleur, sa part de la rangée."
+  ],
+  "perimeter": "production brute d’électricité de six pays de l’Union européenne, 2024 ; le pompage est dans « Biomasse, déchets et autres »"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, nrg_bal_peh (production brute d’électricité par combustible), 2024, CC BY 4.0",
+   "date": "2024",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "pays, TWh",
+   "Nucléaire",
+   "Hydraulique",
+   "Vent et soleil",
+   "Biomasse, déchets et autres",
+   "Charbon, gaz et pétrole"
+  ],
+  "rows": [
+   [
+    "France",
+    "380,5",
+    "71,2",
+    "72,1",
+    "21",
+    "25,9"
+   ],
+   [
+    "Allemagne",
+    "0",
+    "22,5",
+    "215,3",
+    "61,4",
+    "205,4"
+   ],
+   [
+    "Espagne",
+    "54,5",
+    "34,4",
+    "115,8",
+    "18,2",
+    "64,9"
+   ],
+   [
+    "Italie",
+    "0",
+    "53,1",
+    "58,3",
+    "27,7",
+    "131,9"
+   ],
+   [
+    "Suède",
+    "50,7",
+    "64,6",
+    "44,8",
+    "11,5",
+    "0,9"
+   ],
+   [
+    "Pologne",
+    "0",
+    "2,1",
+    "42,6",
+    "9,6",
+    "118,1"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.png",
+  "svg": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.svg",
+  "csv": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.csv",
+  "pdf": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.pdf",
+  "copy": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.copie.png",
+  "copyNight": "/fr/chart-examples/ex-mosaic/f/ex-mosaic.copie-nuit.png"
+ }
+}

@@ -25,9 +25,11 @@ export const servedNight = T => { const s = nightState(T); return s.served ? s.t
 // la nuit d'une figure : celle de sa charte, sauf quand son auteur l'a désactivée ("night": false dans figure.json) ; elle reste alors de jour partout
 export const nightOff = meta => meta?.night === false;
 export const figureNight = (meta, T) => (nightOff(meta) ? null : servedNight(T));
+// [server only
 // en mots, pour le connecteur et l'application
 export const nightWords = s => (s.how === "already" ? "The design system's paper is already dark: it is its own night."
   : s.how === "declared" ? "Night: declared by the design system (style.dark). Figures on pages follow the reader's mode."
   : s.validated ? "Night: worked out by FigDot and validated for this version. Figures on pages follow the reader's mode."
   : s.stale ? "Night: worked out by FigDot; the validation was given to an earlier version and fell when the design system changed. Until it is validated again, figures stay on their light paper at night."
   : "Night: worked out by FigDot, not validated. Until it is, figures stay on their light paper at night, with a hairline.");
+// server only]

@@ -1,0 +1,111 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "36",
+  "slug": "ex-density"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/chart-examples/ex-density/",
+  "embed": "/chart-examples/embed/ex-density/"
+ },
+ "framing": {
+  "title": "In ten years, three times as many European regions have a median age of 50 or more",
+  "subtitle": {
+   "html": "<b>57</b> regions out of <b>1,163</b> in 2015, <b>186</b> in 2025. The middle region went from <b>44.5</b> to <b>46.3</b> years.",
+   "text": "57 regions out of 1,163 in 2015, 186 in 2025. The middle region went from 44.5 to 46.3 years."
+  }
+ },
+ "variables": {
+  "unit": "years",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2015, n = 1,163",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "2025, n = 1,163",
+    "fill": "#EE6677"
+   }
+  ],
+  "notes": [
+   "Gaussian kernel, Silverman bandwidth; each curve stops at its lowest and its highest value. The higher the curve, the more values there are."
+  ],
+  "perimeter": "the regions of the European Union that have the same code in both years; every region counts the same, whatever its population"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, demo_r_pjanind3 (median age of the population, by NUTS 3 region), 2015 and 2025, CC BY 4.0",
+   "date": "2025",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanind3/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "group",
+   "number of values",
+   "lowest",
+   "median",
+   "highest"
+  ],
+  "rows": [
+   [
+    "2015",
+    "1,163",
+    "18.1",
+    "44.5",
+    "53.1"
+   ],
+   [
+    "2025",
+    "1,163",
+    "18.1",
+    "46.3",
+    "57.8"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-density/f/ex-density.dessin-288.svg",
+  "552": "/chart-examples/ex-density/f/ex-density.dessin-552.svg",
+  "600": "/chart-examples/ex-density/f/ex-density.dessin-600.svg",
+  "852": "/chart-examples/ex-density/f/ex-density.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-density/f/ex-density.png",
+  "svg": "/chart-examples/ex-density/f/ex-density.svg",
+  "csv": "/chart-examples/ex-density/f/ex-density.csv",
+  "pdf": "/chart-examples/ex-density/f/ex-density.pdf",
+  "copy": "/chart-examples/ex-density/f/ex-density.copie.png",
+  "copyNight": "/chart-examples/ex-density/f/ex-density.copie-nuit.png"
+ }
+}

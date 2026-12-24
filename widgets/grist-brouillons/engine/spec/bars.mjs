@@ -6,14 +6,16 @@
 //
 // encoded: { rows: [{ label, value, cls, missing_text, extra? }] }
 // spec:    { kind: "bars", classes: { <cls>: { color, legend } }, mark: { at, label },
-//            tail_header, missing_class, extra?: { header, unit?, decimals? } }
+//            tail_header, missing_class, extra?: { header, unit?, decimals? }, full_line?: what a full line is worth, longer bars being folded }
 //
 // `extra`, une seconde colonne de nombres à droite, pour une mesure d'une autre nature que celle dessinée (une
 // barre par pays, une colonne de personnes), avec son en-tête et son unité ; jamais dessinée en barre ; une valeur
 // absente (null) s'écrit « non mesuré », jamais 0. Avec un repère, le dessin rend `markSides` : combien de lignes
 // mesurées sont sous le repère, dessus, au-dessus, et combien ne sont pas mesurées, pour que la phrase de compute le
 // dise et qu'un test le compare. Sans `extra`, le SVG est celui d'avant la seconde colonne, à l'octet (un relevé des SVG le vérifie).
+import { refuse } from "../refuse.mjs";
 import { lookOf } from "../emphasis.mjs";
+import { mix } from "../color.mjs";
 import { textWidth, ellipsis, wrapText } from "../text.mjs";
 import { resolveColor, familyFor } from "../theme-core.mjs";
 import { esc, n1, text, rect, line } from "../svg.mjs";
@@ -25,6 +27,17 @@ import { EN } from "../locale.mjs";
 // The charter sets the narrow width (composition.narrow, 640 by default: below the width
 // exports are drawn at, 672, so that no output moved), the share of the width left to
 // labels, the inks of label, value and secondary text, and the reference mark.
+const MAX_FOLDS = 5;
+// the next round number: 1, 1.2, 1.5, 1.6, 2, 2.5, 3… times a power of ten
+export const roundUp = v => { const e = 10 ** Math.floor(Math.log10(v)), m = [1, 1.2, 1.5, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10].find(x => x >= v / e - 1e-9); return Number((m * e).toPrecision(2)); };
+// what a full line could be worth, for the author to take or not: only when one value crushes the others (a normalised entropy under 0.75, or the largest more
+// than 4.5 interquartile ranges above the third quartile: Karduni and others, 2020, arXiv:2001.03271), and when it folds five times at most
+export function lineWorth(values) {
+  const v = values.filter(x => x > 0).sort((a, b) => a - b), n = v.length; if (n < 3 || values.some(x => x < 0)) return null;
+  const sum = v.reduce((a, x) => a + x, 0), entropy = -v.reduce((a, x) => a + (x / sum) * Math.log(x / sum), 0) / Math.log(n), q = p => { const k = (n - 1) * p, i = Math.floor(k); return v[i] + ((v[i + 1] ?? v[i]) - v[i]) * (k - i); };
+  if (!(entropy < 0.75 || v[n - 1] - q(0.75) > 4.5 * (q(0.75) - q(0.25)))) return null;
+  const line = roundUp(v[n - 2]); return v[n - 1] > line && Math.ceil(v[n - 1] / line) - 1 <= MAX_FOLDS ? line : null;
+}
 export function drawBars(encoded, spec, theme, { width, target = "internal", locale = EN, emphasize = null }) {
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color;
   // la graisse des valeurs en bout de barre vient de la charte (figure.value_weight), gras par défaut
@@ -94,7 +107,16 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   const ax = spec.axis || null;
   const dataMax = Math.max(...rows.map(r => r.value ?? 0), mark ? mark.at : 0) || (rows.some(r => r.value < 0) ? 0 : 1), dataMin = Math.min(0, ...rows.map(r => r.value ?? 0), mark ? mark.at : 0);
   if (ax?.domain && ax.domain[1] < dataMax) throw new Error(`bars: le domaine de l'axe s'arrête à ${ax.domain[1]}, une barre ou le repère va à ${dataMax}`);
-  const max = ax?.domain ? ax.domain[1] : dataMax;
+  // folded bars (spec.full_line: what a full line is worth): a bar longer than a line goes on to the next one, back and forth, on one scale for every row; the
+  // links at the turns are lighter and stand for nothing, which a sentence under the figure always says
+  const full = spec.full_line ?? null, runsOf = v => (full ? Math.max(1, Math.ceil(v / full - 1e-9)) : 1);
+  if (full != null) {
+    if (!(full > 0)) refuse("Folded bars: what a full line is worth is a number above zero");
+    if (mark || ax) refuse("Folded bars have no axis and no reference line, average or threshold: a value beyond a full line has no one place on them. Take one or the other");
+    if (dataMin < 0) refuse("Folded bars start from zero, and a value here is below it");
+    const lines = runsOf(dataMax); if (lines - 1 > MAX_FOLDS) refuse(`Folded bars: a full line worth ${locale.formatNumber(full)} folds the longest bar ${lines - 1} times, ${MAX_FOLDS} at most, or its length can no longer be read: let a line be worth ${locale.formatNumber(roundUp(dataMax / (MAX_FOLDS + 1)))} or more`);
+  }
+  const max = full ?? (ax?.domain ? ax.domain[1] : dataMax);
   // des valeurs négatives : la barre part du zéro vers la gauche, et le zéro a son trait
   if (ax?.domain && ax.domain[0] > dataMin) throw new Error(`bars: le domaine de l'axe commence à ${ax.domain[0]}, une barre ou le repère va à ${dataMin}`);
   const min = dataMin < 0 ? (ax?.domain ? ax.domain[0] : dataMin) : 0, x = v => labelW + ((v - min) / (max - min)) * barW;
@@ -105,16 +127,18 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   // row geometry: top, bottom, centre of the bar band, label lines and their baselines
   const lead = Math.ceil(fs * T.type.line_height.text);
   let yy = headH;
+  const foldGap = Math.max(2, Math.round(S.bar / 4)), step = S.bar + foldGap, foldedH = r => (r.value == null ? 0 : (runsOf(r.value) - 1) * step);
   const geo = rows.map((r, i) => {
+    if (full && !stacked) { const y0 = yy, h = foldedH(r); yy = y0 + rowH + h; return { y0, y1: yy, cy: y0 + rowH / 2 }; }
     if (!stacked) { const y0 = headH + i * rowH; return { y0, y1: y0 + rowH, cy: y0 + rowH / 2 }; }
     const lines = wrapText(T, r.label, width, fs, W.regular);
     const band = S.bar + S.inline / 2;
     const g = { lines, base: lines.map((_, k) => yy + fs + k * lead), y0: yy, band0: yy + lines.length * lead, cy: yy + lines.length * lead + band / 2 };
-    g.y1 = g.band0 + band + S.inline / 2;
+    g.y1 = g.band0 + band + S.inline / 2 + (full ? foldedH(r) : 0);
     yy = g.y1;
     return g;
   });
-  const bodyEnd = stacked ? yy : headH + rows.length * rowH;
+  const bodyEnd = stacked || full ? yy : headH + rows.length * rowH;
   const axisH = ax ? (ax.ticks?.length ? lead : 0) + (ax.title ? lead : 0) + S.inline : 0;
   const height = bodyEnd + axisH + S.inline;
 
@@ -154,6 +178,18 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
     }
     // la mise en valeur déclarée (emphasis.mjs) : la barre, son libellé, sa valeur et sa classe
     const fill = emphasize ? lookOf(emphasize, { label: r.label, values: { x: r.value }, cls: r.cls, side: null }, colourOf(r.cls), T, locale.typo).fill : colourOf(r.cls);
+    if (runsOf(r.value) > 1) {
+      const n = runsOf(r.value), pale = mix(C.paper, fill, 0.45), t = Math.min(S.bar / 2, barW / 12), said = `${r.label}${locale.colon}${fmt(r.value)}`;
+      for (let k = 0; k < n; k++) {
+        const w = k < n - 1 ? barW : ((r.value - k * full) / full) * barW, top = cy - S.bar / 2 + k * step, back = k % 2 === 1;
+        parts.push(rect(back ? labelW + barW - w : labelW, top, w, S.bar, { fill, "data-run": k + 1 }).replace(/\/>$/, `><title>${esc(said)}</title></rect>`));
+        // the link: inside the width of the drawing, over the gap between two lines, at the side where the bar turns
+        if (k < n - 1) parts.push(rect(back ? labelW : labelW + barW - t, top + S.bar, t, foldGap, { fill: pale, "data-link": "1" }));
+      }
+      hovers.push({ x: labelW, y: cy - S.bar / 2, w: barW, h: (n - 1) * step + S.bar, text: `${r.label}${spec.tail_header ? `, ${locale.typo(spec.tail_header)}` : ""}${locale.colon}${fmt(r.value)}` });
+      parts.push(text(labelW + barW + S.inline, cy + fs * 0.35, fmt(r.value), { "font-size": fs, "font-weight": VW, fill: ink(F.text.value), "data-fit": n1(tailRoomU), ...num }));
+      return;
+    }
     parts.push(min < 0 ? rect(Math.min(x(0), x(r.value)), cy - S.bar / 2, Math.abs(x(r.value) - x(0)), S.bar, { fill }) : rect(labelW, cy - S.bar / 2, x(r.value) - labelW, S.bar, { fill }));
     markItems.push({ value: r.value, pos: x(r.value) });
     { const from = min < 0 ? x(0) : labelW; hovers.push({ x: Math.min(from, x(r.value)), y: cy - S.bar / 2, w: Math.abs(x(r.value) - from), h: S.bar, text: `${r.label}${spec.tail_header ? `, ${locale.typo(spec.tail_header)}` : ""}${locale.colon}${fmt(r.value)}` }); }
@@ -211,7 +247,10 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   const markSides = mark ? { below: rows.filter(r => r.value != null && r.value < mark.at).length, at: rows.filter(r => r.value != null && r.value === mark.at).length,
     above: rows.filter(r => r.value != null && r.value > mark.at).length, not_measured: rows.filter(r => r.value == null).length } : null;
   // pour ce que la figure déclare en plus (annotate.mjs) : l'axe des valeurs, la place d'une ligne (le bout de sa barre)
-  const axes = { x: { at: x, domain: [min, max] }, plot: { x0: labelW, x1: labelW + barW, y0: headH, y1: bodyEnd } };
-  const anchorOf = a => { const i = rows.findIndex(r => r.label === locale.typo(a.row)); return i < 0 || rows[i].value == null ? null : [x(rows[i].value), geo[i].cy]; };
-  return { svg, width, height, legend, marks: [{ along: "x", sense: "right", items: markItems }], ...(markSides ? { markSides } : {}), axes, anchorOf, hovers };
+  const axes = { ...(full ? {} : { x: { at: x, domain: [min, max] } }), plot: { x0: labelW, x1: labelW + barW, y0: headH, y1: bodyEnd } };
+  const anchorOf = a => { const i = rows.findIndex(r => r.label === locale.typo(a.row)); return i < 0 || rows[i].value == null ? null : runsOf(rows[i].value) > 1 ? foldEnd(rows[i].value, geo[i].cy) : [x(rows[i].value), geo[i].cy]; };
+  // the end of a folded bar: on its last line, from the side where that line starts
+  const foldEnd = (v, cy) => { const n = runsOf(v), w = ((v - (n - 1) * full) / full) * barW; return [n % 2 ? labelW + w : labelW + barW - w, cy + (n - 1) * step]; };
+  const foldSaid = full && rows.some(r => r.value != null && runsOf(r.value) > 1) ? [locale.typo(locale.labels.bars_fold.replace("{n}", () => `${locale.formatNumber(full)}${spec.tail_header ? ` (${spec.tail_header})` : ""}`))] : null;
+  return { svg, width, height, legend, marks: [{ along: "x", sense: "right", items: markItems }], ...(markSides ? { markSides } : {}), ...(foldSaid ? { notes: foldSaid, essential: foldSaid } : {}), axes, anchorOf, hovers };
 }

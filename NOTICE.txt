@@ -609,7 +609,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ----------------------------------------------------------------------------------------------------
 
 Cabin Sketch (OFL-1.1)
-https://github.com/impallari/Cabin-Sketch
+https://github.com/impallari/CabinSketch
 
 Copyright 2011 The Cabin Project Authors (impallari@gmail.com), with Reserved Font Name "Cabin", "Cabin Sketch". CabinSketch-Bold.ttf: Copyright 2011 The Cabin Project Authors (impallari@gmail.com), with Reserved Font Name "Cabin", "Cabin Sketch".
 
@@ -1100,3 +1100,51 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+----------------------------------------------------------------------------------------------------
+
+Symbols: Everyday places (CC0 1.0)
+Maki and Temaki, with drawings of FigDot, Mapbox (Maki) and the contributors of Temaki
+https://github.com/mapbox/maki
+
+----------------------------------------------------------------------------------------------------
+
+Symbols: Civil protection (UK) (Open Government Licence v3.0)
+Civil Protection Common Map Symbology, version 1.0, March 2012, Cabinet Office, United Kingdom
+https://www.gov.uk/government/publications/emergency-responder-interoperability-common-map-symbols
+
+Contains public sector information licensed under the Open Government Licence v3.0.
+
+----------------------------------------------------------------------------------------------------
+
+Symbols: Humanitarian (OCHA) (CC0 1.0)
+Humanitarian Icons, version 2, repository read on 23 December 2026, United Nations Office for the Coordination of Humanitarian Affairs (OCHA)
+https://github.com/UN-OCHA/humanitarian-icons
+
+----------------------------------------------------------------------------------------------------
+
+Symbols: Military (NATO APP-6) (MIT)
+MIL-STD-2525D, drawn with milsymbol 3.0.6, NATO (APP-6) and the United States Department of Defense (MIL-STD-2525)
+https://github.com/spatialillusions/milsymbol
+
+MIT License
+
+Copyright (c) 2017 Måns Beckman - www.spatialillusions.com
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

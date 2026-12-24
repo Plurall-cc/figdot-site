@@ -124,8 +124,10 @@ export function titleLines(T, text, ranges, room, lang = "en", st = fitted(T, te
 
 // the title in an image: its lines, then the height they take; the mark is drawn first, behind the letters
 // keys : les mots liés à une série, [{ range, look: { mode: "text" | "mark", color } }] : en couleur soulignée, ou au surligneur de la série
-export function titleSvg(T, text, marks, { x, y, room, lang, keys = [] }) {
-  const ranges = marks ?? [], base = titleStyle(T) ?? plainTitleStyle(T), st = fitted(T, text, ranges, room, lang, keys, base), lines = titleLines(T, text, ranges, room, lang, st, keys), lead = Math.round(st.size * T.type.line_height.title), safety = T.type.safety || 1, bits = [];
+// a line of the head on its own axis: at the start, or in the middle when the charter centres its titles
+export const headShift = (T, room, width) => (T.title?.align === "center" ? Math.max(0, (room - width) / 2) : 0);
+export function titleSvg(T, text, marks, { x: x0, y, room, lang, keys = [] }) {
+  const ranges = marks ?? [], base = titleStyle(T) ?? plainTitleStyle(T), st = fitted(T, text, ranges, room, lang, keys, base), lines = titleLines(T, text, ranges, room, lang, st, keys), lead = Math.round(st.size * T.type.line_height.title), safety = T.type.safety || 1, bits = []; let x = x0;
   const attrs = `${st.family ? ` font-family="${esc(st.family)}"` : ""} font-weight="${st.weight}"${st.spacing ? ` letter-spacing="${n1(st.spacing * st.size)}"` : ""}`;
   // une bande sous des runs consécutifs qui vérifient `on`, de la couleur `color`, à l'épaisseur et à la place données
   const bands = (runs, base0, on, colorOf, position, thickness) => {
@@ -135,7 +137,7 @@ export function titleSvg(T, text, marks, { x, y, room, lang, keys = [] }) {
     end();
   };
   lines.forEach((runs, k) => {
-    const basel = y + st.size + k * lead;
+    const basel = y + st.size + k * lead; x = x0 + headShift(T, room, runs.reduce((a, r) => a + r.w, 0) * safety);
     if (st.mark) bands(runs, basel, r => r.marked === true, () => st.mark.color, st.mark.position, st.mark.thickness);
     for (const [s, k] of Object.entries(MARK_STYLES)) bands(runs, basel, r => r.marked === s, () => markInk(T, s), k.position, k.thickness);
     if (keys.length) {
@@ -164,7 +166,7 @@ const caseCss = c => (c === "uppercase" ? "text-transform:uppercase;" : c === "s
 export function titleCss(T, scope = ".fd") {
   const st = titleStyle(T); if (!st) return "";
   const m = st.mark, em = x => `${Math.round(x * 1000) / 1000}em`;
-  return `\n${scope} h1{font-size:${st.size}px;font-weight:${st.weight};${st.family ? `font-family:${st.family};` : ""}${caseCss(st.case)}${st.spacing ? `letter-spacing:${em(st.spacing)};` : ""}overflow-wrap:anywhere}`
+  return `${T.title?.align === "center" ? `\n${scope} h1,${scope} .fd-sentence{text-align:center;text-wrap:balance}` : ""}\n${scope} h1{font-size:${st.size}px;font-weight:${st.weight};${st.family ? `font-family:${st.family};` : ""}${caseCss(st.case)}${st.spacing ? `letter-spacing:${em(st.spacing)};` : ""}overflow-wrap:anywhere}`
     + (!m ? "" : m.position === "under" ? `${scope} .fd-tm{text-decoration:underline;text-decoration-color:${m.color};text-decoration-thickness:${em(m.thickness)};text-underline-offset:.1em;text-decoration-skip-ink:none}`
       : `${scope} .fd-tm{background:linear-gradient(${m.color},${m.color}) 0 calc(50% + ${em(0.49 - m.thickness / 2)})/100% ${em(m.thickness)} no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}`);
 }

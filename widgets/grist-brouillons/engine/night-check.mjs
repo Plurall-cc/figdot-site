@@ -4,6 +4,7 @@
 // - les encres des textes sur le papier de nuit (4,5:1) et la mise en avant (3:1) ;
 // - les filets et grilles : visibles sans crier ; une grille presque blanche sur un fond sombre (une charte qui garde ses filets clairs) passe
 //   devant les données (au-delà de 3:1, le seuil d'une marque) ;
+// - les rampes ordonnées et divergentes : deux marches voisines restent distinctes la nuit (écart d'au moins 10, sous les quatre visions) ;
 // - les séries : deux couleurs de séries que l'on distingue de jour (écart d'au moins 10, sous les quatre visions) restent distinctes la nuit.
 // Rend [{ level: "error" | "warning", code, say }]. Les erreurs ne bloquent qu'au passage en « publié » (profile-check.mjs, verdict).
 import { contrast, dE, simulate, toOklab, fromOklab } from "./color.mjs";
@@ -14,6 +15,7 @@ export const GRID = { max: 3, min: 1.1 };
 const VISIONS = ["normal", "protan", "deutan", "tritan"];
 const gap = (a, b) => Math.min(...VISIONS.map(k => dE(simulate(a, k), simulate(b, k))));
 const r2 = x => (Math.round(x * 100) / 100).toString();
+// [server only
 const SAY = {
   en: {
     text: p => `At night, the ink ${p.role} (${p.hex}) reads at ${p.c}:1 on the paper ${p.paper}; text needs 4.5:1.`,
@@ -21,6 +23,7 @@ const SAY = {
     grid: p => `At night, the ${p.role === "line" ? "grid and rules" : "light rules"} (${p.hex}) stand at ${p.c}:1 on the paper ${p.paper}: nearly white on a dark ground, they come before the data. Keep them under ${GRID.max}:1 (style.dark.color.${p.role}).`,
     faint: p => `At night, the ${p.role === "line" ? "grid and rules" : "light rules"} (${p.hex}) can hardly be seen on the paper ${p.paper} (${p.c}:1).`,
     series: p => `At night, the series colours ${p.a} and ${p.b} (${p.da} and ${p.db} by day) can no longer be told apart (difference ${p.g}, by day ${p.gd}; 10 is needed).`,
+    ramp: p => `At night, two neighbouring steps of the ${p.of} palette, ${p.a} and ${p.b}, look the same (difference ${p.g}; 10 is needed).`,
   },
   fr: {
     text: p => `La nuit, l'encre ${p.role} (${p.hex}) se lit à ${p.c}:1 sur le papier ${p.paper} ; un texte demande 4,5:1.`,
@@ -28,6 +31,7 @@ const SAY = {
     grid: p => `La nuit, ${p.role === "line" ? "la grille et les filets" : "les filets légers"} (${p.hex}) sont à ${p.c}:1 sur le papier ${p.paper} : presque blancs sur un fond sombre, ils passent devant les données. Les garder sous ${GRID.max}:1 (style.dark.color.${p.role}).`,
     faint: p => `La nuit, ${p.role === "line" ? "la grille et les filets" : "les filets légers"} (${p.hex}) se voient à peine sur le papier ${p.paper} (${p.c}:1).`,
     series: p => `La nuit, les couleurs de séries ${p.a} et ${p.b} (${p.da} et ${p.db} de jour) ne se distinguent plus (écart ${p.g}, de jour ${p.gd} ; il faut 10).`,
+    ramp: p => `La nuit, deux marches voisines de la palette ${p.of === "diverging" ? "divergente" : "séquentielle"}, ${p.a} et ${p.b}, se confondent (écart ${p.g} ; il faut 10).`,
   },
 };
 export function nightChecks(T, { lang = "en" } = {}) {
@@ -45,6 +49,7 @@ export function nightChecks(T, { lang = "en" } = {}) {
     const gd = gap(day[i], day[j]), g = gap(night[i], night[j]);
     if (gd >= THRESHOLDS.step_difference && g < THRESHOLDS.step_difference) add("error", "series", { a: night[i], b: night[j], da: day[i], db: day[j], g: r2(g), gd: r2(gd) });
   }
+  for (const of of ["sequential", "diverging"]) (N.data[of] ?? []).forEach((c, i, l) => { if (!i) return; const g = gap(l[i - 1], c); if (g < THRESHOLDS.step_difference) add("warning", "ramp", { of, a: l[i - 1], b: c, g: r2(g) }); });
   return out;
 }
 
@@ -66,3 +71,4 @@ export function proposeNight(T) {
   }
   return changed ? night : null;
 }
+// server only]

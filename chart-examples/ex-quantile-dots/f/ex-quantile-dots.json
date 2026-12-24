@@ -1,0 +1,102 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "39",
+  "slug": "ex-quantile-dots"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/chart-examples/ex-quantile-dots/",
+  "embed": "/chart-examples/embed/ex-quantile-dots/"
+ },
+ "framing": {
+  "title": "Eight hurricanes in an Atlantic season: rare before 1995, more than one season in two since",
+  "subtitle": {
+   "html": "<b>2</b> seasons out of <b>24</b> from 1971 to 1994, <b>16</b> out of <b>30</b> from 1995 to 2024.",
+   "text": "2 seasons out of 24 from 1971 to 1994, 16 out of 30 from 1995 to 2024."
+  }
+ },
+ "variables": {
+  "unit": "hurricanes",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "20 dots stand for all the possible results: each one is 5% of the chances."
+  ],
+  "perimeter": "the storms that reached 64 knots, counted by season; the dots repeat past seasons, they are not a forecast"
+ },
+ "sources": [
+  {
+   "words": "National Hurricane Center (NOAA), HURDAT2, North Atlantic, 1851 to 2024, public domain",
+   "date": "2025",
+   "link": "https://www.nhc.noaa.gov/data/#hurdat",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "group",
+   "number of values",
+   "lowest",
+   "median",
+   "highest"
+  ],
+  "rows": [
+   [
+    "1971 to 1994",
+    "24",
+    "2",
+    "5",
+    "9"
+   ],
+   [
+    "1995 to 2024",
+    "30",
+    "2",
+    "8",
+    "15"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.dessin-288.svg",
+  "552": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.dessin-552.svg",
+  "600": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.dessin-600.svg",
+  "852": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.png",
+  "svg": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.svg",
+  "csv": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.csv",
+  "pdf": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.pdf",
+  "copy": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.copie.png",
+  "copyNight": "/chart-examples/ex-quantile-dots/f/ex-quantile-dots.copie-nuit.png"
+ }
+}

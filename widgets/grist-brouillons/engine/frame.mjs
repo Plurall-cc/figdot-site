@@ -8,12 +8,14 @@
 // theme token; every label comes from the collection's locale.
 import { textWidth, wrapRuns, wrapText, htmlToRuns } from "./text.mjs";
 import { familyFor } from "./theme-core.mjs";
-import { eyebrowStyle, markBox, markInk, markRuns, ruleInk, ruleStyleOf, titleStyle, titleSvg } from "./title.mjs";
-import { esc, n1, rect, line, attrs } from "./svg.mjs";
+import { eyebrowStyle, headShift, markBox, markInk, markRuns, ruleInk, ruleStyleOf, titleStyle, titleSvg } from "./title.mjs";
+import { esc, n1, rect, line, attrs, PLAIN_HAND } from "./svg.mjs";
 import { EN, upper } from "./locale.mjs";
 import { markSvg } from "./mark.mjs";
 import { areaColours, styler } from "./rendering.mjs";
 import { darkPaper } from "./color.mjs";
+import { commonLegend } from "./legend.mjs";
+import { roleColor } from "./emphasis.mjs";
 
 // What may go with the drawing. The drawing always stays. Two vocabularies name the same atoms:
 //  - the modules (`show`), the four of the contract and the two ends of the figure: cadrage, variables, legende, sources, link, badge;
@@ -169,7 +171,7 @@ export function ruleLine(result, locale = EN) {
 }
 
 function runsSvg(lines, x, y0, size, lead, fill, weights, family = null) {
-  return lines.map((runs, i) => `<text x="${n1(x)}" y="${n1(y0 + i * lead)}"${family ? ` font-family="${esc(family)}"` : ""} font-size="${size}" fill="${fill}">`
+  return lines.map((runs, i) => `<text x="${n1(Array.isArray(x) ? x[i] : x)}" y="${n1(y0 + i * lead)}"${family ? ` font-family="${esc(family)}"` : ""} font-size="${size}" fill="${fill}">`
     + runs.map(r => `<tspan font-weight="${r.bold ? weights.bold : weights.regular}"${r.fill ? ` fill="${r.fill}"` : ""}>${esc(r.text)}</tspan>`).join("")
     + `</text>`).join("");
 }
@@ -177,12 +179,12 @@ function runsSvg(lines, x, y0, size, lead, fill, weights, family = null) {
 // ---------- the blocks of a figure ----------
 // Each writes itself in a flow { x, y, inner, bits }: from x, over a width of inner, down from y. composeExport stacks them in one column; a sheet of a fixed
 // size (engine/lib/sheet.mjs) puts the same blocks elsewhere. The words are the same everywhere: they are written here only.
-export function blocksOf({ meta, result, drawings, theme, locale = EN, link = null, legendPosition = "bottom", eyebrow = null, marks = null, keys = null, has = () => true, licence = false }) {
+export function blocksOf({ meta, result, drawings, theme, locale = EN, link = null, legendPosition = "bottom", eyebrow = null, marks = null, keys = null, has = () => true, licence = false, seed }) {
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color, L = T.type.line_height;
   const X = T.frame.text, I = role => C[role];   // the inks of the frame's texts (composition.text)
   const typo = locale.typo, title = typo(meta.title);
   // how the charter renders areas and strokes (style.render), the same in the drawing and in its legend; nothing for a charter that says nothing
-  const ST = drawingStyler(T, meta, drawings);   // worked out only for a charter that renders
+  const ST = drawingStyler(T, meta, drawings, seed);   // worked out only for a charter that renders
   // the line of sources and the notes: in the design system's note typeface when it has one (a display face does not read at the smallest size)
   const NT = T.type.note?.family && T.type.note?.metrics ? { ...T, type: { ...T.type, metrics: T.type.note.metrics } } : T, noteFamily = NT === T ? null : T.type.note.family;
   const lineBlock = (F, lines, size, lead, fill, weights, x = F.x, family = null) => {
@@ -190,6 +192,19 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     F.bits.push(runsSvg(lines, x, F.y, size, lead, fill, weights, family));
     F.y += (lines.length - 1) * lead + (lead - size);
   };
+  // the common legend (legend.mjs): what it takes from the drawing (the colours that it carries, the sizes of its circles) and from the table (how
+  // many rows are in each class, the smallest value and the largest)
+  function common(F, card, legend, swatchAt, ends) {
+    const entries = legend.map(e => ({ ...e, label: typo(e.label) })), sizes = drawings.find(d => d.sizes)?.sizes, pair = drawings.find(d => d.pair)?.pair, title = card.title ?? drawings.find(d => d.legendTitle)?.legendTitle, svg = drawings.map(d => d.svg).join("").toLowerCase(), t = result.table, at = h => (h == null ? -1 : t?.headers.indexOf(h) ?? -1), v = at(card.measure), k = at(card.by);
+    const told = drawings.find(d => d.absent)?.absent?.map(typo), seen = e => { if (told) return !told.includes(typo(e.label)); const c = e.shape === "line" || e.shape === "arrow" ? e.stroke : e.shape === "box" ? e.fill : null; return typeof c !== "string" || !c.startsWith("#") || svg.includes(`"${c.toLowerCase()}"`); };
+    if (!entries.some(seen) && !sizes && !pair && !title && !card.lines) return;
+    const nums = v < 0 ? [] : t.rows.map(r => r[v]).filter(x => x !== "" && x != null).map(Number), short = x => Number(x.toPrecision(3));
+    swatchAt.box = (e, x, y, w, h) => { const inside = e.shape === "zone" ? [rect(x, y, w, h, { fill: e.fill }), ...Array.from({ length: Math.max(1, Math.floor(w / Math.min(w, h))) }, (_, i) => zoneMarks(x + i * Math.min(w, h), y, Math.min(w, h), e, T.stroke))].join("") : rect(x, y, w, h, { fill: e.fill, stroke: e.stroke || C.paper, "stroke-width": T.stroke.hairline }); return ST.swatch(inside); };
+    commonLegend(F, { T, card: { ...card, ...(title ? { title } : {}), ...(nums.length && nums.every(Number.isFinite) ? { span: [short(Math.min(...nums)), short(Math.max(...nums))] } : {}), counts: card.counts && k >= 0,
+      ...(k >= 0 && nums.length ? { holds: b => { const c = card.classes.map(typo); return t.rows.every(r => { const i = c.indexOf(typo(String(r[k]))), x = Number(r[v]); return i < 0 || r[v] === "" || r[v] == null || (x >= (b[i] ?? -Infinity) && x <= (b[i + 1] ?? Infinity)); }); } } : {}), counted: e => t.rows.filter(r => typo(String(r[k])) === e.label).length, lines: card.lines?.map(l => ({ ...l, ink: l.color ? roleColor(T, l.color) : null })) },
+      entries, drawn: seen, sizes, pair, ends, locale, swatchAt, keyed: F.keyed ?? ((i, words, room, draw) => draw()), ink: C.ink, muted: I(T.figure.text.secondary) });
+    F.y += legendPosition === "top" ? S.block : S.inline;
+  }
   const B = {
     style: ST,
     title(F) {
@@ -214,9 +229,10 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     sentence(F) {
       const sentLead = Math.round(Z.sentence * L.text);
       const sentence = wrapRuns(T, markRuns(htmlToRuns(result.subtitle.html), meta.sentence_marks, locale.typo), F.inner, Z.sentence, W);
+      const from = sentence.map(runs => F.x + headShift(T, F.inner, runs.reduce((a, r) => a + textWidth(T, r.text, Z.sentence, r.bold ? W.bold : W.regular), 0)));
       // les mots marqués (sentence_marks), derrière le texte
       sentence.forEach((runs, i) => {
-        let x = F.x; const base = F.y + Z.sentence + i * sentLead;
+        let x = from[i]; const base = F.y + Z.sentence + i * sentLead;
         for (const r of runs) {
           const w = textWidth(T, r.text, Z.sentence, r.bold ? W.bold : W.regular);
           if (r.mark && r.text.trim()) { const b = markBox(r.mark, base, Z.sentence); F.bits.push(rect(x, b.y, w, b.h, { fill: markInk(T, r.mark) })); }
@@ -226,7 +242,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       // le soulignement d'accent de la charte, sous les nombres en gras de la phrase (derrière le texte) ; une charte qui n'en déclare pas n'en dessine pas
       const u = T.data?.accent_underline;
       if (u) sentence.forEach((runs, i) => {
-        let x = F.x;
+        let x = from[i];
         for (const r of runs) {
           const w = textWidth(T, r.text, Z.sentence, r.bold ? W.bold : W.regular);
           if (r.bold && r.text.trim()) {
@@ -238,7 +254,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
           x += w;
         }
       });
-      lineBlock(F, sentence, Z.sentence, sentLead, I(X.sentence), W);
+      lineBlock(F, sentence, Z.sentence, sentLead, I(X.sentence), W, from);
       F.y += S.block;
     },
     drawings(F) {
@@ -254,7 +270,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
     // is drawn as a stroke across the swatch, for a boundary or a trace (with its casing, for a road);
     // a symbol is a locator-map badge: a disc of fill and its glyph.
     legend(F) {
-      const legend = legendOf(drawings); if (!legend.length) return;
+      const legend = legendOf(drawings), card = drawings.find(d => d.legendCard)?.legendCard; if (card?.hide || (!legend.length && !card)) return;
       const sw = S.swatch, gapAfter = S.inline / 2, gapItem = S.block;
       let lx = F.x;
       const lineH = Math.max(sw, Z.label) + S.inline;
@@ -267,7 +283,8 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       };
       // la case d'une entrée, à sa place
       const swatchAt = (e, x, y) => {
-          if (e.shape === "glyph") F.bits.push(e.glyphAt(x + sw / 2, y + sw / 2, sw));
+          if (e.shape === "dot") F.bits.push(`<circle cx="${n1(x + sw / 2)}" cy="${n1(y + sw / 2)}" r="${n1(sw / 3.5)}" fill="${e.fill}"/>`);
+          else if (e.shape === "glyph") F.bits.push(e.glyphAt(x + sw / 2, y + sw / 2, sw));
           else if (e.shape === "symbol") {
             // un pictogramme de carte de localisation : sa pastille, réduite à la taille de la case
             F.bits.push(`<circle ${attrs({ cx: n1(x + sw / 2), cy: n1(y + sw / 2), r: n1(sw / 2), fill: e.fill })}/>${e.glyphAt(x + sw / 2, y + sw / 2, sw / 18)}`);
@@ -279,20 +296,25 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
             F.bits.push(`<rect ${attrs({ x: n1(x - 2), y: n1(y), width: n1(sw + 4), height: n1(sw), rx: 2, fill: e.fill, stroke: e.stroke, "stroke-width": T.stroke.regular })}/>`, `<text x="${n1(x + sw / 2)}" y="${n1(y + sw * 0.78)}" font-size="${n1(sw * 0.7)}" font-weight="${W.bold}" fill="${e.stroke}" text-anchor="middle">${esc(e.text)}</text>`);
           } else if (e.shape === "zone") {
             // une zone : son fond, sa trame (hachures ou points) et son contour en tirets, à la taille de la case
-            F.bits.push(e.pencil ? ST.swatch(rect(x, y, sw, sw, { fill: e.fill, "data-pencil-lines": e.pencil })) : rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e, T.stroke), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3" })]));
+            F.bits.push(e.pencil ? ST.swatch(rect(x, y, sw, sw, { fill: e.fill, "data-pencil-lines": e.pencil })) : rect(x, y, sw, sw, { fill: e.fill }), zoneMarks(x, y, sw, e, T.stroke), ...(e.outline === false ? [] : [rect(x, y, sw, sw, { fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, "stroke-dasharray": e.dash ?? "4 3", ...(e.cap ? { "stroke-linecap": e.cap } : {}) })]));
           } else if (e.shape === "arrow") {
             // un itinéraire ou un flux : le trait et sa pointe
             const w = e.width ?? T.stroke.strong, ew = e.swW ?? sw;
             F.bits.push(line(x, y + sw / 2, x + ew - 4 - w, y + sw / 2, { stroke: e.stroke, "stroke-width": w, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) }), `<path d="M${n1(x + ew)} ${n1(y + sw / 2)}L${n1(x + ew - 5 - w)} ${n1(y + sw / 2 - 3 - w / 2)}L${n1(x + ew - 5 - w)} ${n1(y + sw / 2 + 3 + w / 2)}Z" fill="${e.stroke}"/>`);
+          } else if (e.shape === "open_arrow") {
+            // another kind of movement: a thin stroke and an open head
+            const y0 = y + sw / 2, x1 = x + (e.swW ?? sw), r = sw * 0.42;
+            F.bits.push(`<path ${attrs({ d: `M${n1(x)} ${n1(y0)}H${n1(x1)}M${n1(x1 - r)} ${n1(y0 - r * 0.8)}L${n1(x1)} ${n1(y0)}L${n1(x1 - r)} ${n1(y0 + r * 0.8)}`, fill: "none", stroke: e.stroke, "stroke-width": T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}), "stroke-linecap": "round", "stroke-linejoin": "round" })}/>`);
           } else if (e.shape === "line") {
             if (!e.stroke) throw new Error(`legend "${e.label}": a line needs a stroke colour`);
             // une route cernée : le trait du bord, plus large, d'abord
             if (e.casing) F.bits.push(line(x, y + sw / 2, x + sw, y + sw / 2, { stroke: e.casing, "stroke-width": (e.width ?? T.stroke.strong) + T.stroke.strong }));
-            F.bits.push(ST.swatch(line(x, y + sw / 2, x + sw, y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}) })));
+            F.bits.push(ST.swatch(line(x, y + sw / 2, x + (e.swW ?? sw), y + sw / 2, { stroke: e.stroke, "stroke-width": e.width ?? T.stroke.strong, ...(e.dash ? { "stroke-dasharray": e.dash } : {}), ...(e.cap ? { "stroke-linecap": e.cap } : {}) })));
           } else {
-            F.bits.push(ST.swatch(rect(x, y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular })));
+            F.bits.push(ST.swatch(rect(x, y, sw, sw, { fill: e.fill, stroke: e.stroke || (e.fill === C.paper ? I(T.figure.text.secondary) : e.fill), "stroke-width": T.stroke.regular }), true));
           }
       };
+      if (card) { common(F, card, legend, swatchAt, ends); return; }
       // une légende structurée (des entrées avec « group ») : des blocs titrés, côte à côte quand ils tiennent, une phrase par signe
       if (legend.some(e => e.group)) {
         const groups = [...new Set(legend.map(e => e.group ?? ""))], cols = Math.max(1, Math.min(groups.length, Math.floor((F.inner + S.block) / 210))), colW = (F.inner - (cols - 1) * S.block) / cols, lead = Math.round(Z.label * L.text);
@@ -387,8 +409,18 @@ export function styledDrawing(T, meta, drawing, seed) {
   const grain = size("width") && size("height") ? ST.grain(size("width"), size("height")) : "";   // before the patterns are written out: the grain is one of them
   return head ? head + ST.defs() + grain + body.slice(head.length) : body;
 }
+// the common legend on its own, as a page shows it with its drawing: { svg, height, entries }, or null for a figure that has none; `keyed`: what wraps
+// each entry that a reader can point at
+export function legendAlone({ meta, result, drawing, theme: T, locale, legendPosition, seed, target }) {
+  if (!drawing.legendCard || drawing.legendCard.hide) return null;
+  const B = blocksOf({ meta, result, drawings: [drawing], theme: T, locale, legendPosition, seed }), F = { x: 0, y: 0, inner: drawing.width, bits: [] }, entries = legendOf([drawing]).map(e => ({ ...e, label: locale.typo(e.label) }));
+  F.keyed = (i, words, r, draw) => { if (i == null) return draw(); F.bits.push(`<g class="fd-lk" data-lk="${i}" tabindex="0" role="img" aria-label="${esc(words)}">`); draw(); F.bits.push(rect(r.x - 1, r.y - 1, r.w + 2, r.h + 2, { class: "fd-lh", fill: "none" }), "</g>"); };
+  B.legend(F); if (!F.bits.length) return null;
+  return { entries, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${n1(drawing.width)}" height="${n1(F.y)}" viewBox="0 0 ${n1(drawing.width)} ${n1(F.y)}" font-family="${esc(familyFor(T, target))}">${B.style.plain ? "" : B.style.defs()}${F.bits.join("")}</svg>` };
+}
 // how a charter renders the areas and strokes of drawings (style.render): the colours told apart are those of the drawings and of their legend
-export const drawingStyler = (T, meta, drawings, seed = meta.slug ?? meta.title ?? "") => styler(T, { seed, colours: () => areaColours([...drawings.map(d => d.svg), ...legendOf(drawings).filter(e => e.shape === "box" && e.fill).map(e => `<rect fill="${e.fill}"/>`)]) });   // worked out only for a charter that renders
+export const drawingStyler = (T, meta, drawings, seed = meta.slug ?? meta.title ?? "") => (styler ?? (() => PLAIN_HAND))(T, {   // (a page loads the rendering styles only with a design system that has one)
+   seed, colours: () => areaColours([...drawings.map(d => d.svg), ...legendOf(drawings).filter(e => e.shape === "box" && e.fill).map(e => `<rect fill="${e.fill}"/>`)]) });   // worked out only for a charter that renders
 export const legendOf = drawings => drawings.flatMap(d => d.legend || []).map(e => (Array.isArray(e) ? { label: e[0], fill: e[1], stroke: e[2], shape: "box" } : { shape: "box", ...e }));
 // what a screen reader says of an image: its title and its sentence, then the line of the rule
 // ce que la figure déclare en plus de sa forme (les mots du titre liés à une série, les annotations, les repères), en phrases : `said`
@@ -427,7 +459,7 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
   if (has("sentence")) B.sentence(F);
   // la légende au-dessus du dessin quand la figure ou sa collection le déclarent (legendPosition « top »), sinon au-dessous
   if (legendPosition !== "top") B.drawings(F);
-  if (has("legend")) B.legend(F);
+  if (has("legend")) { const y = F.y; B.legend(F); if (F.y > y) drawings[0].legendAt = [pad, y, inner, F.y - y]; }   // where a click opens its settings, in the editor
   if (legendPosition === "top") B.drawings(F);
   const home = place === "bottom-right", corner = home && showLink && !showBadge, words = (G, w) => { B.line(G, w); if (has("notes")) B.notes(G, w); };
   if ((home && !corner) || place === "bottom-left") logoAtFoot(F, { T, lg, left: !home, words }); else words(F, inner);

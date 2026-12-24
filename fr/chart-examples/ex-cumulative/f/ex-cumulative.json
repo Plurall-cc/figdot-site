@@ -1,0 +1,111 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "38",
+  "slug": "ex-cumulative"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-cumulative/",
+  "embed": "/fr/chart-examples/embed/ex-cumulative/"
+ },
+ "framing": {
+  "title": "Les régions où un actif sur dix cherche un emploi sont passées de courantes à rares en Europe",
+  "subtitle": {
+   "html": "Sous 10 % de personnes cherchant un emploi : <b>57</b> % des régions en 2013, <b>90</b> % en 2025.",
+   "text": "Sous 10 % de personnes cherchant un emploi : 57 % des régions en 2013, 90 % en 2025."
+  }
+ },
+ "variables": {
+  "unit": "%",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "2013, n = 231",
+    "fill": "#2457A6"
+   },
+   {
+    "label": "2025, n = 231",
+    "fill": "#EE6677"
+   }
+  ],
+  "notes": [
+   "À chaque valeur, la part du groupe à cette valeur ou en dessous ; sans lissage."
+  ],
+  "perimeter": "les {n} régions NUTS 2 de l’Union européenne qui ont le même code et un taux les deux années ; chaque région compte autant"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, lfst_r_lfu3rt (chômage, 15 à 74 ans, par région NUTS 2), 2013 et 2025, CC BY 4.0",
+   "date": "2025",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "groupe",
+   "nombre de valeurs",
+   "la plus basse",
+   "médiane",
+   "la plus haute"
+  ],
+  "rows": [
+   [
+    "2013",
+    "231",
+    "2,5",
+    "9,4",
+    "36,2"
+   ],
+   [
+    "2025",
+    "231",
+    "1,5",
+    "5,1",
+    "24,9"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.png",
+  "svg": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.svg",
+  "csv": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.csv",
+  "pdf": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.pdf",
+  "copy": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.copie.png",
+  "copyNight": "/fr/chart-examples/ex-cumulative/f/ex-cumulative.copie-nuit.png"
+ }
+}

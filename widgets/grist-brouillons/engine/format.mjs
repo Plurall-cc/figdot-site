@@ -22,7 +22,7 @@ export function makeFormat(locale = EN) {
   // (figure.json "precision": { "<measure>": decimals }, passed as { precision }). A measure the figure does
   // not declare is an error, never a guess.
   function fillTemplate(tpl, vals, { bold = false, precision = null } = {}) {
-    const out = String(tpl ?? "").replace(/\{(\w+)(?::(?:\.(\d)|@(\w+)))?\}/g, (m, k, dec, measure) => {
+    const out = String(tpl ?? "").replace(/\{(\w+)(?::(?:\.(\d{1,2})|@(\w+)))?\}/g, (m, k, dec, measure) => {
       if (!(k in vals)) return m;
       const v = vals[k];
       if (measure != null) {
@@ -34,7 +34,7 @@ export function makeFormat(locale = EN) {
       const s = fmtN(v, { decimals: dec == null ? undefined : Number(dec) });
       return bold && typeof v !== "string" ? `<b>${s}</b>` : s;
     });
-    if (/\{\w+(?::(?:\.\d|@\w+))?\}/.test(out)) throw new Error(`a placeholder was not filled in: ${tpl}`);
+    if (/\{\w+(?::(?:\.\d{1,2}|@\w+))?\}/.test(out)) throw new Error(`a placeholder was not filled in: ${tpl}`);
     return out;
   }
 

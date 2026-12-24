@@ -1,0 +1,137 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "37",
+  "slug": "ex-ridgeline"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-23",
+  "updated": "2026-12-23"
+ },
+ "address": {
+  "page": "/fr/chart-examples/ex-ridgeline/",
+  "embed": "/fr/chart-examples/embed/ex-ridgeline/"
+ },
+ "framing": {
+  "title": "Aucune région d’Italie, de Pologne ou d’Espagne n’a autant d’enfants par femme que la région française du milieu",
+  "subtitle": {
+   "html": "En 2024, la région du milieu en France comptait <b>1,56</b> enfant par femme ; la plus haute d’Italie, <b>1,51</b>, de Pologne, <b>1,44</b>, d’Espagne, <b>1,43</b>.",
+   "text": "En 2024, la région du milieu en France comptait 1,56 enfant par femme ; la plus haute d’Italie, 1,51, de Pologne, 1,44, d’Espagne, 1,43."
+  }
+ },
+ "variables": {
+  "unit": "enfants par femme",
+  "option": null,
+  "options": []
+ },
+ "legend": {
+  "entries": [],
+  "notes": [
+   "Noyau gaussien, fenêtre de Silverman ; chaque courbe s’arrête à sa plus petite et à sa plus grande valeur. Plus la courbe est haute, plus il y a de valeurs. Trait : médiane."
+  ],
+  "perimeter": "les régions NUTS 3 de sept pays de l’Union européenne qui en comptent 40 ou plus ; la France sans ses départements d’outre-mer ; chaque région compte autant"
+ },
+ "sources": [
+  {
+   "words": "Eurostat, demo_r_find3 (indicateur conjoncturel de fécondité, par région NUTS 3), 2024, CC BY 4.0",
+   "date": "2024",
+   "link": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_find3/default/table",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "groupe",
+   "nombre de valeurs",
+   "la plus basse",
+   "médiane",
+   "la plus haute"
+  ],
+  "rows": [
+   [
+    "France",
+    "96",
+    "1,18",
+    "1,56",
+    "1,99"
+   ],
+   [
+    "Allemagne",
+    "400",
+    "0,97",
+    "1,44",
+    "2,06"
+   ],
+   [
+    "Roumanie",
+    "42",
+    "1,09",
+    "1,38",
+    "1,81"
+   ],
+   [
+    "Grèce",
+    "52",
+    "0,82",
+    "1,33",
+    "1,95"
+   ],
+   [
+    "Italie",
+    "107",
+    "0,84",
+    "1,16",
+    "1,51"
+   ],
+   [
+    "Pologne",
+    "73",
+    "0,93",
+    "1,14",
+    "1,44"
+   ],
+   [
+    "Espagne",
+    "59",
+    "0,76",
+    "1,12",
+    "1,43"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.dessin-288.svg",
+  "552": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.dessin-552.svg",
+  "600": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.dessin-600.svg",
+  "852": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.png",
+  "svg": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.svg",
+  "csv": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.csv",
+  "pdf": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.pdf",
+  "copy": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.copie.png",
+  "copyNight": "/fr/chart-examples/ex-ridgeline/f/ex-ridgeline.copie-nuit.png"
+ }
+}

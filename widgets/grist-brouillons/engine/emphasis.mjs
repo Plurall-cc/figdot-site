@@ -11,14 +11,14 @@
 // { side_of: "above" | "below" } (le côté de la droite de repère). La forme dit ce qu'est chaque élément (son libellé, ses valeurs, sa classe,
 // son côté) ; ici, rien ne se dessine : on décide seulement de ce que chaque élément devient.
 import { contrast, mix } from "./color.mjs";
+import { kindsWith, OFFERS } from "./layers.mjs";
 
 export const OTHERS = [15, 25, 40];
 export const POINTS_MAX = 12;
 export const EMPHASIS_KEYS = ["highlight", "colors", "points"];
-export const EMPHASIS_FORMS = ["scatter", "bars", "slope", "timeseries", "grouped", "stacked", "pie", "waffle", "treemap", "sunburst", "seats", "range", "interval", "bullet",
-  "arrow", "multiples", "box", "violin", "circle_grid", "map", "symbol_map", "dorling", "squares_map"];
+export const EMPHASIS_FORMS = kindsWith("emphasize");
 // les formes où la couleur porte une valeur : une couleur déclarée y ferait mentir la figure ; la mise en valeur y est un contour et un nom
-export const VALUE_COLOUR_FORMS = ["map", "tile_map", "matrix", "calendar", "histogram", "waterfall"];
+export const VALUE_COLOUR_FORMS = Object.keys(OFFERS).filter(f => OFFERS[f].value);
 
 // la couleur d'un rôle de la charte : un rôle des données (data.<rôle>), ou un rang de la palette catégorielle (palette.<n>, à partir de 1)
 export function roleColor(T, role) {

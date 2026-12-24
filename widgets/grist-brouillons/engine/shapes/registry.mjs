@@ -35,7 +35,7 @@ export const BARS = {
     classes: { type: "object" },
     mark: { type: "object", properties: { at: { type: "number" }, label: { type: "string" }, style: { enum: ["dashed", "solid"] } } },
     axis: { type: "object", additionalProperties: false, properties: { domain: { type: "array", minItems: 2, maxItems: 2, items: { type: "number" } }, ticks: { type: "array", items: { type: "number" } }, title: { type: "string" } } },
-    tail_header: { type: "string" },
+    tail_header: { type: "string" }, full_line: { type: "number", exclusiveMinimum: 0 },
     // une seconde colonne de nombres, d'une autre nature que la barre ; jamais dessinée
     extra: { type: "object", required: ["header"], additionalProperties: false, properties: { header: { type: "string", minLength: 1 }, unit: { type: "string", minLength: 1 }, decimals: { type: "number", minimum: 0, maximum: 6 } } },
   } },

@@ -11,6 +11,8 @@ import { BASE } from "./shapes/registry.mjs";
 import { schemaErrors } from "./profile-check.mjs";
 import { composeExport } from "./frame.mjs";
 import { decorate, ACCENT_SERIES_MAX, ACCENT_LINE_FORMS } from "./annotate.mjs";
+import { workOut } from "./worked.mjs";
+import { kindsWith } from "./layers.mjs";
 import { EN } from "./locale.mjs";
 export { composeExport };
 
@@ -216,17 +218,20 @@ export function drawSpec(name, encoded, spec0, T, { width, target, locale, palet
   if (emphasize != null && !EMPHASIS_FORMS.includes(spec.kind)) throw new Error(`${name}: highlight, colors and points are drawn by ${EMPHASIS_FORMS.join(", ")}; the ${spec.kind} shape does not take them yet`);
   if (emphasize?.colors?.length && VALUE_COLOUR_FORMS.includes(spec.kind)) throw new Error(`${name}: in a ${spec.kind}, colour carries the values: a colour of its own would change what an element says; put it forward with highlight, which draws its outline and its name`);
   if (emphasize != null && (["locator_map", "flow_map"].includes(spec.kind) || (spec.kind === "symbol_map" && (spec.background || encoded?.places)))) throw new Error(`${name}: a locator map puts a place forward by its pictogram and its callout, not with highlight, colors or points`);
-  if (emphasize?.points && !["scatter", "slope"].includes(spec.kind)) throw new Error(`${name}: points are drawn larger or ringed in a scatter plot or a slope; in a ${spec.kind}, put the element forward with highlight`);
+  if (emphasize?.points && !kindsWith("points").includes(spec.kind)) throw new Error(`${name}: points are drawn larger or ringed where each row is a point (${kindsWith("points").join(", ")}); in a ${spec.kind}, put the element forward with highlight`);
   if (emphasize?.colors) for (const c of emphasize.colors) checkRole(T, c.role, `${name}: colors`);
   const E = emphasize ?? undefined;
-  let d = shape.draw(encoded, sp, T, { width, target, locale, emphasize: E });
+  // a moving average or a trend drawn over a series: the series steps back, so that both are read
+  const worked = marks?.some(m => m.type === "average"), soft = worked && marks.some(m => m.of === "trend" || m.over) ? { soft: true } : {};
+  let d = shape.draw(encoded, sp, T, { width, target, locale, emphasize: E, ...soft });
   // colours that alone tell marks apart, and that a vision confuses: the shape draws again with its recourse (direct labels), or says it has none
   const pairs = confusable(d.colours);
-  if (pairs.length) d = shape.direct ? { ...shape.draw(encoded, sp, T, { width, target, locale, direct: true, emphasize: E }), cvd: { pairs, fallback: "direct labels" } } : { ...d, cvd: { pairs, fallback: null } };
+  if (pairs.length) d = shape.direct ? { ...shape.draw(encoded, sp, T, { width, target, locale, direct: true, emphasize: E, ...soft }), cvd: { pairs, fallback: "direct labels" } } : { ...d, cvd: { pairs, fallback: null } };
   // readability: on a chart of lines, two series at most stand forward; more is said to the editor (the figure is drawn as declared)
   const lit = E?.highlight?.select?.rows?.length ?? 0;
   if (ACCENT_LINE_FORMS.includes(spec.kind) && lit > ACCENT_SERIES_MAX) d = { ...d, readability: [...(d.readability || []), { rule: "accent", n: lit, max: ACCENT_SERIES_MAX }] };
   if (annotations == null && marks == null && scale_ends == null && circles == null) return d;
   if (spec.kind === "swarm" && marks != null) throw new Error(`${name}: the swarm draws no mark: no case has asked for one yet; say the threshold in a note`);
-  return decorate(d, { annotations, marks, scaleEnds: scale_ends, circles }, T, { locale: locale ?? EN, name, editor: target === "internal" });
+  let shown = marks; if (worked) [shown, d] = workOut(d, encoded, spec, marks, { locale: locale ?? EN, name });
+  return decorate(d, { annotations, marks: shown, scaleEnds: scale_ends, circles }, T, { locale: locale ?? EN, name, editor: target === "internal" });
 }

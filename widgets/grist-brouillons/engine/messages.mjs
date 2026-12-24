@@ -11,6 +11,8 @@ export const LANGS = ["en", "fr"];
 const num = (x, lang, d = 2) => (typeof x === "number" ? x.toFixed(d) : String(x)).replace(".", lang === "fr" ? "," : ".");
 export const fmtNum = (x, lang = "fr", d = 2) => num(x, lang, d);
 
+// what a page never says: the server has checked the design system before the page draws with it (engine/browser/pack.mjs)
+// [server only
 const fr = {
   // ---- dérivation (derive.mjs)
   "derive.ramp_none_visible": p => `aucune marche de la rampe n'est visible sur le papier (${p.list}) : une marche ${p.first} (${p.ratio}:1) est dérivée vers l'encre`,
@@ -101,6 +103,7 @@ const fr = {
   "render.opacity": "rendu : fill.opacity vaut {v} ; il faut deux nombres de 0,35 à 1, le plus petit d'abord",
   "render.cartouche": "rendu : ornament.cartouche est vrai ou faux",
   "render.acacia": "rendu : ornament.acacia est vrai ou faux",
+  "render.outline_faint": "rendu : le contour ({color}) ne fait que {ratio}:1 sur le papier, il faut {need}:1 : prendre une encre plus foncée (outline.ink)",
   "render.grain_seen": "rendu : le grain du papier se voit trop ({ratio}:1 sur le papier, 1,6:1 au plus) ; il pourrait se lire comme une classe : baissez paper.opacity",
   "render.grain_like": "rendu : un grain « {grain} » sous des aplats « {fill} » ressemble à une trame de classe ; prenez un autre grain, ou aucun",
   "render.faint": "rendu : en lavis, la mise en avant ({color}) n'est plus qu'à {ratio}:1 sur le papier ; il faut {need}:1 : montez la plus petite opacité (fill.opacity)",
@@ -220,6 +223,7 @@ const en = {
   "render.opacity": "rendering: fill.opacity is {v}; two numbers from 0.35 to 1 are needed, the lower first",
   "render.cartouche": "rendering: ornament.cartouche is true or false",
   "render.acacia": "rendering: ornament.acacia is true or false",
+  "render.outline_faint": "rendering: the outline ({color}) is only {ratio}:1 on the paper; {need}:1 is needed: take a darker ink (outline.ink)",
   "render.grain_seen": "rendering: the grain of the paper shows too much ({ratio}:1 on the paper, 1.6:1 at most); it could be read as a class: lower paper.opacity",
   "render.grain_like": "rendering: a « {grain} » grain under « {fill} » areas looks like the pattern of a class; choose another grain, or none",
   "render.faint": "rendering: in a wash, the highlight ({color}) is only {ratio}:1 on the paper; {need}:1 is needed: raise the lowest opacity (fill.opacity)",
@@ -255,9 +259,11 @@ const en = {
 };
 
 export const MESSAGES = { fr, en };
+// server only]
 
 // msg("en", "check.ramp_short", { n: 3, need: 5 }) ; une clé inconnue est une erreur, jamais un texte vide
 export function msg(lang, key, p = {}) {
+  if (!MESSAGES) return key;
   const t = MESSAGES[lang] || MESSAGES.fr;
   const e = t[key];
   if (e === undefined) throw new Error(`message inconnu : ${key}`);

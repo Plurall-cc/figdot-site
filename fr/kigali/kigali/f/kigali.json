@@ -40,48 +40,48 @@
   "entries": [
    {
     "label": "Hôtel",
-    "shape": "symbol",
     "symbol": "hotel",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-6 -4V5M-6 2H6V5M-2 -1H5A1 1 0 0 1 6 0V2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path  d=\"M-2 -1A1.6 1.6 0 1 1 -5.2 -1A1.6 1.6 0 1 1 -2 -1Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
     "fill": "#111111",
     "stroke": "#FFFFFF"
    },
    {
     "label": "Musée",
-    "shape": "symbol",
     "symbol": "museum",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-6 -2L0 -5.5L6 -2ZM-4 -1V4M0 -1V4M4 -1V4M-6 5H6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#111111",
     "stroke": "#FFFFFF"
    },
    {
     "label": "Monument",
-    "shape": "symbol",
     "symbol": "monument",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-1.5 -6H1.5L2.5 3H-2.5ZM-4 3.5H4V6H-4Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
     "fill": "#111111",
     "stroke": "#FFFFFF"
    },
    {
     "label": "Aéroport",
-    "shape": "symbol",
     "symbol": "airport",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-0.8 -6H0.8V-1.5L6 1.5V3L0.8 1V4L2.5 5.3V6.5L0 5.8L-2.5 6.5V5.3L-0.8 4V1L-6 3V1.5L-0.8 -1.5Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
     "fill": "#111111",
     "stroke": "#FFFFFF"
    },
    {
     "label": "Marché",
-    "shape": "symbol",
     "symbol": "market",
+    "shape": "symbol",
     "glyph": "<path  d=\"M-6 -1L-4 -5H4L6 -1ZM-5 -1V5H5V-1M-2 5V1H2V5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
     "fill": "#111111",
     "stroke": "#FFFFFF"
    },
    {
     "label": "Sommet",
-    "shape": "symbol",
     "symbol": "peak",
+    "shape": "symbol",
     "glyph": "<path  d=\"M0 -5L6 5H-6Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\"/>",
     "fill": "#111111",
     "stroke": "#FFFFFF"
