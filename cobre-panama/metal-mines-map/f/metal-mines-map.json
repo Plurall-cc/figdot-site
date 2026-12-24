@@ -32,7 +32,7 @@
   }
  },
  "variables": {
-  "unit": "places",
+  "unit": null,
   "option": null,
   "options": []
  },
@@ -80,10 +80,6 @@
    }
   ],
   "notes": [
-   "2 symbols were moved slightly so as not to overlap.",
-   "Outlines: The World Bank, World Bank Official Boundaries, CC BY 4.0."
-  ],
-  "essential": [
    "2 symbols were moved slightly so as not to overlap.",
    "Outlines: The World Bank, World Bank Official Boundaries, CC BY 4.0."
   ],

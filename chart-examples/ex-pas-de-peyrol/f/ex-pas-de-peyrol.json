@@ -32,7 +32,7 @@
   }
  },
  "variables": {
-  "unit": "places",
+  "unit": null,
   "option": null,
   "options": []
  },
@@ -52,7 +52,8 @@
     "move": true,
     "sign": "line",
     "label": "In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t",
-    "shape": "line",
+    "shape": "arrow",
+    "swW": 30,
     "stroke": "#2457A6",
     "casing": "#FFFFFF",
     "width": 4.5,
@@ -95,32 +96,26 @@
    {
     "label": "Rough ground (relief)",
     "shape": "glyph",
-    "fill": "#1F3E6D",
+    "fill": "#383838",
     "group": "Base map"
    },
    {
     "label": "Summit, with its height",
     "shape": "glyph",
-    "fill": "#1F3E6D",
+    "fill": "#383838",
     "group": "Base map"
    },
    {
-    "label": "Contour line, every 100 m",
+    "label": "Contour line, every 200 m",
     "shape": "line",
-    "stroke": "#8495B0",
+    "stroke": "#909090",
     "width": 1,
     "group": "Base map"
    }
   ],
   "notes": [
-   "3 symbols were moved slightly so as not to overlap.",
-   "Zones are data: they go with the download, with their source and date.",
-   "Zones and their sources: In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t: Grand Site Puy Mary, as of 6 May 2022.",
-   "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
-   "Outlines simplified and smoothed for legibility: the shapes are not exact."
-  ],
-  "essential": [
-   "3 symbols were moved slightly so as not to overlap.",
+   "At this size, only the main lines of the ground are drawn.",
+   "4 symbols were moved slightly so as not to overlap.",
    "Zones are data: they go with the download, with their source and date.",
    "Zones and their sources: In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t: Grand Site Puy Mary, as of 6 May 2022.",
    "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",

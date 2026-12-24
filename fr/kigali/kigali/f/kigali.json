@@ -89,8 +89,8 @@
    {
     "label": "Route principale",
     "shape": "line",
-    "stroke": "#9AB3D9",
-    "casing": "#5E6C81",
+    "stroke": "#A5A5A5",
+    "casing": "#656565",
     "width": 6
    },
    {
@@ -116,19 +116,15 @@
     "width": 2.4
    },
    {
-    "label": "Courbe de niveau, tous les 50 m",
+    "label": "Courbe de niveau, tous les 100 m",
     "shape": "line",
-    "stroke": "#8495B0",
+    "stroke": "#909090",
     "width": 1
    }
   ],
   "notes": [
    "À cette échelle, les sentiers sont omis.",
-   "3 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
-   "Fond et lieux : © les contributeurs d’OpenStreetMap, ODbL, données du 16 déc. 2026."
-  ],
-  "essential": [
-   "À cette échelle, les sentiers sont omis.",
+   "À cette taille, seules les grandes lignes du fond sont dessinées.",
    "3 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
    "Fond et lieux : © les contributeurs d’OpenStreetMap, ODbL, données du 16 déc. 2026."
   ],

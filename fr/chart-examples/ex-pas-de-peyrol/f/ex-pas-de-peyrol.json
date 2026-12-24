@@ -32,7 +32,7 @@
   }
  },
  "variables": {
-  "unit": "lieux",
+  "unit": null,
   "option": null,
   "options": []
  },
@@ -52,7 +52,8 @@
     "move": true,
     "sign": "line",
     "label": "Le matin, de minuit à 12 h 15 : sens imposé aux camping-cars, cars et camions de moins de 9 t",
-    "shape": "line",
+    "shape": "arrow",
+    "swW": 30,
     "stroke": "#2457A6",
     "casing": "#FFFFFF",
     "width": 4.5,
@@ -95,32 +96,26 @@
    {
     "label": "Terrain accidenté (relief)",
     "shape": "glyph",
-    "fill": "#1F3E6D",
+    "fill": "#383838",
     "group": "Fond de carte"
    },
    {
     "label": "Sommet, et son altitude",
     "shape": "glyph",
-    "fill": "#1F3E6D",
+    "fill": "#383838",
     "group": "Fond de carte"
    },
    {
-    "label": "Courbe de niveau, tous les 100 m",
+    "label": "Courbe de niveau, tous les 200 m",
     "shape": "line",
-    "stroke": "#8495B0",
+    "stroke": "#909090",
     "width": 1,
     "group": "Fond de carte"
    }
   ],
   "notes": [
-   "3 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
-   "Les zones sont des données : elles partent avec le téléchargement, avec leur source et leur date.",
-   "Les zones et leurs sources : Le matin, de minuit à 12 h 15 : sens imposé aux camping-cars, cars et camions de moins de 9 t : Grand Site Puy Mary, situation au 6 mai 2022.",
-   "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
-   "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
-  ],
-  "essential": [
-   "3 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
+   "À cette taille, seules les grandes lignes du fond sont dessinées.",
+   "4 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
    "Les zones sont des données : elles partent avec le téléchargement, avec leur source et leur date.",
    "Les zones et leurs sources : Le matin, de minuit à 12 h 15 : sens imposé aux camping-cars, cars et camions de moins de 9 t : Grand Site Puy Mary, situation au 6 mai 2022.",
    "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",

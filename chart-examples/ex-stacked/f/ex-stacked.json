@@ -59,9 +59,6 @@
    "14 segments too narrow for their label: Cyprus, Goat’s milk: 1%; Italy, Goat’s milk: 1%; Bulgaria, Goat’s milk: 1%; Bulgaria, Buffalo or mixed: 3%; France, Ewe’s milk: 3%; France, Buffalo or mixed: 1%; Romania, Ewe’s milk: 3%; Romania, Goat’s milk: 2%; Romania, Buffalo or mixed: 3%; Belgium, Ewe’s milk: 0%; Norway, Goat’s milk: 0%; Türkiye, Ewe’s milk: 0%; Türkiye, Goat’s milk: 0%; Türkiye, Buffalo or mixed: 2%.",
    "Shares are rounded: those of a bar may not add up to exactly 100%."
   ],
-  "essential": [
-   "14 segments too narrow for their label: Cyprus, Goat’s milk: 1%; Italy, Goat’s milk: 1%; Bulgaria, Goat’s milk: 1%; Bulgaria, Buffalo or mixed: 3%; France, Ewe’s milk: 3%; France, Buffalo or mixed: 1%; Romania, Ewe’s milk: 3%; Romania, Goat’s milk: 2%; Romania, Buffalo or mixed: 3%; Belgium, Ewe’s milk: 0%; Norway, Goat’s milk: 0%; Türkiye, Ewe’s milk: 0%; Türkiye, Goat’s milk: 0%; Türkiye, Buffalo or mixed: 2%."
-  ],
   "perimeter": "countries reporting cheese by milk to Eurostat, 2024"
  },
  "sources": [

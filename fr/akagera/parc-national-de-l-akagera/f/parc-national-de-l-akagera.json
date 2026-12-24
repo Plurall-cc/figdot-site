@@ -83,19 +83,19 @@
    {
     "label": "Piste principale",
     "shape": "line",
-    "stroke": "#1F3E6D",
+    "stroke": "#383838",
     "width": 1.8,
     "casing": "#F4F4F4"
    },
    {
     "label": "Terrain accidenté (relief)",
     "shape": "glyph",
-    "fill": "#1F3E6D"
+    "fill": "#383838"
    },
    {
     "label": "Piste",
     "shape": "line",
-    "stroke": "#1F3E6D",
+    "stroke": "#383838",
     "width": 1.1,
     "dash": "4 3"
    },
@@ -121,12 +121,6 @@
    }
   ],
   "notes": [
-   "Les zones sont des données : elles partent avec le téléchargement, avec leur source et leur date.",
-   "© les contributeurs d’OpenStreetMap, ODbL, données du 14 déc. 2026 – 15 déc. 2026.",
-   "Contours : The World Bank, World Bank Official Boundaries, Economy.",
-   "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
-  ],
-  "essential": [
    "Les zones sont des données : elles partent avec le téléchargement, avec leur source et leur date.",
    "© les contributeurs d’OpenStreetMap, ODbL, données du 14 déc. 2026 – 15 déc. 2026.",
    "Contours : The World Bank, World Bank Official Boundaries, Economy.",

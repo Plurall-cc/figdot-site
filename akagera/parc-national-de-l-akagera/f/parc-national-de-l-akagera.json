@@ -83,19 +83,19 @@
    {
     "label": "Main track",
     "shape": "line",
-    "stroke": "#1F3E6D",
+    "stroke": "#383838",
     "width": 1.8,
     "casing": "#F4F4F4"
    },
    {
     "label": "Rough ground (relief)",
     "shape": "glyph",
-    "fill": "#1F3E6D"
+    "fill": "#383838"
    },
    {
     "label": "Track",
     "shape": "line",
-    "stroke": "#1F3E6D",
+    "stroke": "#383838",
     "width": 1.1,
     "dash": "4 3"
    },
@@ -121,12 +121,6 @@
    }
   ],
   "notes": [
-   "Zones are data: they go with the download, with their source and date.",
-   "© OpenStreetMap contributors, ODbL, data of 14 Dec 2026 – 15 Dec 2026.",
-   "Outlines: The World Bank, World Bank Official Boundaries, Economy.",
-   "Outlines simplified and smoothed for legibility: the shapes are not exact."
-  ],
-  "essential": [
    "Zones are data: they go with the download, with their source and date.",
    "© OpenStreetMap contributors, ODbL, data of 14 Dec 2026 – 15 Dec 2026.",
    "Outlines: The World Bank, World Bank Official Boundaries, Economy.",

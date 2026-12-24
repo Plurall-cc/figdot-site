@@ -32,7 +32,7 @@
   }
  },
  "variables": {
-  "unit": "lieux",
+  "unit": null,
   "option": null,
   "options": []
  },
@@ -144,10 +144,6 @@
    }
   ],
   "notes": [
-   "2 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
-   "Fond et lieux : © les contributeurs d’OpenStreetMap, ODbL, données du 9 déc. 2026."
-  ],
-  "essential": [
    "2 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
    "Fond et lieux : © les contributeurs d’OpenStreetMap, ODbL, données du 9 déc. 2026."
   ],

@@ -132,23 +132,25 @@ export function shortLicence(text) {
 // the boundaries a map is drawn on: which division, of when, whose, under what licence. « regions, Dec 2021 – Dec 2024, Central Statistics Agency,
 // via OCHA, CC BY-IGO »
 export function boundariesLine(s, locale = EN) {
-  const b = s.boundaries, L = locale.labels, month = d => { const m = /^(\d{4})-(\d{2})/.exec(d ?? ""); return m ? `${locale.monthsShort[m[2] - 1]} ${m[1]}` : String(d); }, name = b.label[locale.lang] ?? b.label.en;
+  const b = s.boundaries, whose = [String(s.issuer).replace(/\s*\([^)]*\)/g, "").trim(), b.via ? `via ${b.via}` : null, /^CC BY-IGO/.test(s.licence ?? "") ? "CC BY-IGO" : shortLicence(s.licence)]; if (b.also) return (b.words ? [b.words] : whose).filter(Boolean).join(", ");   // another issuer of the same map, named after the first
+  const L = locale.labels, month = d => { const m = /^(\d{4})-(\d{2})/.exec(d ?? ""); return m ? `${locale.monthsShort[m[2] - 1]} ${m[1]}` : String(d); }, name = b.label[locale.lang] ?? b.label.en;
   // an edition ends the day the next one starts: its last month is the one before
   const last = d => { const m = /^(\d{4})-(\d{2})-01$/.exec(d); return m ? (m[2] === "01" ? `${m[1] - 1}-12` : `${m[1]}-${String(m[2] - 1).padStart(2, "0")}`) : d; };
   const when = b.valid_from && b.valid_to ? `${month(b.valid_from)} \u2013 ${month(last(b.valid_to))}` : b.valid_from ? L.boundaries_since.replace("{date}", month(b.valid_from)) : null;
   if (b.words) return [locale.lang === "de" ? name : name.charAt(0).toLowerCase() + name.slice(1), when, b.words].filter(Boolean).join(", ");   // a mention its licence asks for word for word
-  return [locale.lang === "de" ? name : name.charAt(0).toLowerCase() + name.slice(1), when, String(s.issuer).replace(/\s*\([^)]*\)/g, "").trim(), b.via ? `via ${b.via}` : null, /^CC BY-IGO/.test(s.licence ?? "") ? "CC BY-IGO" : shortLicence(s.licence)].filter(Boolean).join(", ");
+  return [locale.lang === "de" ? name : name.charAt(0).toLowerCase() + name.slice(1), when, ...whose].filter(Boolean).join(", ");
 }
 export function compactLine(result, locale = EN, { licence = false } = {}) {
   const L = locale.labels, groups = sourceGroups(result), n = (result.sources ?? [1]).filter(s => !s.boundaries && !s.outlines).length, out = [];
-  out.push({ atom: "line-sources", key: "sources", label: n > 1 ? L.sources : L.source, text: groups.map(g => `${g.name}${g.years.length ? ` (${g.years.join(", ")})` : ""}${g.refs.length ? ` [${g.refs.join(", ")}]` : ""}`).join(", ") });
+  out.push({ atom: "line-sources", key: "sources", label: n > 1 ? L.sources : L.source, text: groups.map(g => `${g.name}${g.years.length ? ` (${g.years.join(", ")})` : ""}${g.refs.length ? ` [${g.refs.join(", ")}]` : ""}`).concat(result.credits ?? []).join(", ") });   // credits: what the family of the signs drawn asks to name
   // la date à laquelle les données ont été figées, la plus récente quand la figure en a plusieurs (toutes sont dans le dépliant)
   const frozen = frozenOf(result);
-  if (frozen) out.push({ atom: "line-sources", key: "frozen", label: L.frozen.replace(/ /g, "\u00a0"), text: locale.formatDateShort(frozen), bare: true });
+  if (frozen) out.push({ atom: "line-sources", key: "frozen", label: (n > 1 ? L.frozen : L.frozen_single ?? L.frozen).replace(/ /g, "\u00a0"), text: locale.formatDateShort(frozen), bare: true });
   // chaque licence une fois ; une forme sans version se tait devant la même avec sa version
   const said = licence ? [...new Set((result.sources ?? []).map(x => shortLicence(x.licence)).filter(Boolean))] : [], licences = said.filter(x => !said.some(y => y !== x && y.startsWith(`${x} `)));
   if (licences.length) out.push({ atom: "line-sources", key: "licence", label: L.licence, text: licences.join(", ") });
-  for (const s of result.sources ?? []) if (s.boundaries) out.push({ atom: "line-sources", key: "boundaries", label: L.boundaries, text: boundariesLine(s, locale) });
+  const drawnOn = (result.sources ?? []).filter(s => s.boundaries).sort((a, b) => !!a.boundaries.also - !!b.boundaries.also);
+  for (const [i, s] of drawnOn.entries()) if (!s.boundaries.also || !i) out.push({ atom: "line-sources", key: "boundaries", label: L.boundaries, text: [s, ...(i ? [] : drawnOn.filter(x => x !== s && x.boundaries.also))].map(x => boundariesLine(x, locale)).join("; ") });
   // the outlines a map is drawn on, that hold no data of the figure: named as such, never among the sources of the numbers
   for (const s of result.sources ?? []) if (s.outlines) out.push({ atom: "line-sources", key: "boundaries", label: L.boundaries, text: [issuerOf(s), yearOf(s.as_of)].filter(Boolean).join(", ") });
   if (result.unit) out.push({ atom: "line-unit", key: "unit", label: L.unit, text: result.unit });

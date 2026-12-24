@@ -49,10 +49,11 @@
    }
   ],
   "notes": [
-   "Chaque aire est redessinée à la mesure de sa valeur, ses voisines gardées (anamorphose) ; 0,2 % de la surface reste mal placée."
+   "Chaque aire est redessinée à la mesure de sa valeur, ses voisines gardées (anamorphose).",
+   "0,2 % de la surface reste mal placée."
   ],
   "essential": [
-   "Chaque aire est redessinée à la mesure de sa valeur, ses voisines gardées (anamorphose) ; 0,2 % de la surface reste mal placée."
+   "Chaque aire est redessinée à la mesure de sa valeur, ses voisines gardées (anamorphose)."
   ],
   "perimeter": "les pays qui déclarent leur production de fromage à Eurostat, 2024"
  },

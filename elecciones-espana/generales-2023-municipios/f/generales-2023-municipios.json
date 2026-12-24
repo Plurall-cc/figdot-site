@@ -103,10 +103,11 @@
    }
   ],
   "notes": [
-   "Each area is redrawn in proportion to its value, its neighbours kept (cartogram); 12.1 % of the surface is still out of place."
+   "Each area is redrawn in proportion to its value, its neighbours kept (cartogram).",
+   "12.1 % of the surface is still out of place."
   ],
   "essential": [
-   "Each area is redrawn in proportion to its value, its neighbours kept (cartogram); 12.1 % of the surface is still out of place."
+   "Each area is redrawn in proportion to its value, its neighbours kept (cartogram)."
   ],
   "perimeter": "Spain's 8,131 municipalities; the Canary Islands moved closer to the mainland"
  },

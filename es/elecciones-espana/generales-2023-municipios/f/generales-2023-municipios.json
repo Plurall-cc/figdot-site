@@ -103,10 +103,11 @@
    }
   ],
   "notes": [
-   "Cada área se redibuja según su valor, sin perder sus vecinas (cartograma); el 12,1 % de la superficie sigue fuera de su sitio."
+   "Cada área se redibuja según su valor, sin perder sus vecinas (cartograma).",
+   "El 12,1 % de la superficie sigue fuera de su sitio."
   ],
   "essential": [
-   "Cada área se redibuja según su valor, sin perder sus vecinas (cartograma); el 12,1 % de la superficie sigue fuera de su sitio."
+   "Cada área se redibuja según su valor, sin perder sus vecinas (cartograma)."
   ],
   "perimeter": "los 8.131 municipios de España; Canarias acercada a la península"
  },

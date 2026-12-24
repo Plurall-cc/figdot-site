@@ -63,8 +63,7 @@
    "Shares are rounded: those of a bar may not add up to exactly 100%."
   ],
   "essential": [
-   "One bar per year, over every review, review thread and conversation comment on that year's merged pull requests.",
-   "3 segments too narrow for their label: 2024, deleted accounts: 1%; 2025, deleted accounts: 2%; 2026 (nine months), deleted accounts: 2%."
+   "One bar per year, over every review, review thread and conversation comment on that year's merged pull requests."
   ],
   "definitions": [
    "19 DPGs. Review activity: the reviews, review threads and conversation comments written on accepted code changes (merged pull requests) in their public repositories.",

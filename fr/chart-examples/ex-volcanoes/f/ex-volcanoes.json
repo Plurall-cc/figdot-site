@@ -32,7 +32,7 @@
   }
  },
  "variables": {
-  "unit": "mètres",
+  "unit": null,
   "option": null,
   "options": []
  },
@@ -55,32 +55,23 @@
    {
     "label": "Terrain accidenté (relief)",
     "shape": "glyph",
-    "fill": "#1F3E6D"
+    "fill": "#383838"
    },
    {
     "label": "Sommet, et son altitude",
     "shape": "glyph",
-    "fill": "#1F3E6D"
+    "fill": "#383838"
    },
    {
-    "label": "Courbe de niveau, tous les 100 m",
+    "label": "Courbe de niveau, tous les 500 m",
     "shape": "line",
-    "stroke": "#8495B0",
+    "stroke": "#909090",
     "width": 1
-   },
-   {
-    "sign": "mark",
-    "label": "Repères",
-    "shape": "mark",
-    "fill": "#111111",
-    "stroke": "#FFFFFF"
    }
   ],
   "notes": [
-   "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
-   "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
-  ],
-  "essential": [
+   "À cette taille, seules les grandes lignes du fond sont dessinées.",
+   "Un pictogramme a été un peu écarté pour ne pas en chevaucher un autre.",
    "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
    "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
   ],
@@ -220,8 +211,6 @@
   "png": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.png",
   "svg": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.svg",
   "csv": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.csv",
-  "pdf": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.pdf",
-  "copy": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.copie.png",
-  "copyNight": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.copie-nuit.png"
+  "pdf": "/fr/chart-examples/ex-volcanoes/f/ex-volcanoes.pdf"
  }
 }

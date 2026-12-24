@@ -32,7 +32,7 @@
   }
  },
  "variables": {
-  "unit": "metres",
+  "unit": null,
   "option": null,
   "options": []
  },
@@ -55,32 +55,23 @@
    {
     "label": "Rough ground (relief)",
     "shape": "glyph",
-    "fill": "#1F3E6D"
+    "fill": "#383838"
    },
    {
     "label": "Summit, with its height",
     "shape": "glyph",
-    "fill": "#1F3E6D"
+    "fill": "#383838"
    },
    {
-    "label": "Contour line, every 100 m",
+    "label": "Contour line, every 500 m",
     "shape": "line",
-    "stroke": "#8495B0",
+    "stroke": "#909090",
     "width": 1
-   },
-   {
-    "sign": "mark",
-    "label": "Key places",
-    "shape": "mark",
-    "fill": "#111111",
-    "stroke": "#FFFFFF"
    }
   ],
   "notes": [
-   "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
-   "Outlines simplified and smoothed for legibility: the shapes are not exact."
-  ],
-  "essential": [
+   "At this size, only the main lines of the ground are drawn.",
+   "One symbol was moved slightly so as not to overlap another.",
    "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
    "Outlines simplified and smoothed for legibility: the shapes are not exact."
   ],
@@ -220,8 +211,6 @@
   "png": "/chart-examples/ex-volcanoes/f/ex-volcanoes.png",
   "svg": "/chart-examples/ex-volcanoes/f/ex-volcanoes.svg",
   "csv": "/chart-examples/ex-volcanoes/f/ex-volcanoes.csv",
-  "pdf": "/chart-examples/ex-volcanoes/f/ex-volcanoes.pdf",
-  "copy": "/chart-examples/ex-volcanoes/f/ex-volcanoes.copie.png",
-  "copyNight": "/chart-examples/ex-volcanoes/f/ex-volcanoes.copie-nuit.png"
+  "pdf": "/chart-examples/ex-volcanoes/f/ex-volcanoes.pdf"
  }
 }
