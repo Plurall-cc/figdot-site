@@ -40,7 +40,7 @@
   "entries": [
    {
     "sign": "zone",
-    "label": "Site classé du Massif cantalien (DREAL Auvergne 2014, par OpenStreetMap, situation au 19 déc. 2026)",
+    "label": "Site classé du Massif cantalien",
     "shape": "zone",
     "stroke": "#117733",
     "fill": "#D2E0D4",
@@ -115,7 +115,8 @@
   ],
   "notes": [
    "À cette taille, seules les grandes lignes du fond sont dessinées.",
-   "4 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
+   "2 pictogrammes ont été un peu écartés pour ne pas se chevaucher.",
+   "Les zones et leurs sources : Site classé du Massif cantalien : DREAL Auvergne 2014, par OpenStreetMap, situation au 19 déc. 2026.",
    "Les zones sont des données : elles partent avec le téléchargement, avec leur source et leur date.",
    "Les zones et leurs sources : Le matin, de minuit à 12 h 15 : sens imposé aux camping-cars, cars et camions de moins de 9 t : Grand Site Puy Mary, situation au 6 mai 2022.",
    "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
@@ -131,7 +132,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -142,7 +143,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -153,7 +154,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -164,7 +165,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   }

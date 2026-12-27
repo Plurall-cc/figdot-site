@@ -38,7 +38,7 @@ export function lineWorth(values) {
   if (!(entropy < 0.75 || v[n - 1] - q(0.75) > 4.5 * (q(0.75) - q(0.25)))) return null;
   const line = roundUp(v[n - 2]); return v[n - 1] > line && Math.ceil(v[n - 1] / line) - 1 <= MAX_FOLDS ? line : null;
 }
-export function drawBars(encoded, spec, theme, { width, target = "internal", locale = EN, emphasize = null }) {
+export function drawBars(encoded, spec, theme, { width, target = "internal", locale = EN, emphasize = null, reach = null }) {
   const T = theme, S = T.space, Z = T.type.size, W = T.type.weight, C = T.color;
   // la graisse des valeurs en bout de barre vient de la charte (figure.value_weight), gras par défaut
   const VW = T.figure.value_weight === "regular" ? W.regular : W.bold;
@@ -105,7 +105,7 @@ export function drawBars(encoded, spec, theme, { width, target = "internal", loc
   if (mark && mark.at == null) throw new Error("bars: a mark needs a position");
   // un axe de valeurs (spec.axis : { domain?, ticks?, title? }) ; son domaine fixe l'échelle, qu'aucune barre ne dépasse
   const ax = spec.axis || null;
-  const dataMax = Math.max(...rows.map(r => r.value ?? 0), mark ? mark.at : 0) || (rows.some(r => r.value < 0) ? 0 : 1), dataMin = Math.min(0, ...rows.map(r => r.value ?? 0), mark ? mark.at : 0);
+  const dataMax = Math.max(...rows.map(r => r.value ?? 0), mark ? mark.at : 0, ...(reach?.x ?? [])) || (rows.some(r => r.value < 0) ? 0 : 1), dataMin = Math.min(0, ...rows.map(r => r.value ?? 0), mark ? mark.at : 0, ...(reach?.x ?? []));
   if (ax?.domain && ax.domain[1] < dataMax) throw new Error(`bars: le domaine de l'axe s'arrête à ${ax.domain[1]}, une barre ou le repère va à ${dataMax}`);
   // folded bars (spec.full_line: what a full line is worth): a bar longer than a line goes on to the next one, back and forth, on one scale for every row; the
   // links at the turns are lighter and stand for nothing, which a sentence under the figure always says

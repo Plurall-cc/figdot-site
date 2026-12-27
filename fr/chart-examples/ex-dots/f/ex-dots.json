@@ -38,12 +38,7 @@
  },
  "legend": {
   "entries": [],
-  "notes": [
-   "1. Union européenne, 81,5"
-  ],
-  "essential": [
-   "1. Union européenne, 81,5"
-  ],
+  "notes": [],
   "perimeter": "les 27 pays de l’Union européenne ; valeurs estimées ou provisoires pour la France, la Pologne et la Roumanie"
  },
  "sources": [
@@ -54,7 +49,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   }

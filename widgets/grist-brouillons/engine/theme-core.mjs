@@ -16,7 +16,7 @@
 // before chart-family profiles existed). compileProfile turns tokens + profile into that object; the
 // former theme.json files are read through the same table (legacyToProfile).
 
-import { mix } from "./color.mjs";
+import { mix, toOklab } from "./color.mjs";
 export const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
 const set = (obj, path, v) => {
   const ks = path.split("."); let o = obj;
@@ -260,6 +260,9 @@ export function finishTheme(raw) {
   const missing = REQUIRED.filter(p => get(t, p) == null);
   if (missing.length) throw new Error(`theme ${t.name}: missing tokens ${missing.join(", ")}`);
   completeRoles(t);
+  // a scale goes from near the ground to far from it: on a dark ground, the most is the lightest step, else the highest class fades into the paper
+  const L = c => toOklab(c)[0], seq = t.data.sequential;
+  if (seq.length > 1 && L(t.color.paper) < 0.5 && seq.every((c, i) => !i || L(c) < L(seq[i - 1]))) t.data.sequential = [...seq].reverse();
   return t;
 }
 

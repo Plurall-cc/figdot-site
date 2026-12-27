@@ -1,3 +1,10 @@
 (()=>{const d=document,q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)],s=q(".h-stick"),still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
 if(s)qa("[data-band]").forEach(b=>{b.hidden=false;b.addEventListener("click",()=>s.scrollBy({left:Number(b.dataset.band)*s.clientWidth*.8,behavior:still()}));});
-const cd=q(".h-cd"),im=qa(".h-pic"),bs=qa(".h-cd button");if(cd&&im.length>1){cd.hidden=false;bs.forEach((b,i)=>b.addEventListener("click",()=>{im.forEach((x,k)=>x.hidden=k!==i);bs.forEach((x,k)=>x.setAttribute("aria-pressed",String(k===i)));}));}})();
+const cd=q(".h-cd"),im=qa(".h-pic"),bs=qa(".h-cd button");if(cd&&im.length>1){cd.hidden=false;bs.forEach((b,i)=>b.addEventListener("click",()=>{im.forEach((x,k)=>x.hidden=k!==i);bs.forEach((x,k)=>x.setAttribute("aria-pressed",String(k===i)));}));}
+const o=q("[data-over=fig]"),n=q("[data-over=film]"),pt=e=>e.metaKey||e.ctrlKey||e.shiftKey||e.button;
+if(o){const m=o.querySelector("div"),l=o.querySelector("a");
+qa("[data-fig]").forEach(a=>a.addEventListener("click",e=>{if(pt(e))return;e.preventDefault();const f=d.createElement("iframe"),t=a.querySelector("img").alt;f.src=a.dataset.fig;f.title=t;o.setAttribute("aria-label",t);l.href=a.href;const w=a.parentNode.querySelector("template");if(w){const c=w.content.cloneNode(true);c.querySelector("slot").replaceWith(f);m.replaceChildren(c);}else m.replaceChildren(f);o.showModal();}));
+addEventListener("message",e=>{const f=m.querySelector("iframe"),h=e.data&&e.data.figdot==="height"&&+e.data.height;if(f&&e.source===f.contentWindow&&h>0)f.style.height=Math.min(h,6000)+"px";});
+o.addEventListener("close",()=>m.replaceChildren());
+const v=n.querySelector("video");qa("[data-film]").forEach(a=>a.addEventListener("click",e=>{if(pt(e))return;e.preventDefault();if(!v.src)v.src=matchMedia("(max-width:800px)").matches?v.dataset.phone:a.href;n.showModal();v.play();}));n.addEventListener("close",()=>v.pause());
+[o,n].forEach(x=>x.addEventListener("click",e=>{if(e.target===x||e.target.closest("button"))x.close();}));}})();

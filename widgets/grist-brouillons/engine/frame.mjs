@@ -131,7 +131,9 @@ export function shortLicence(text) {
 }
 // the boundaries a map is drawn on: which division, of when, whose, under what licence. « regions, Dec 2021 – Dec 2024, Central Statistics Agency,
 // via OCHA, CC BY-IGO »
-export function boundariesLine(s, locale = EN) {
+// `brief`: whose, and of when for an edition that has ended, for a line where they stand among the sources; a licence that asks for nothing is left out
+export function boundariesLine(s, locale = EN, brief = false) {
+  if (brief && !s.boundaries.words) { const b = s.boundaries, y = d => String(d ?? "").slice(0, 4), last = d => (/^\d{4}-\d\d-\d\d$/.test(d) ? new Date(Date.parse(d) - 864e5).toISOString() : d), lic = /^CC BY-IGO/.test(s.licence ?? "") ? "CC BY-IGO" : shortLicence(s.licence); return [String(s.issuer).replace(/\s*\([^)]*\)/g, "").trim() + (b.valid_to ? ` (${[...new Set([y(b.valid_from), y(last(b.valid_to))])].join("\u2013")})` : ""), b.via ? `via ${b.via}` : null, /^CC 0/.test(lic ?? "") ? null : lic].filter(Boolean).join(", "); }
   const b = s.boundaries, whose = [String(s.issuer).replace(/\s*\([^)]*\)/g, "").trim(), b.via ? `via ${b.via}` : null, /^CC BY-IGO/.test(s.licence ?? "") ? "CC BY-IGO" : shortLicence(s.licence)]; if (b.also) return (b.words ? [b.words] : whose).filter(Boolean).join(", ");   // another issuer of the same map, named after the first
   const L = locale.labels, month = d => { const m = /^(\d{4})-(\d{2})/.exec(d ?? ""); return m ? `${locale.monthsShort[m[2] - 1]} ${m[1]}` : String(d); }, name = b.label[locale.lang] ?? b.label.en;
   // an edition ends the day the next one starts: its last month is the one before
@@ -140,7 +142,7 @@ export function boundariesLine(s, locale = EN) {
   if (b.words) return [locale.lang === "de" ? name : name.charAt(0).toLowerCase() + name.slice(1), when, b.words].filter(Boolean).join(", ");   // a mention its licence asks for word for word
   return [locale.lang === "de" ? name : name.charAt(0).toLowerCase() + name.slice(1), when, ...whose].filter(Boolean).join(", ");
 }
-export function compactLine(result, locale = EN, { licence = false } = {}) {
+export function compactLine(result, locale = EN, { licence = false, fold = false } = {}) {
   const L = locale.labels, groups = sourceGroups(result), n = (result.sources ?? [1]).filter(s => !s.boundaries && !s.outlines).length, out = [];
   out.push({ atom: "line-sources", key: "sources", label: n > 1 ? L.sources : L.source, text: groups.map(g => `${g.name}${g.years.length ? ` (${g.years.join(", ")})` : ""}${g.refs.length ? ` [${g.refs.join(", ")}]` : ""}`).concat(result.credits ?? []).join(", ") });   // credits: what the family of the signs drawn asks to name
   // la date à laquelle les données ont été figées, la plus récente quand la figure en a plusieurs (toutes sont dans le dépliant)
@@ -150,7 +152,9 @@ export function compactLine(result, locale = EN, { licence = false } = {}) {
   const said = licence ? [...new Set((result.sources ?? []).map(x => shortLicence(x.licence)).filter(Boolean))] : [], licences = said.filter(x => !said.some(y => y !== x && y.startsWith(`${x} `)));
   if (licences.length) out.push({ atom: "line-sources", key: "licence", label: L.licence, text: licences.join(", ") });
   const drawnOn = (result.sources ?? []).filter(s => s.boundaries).sort((a, b) => !!a.boundaries.also - !!b.boundaries.also);
-  for (const [i, s] of drawnOn.entries()) if (!s.boundaries.also || !i) out.push({ atom: "line-sources", key: "boundaries", label: L.boundaries, text: [s, ...(i ? [] : drawnOn.filter(x => x !== s && x.boundaries.also))].map(x => boundariesLine(x, locale)).join("; ") });
+  // a new figure: one line under it, the boundaries at the end of the sources
+  if (fold && drawnOn.length) { const semi = locale.lang === "fr" ? "\u202f; " : "; ", said = [...new Set(drawnOn.map(s => boundariesLine(s, locale, true)))].join(semi), w = L.boundaries; out[0].text += `${out[0].text ? semi : ""}${locale.lang === "de" ? w : w.charAt(0).toLowerCase() + w.slice(1)}${locale.colon}${said}`; }
+  else for (const [i, s] of drawnOn.entries()) if (!s.boundaries.also || !i) out.push({ atom: "line-sources", key: "boundaries", label: L.boundaries, text: [s, ...(i ? [] : drawnOn.filter(x => x !== s && x.boundaries.also))].map(x => boundariesLine(x, locale)).join("; ") });
   // the outlines a map is drawn on, that hold no data of the figure: named as such, never among the sources of the numbers
   for (const s of result.sources ?? []) if (s.outlines) out.push({ atom: "line-sources", key: "boundaries", label: L.boundaries, text: [issuerOf(s), yearOf(s.as_of)].filter(Boolean).join(", ") });
   if (result.unit) out.push({ atom: "line-unit", key: "unit", label: L.unit, text: result.unit });
@@ -197,14 +201,14 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
   // the common legend (legend.mjs): what it takes from the drawing (the colours that it carries, the sizes of its circles) and from the table (how
   // many rows are in each class, the smallest value and the largest)
   function common(F, card, legend, swatchAt, ends) {
-    const entries = legend.map(e => ({ ...e, label: typo(e.label) })), sizes = drawings.find(d => d.sizes)?.sizes, pair = drawings.find(d => d.pair)?.pair, title = card.title ?? drawings.find(d => d.legendTitle)?.legendTitle, svg = drawings.map(d => d.svg).join("").toLowerCase(), t = result.table, at = h => (h == null ? -1 : t?.headers.indexOf(h) ?? -1), v = at(card.measure), k = at(card.by);
-    const told = drawings.find(d => d.absent)?.absent?.map(typo), seen = e => { if (told) return !told.includes(typo(e.label)); const c = e.shape === "line" || e.shape === "arrow" ? e.stroke : e.shape === "box" ? e.fill : null; return typeof c !== "string" || !c.startsWith("#") || svg.includes(`"${c.toLowerCase()}"`); };
-    if (!entries.some(seen) && !sizes && !pair && !title && !card.lines) return;
+    const entries = legend.map(e => ({ ...e, label: typo(e.label) })), sizes = drawings.find(d => d.sizes)?.sizes, amounts = drawings.find(d => d.amounts)?.amounts, pair = drawings.find(d => d.pair)?.pair, title = card.title ?? drawings.find(d => d.legendTitle)?.legendTitle, svg = drawings.map(d => d.svg).join("").toLowerCase(), t = result.table, at = h => (h == null ? -1 : t?.headers.indexOf(h) ?? -1), v = at(card.measure), k = at(card.by);
+    const told = drawings.find(d => d.absent)?.absent?.map(typo), seen = e => { if (told) return !told.includes(typo(e.label)); const c = e.shape === "line" || e.shape === "arrow" ? e.stroke : e.shape === "box" ? (e.stroke && e.fill === C.paper ? e.stroke : e.fill) : null; return typeof c !== "string" || !c.startsWith("#") || svg.includes(`"${c.toLowerCase()}"`); };
+    if (!entries.some(seen) && !sizes && !amounts && !pair && !title && !card.lines) return;
     const nums = v < 0 ? [] : t.rows.map(r => r[v]).filter(x => x !== "" && x != null).map(Number), short = x => Number(x.toPrecision(3));
     swatchAt.box = (e, x, y, w, h) => { const inside = e.shape === "zone" ? [rect(x, y, w, h, { fill: e.fill }), ...Array.from({ length: Math.max(1, Math.floor(w / Math.min(w, h))) }, (_, i) => zoneMarks(x + i * Math.min(w, h), y, Math.min(w, h), e, T.stroke))].join("") : rect(x, y, w, h, { fill: e.fill, stroke: e.stroke || C.paper, "stroke-width": T.stroke.hairline }); return ST.swatch(inside); };
-    commonLegend(F, { T, card: { ...card, ...(title ? { title } : {}), ...(nums.length && nums.every(Number.isFinite) ? { span: [short(Math.min(...nums)), short(Math.max(...nums))] } : {}), counts: card.counts && k >= 0,
+    commonLegend(F, { T, card: { ...card, ...(amounts && !entries.length ? { title: null, unit: null } : title ? { title } : {}), ...(nums.length && nums.every(Number.isFinite) ? { span: [short(Math.min(...nums)), short(Math.max(...nums))] } : {}), counts: k >= 0 && card.counts && (x => (x ? locale.labels.per_class.replace("{what}", x) : locale.labels[card.counts] ?? locale.labels.per_area))(drawings.find(d => d.counted)?.counted),
       ...(k >= 0 && nums.length ? { holds: b => { const c = card.classes.map(typo); return t.rows.every(r => { const i = c.indexOf(typo(String(r[k]))), x = Number(r[v]); return i < 0 || r[v] === "" || r[v] == null || (x >= (b[i] ?? -Infinity) && x <= (b[i + 1] ?? Infinity)); }); } } : {}), counted: e => t.rows.filter(r => typo(String(r[k])) === e.label).length, lines: card.lines?.map(l => ({ ...l, ink: l.color ? roleColor(T, l.color) : null })) },
-      entries, drawn: seen, sizes, pair, ends, locale, swatchAt, keyed: F.keyed ?? ((i, words, room, draw) => draw()), ink: C.ink, muted: I(T.figure.text.secondary) });
+      entries, drawn: seen, sizes, amounts, pair, ends, locale, swatchAt, keyed: F.keyed ?? ((i, words, room, draw) => draw()), ink: C.ink, muted: I(T.figure.text.secondary) });
     F.y += legendPosition === "top" ? S.block : S.inline;
   }
   const B = {
@@ -350,7 +354,7 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
           F.bits.push(rect(lx + ew + gapAfter - pad2, centre - boxH / 2 + u.start * boxH, textWidth(T, label, Z.label, W.regular) + 2 * pad2, (u.end - u.start) * boxH, { fill: u.color }));
         }
         // un libellé qui sortirait de l'image passe à la ligne sous lui-même ; les autres s'écrivent comme avant
-        const room = F.inner - ew - gapAfter, ls = w <= F.inner + (F.margin ?? 0) - 1 ? [label] : wrapText(T, label, room, Z.label, W.regular), lead = Math.round(Z.label * L.text);
+        const room = F.inner - ew - gapAfter, ls = w <= (drawings.some(d => d.alone) ? F.inner : F.inner + (F.margin ?? 0) - 1) ? [label] : wrapText(T, label, room, Z.label, W.regular), lead = Math.round(Z.label * L.text);
         ls.forEach((l, k) => F.bits.push(`<text x="${n1(lx + ew + gapAfter)}" y="${n1(F.y + sw - 1 + k * lead)}" font-size="${Z.label}" fill="${I(T.figure.text.secondary)}">${esc(l)}</text>`));
         F.y += (ls.length - 1) * lead;
         lx += w + gapItem;
@@ -360,8 +364,8 @@ export function blocksOf({ meta, result, drawings, theme, locale = EN, link = nu
       if (legendPosition === "top") F.y += S.inline;   // un peu d'air entre la légende et le dessin qui la suit
     },
     // the compact line, then the essential notes; the rest is in the fold of the page, never in the image
-    line(F, room = F.inner) {
-      const line0 = compactLine(result, locale, { licence }).filter(x => has(x.atom)); if (!line0.length) return;
+    line(F, room = F.inner, only = null) {
+      const line0 = compactLine(result, locale, { licence, fold: drawings.some(d => d.alone) }).filter(x => has(x.atom) && (!only || x.atom === only)); if (!line0.length) return;
       const label = { bold: true, fill: I(X.mention_label) }, own = x => x.key === "boundaries", runsOf = l => l.flatMap((x, i) => [{ ...label, text: x.label }, { text: `${x.key === "frozen" ? "\u00a0" : " "}${x.text}${i < l.length - 1 ? " \u00b7 " : ""}` }]);
       // the boundaries go under the rest, on a line of their own
       const flows = [line0.filter(x => !own(x)), ...line0.filter(own).map(x => [x])].filter(l => l.length);
@@ -422,7 +426,7 @@ export function legendAlone({ meta, result, drawing, theme: T, locale, legendPos
 }
 // how a charter renders the areas and strokes of drawings (style.render): the colours told apart are those of the drawings and of their legend
 export const drawingStyler = (T, meta, drawings, seed = meta.slug ?? meta.title ?? "") => (styler ?? (() => PLAIN_HAND))(T, {   // (a page loads the rendering styles only with a design system that has one)
-   seed, colours: () => areaColours([...drawings.map(d => d.svg), ...legendOf(drawings).filter(e => e.shape === "box" && e.fill).map(e => `<rect fill="${e.fill}"/>`)]) });   // worked out only for a charter that renders
+   seed, alone: drawings.some(d => d.alone), colours: () => areaColours([...drawings.map(d => d.svg), ...legendOf(drawings).filter(e => e.shape === "box" && e.fill).map(e => `<rect fill="${e.fill}"/>`)]) });   // worked out only for a charter that renders
 export const legendOf = drawings => drawings.flatMap(d => d.legend || []).map(e => (Array.isArray(e) ? { label: e[0], fill: e[1], stroke: e[2], shape: "box" } : { shape: "box", ...e }));
 // what a screen reader says of an image: its title and its sentence, then the line of the rule
 // ce que la figure déclare en plus de sa forme (les mots du titre liés à une série, les annotations, les repères), en phrases : `said`
@@ -485,11 +489,11 @@ export function composeExport({ meta, result, drawings, theme, width, target = "
 // a zone's hatching or dots in a square of the legend, in the colour of its outline; the lines run as on the map ("/", "\\", "-" or "|")
 export function zoneMarks(x, y, s, e, K) {
   if (e.pattern && e.pattern !== ".") {
-    const mark = (x1, y1, x2, y2) => `<line x1="${n1(x + x1)}" y1="${n1(y + y1)}" x2="${n1(x + x2)}" y2="${n1(y + y2)}" stroke="${e.stroke}" stroke-width="${K.hairline}"/>`;
+    const mark = (x1, y1, x2, y2) => `<line x1="${n1(x + x1)}" y1="${n1(y + y1)}" x2="${n1(x + x2)}" y2="${n1(y + y2)}" stroke="${(e.ruled ?? e.stroke)}" stroke-width="${K.hairline}"/>`;
     if (e.pattern === "-" || e.pattern === "|") return [0.25, 0.5, 0.75].map(k => (e.pattern === "-" ? mark(0, k * s, s, k * s) : mark(k * s, 0, k * s, s))).join("");
     const over = e.pattern === "\\" ? v => s - v : v => v;
     return [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map(k => { const a = k * s; return mark(over(Math.max(0, a - s)), Math.min(s, a), over(Math.min(s, a)), Math.max(0, a - s)); }).join("");
   }
-  if (e.pattern === ".") return [0.25, 0.75].flatMap(i => [0.25, 0.75].map(j => `<circle cx="${n1(x + i * s)}" cy="${n1(y + j * s)}" r="${K.regular}" fill="${e.stroke}"/>`)).join("");
+  if (e.pattern === ".") return [0.25, 0.75].flatMap(i => [0.25, 0.75].map(j => `<circle cx="${n1(x + i * s)}" cy="${n1(y + j * s)}" r="${K.regular}" fill="${(e.ruled ?? e.stroke)}"/>`)).join("");
   return "";
 }

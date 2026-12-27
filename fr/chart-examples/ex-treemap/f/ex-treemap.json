@@ -39,7 +39,7 @@
  "legend": {
   "entries": [],
   "notes": [
-   "Non écrits faute de place : Lait de vache › Brie de Meaux 6 489, Lait de vache › Fourme d’Ambert 5 464, Lait de vache › Bleu d’Auvergne 5 398, Lait de vache › Camembert de Normandie 5 340, Lait de vache › Abondance 3 624, Lait de vache › Chaource 2 445, Lait de vache › Pont-l’Évêque 2 127, Lait de vache › Neufchâtel 1 575, Lait de vache › Époisses 1 457, Lait de vache › Salers 1 050, Lait de vache › Tome des Bauges 875, Lait de vache › Livarot 674, Lait de vache › Langres 643, Lait de vache › Fourme de Montbrison 614, Lait de vache › Laguiole 611, Lait de vache › Bleu du Vercors-Sassenage 517, Lait de vache › Bleu de Gex Haut-Jura 430, Lait de vache › Bleu des Causses 355, Lait de vache › Brie de Melun 173, Lait de brebis › Ossau-Iraty 4 499, Lait de brebis › Brocciu 431, Lait de chèvre › Sainte-Maure de Touraine 1 829, Lait de chèvre › Rocamadour 1 261, Lait de chèvre › Selles-sur-Cher 1 017, Lait de chèvre › Chavignol 656, Lait de chèvre › Picodon 439, Lait de chèvre › Valençay 300, Lait de chèvre › Pélardon 254, Lait de chèvre › Chabichou du Poitou 188, Lait de chèvre › Pouligny-Saint-Pierre 153, Lait de chèvre › Charolais 89, Lait de chèvre › Chevrotin 82, Lait de chèvre › Banon 74, Lait de chèvre › Mâconnais 52, Lait de chèvre › Rigotte de Condrieu 32, Lait de chèvre › Brousse du Rove 16."
+   "Non écrits faute de place : Lait de vache › Pont-l’Évêque 2 127, Lait de vache › Neufchâtel 1 575, Lait de vache › Tome des Bauges 875, Lait de vache › Livarot 674, Lait de vache › Langres 643, Lait de vache › Fourme de Montbrison 614, Lait de vache › Laguiole 611, Lait de vache › Bleu du Vercors-Sassenage 517, Lait de vache › Bleu de Gex Haut-Jura 430, Lait de vache › Bleu des Causses 355, Lait de vache › Brie de Melun 173, Lait de brebis › Brocciu 431, Lait de chèvre › Sainte-Maure de Touraine 1 829, Lait de chèvre › Rocamadour 1 261, Lait de chèvre › Selles-sur-Cher 1 017, Lait de chèvre › Chavignol 656, Lait de chèvre › Picodon 439, Lait de chèvre › Valençay 300, Lait de chèvre › Pélardon 254, Lait de chèvre › Chabichou du Poitou 188, Lait de chèvre › Pouligny-Saint-Pierre 153, Lait de chèvre › Charolais 89, Lait de chèvre › Chevrotin 82, Lait de chèvre › Banon 74, Lait de chèvre › Mâconnais 52, Lait de chèvre › Rigotte de Condrieu 32, Lait de chèvre › Brousse du Rove 16."
   ],
   "perimeter": "les 46 fromages AOP, 2024"
  },
@@ -51,7 +51,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   }

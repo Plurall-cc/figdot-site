@@ -106,7 +106,7 @@ export function occupancy(svg, theme) {
     }
   }
   for (const m of inner.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
-    const tag = m[1], content = m[2].replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    const tag = m[1], content = unesc(m[2].replace(/<[^>]+>/g, ""));
     const size = num(attr(tag, "font-size") ?? theme?.type?.size?.label ?? 12), weight = num(attr(tag, "font-weight") ?? 400) || 400, x = num(attr(tag, "x") ?? 0), y = num(attr(tag, "y") ?? 0);
     const w = theme ? textWidth(theme, content, size, weight) : content.length * size * 0.6, anchor = attr(tag, "text-anchor");
     const x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
@@ -137,14 +137,27 @@ function polyHitsBox(pts, b) {
   for (let i = 0; i < pts.length; i++) if (segHitsBox([...pts[i], ...pts[(i + 1) % pts.length], 0], b)) return true;
   return false;
 }
+// What a drawing holds, sorted by where it is: a map has tens of thousands of segments, and the place of a note is asked thousands of times. Only
+// what stands near is looked at; the answer is the one a look at everything would give. The lists only grow: what was added since is sorted in
+const CELL = 24, SORTED = new WeakMap();
+const ends = m => (m.w == null ? (m[0].length ? m : [-m[4], m[4]].flatMap(e => [[m[0] + e, m[1] + e], [m[2] + e, m[3] + e]])) : [[m.x, m.y], [m.x + m.w, m.y + m.h]]);
+function eachCell(pts, f) {
+  const [x0, y0, x1, y1] = [Math.min, Math.max].flatMap(m => [0, 1].map(a => Math.floor(m(...pts.map(p => p[a])) / CELL)));
+  if (!((x1 - x0) * (y1 - y0) < 999)) return f();
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) if (f(x * 65536 + y)) return true;
+}
+// does one of the marks of a list, near these points, pass the test?
+function someNear(list, pts, test) {
+  if (list.length < 99) return list.some(test);
+  let G = SORTED.get(list); if (!G) SORTED.set(list, G = new Map([[, []]]));
+  for (G.n ??= 0; G.n < list.length;) { const m = list[G.n++]; eachCell(ends(m), c => { if (!G.get(c)?.push(m)) G.set(c, [m]); }); }
+  return G.get().some(test) || !!eachCell(pts, c => (c == null ? list : G.get(c))?.some(test));
+}
 // la boîte est-elle libre : dans le cadre, sans rien toucher de ce qui est occupé ni de ce qui est déjà posé
 export function free(b, occ, placed, bounds) {
   if (b.x < bounds.x - EPS || b.y < bounds.y - EPS || b.x + b.w > bounds.x + bounds.w + EPS || b.y + b.h > bounds.y + bounds.h + EPS) return false;
   if (placed.some(p => boxesTouch(b, p))) return false;
-  if (occ.boxes.some(o => boxesTouch(b, o))) return false;
-  if (occ.segs.some(s => segHitsBox(s, b))) return false;
-  if (occ.polys.some(p => polyHitsBox(p, b))) return false;
-  return true;
+  const at = ends(b); return !someNear(occ.boxes, at, o => boxesTouch(b, o)) && !someNear(occ.segs, at, s => segHitsBox(s, b)) && !someNear(occ.polys, at, p => polyHitsBox(p, b));
 }
 
 // la place d'un texte que l'auteur a placé lui-même (une note à sa position, le libellé d'un encadré) : il peut passer sur les marques, cerné du
@@ -156,6 +169,7 @@ export function freeOfTexts(b, occ, placed, bounds) {
 
 // ---------- les textes posés ----------
 // les places autour d'un point, dans l'ordre : à droite, à gauche, au-dessus, au-dessous, les diagonales ; puis plus loin, au bout d'un trait
+const SHAFT = 16;   // px: the shortest arrow of a note, its head included
 function candidates(ax, ay, w, h, gap) {
   const near = [[ax + gap, ay - h / 2], [ax - gap - w, ay - h / 2], [ax - w / 2, ay - gap - h], [ax - w / 2, ay + gap],
     [ax + gap, ay - gap - h], [ax - gap - w, ay - gap - h], [ax + gap, ay + gap], [ax - gap - w, ay + gap]];
@@ -190,7 +204,15 @@ const leaderEnd = (b, ax, ay) => [Math.min(Math.max(ax, b.x), b.x + b.w), Math.m
 // (déjà validés contre sa table) ; rend le dessin complété : le SVG, les notes (essentielles), les boîtes des étiquettes, et ce que le texte
 // alternatif doit dire.
 export const noteSize = T => Math.max(T.type.size.small, MIN_TEXT.screen);
-export function decorate(drawing, decl, theme, { locale, name = "figure", editor = false }) {
+// A threshold beyond the largest value (a goal no one reached): the axis goes as far as it, when it is not so far that the values would be crushed; what
+// each axis must reach, or null. An axis whose ends the author set, or an axis of dates, does not move: the mark is refused as before
+export function reachOf(d, marks) {
+  const out = {};
+  for (const m of marks ?? []) { const ax = d.axes?.[m.axis]; if (!ax || ax.time || ax.read || !["line", "band"].includes(m.type)) continue; const [lo, hi] = [...ax.domain].sort((a, b) => a - b), far = 2 * (hi - lo);
+    for (const v of [m.at, m.from, m.to]) if (Number.isFinite(v) && (v < lo || v > hi) && v >= lo - far && v <= hi + far) (out[m.axis] ??= []).push(v); }
+  return Object.keys(out).length ? out : null;
+}
+export function decorate(drawing, decl, theme, { locale, name = "figure", editor = false, alone = false, rules = 0 }) {
   const anns = decl.annotations || [], marks = decl.marks || [], ends = decl.scaleEnds || null, rings = decl.circles || [];
   if (!anns.length && !marks.length && !ends && !rings.length) return drawing;
   // a colour of the design system by its role, on a mark (3 to 1 on the paper) or in a text (4.5 to 1); one that does not show here (by night,
@@ -222,7 +244,7 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
       if (!ax && m.type !== "box" && m.type !== "curve") throw new Error(`${name}: the mark « ${m.label} » is on the ${m.axis} axis, and this shape has no continuous ${m.axis} axis${A.x ? " (use axis x)" : A.y ? " (use axis y)" : ""}`);
       const pos = v => { const r = ax.read ? ax.read(v) : v; if (r == null || !Number.isFinite(r)) throw new Error(`${name}: the mark « ${m.label} »: « ${v} » is not a ${ax.time ? "date of the axis" : "number"}`); const [lo, hi] = ax.domain; if (r < Math.min(lo, hi) - EPS || r > Math.max(lo, hi) + EPS) throw new Error(`${name}: the mark « ${m.label} » is at ${v}, outside the axis (${ax.show ? ax.show(lo) : lo} to ${ax.show ? ax.show(hi) : hi}): FigDot draws a mark inside the domain only; widen the domain, or remove the mark`); return ax.at(r); };
       const P = A?.plot, label = locale.typo(m.label), w = textWidth(T, label, fsS, W.regular), h = leadS;
-      let anchorPt;
+      let anchorPt; const heights = h => { const l = []; for (let y = P.y0 + 2; y + h <= P.y1; y += 3) l.push(y); return l; };
       // what FigDot worked out along the dates (worked.mjs): a curve in a colour of its own, named beside it, as is the one series it goes over
       if (m.type === "curve") {
         const names = drawing.keys ?? [], own = [...names.map(k => k.color), ...curves], first = [T.data.highlight, roleColor(T, "accent"), ...(T.data.categorical ?? [])].find(c => c && !own.includes(c) && contrast(c, C.paper) >= 3), ink = inkOf(m.color, first ?? C[F.text.label]), pts = m.runs.flat(); curves.push(ink);
@@ -304,18 +326,27 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
         // jusqu'à 12 %, sur laquelle le texte secondaire garde un contraste de 4,5
         let tint = C.paper;
         for (let t = 0.12; t > 0.02; t -= 0.01) { const c = mix(C.paper, C[F.mark.color], t); if (contrast(C[F.text.secondary], c) >= 4.5) { tint = c; break; } }
+        // a colour the author gave: its light tone, as long as the texts read on it
+        const given = m.color ? roleColor(T, m.color) : null; if (given) for (let t = 0.24; t > 0.04; t -= 0.02) { const c = mix(C.paper, given, t); if (contrast(C[F.text.secondary], c) >= 4.5) { tint = c; break; } }
         behind.push(rect(n1(box.x), n1(box.y), n1(box.w), n1(box.h), { fill: tint, "data-mark": "band", ...tag(`m${mi}`) }));
         // le numéro d'une plage dont le libellé n'a pas tenu se pose dans la plage, loin des graduations du bord
         anchorPt = [box.x + box.w / 2, box.y + box.h / 2];
         // dans la bande, en haut à gauche, quand il y tient ; sinon à côté
-        const inside = m.axis === "x" ? { x: box.x + gap, y: P.y0 + gap / 2, w, h } : { x: P.x0 + gap, y: box.y + gap / 2, w, h };
-        if (free(inside, occ, placed, bounds) && (m.axis === "x" ? w + 2 * gap <= box.w : h + gap <= box.h)) { above.push(text(n1(inside.x), n1(inside.y + fsS), label, { ...sec, "data-fit": n1(w + 1) })); placed.push(inside); spoken.push({ kind: "band", m }); continue; }
+        const first = m.axis === "x" ? { x: box.x + gap, y: P.y0 + gap / 2, w, h } : { x: P.x0 + gap, y: box.y + gap / 2, w, h };
+        // at the top of the band, else at the first height, between two rows, where the band has room for it
+        const fits = m.axis === "x" ? w + 2 * gap <= box.w : h + gap <= box.h, up = m.axis === "x" ? [P.y0 + gap / 2, ...heights(h)] : [], inside = (fits ? [first, ...up.map(y => ({ ...first, y }))] : [])
+          // a band narrower than its label: the label stands against its edge, at the first height where nothing is written
+          .concat(fits || m.axis !== "x" ? [] : up.flatMap(y => [box.x + box.w + gap, box.x - gap - w].map(x => ({ x, y, w, h })))).find(b => free(b, occ, placed, bounds));
+        if (inside) { above.push(text(n1(inside.x), n1(inside.y + fsS), label, { ...sec, "data-fit": n1(w + 1) })); placed.push(inside); spoken.push({ kind: "band", m }); continue; }
+        // else its number, at a height of the band where it covers no value
+        const y = up.find(y => freeOfTexts({ x: anchorPt[0] - fsS, y, w: 2 * fsS, h }, occ, placed, bounds)); if (y != null) anchorPt[1] = y + h / 2;
       } else {
-        const p = pos(m.at), ink = inkOf(m.color, C[F.mark.color]), dash = m.style === "solid" ? null : F.mark.dash;
+        const p = pos(m.at), ink = inkOf(m.color, P.filled ? C.ink : C[F.mark.color]), dash = m.style === "solid" ? null : F.mark.dash;
         // le trait s'interrompt à chaque texte de la forme qu'il traverserait (un nom, « not measured ») : il passe sans le barrer
         const along = m.axis === "x" ? [P.y0, P.y1] : [P.x0, P.x1], cuts = occ.texts.filter(b => (m.axis === "x" ? p > b.x - 1 && p < b.x + b.w + 1 : p > b.y - 1 && p < b.y + b.h + 1))
           .map(b => (m.axis === "x" ? [b.y - 1, b.y + b.h + 1] : [b.x - 1, b.x + b.w + 1])).sort((u, v) => u[0] - v[0]);
         const pieces = []; let from = along[0];
+        if (P.filled) above.push(line(p, P.y0, p, P.y1, { stroke: C.paper, "stroke-width": T.stroke.regular * 3 }));   // it reads on every colour it crosses
         for (const [a, b] of cuts) { if (b <= from) continue; if (a > from) pieces.push([from, Math.min(a, along[1])]); from = Math.max(from, b); if (from >= along[1]) break; }
         if (from < along[1]) pieces.push([from, along[1]]);
         for (const [a, b] of pieces.filter(([a, b]) => b - a > 1)) above.push(m.axis === "x" ? line(p, a, p, b, { stroke: ink, "stroke-width": T.stroke.regular, ...(dash ? { "stroke-dasharray": dash } : {}), "data-mark": "line", ...tag(`m${mi}`) })
@@ -325,8 +356,18 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
         // le libellé au bout du trait : à droite du trait en haut (axe x), au-dessus du trait à droite (axe y), sinon de l'autre côté
         const tries = m.axis === "x" ? [{ x: p + gap, y: P.y0 }, { x: p - gap - w, y: P.y0 }, { x: p + gap, y: P.y1 - h }, { x: p - gap - w, y: P.y1 - h }]
           : [{ x: P.x1 - w, y: p - gap / 2 - h }, { x: P.x1 - w, y: p + gap / 2 }, { x: P.x0 + gap, y: p - gap / 2 - h }, { x: P.x0 + gap, y: p + gap / 2 }];
-        const ok = tries.map(t => ({ ...t, w, h })).find(b => free(b, occ, placed, bounds));
+        if (m.axis === "x") for (const y of heights(h)) tries.push({ x: p + gap, y }, { x: p - gap - w, y });   // else beside the line, between two rows
+        if (rules >= 1 && !P.filled && m.axis === "x") tries.push(...[0.5, 0, 1].map(k => ({ x: p - k * w, y: P.y0 - h - 1, out: true })));   // above the plot, where a line starts
+        if (P.filled) tries.unshift(...[P.y0 - h - 1, P.y1 + 1].flatMap(y => [0.5, 0.15, 0.85, 0, 1].map(k => ({ x: p - k * w, y, out: true }))));   // where the bars fill the plot: at an end of the line, outside it
+        const ok = tries.map(t => ({ ...t, w, h })).find(b => (b.out ? freeOfTexts : free)(b, occ, placed, bounds));
         if (ok) { above.push(text(n1(ok.x), n1(ok.y + fsS), label, { ...sec, ...(m.color ? { fill: inkOf(m.color, sec.fill, 4.5) } : {}), "data-fit": n1(w + 1) })); placed.push(ok); spoken.push({ kind: "line", m }); continue; }
+        // too long for one line beside the mark: two lines, before it becomes a number (on every new figure)
+        const words = alone && m.axis === "x" ? label.split(" ") : [], halves = words.slice(1).map((_, k) => [words.slice(0, k + 1).join(" "), words.slice(k + 1).join(" ")]).map(l => ({ l, w: Math.max(...l.map(x => textWidth(T, x, fsS, W.regular))) })).sort((a, b) => a.w - b.w)[0];
+        const more = rules >= 1 ? onLines(T, label, fsS).map(l => ({ l, w: Math.max(...l.map(x => textWidth(T, x, fsS, W.regular))), h: l.length * h })) : [];
+        const held = more.flatMap(b => (m.axis === "x" ? [P.y0, ...heights(b.h)].flatMap(y => [{ x: p + gap, y }, { x: p - gap - b.w, y, end: true }]) : [P.x1 - b.w, P.x0 + gap].flatMap(x => [{ x, y: p - gap / 2 - b.h, end: x > P.x0 + gap }, { x, y: p + gap / 2, end: x > P.x0 + gap }])).map(t => ({ ...b, ...t }))).find(b => free(b, occ, placed, bounds));
+        if (held) { held.l.forEach((x, k) => above.push(text(n1(held.end ? held.x + held.w : held.x), n1(held.y + fsS + k * h), x, { ...sec, ...(m.color ? { fill: inkOf(m.color, sec.fill, 4.5) } : {}), ...(held.end ? { "text-anchor": "end" } : {}), "data-fit": n1(held.w + 1) }))); placed.push({ x: held.x, y: held.y, w: held.w, h: held.h }); spoken.push({ kind: "line", m }); continue; }
+        const two = !more.length && halves && [P.y0, ...heights(2 * h)].flatMap(y => [{ x: p + gap, y }, { x: p - gap - halves.w, y, end: true }]).map(b => ({ ...b, w: halves.w, h: 2 * h })).find(b => free(b, occ, placed, bounds));
+        if (two) { halves.l.forEach((x, k) => above.push(text(n1(two.end ? p - gap : two.x), n1(two.y + fsS + k * h), x, { ...sec, ...(m.color ? { fill: inkOf(m.color, sec.fill, 4.5) } : {}), ...(two.end ? { "text-anchor": "end" } : {}), "data-fit": n1(halves.w + 1) }))); placed.push(two); spoken.push({ kind: "line", m }); continue; }
       }
       pending.push({ text: label, at: anchorPt, mark: m });
     }
@@ -351,7 +392,9 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     }
   }
   // ---- les annotations ----
-  const anchorOf = anns.length ? drawing.anchorOf ?? anchorFromHovers(drawing, locale) : null;
+  // an area that carries a circle: the circle is what a note speaks of, from its edge
+  const plainAnchor = anns.length ? drawing.anchorOf ?? anchorFromHovers(drawing, locale) : null, circled = a => (drawing.circleOf && a?.row != null ? drawing.circleOf[String(a.row).toLowerCase()] ?? null : null);
+  const anchorOf = plainAnchor && (a => { const c = circled(a); return c ? [c.x, c.y] : plainAnchor(a); });
   const cap = NOTES_ON_DRAWING(drawing.width), room = NOTE_LINE(drawing.width);
   let onDrawing = 0;
   // a note with no room beside its mark waits for the others: the free ground further away is what they leave
@@ -373,25 +416,31 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
     if (onDrawing >= cap) { found_.push({ rule: "notes", note: ni + 1, max: cap }); pending.push({ text: label, at: anchorOf(a.anchor) ?? [0, 0], annotation: a }); continue; }
     // an arrow or a dot asked for is a line to the mark: the note stands far enough from it for the line to be seen
     const tipped = a.connector !== "none" && (a.connector_end === "arrow" || a.connector_end === "dot"), off = Math.max(a.offset ?? 0, tipped ? 1.5 : 0);
-    const [ax, ay] = at, tries = a.position ? [positioned(ax, ay, w, h, gap, a.position, off, fsS), ...candidates(ax, ay, w, h, gap)] : candidates(ax, ay, w, h, gap);
-    const own = a.shift ? shifted(ax, ay, w, h, gap, a.shift, fsS, bounds) : a.position ? positioned(ax, ay, w, h, gap, a.position, off, fsS) : null, ownBox = own && { x: own.p[0], y: own.p[1], w, h };
+    // beside the circle of an area, and its line to the edge of the circle, on the side of the note
+    const disc = a.shift ? null : circled(a.anchor), away = gap + (disc?.r ?? 0), rim = b => { if (!disc) return at; const x = Math.min(Math.max(disc.x, b.x), b.x + b.w) - disc.x, y = Math.min(Math.max(disc.y, b.y), b.y + b.h) - disc.y, d = Math.hypot(x, y) || 1; return [disc.x + (x * disc.r) / d, disc.y + (y * disc.r) / d]; };
+    let [ax, ay] = at; const tries = a.position ? [positioned(ax, ay, w, h, away, a.position, off, fsS), ...candidates(ax, ay, w, h, away)] : candidates(ax, ay, w, h, away);
+    const own = a.shift ? shifted(ax, ay, w, h, gap, a.shift, fsS, bounds) : a.position ? positioned(ax, ay, w, h, away, a.position, off, fsS) : null, ownBox = own && { x: own.p[0], y: own.p[1], w, h };
     // une note que l'auteur a placée tient à sa place dès qu'elle ne touche aucun autre texte (cernée du papier sur les marques)
-    let found = own && freeOfTexts(ownBox, occ, placed, bounds) ? { ...own, leader: a.connector === "none" ? false : own.leader || (!a.shift && (a.connector != null || tipped)), box: ownBox, halo: true }
-      : tries.map(c => ({ ...c, leader: a.connector === "none" ? false : c.leader || (a.connector != null && a.connector !== "none") || tipped, box: { x: c.p[0], y: c.p[1], w, h }, ...(drawing.ground ? { halo: true } : {}) })).find(c => free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ax, ay, occ, drawing.ground ? placed.filter(p => !(ax >= p.x && ax <= p.x + p.w && ay >= p.y && ay <= p.y + p.h && drawing.ground.some(g => Math.abs(g.x + g.w / 2 - p.x - p.w / 2) < 2 && Math.abs(g.y + g.h / 2 - p.y - p.h / 2) < 2))) : placed)))   // (its line may leave the pictogram it starts from);
+    // on a new figure an arrow shows its line: a head alone against the letters points at nothing
+    const seen = b => { const [u, v] = rim(b), [x, y] = leaderEnd(b, u, v); return Math.hypot(x - u, y - v) >= SHAFT; }, mine = own && freeOfTexts(ownBox, occ, placed, bounds) ? { ...own, leader: a.connector === "none" ? false : own.leader || (!a.shift && (a.connector != null || tipped)), box: ownBox, halo: true } : null,
+      near = strict => tries.map(c => ({ ...c, leader: a.connector === "none" ? false : c.leader || (a.connector != null && a.connector !== "none") || tipped, box: { x: c.p[0], y: c.p[1], w, h }, ...(drawing.ground ? { halo: true } : {}) })).find(c => (!strict || !c.leader || seen(c.box)) && free(c.box, occ, placed, bounds) && (!c.leader || !leaderBlocked(c.box, ...rim(c.box), occ, drawing.ground ? placed.filter(p => !(ax >= p.x && ax <= p.x + p.w && ay >= p.y && ay <= p.y + p.h && drawing.ground.some(g => Math.abs(g.x + g.w / 2 - p.x - p.w / 2) < 2 && Math.abs(g.y + g.h / 2 - p.y - p.h / 2) < 2))) : placed)));   // (its line may leave the pictogram it starts from)
+    const pointed = alone && a.connector_end === "arrow"; let found = mine && !(pointed && mine.leader && !seen(mine.box)) ? mine : near(pointed);
     // no room beside its mark: the nearest free ground of the drawing, on more and shorter lines if need be, tied to its mark; a number only when nothing holds
     if (!found && !drawing.ground && a.connector !== "none" && a.small_screens !== "hide") {
       if (!late.has(ni)) { late.add(ni); queue.push([ni, a]); continue; }
-      const g = roomFurther({ T, label, head, size: fsS, weight, room, lead: leadS, widthOf: wOf, ax, ay, gap, occ, placed, bounds });
+      const g = roomFurther({ T, label, head, size: fsS, weight, room, lead: leadS, widthOf: wOf, ax, ay, gap: pointed ? Math.max(gap, SHAFT) : gap, occ, placed, bounds });
       if (g) { found = g; if (g.lines.length !== lines.length) found_.push({ rule: "wrap", note: ni + 1, lines: g.lines.length }); lines = g.lines; }
     }
+    if (!found && pointed) found = mine ?? near(false);
     if (found) {
-      const b = found.box, look = { stroke: a.shift ? inkOf(a.color, noteInk) : inkOf(a.color, C[F.text.secondary]), "stroke-width": a.shift ? T.stroke.regular : T.stroke.hairline, "data-annotation": "leader" };
+      if (disc) [ax, ay] = rim(found.box);
+      const b = found.box, look = { stroke: a.shift || disc ? inkOf(a.color, noteInk) : inkOf(a.color, C[F.text.secondary]), "stroke-width": a.shift || disc ? T.stroke.regular : T.stroke.hairline, "data-annotation": "leader" };
       // far from its mark: a line, and an arrow at its end, so the eye finds the mark
       const far = Math.hypot(...((([lx0, ly0]) => [lx0 - ax, ly0 - ay])(leaderEnd(b, ax, ay)))) > FAR * leadS;
       if (far && !(a.shift && a.connector === "none") && (!found.leader || (a.connector_end !== "arrow" && a.connector_end !== "dot"))) { found.leader = true; a = { ...a, connector: a.connector === "none" ? "straight" : a.connector, connector_end: "arrow" }; found_.push({ rule: "arrow", note: ni + 1 }); }
       if (found.leader) {
         // on a map of places, the line leaves the pictogram by the side that faces the note
-        const sign = drawing.ground?.find(g => Math.abs(g.x + g.w / 2 - at[0]) < 1.5 && at[1] >= g.y - 1.5 && at[1] <= g.y + g.h / 2 + 1.5), [ax, ay] = !sign ? at : (([cx, cy, r]) => { const [u, v] = leaderEnd(b, cx, cy), d = Math.hypot(u - cx, v - cy) || 1; return [cx + ((u - cx) * r) / d, cy + ((v - cy) * r) / d]; })([sign.x + sign.w / 2, sign.y + sign.h / 2, Math.max(sign.w, sign.h) / 2 + 2]);
+        const sign = drawing.ground?.find(g => Math.abs(g.x + g.w / 2 - at[0]) < 1.5 && at[1] >= g.y - 1.5 && at[1] <= g.y + g.h / 2 + 1.5), [ax, ay] = !sign ? (disc ? rim(b) : at) : (([cx, cy, r]) => { const [u, v] = leaderEnd(b, cx, cy), d = Math.hypot(u - cx, v - cy) || 1; return [cx + ((u - cx) * r) / d, cy + ((v - cy) * r) / d]; })([sign.x + sign.w / 2, sign.y + sign.h / 2, Math.max(sign.w, sign.h) / 2 + 2]);
         const [lx, ly] = leaderEnd(b, ax, ay);
         // en équerre : d'abord à la verticale de la donnée, puis à l'horizontale jusqu'à la note
         const elbow = a.connector === "elbow" && Math.abs(lx - ax) > 1 && Math.abs(ly - ay) > 1;
@@ -409,19 +458,24 @@ export function decorate(drawing, decl, theme, { locale, name = "figure", editor
       lines.forEach((l, k) => above.push(text(n1(b.x), n1(b.y + fsS + k * leadS), l, { ...sec, "font-size": fsS, fill: inkOf(a.color, noteInk, 4.5), ...(a.strong || k < head.length ? { "font-weight": W.bold } : {}), ...(found.halo ? halo : {}), "data-annotation": "text", ...(editor ? { "data-note": ni, "data-at": `${n1(ax)} ${n1(ay)}` } : {}), "data-fit": n1(wOf(l, k) + 1) })));
       placed.push(b); spoken.push({ kind: "annotation", a }); onDrawing++;
     } else if (a.small_screens === "hide") spoken.push({ kind: "annotation", a });
-    else { pending.push({ text: label, at, annotation: a }); found_.push({ rule: "overlap", note: ni + 1 }); }
+    else { pending.push({ text: label, at, annotation: a, ...(disc ? { circled: true, disc } : {}) }); found_.push({ rule: "overlap", note: ni + 1 }); }
   }
   // ---- ce qui n'a pas tenu : un numéro sur le dessin, le texte sous la figure, dans l'ordre de lecture ----
   const row = Math.max(leadS, 1);
   pending.sort((p, q) => Math.round(p.at[1] / row) - Math.round(q.at[1] / row) || p.at[0] - q.at[0]);
+  // the numbers of the notes go on after those of the places, never the same twice (new figures)
+  const from = alone || drawing.alone ? drawing.last_mark ?? 0 : 0;
   pending.forEach((p, i) => {
-    const n = locale.formatNumber(i + 1), w = textWidth(T, n, fsS, W.bold), h = leadS, [ax, ay] = p.at;
+    const n = locale.formatNumber(i + 1 + from), num = textWidth(T, n, fsS, W.bold), disc = rules >= 1 || p.circled, r = Math.max(fsS * 0.72, num / 2 + 3), w = rules >= 1 && !p.disc ? 2 * r + 2 : num, h = rules >= 1 && !p.disc ? 2 * r + 2 : leadS, [ax, ay] = p.at;
     // la place libre la plus proche : autour de la donnée, puis en s'éloignant, pas à pas, jusqu'à huit lignes
-    const around = [...candidates(ax, ay, w, h, gap / 2).map(c => c.p), ...Array.from({ length: 8 }, (_, r) => (r + 1) * leadS).flatMap(d => [[ax - w / 2, ay - d - h], [ax - w / 2, ay + d], [ax + d, ay - h / 2], [ax - d - w, ay - h / 2], [ax + d, ay - d - h], [ax - d - w, ay - d - h], [ax + d, ay + d], [ax - d - w, ay + d]])];
-    const spot = around.map(([x, y]) => ({ x, y, w, h })).find(b => free(b, occ, placed, bounds))
-      ?? candidates(ax, ay, w, h, gap / 2).slice(0, 8).map(c => ({ x: c.p[0], y: c.p[1], w, h })).find(b => b.x >= 0 && b.y >= 0 && b.x + b.w <= bounds.w && b.y + b.h <= bounds.h && !placed.some(q => boxesTouch(b, q)))
+    // the number of a new figure stands clear of the point it names, whose dot is drawn on the datum
+    const off = alone && !p.disc ? Math.max(gap / 2, T.trace?.point ?? 0, F.trace?.point ?? 0) + fsS * 0.25 : gap / 2;
+    const around = [...candidates(ax, ay, w, h, off).map(c => c.p), ...Array.from({ length: 8 }, (_, r) => (r + 1) * leadS).flatMap(d => [[ax - w / 2, ay - d - h], [ax - w / 2, ay + d], [ax + d, ay - h / 2], [ax - d - w, ay - h / 2], [ax + d, ay - d - h], [ax - d - w, ay - d - h], [ax + d, ay + d], [ax - d - w, ay + d]])];
+    const spot = (p.disc && !placed.some(q => q.disc && boxesTouch(q, { x: ax - w / 2, y: ay - h / 2, w, h })) ? { x: ax - w / 2, y: ay - h / 2, w, h, disc: true } : null) ?? around.map(([x, y]) => ({ x, y, w, h })).find(b => free(b, occ, placed, bounds))
+      ?? candidates(ax, ay, w, h, off).slice(0, 8).map(c => ({ x: c.p[0], y: c.p[1], w, h })).find(b => b.x >= 0 && b.y >= 0 && b.x + b.w <= bounds.w && b.y + b.h <= bounds.h && !placed.some(q => boxesTouch(b, q)))
       ?? { x: Math.min(Math.max(ax - w / 2, 0), bounds.w - w), y: Math.min(Math.max(ay - h / 2, 0), bounds.h - h), w, h };
-    if (p.circled) { const r = Math.max(fsS * 0.72, w / 2 + 3), cx = spot.x + w / 2, cy = spot.y + h / 2; above.push(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" fill="${C[F.text.label]}" stroke="${C.paper}" stroke-width="${n1(T.stroke.regular)}" data-annotation="number-disc"/>`, text(n1(cx), n1(cy + fsS * 0.35), n, { "font-size": n1(fsS * 0.85), "font-weight": W.bold, fill: C.paper, "text-anchor": "middle", "data-annotation": "number" })); if (Math.hypot(cx - ax, cy - ay) > r + 2) above.push(line(ax, ay, cx - (cx - ax) * r / Math.hypot(cx - ax, cy - ay), cy - (cy - ay) * r / Math.hypot(cx - ax, cy - ay), { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" })); }
+    // a number of a note stands in a disc: never read as a value of the drawing (new figures)
+    if (disc) { const cx = spot.x + w / 2, cy = spot.y + h / 2; above.push(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" fill="${C[F.text.label]}" stroke="${C.paper}" stroke-width="${n1(T.stroke.regular)}" data-annotation="number-disc"/>`, text(n1(cx), n1(cy + fsS * 0.35), n, { "font-size": n1(fsS * 0.85), "font-weight": W.bold, fill: C.paper, "text-anchor": "middle", "data-annotation": "number" })); if (Math.hypot(cx - ax, cy - ay) > r + 2) above.push(line(ax, ay, cx - (cx - ax) * r / Math.hypot(cx - ax, cy - ay), cy - (cy - ay) * r / Math.hypot(cx - ax, cy - ay), { stroke: C[F.text.secondary], "stroke-width": T.stroke.hairline, "data-annotation": "leader" })); }
     else above.push(text(n1(spot.x), n1(spot.y + fsS), n, { "font-size": fsS, "font-weight": W.bold, fill: C[F.text.label], "data-annotation": "number" }));
     placed.push(spot);
     notes.push(locale.typo(locale.labels.annotation_note.replace("{n}", () => n).replace("{text}", () => p.text)));
@@ -454,15 +508,16 @@ function titledMarks(svg) {
   }
   return out;
 }
+const marksIn = d => (d.anchors?.length ? d.anchors : d.hovers?.length ? d.hovers : titledMarks(d.svg));
 // the box of the mark of a row, for a circle: the hover box the shape gives for that row (the widest when several)
 function ringBoxes(drawing, locale) {
-  const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);
+  const hs = marksIn(drawing);
   if (!hs.length && !drawing.anchorOf) return null;
   const one = a => {
     // a point of a line, by its date (and its series): the shape says where it is
     if (a?.date != null && drawing.anchorOf) { const p = drawing.anchorOf(a); return p ? { x: p[0] - 3, y: p[1] - 3, w: 6, h: 6 } : null; }
     const l = locale.typo(String(a?.row ?? "")), low = l.toLowerCase(); if (!l) return null;
-    const own = hs.filter(h => (typeof h.row === "string" ? h.row.toLowerCase() === low : h.date != null && String(h.date).toLowerCase() === low ? true : typeof h.text === "string" && (h.text === l || h.text.startsWith(`${l}:`) || h.text.startsWith(`${l},`))) && Number.isFinite(h.w));
+    const own = hs.filter(h => (typeof h.row === "string" ? h.row.toLowerCase() === low : h.date != null && String(h.date).toLowerCase() === low ? true : typeof h.text === "string" && (h.text === l || h.text.startsWith(`${l}:`) || h.text.startsWith(`${l},`) || h.text.startsWith(`${l}${locale.colon}`))) && Number.isFinite(h.w));
     return own.reduce((m, x) => (!m || x.w * x.h > m.w * m.h ? x : m), null); };
   // a group of points: several rows ({ rows }), or the points of a line between two dates ({ row, date, to }); one ring round them all
   const union = bs => (bs.length && bs.every(Boolean) ? bs.reduce((m, b) => { const x0 = Math.min(m.x, b.x), y0 = Math.min(m.y, b.y); return { x: x0, y: y0, w: Math.max(m.x + m.w, b.x + b.w) - x0, h: Math.max(m.y + m.h, b.y + b.h) - y0 }; }) : null);
@@ -475,7 +530,7 @@ function ringBoxes(drawing, locale) {
 // where a datum is on a drawing: what the shape says, else the box of its mark
 export const anchorIn = (drawing, anchor, locale) => (drawing.anchorOf ?? anchorFromHovers(drawing, locale))?.(anchor) ?? null;
 function anchorFromHovers(drawing, locale) {
-  const hs = drawing.anchors?.length ? drawing.anchors : drawing.hovers?.length ? drawing.hovers : titledMarks(drawing.svg);
+  const hs = marksIn(drawing);
   if (!hs.length) return null;
   return a => {
     const key = a?.row ?? a?.column, date = a?.date != null ? String(a.date) : null;
@@ -508,10 +563,17 @@ function roomFurther({ T, label, head, size, weight, room, lead, widthOf, ax, ay
     for (const { b, d, lx, ly } of spots) {
       if (!free({ x: b.x - gap / 2, y: b.y - gap / 4, w: b.w + gap, h: b.h + gap / 2 }, occ, placed, bounds) || leaderBlocked(b, ax, ay, occ, placed)) continue;
       const from = Math.min(2, d / 2) / d, seg = [ax + (lx - ax) * from, ay + (ly - ay) * from, lx, ly], along = Array.from({ length: Math.max(0, Math.floor((d - 12) / 6) + 1) }, (_, k) => (12 + 6 * k) / d).map(t => [ax + (lx - ax) * t, ay + (ly - ay) * t]);
-      if (!occ.segs.some(s => crosses(seg, s) || along.some(p => fromSeg(p, s) < 5))) return { lines, box: b, leader: true };
+      // the leader is followed piece by piece, so that only what stands along it is looked at
+      const n = Math.ceil(d / CELL), at = k => [ax + ((lx - ax) * k) / n, ay + ((ly - ay) * k) / n];
+      if (!Array.from({ length: n }, (_, k) => [at(k), at(k + 1)]).some(p => someNear(occ.segs, p, s => crosses(seg, s))) && !along.some(p => someNear(occ.segs, ends([...p, ...p, 5]), s => fromSeg(p, s) < 5))) return { lines, box: b, leader: true };
     }
   }
   return null;
+}
+// the label of a line on two, then three lines, each time the narrowest: words stay beside their line before they become a number
+function onLines(T, label, size) {
+  const words = label.split(" "), wide = l => Math.max(...l.map(x => textWidth(T, x, size, T.type.weight.regular))), cut = n => { let best = null; const go = (from, l) => { if (l.length === n - 1) { const all = [...l, words.slice(from).join(" ")]; if (!best || wide(all) < wide(best)) best = all; return; } for (let k = from + 1; k <= words.length - (n - 1 - l.length); k++) go(k, [...l, words.slice(from, k).join(" ")]); }; if (words.length >= n) go(0, []); return best; };
+  return words.length > 14 ? [] : [cut(2), cut(3)].filter(Boolean);
 }
 function leaderBlocked(b, ax, ay, occ, placed) {
   const [lx, ly] = leaderEnd(b, ax, ay), seg = [ax, ay, lx, ly, 0];

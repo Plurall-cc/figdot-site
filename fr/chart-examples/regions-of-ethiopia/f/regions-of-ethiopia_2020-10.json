@@ -1,0 +1,181 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "fr",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Exemples des pages de graphiques",
+  "credit": "Exemples des pages de graphiques de FigDot, sur des données publiées, chacune sous la licence de son éditeur.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "46",
+  "slug": "regions-of-ethiopia"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-24",
+  "updated": "2026-12-24"
+ },
+ "address": {
+  "page": "/fr/chart-examples/regions-of-ethiopia/2020-10/",
+  "embed": "/fr/chart-examples/embed/regions-of-ethiopia/2020-10/"
+ },
+ "framing": {
+  "title": "L’Éthiopie comptait 11 régions en 2019, elle en a 14 aujourd’hui",
+  "subtitle": {
+   "html": "À partir d’octobre 2020, l’Éthiopie comptait <b>12</b> régions. Créées depuis octobre 2019 : Sidama.",
+   "text": "À partir d’octobre 2020, l’Éthiopie comptait 12 régions. Créées depuis octobre 2019 : Sidama."
+  }
+ },
+ "variables": {
+  "unit": "régions",
+  "option": {
+   "key": "2020-10",
+   "label": "Octobre 2020",
+   "definition": "Les régions dans le découpage d’octobre 2020.",
+   "text": "octobre 2020",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "2019-10",
+    "label": "Octobre 2019",
+    "address": "/fr/chart-examples/regions-of-ethiopia/2019-10/"
+   },
+   {
+    "key": "2020-10",
+    "label": "Octobre 2020",
+    "address": "/fr/chart-examples/regions-of-ethiopia/2020-10/"
+   },
+   {
+    "key": "2021-12",
+    "label": "Décembre 2021",
+    "address": "/fr/chart-examples/regions-of-ethiopia/2021-12/"
+   },
+   {
+    "key": "2025-01",
+    "label": "Janvier 2025",
+    "address": "/fr/chart-examples/regions-of-ethiopia/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Région d’octobre 2019",
+    "fill": "#FFFFFF",
+    "stroke": "#8A8A8A"
+   },
+   {
+    "label": "Région créée depuis octobre 2019",
+    "fill": "#FFE45C"
+   }
+  ],
+  "notes": [],
+  "perimeter": "régions et villes à statut (Addis-Abeba et Dire Dawa), dans le découpage en vigueur à chaque date ; la zone que la source dessine comme contestée n’est pas comptée"
+ },
+ "sources": [
+  {
+   "words": "Service éthiopien de la statistique, via OCHA HDX (COD-AB), CC BY-IGO",
+   "date": "octobre 2020",
+   "link": "https://data.humdata.org/dataset/cod-ab-eth",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "code",
+   "région",
+   "classe"
+  ],
+  "rows": [
+   [
+    "ET01",
+    "Tigray",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET02",
+    "Afar",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET03",
+    "Amhara",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET04",
+    "Oromia",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET05",
+    "Somali",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET06",
+    "Benishangul-Gumuz",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET07",
+    "Nations, nationalités et peuples du Sud",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET12",
+    "Gambela",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET13",
+    "Harar",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET14",
+    "Addis-Abeba",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET15",
+    "Dire Dawa",
+    "Région d’octobre 2019"
+   ],
+   [
+    "ET16",
+    "Sidama",
+    "Région créée depuis octobre 2019"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.dessin-288.svg",
+  "552": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.dessin-552.svg",
+  "600": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.dessin-600.svg",
+  "852": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.png",
+  "svg": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.svg",
+  "csv": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.csv",
+  "pdf": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.pdf",
+  "copy": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.copie.png",
+  "copyNight": "/fr/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2020-10.copie-nuit.png"
+ }
+}

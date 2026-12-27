@@ -154,7 +154,7 @@ function classedChecks(T, tokens, lang = "fr") {
   const C = T.color, D = T.data, paper = C.paper, th = THRESHOLDS;
   const ramp = D.sequential;
   const rampL = ramp.map(c => lab(c)[0]);
-  const monotone = rampL.every((v, i) => i === 0 || v < rampL[i - 1]);
+  const falls = L => L.every((v, i) => i === 0 || v < L[i - 1]), monotone = falls(rampL) || (lab(paper)[0] < 50 && falls([...rampL].reverse()));   // on a dark ground the scale goes from dark to light
   const first = contrast(ramp[0], paper);
   const neighbours = [], close = [];
   for (let i = 1; i < ramp.length; i++) {

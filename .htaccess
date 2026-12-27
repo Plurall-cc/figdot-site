@@ -35,10 +35,9 @@ RewriteRule ^$ https://www.figdot.org/fr/ [R=302,L,E=FIGDOT_CHOICE:1]
 # ---- Une seule règle de langues : l'anglais à la racine, le français sous /fr/ ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^((?:[a-z]{2}(?:-[a-z]{2})?/)?)features/(compare|deviation|change-over-time|distribution|relationship|part-of-a-whole|uncertainty|maps|flows|editorial)/?$ https://www.figdot.org/$1figure-types/#$2 [R=301,L,NE]
 RewriteRule ^en(?:/(.*))?$ https://www.figdot.org/$1 [R=301,L]
 RewriteRule ^mentions-legales(?:/(.*))?$ https://www.figdot.org/fr/mentions-legales/ [R=301,L]
-RewriteRule ^examples(?:/(.*))?$ https://www.figdot.org/features/ [R=301,L]
-RewriteRule ^fr/examples(?:/(.*))?$ https://www.figdot.org/fr/features/ [R=301,L]
 </IfModule>
 
 # ---- The files of a figure under f/ (their former folder, fichiers/, leads there) ----
@@ -82,17 +81,24 @@ RewriteCond %{REQUEST_FILENAME}/index.html !-f
 RewriteRule ^ - [R=404,L]
 </IfModule>
 
+# ---- The files of the film of presentation: served by the delivery network ----
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^film/([a-z]{2}-[0-9]+-[0-9a-f]{16}\.mp4)$ https://cdn.figdot.org/_app/film/$1 [R=302,L,QSD]
+</IfModule>
+
 # ---- Figures des collections hébergées : servies par le réseau de diffusion ----
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # un chemin que le site n'a pas, de la forme d'une figure (collection/figure/, collection/embed/figure/, collection/embed/figure/option/),
 # dont le premier segment n'est ni un dossier du site (une collection du site, sans la nommer) ni un nom qu'il garde : provisoire (302),
 # sans la requête (un fichier figé ne la lit pas ; elle ferait manquer le cache)
+# a figure names its address without the last slash: typed that way, it leads to the same page
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1 !-d
-RewriteCond $1 !^(?:docs|fr|en|features|examples|sources|grist|design-systems|about|use-cases|cas-usage|soon|bientot|embed|api|v|_svc|_font|_fonts|_map|_essai|logo|widgets|mentions-legales|legal|credits|feedback|well-known)$
-RewriteRule ^([a-z0-9-]+)/((?:embed/)?[a-z0-9-]+/|embed/[a-z0-9-]+/[A-Za-z0-9_-]+/)$ https://cdn.figdot.org/$1/$2 [R=302,L,QSD]
+RewriteCond $1 !^(?:docs|fr|en|features|figure-types|legends|examples|sources|film|grist|design-systems|about|use-cases|cas-usage|soon|bientot|embed|api|v|_svc|_font|_fonts|_map|_essai|logo|widgets|mentions-legales|legal|credits|feedback|well-known)$
+RewriteRule ^([a-z0-9-]+)/((?:embed/)?[a-z0-9-]+|embed/[a-z0-9-]+/[A-Za-z0-9_-]+)/?$ https://cdn.figdot.org/$1/$2/ [R=302,L,QSD]
 </IfModule>
 
 # ---- Fichiers cachés refusés, sans mod_rewrite ----
@@ -144,9 +150,9 @@ SetEnvIf Request_URI "^/(?:annotated-charts|fr/annotated-charts|chart-examples|f
 <IfModule mod_headers.c>
 # cadre et chargement : tout site pour une page d'intégration ou le widget, FigDot seul pour le reste ; chaque page ne charge que du site,
 # sauf le widget, qui garde la seule règle du cadre (il tourne dans Grist et en charge le script)
-Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors *" env=FIGDOT_EMBED
+Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; media-src 'self' https://cdn.figdot.org; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src 'self' https://app.figdot.org; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors *" env=FIGDOT_EMBED
 Header always set Content-Security-Policy "frame-ancestors *" env=FIGDOT_WIDGET
-Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'" env=!FIGDOT_EMBED
+Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; media-src 'self' https://cdn.figdot.org; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src 'self' https://app.figdot.org; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'" env=!FIGDOT_EMBED
 Header always set X-Frame-Options "SAMEORIGIN" env=!FIGDOT_EMBED
 Header always set X-Content-Type-Options "nosniff"
 Header always set Strict-Transport-Security "max-age=31536000"

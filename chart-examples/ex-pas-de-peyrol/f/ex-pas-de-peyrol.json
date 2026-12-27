@@ -40,7 +40,7 @@
   "entries": [
    {
     "sign": "zone",
-    "label": "Massif Cantalien listed site (DREAL Auvergne 2014, through OpenStreetMap, as of 19 Dec 2026)",
+    "label": "Massif Cantalien listed site",
     "shape": "zone",
     "stroke": "#117733",
     "fill": "#D2E0D4",
@@ -115,7 +115,8 @@
   ],
   "notes": [
    "At this size, only the main lines of the ground are drawn.",
-   "4 symbols were moved slightly so as not to overlap.",
+   "2 symbols were moved slightly so as not to overlap.",
+   "Zones and their sources: Massif Cantalien listed site: DREAL Auvergne 2014, through OpenStreetMap, as of 19 Dec 2026.",
    "Zones are data: they go with the download, with their source and date.",
    "Zones and their sources: In the morning, midnight to 12:15: the one way for camper vans, coaches and lorries under 9 t: Grand Site Puy Mary, as of 6 May 2022.",
    "Outlines: IGN (Institut national de l'information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
@@ -131,7 +132,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -142,7 +143,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -153,7 +154,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -164,7 +165,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   }

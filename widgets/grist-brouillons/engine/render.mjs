@@ -5,12 +5,13 @@
 // forms, the frame. No file system: the engine runs them in Node (collection.mjs,
 // buildFigure), the Grist widget in a browser. One code path, so the preview in
 // the widget is the SVG the build writes.
-import { VALUE_COLOUR_FORMS, EMPHASIS_FORMS, checkRole } from "./emphasis.mjs";
+import { VALUE_COLOUR_FORMS, EMPHASIS_FORMS, TINTED_FORMS, OWN_COLOUR, byClass, checkRole, roleColor } from "./emphasis.mjs";
+import { contrast } from "./color.mjs";
 import { confusable } from "./cvd.mjs";
 import { BASE } from "./shapes/registry.mjs";
 import { schemaErrors } from "./profile-check.mjs";
 import { composeExport } from "./frame.mjs";
-import { decorate, ACCENT_SERIES_MAX, ACCENT_LINE_FORMS } from "./annotate.mjs";
+import { decorate, reachOf, ACCENT_SERIES_MAX, ACCENT_LINE_FORMS } from "./annotate.mjs";
 import { workOut } from "./worked.mjs";
 import { kindsWith } from "./layers.mjs";
 import { EN } from "./locale.mjs";
@@ -205,9 +206,10 @@ export function applyPrecision(name, spec, meta) {
 
 // Ce qu'une figure déclare en plus de sa forme (annotations, repères, extrémités d'une échelle ordonnée) n'est pas lu par la forme : il est
 // retiré du spec, puis posé sur le dessin qu'elle rend (annotate.mjs). Sans ces clés, le dessin est celui de la forme, à l'octet.
-export const DECLARED_KEYS = ["annotations", "marks", "scale_ends", "emphasize", "circles"];
-export function drawSpec(name, encoded, spec0, T, { width, target, locale, palettes, shapes = BASE }) {
-  const { annotations, marks, scale_ends, emphasize, circles, ...spec } = spec0;
+export const DECLARED_KEYS = ["annotations", "marks", "scale_ends", "emphasize", "circles", "rules"];
+const REMARKS = ["timeseries", "map", "symbol_map", "dot_map", "flow_map", "box", "violin", "histogram", "density", "ridgeline", "cumulative", "mosaic"];   // the shapes whose notes are remarks or a method: said to the author, who may write them
+export function drawSpec(name, encoded0, spec0, T, { width, target, locale, palettes, shapes = BASE }) {
+  const { annotations, marks, scale_ends, emphasize, circles, rules = 0, ...spec } = spec0, row_kinds = encoded0?.row_kinds, encoded = row_kinds ? { ...encoded0 } : encoded0; if (row_kinds) delete encoded.row_kinds;
   const shape = shapes[spec.kind];
   if (!shape) throw new Error(`${name}: unknown spec form ${spec.kind} (forms: ${Object.keys(shapes).join(", ")})`);
   const bad = schemaErrors(shape.schema, spec);
@@ -215,23 +217,29 @@ export function drawSpec(name, encoded, spec0, T, { width, target, locale, palet
   if (width < shape.minWidth) throw new Error(`${name} : la forme « ${shape.name} » demande ${shape.minWidth} px au moins, il y en a ${Math.round(width)}`);
   const sp = resolveSpecPalettes(spec, palettes);
   // la mise en valeur déclarée (emphasis.mjs) : la forme la porte, ou la refuse
-  if (emphasize != null && !EMPHASIS_FORMS.includes(spec.kind)) throw new Error(`${name}: highlight, colors and points are drawn by ${EMPHASIS_FORMS.join(", ")}; the ${spec.kind} shape does not take them yet`);
-  if (emphasize?.colors?.length && VALUE_COLOUR_FORMS.includes(spec.kind)) throw new Error(`${name}: in a ${spec.kind}, colour carries the values: a colour of its own would change what an element says; put it forward with highlight, which draws its outline and its name`);
+  if (emphasize != null && !EMPHASIS_FORMS.includes(spec.kind) && !(TINTED_FORMS.includes(spec.kind) && !emphasize.highlight && !emphasize.points)) throw new Error(`${name}: highlight, colors and points are drawn by ${EMPHASIS_FORMS.join(", ")}; the ${spec.kind} shape does not take them yet`);
+  if ((emphasize?.colors?.length || emphasize?.by) && VALUE_COLOUR_FORMS.includes(spec.kind)) throw new Error(`${name}: in a ${spec.kind}, colour carries the values: a colour of its own would change what an element says; put it forward with highlight, which draws its outline and its name`);
   if (emphasize != null && (["locator_map", "flow_map"].includes(spec.kind) || (spec.kind === "symbol_map" && (spec.background || encoded?.places)))) throw new Error(`${name}: a locator map puts a place forward by its pictogram and its callout, not with highlight, colors or points`);
   if (emphasize?.points && !kindsWith("points").includes(spec.kind)) throw new Error(`${name}: points are drawn larger or ringed where each row is a point (${kindsWith("points").join(", ")}); in a ${spec.kind}, put the element forward with highlight`);
-  if (emphasize?.colors) for (const c of emphasize.colors) checkRole(T, c.role, `${name}: colors`);
-  const E = emphasize ?? undefined;
+  for (const c of [...(emphasize?.colors ?? []), ...(emphasize?.by ?? [])]) checkRole(T, c.role, `${name}: colors`);
+  const typo = (locale ?? EN).typo, classed = emphasize?.by ? byClass(emphasize, row_kinds ?? [], T, typo) : null, E = classed?.E ?? emphasize ?? undefined;
   // a moving average or a trend drawn over a series: the series steps back, so that both are read
   const worked = marks?.some(m => m.type === "average"), soft = worked && marks.some(m => m.of === "trend" || m.over) ? { soft: true } : {};
-  let d = shape.draw(encoded, sp, T, { width, target, locale, emphasize: E, ...soft });
+  let d = shape.draw(encoded, sp, T, { width, target, locale, emphasize: E, rules, ...soft }); const reach = reachOf(d, marks); if (reach) { soft.reach = reach; d = shape.draw(encoded, sp, T, { width, target, locale, emphasize: E, rules, ...soft }); }
+  // under a new figure stand its sources and the words of its author: what the drawing remarks by itself is said to the author, who may keep it
+  if (encoded?.alone === true && REMARKS.includes(spec.kind) && d.notes?.length) d = { ...d, notes: [], essential: [], asides: [...(d.asides ?? []), ...d.notes] };
   // colours that alone tell marks apart, and that a vision confuses: the shape draws again with its recourse (direct labels), or says it has none
-  const pairs = confusable(d.colours);
-  if (pairs.length) d = shape.direct ? { ...shape.draw(encoded, sp, T, { width, target, locale, direct: true, emphasize: E, ...soft }), cvd: { pairs, fallback: "direct labels" } } : { ...d, cvd: { pairs, fallback: null } };
+  // the colours the author gave stay as they are, whatever eye reads them: what is too close, or too pale on the paper, is said to the author
+  const own = [...new Set((E?.colors ?? []).map(c => c.role).filter(c => OWN_COLOUR.test(c)).map(c => c.toLowerCase()))];
+  if (classed && !d.classes_said) d = { ...d, legend: [...(d.legend ?? []), ...classed.legend] };
+  const near = own.length ? confusable([...new Set((E.colors ?? []).map(c => roleColor(T, c.role)))]).filter(p => own.includes(p.a) || own.includes(p.b)) : [], pale = own.filter(c => contrast(c, T.color.paper) < 3);
+  if (near.length || pale.length) d = { ...d, readability: [...(d.readability || []), ...(near.length ? [{ rule: "own_near", pairs: near.map(({ a, b }) => ({ a, b })) }] : []), ...(pale.length ? [{ rule: "own_pale", colours: pale }] : [])] };
+  const pairs = confusable(d.colours).filter(p => !(own.includes(p.a) || own.includes(p.b)) || shape.direct);
+  if (pairs.length) d = shape.direct ? { ...shape.draw(encoded, sp, T, { width, target, locale, rules, direct: true, emphasize: E, ...soft }), cvd: { pairs, fallback: "direct labels" } } : { ...d, cvd: { pairs, fallback: null } };
   // readability: on a chart of lines, two series at most stand forward; more is said to the editor (the figure is drawn as declared)
   const lit = E?.highlight?.select?.rows?.length ?? 0;
   if (ACCENT_LINE_FORMS.includes(spec.kind) && lit > ACCENT_SERIES_MAX) d = { ...d, readability: [...(d.readability || []), { rule: "accent", n: lit, max: ACCENT_SERIES_MAX }] };
   if (annotations == null && marks == null && scale_ends == null && circles == null) return d;
-  if (spec.kind === "swarm" && marks != null) throw new Error(`${name}: the swarm draws no mark: no case has asked for one yet; say the threshold in a note`);
   let shown = marks; if (worked) [shown, d] = workOut(d, encoded, spec, marks, { locale: locale ?? EN, name });
-  return decorate(d, { annotations, marks: shown, scaleEnds: scale_ends, circles }, T, { locale: locale ?? EN, name, editor: target === "internal" });
+  return decorate(d, { annotations, marks: shown, scaleEnds: scale_ends, circles }, T, { locale: locale ?? EN, name, editor: target === "internal", alone: encoded?.alone === true, rules });
 }

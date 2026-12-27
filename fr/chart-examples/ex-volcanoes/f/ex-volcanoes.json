@@ -67,11 +67,70 @@
     "shape": "line",
     "stroke": "#909090",
     "width": 1
+   },
+   {
+    "label": "Route principale",
+    "shape": "line",
+    "stroke": "#A5A5A5",
+    "casing": "#656565",
+    "width": 6
+   },
+   {
+    "label": "Rue",
+    "shape": "line",
+    "stroke": "#FFFFFF",
+    "casing": "#9F9F9F",
+    "width": 4
+   },
+   {
+    "label": "Chemin carrossable",
+    "shape": "line",
+    "stroke": "#FFFFFF",
+    "casing": "#9F9F9F",
+    "width": 1.6
+   },
+   {
+    "label": "Sentier",
+    "shape": "line",
+    "stroke": "#9F9F9F",
+    "width": 1,
+    "dash": "2 2"
+   },
+   {
+    "label": "Bâtiments",
+    "fill": "#B7B7B7"
+   },
+   {
+    "label": "Prés et cultures",
+    "fill": "#DBE5DC"
+   },
+   {
+    "label": "Bois",
+    "fill": "#C6D8C8"
+   },
+   {
+    "label": "Plan d’eau",
+    "fill": "#BFCFE8"
+   },
+   {
+    "label": "Courbe de niveau, tous les 100 m",
+    "shape": "line",
+    "stroke": "#909090",
+    "width": 1
+   },
+   {
+    "label": "Alignement d’arbres",
+    "shape": "line",
+    "stroke": "#C6D8C8",
+    "width": 3,
+    "dash": "0 6",
+    "cap": "round"
    }
   ],
   "notes": [
    "À cette taille, seules les grandes lignes du fond sont dessinées.",
    "Un pictogramme a été un peu écarté pour ne pas en chevaucher un autre.",
+   "Fond : IGN, BD TOPO (Géoplateforme, Licence Ouverte 2.0), extrait du 19 déc. 2026.",
    "Contours : IGN (Institut national de l’information géographique et forestière), ADMIN EXPRESS COG CARTO PE 2026, Departments of metropolitan France.",
    "Contours simplifiés et adoucis pour la lecture : les formes ne sont pas exactes."
   ],
@@ -85,7 +144,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -96,7 +155,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -107,7 +166,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   },
@@ -118,7 +177,7 @@
    "licence": null,
    "fingerprints": [
     {
-     "sha256": "a6b0eec9d1c319ba9e5a85f0f05be49f0e117af7a26ec770b841d2b0fc35e701"
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
     }
    ]
   }

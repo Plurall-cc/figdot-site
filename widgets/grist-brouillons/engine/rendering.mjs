@@ -99,7 +99,7 @@ const dOf = list => list.map(([c, ...p]) => `${c}${p.map(n1).join(" ")}`).join("
 
 // A style for one figure: `seed` names it (the figure and the charter), `colours` are all the colours of its areas, so that each keeps the same dress in
 // the drawing and in the legend.
-export function styler(T, { seed = "", colours = [] } = {}) {
+export function styler(T, { seed = "", colours = [], alone = false } = {}) {
   const r = safeRender(renderOf(T)), C = T.color, paper = C.paper.toUpperCase(), plain = isPlain(r);
   if (plain) return PLAIN_HAND;
   const rnd = seeded(`${seed}|${T.name ?? ""}`), id = `r${hash(`${seed}|${T.name ?? ""}`).toString(36)}`, defs = new Map(), F = r.fill;
@@ -215,12 +215,15 @@ export function styler(T, { seed = "", colours = [] } = {}) {
   function area(whole, tag, s, close) {
     const out = areaOf(whole, tag, s, close);
     if (F.kind !== "inkwash") return out;
-    const fill = attrsOf(s).fill;
+    const { fill, width, height } = attrsOf(s);
+    // a thin bar shows only scraps of the brush strokes, on some bars and not on others: on a new figure it is a wash alone
+    if (alone && tag === "rect" && Math.min(+width, +height) < INK * 0.4) return out;
     return !isHex(fill) || fill.toUpperCase() === paper || toOklab(fill)[0] > 0.86 ? out : out.split(` fill="${fill}"`).join(` fill="${inkTile(fill.toUpperCase())}"`);
   }
   function areaOf(whole, tag, s, close) {
     const n = at++, a = attrsOf(s), fill = a.fill?.toUpperCase();
     if (!isHex(fill) || fill === paper || a["data-texture"]) return whole;
+    if (a["data-arrow"]) return F.kind === "ink" || F.kind === "grey" ? whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${F.kind === "ink" ? ink : greyOf(fill)}"`) : whole;   // an arrow is a sign, in one flat ink from its start to its head
     if (F.kind === "hatch" || F.kind === "dots") return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${pattern(fill, { ground: mix(paper, fill, 0.3), color: fill, lines: F.lines, step: F.step, width: F.width, dots: F.kind === "dots" })}"`);
     if (F.kind === "pencil") return whole.replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${pencil(fill, KINDS.lines.includes(a["data-pencil-lines"]) ? a["data-pencil-lines"] : null)}"`);
     if (F.kind === "grey") { const g = greys.of(fill); return whole.replace(/ stroke="(#[0-9a-fA-F]{6})"/, (m, c) => ` stroke="${greyOf(c)}"`).replace(/ fill="#[0-9a-fA-F]{6}"/, ` fill="${g.lines ? pattern(`grey-${fill}`, { ground: g.grey, color: contrast(g.grey, BLACK) > 7 ? mix(BLACK, paper, 0.25) : mix(paper, BLACK, 0.05), lines: g.lines, step: g.step, width: 1.1 }) : g.grey}"`); }
@@ -277,13 +280,13 @@ export function styler(T, { seed = "", colours = [] } = {}) {
       // la plume : deux tracés de plus, de la même encre, un peu décalés et d'épaisseur changeante (un contour nerveux)
       if (r.stroke.kind === "pen" && tag === "path" && (a.d ?? "").length <= ROUGH_MAX && (left -= (a.d ?? "").length + 160) >= 0) for (let k = 0; k < 1; k++) out += `<path d="${moved("path", a, { amp: 0.7 }).d}" fill="none" stroke="${st}" stroke-width="${n1(Math.max(0.4, w * between(0.4, 0.9)))}" stroke-opacity="${between(0.5, 0.85)}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" aria-hidden="true"/>`;
       // le double trait de la gravure : deux filets fins de l'encre du trait, le papier presque nu entre eux (un trait large ne s'alourdit plus)
-      if (r.stroke.kind === "double" && w >= 2) { const outer = out.replace(/ stroke-width="[^"]*"/, ` stroke-width="${n1(w + 1.4)}"`).replace(/ (id|data-[\w-]+)="[^"]*"/g, ""); out = outer + out.replace(/ stroke="[^"]*"/, ` stroke="${mix(paper, F.kind === "ink" ? paper : st, F.kind === "ink" ? 0 : 0.1)}"`).replace(/ stroke-width="([^"]*)"/, (m, x) => ` stroke-width="${n1(Math.max(0.6, Number(x) - 0.2))}"`); }
+      if (r.stroke.kind === "double" && w >= 2 && !a["data-arrow"]) { const outer = out.replace(/ stroke-width="[^"]*"/, ` stroke-width="${n1(w + 1.4)}"`).replace(/ (id|data-[\w-]+)="[^"]*"/g, ""); out = outer + out.replace(/ stroke="[^"]*"/, ` stroke="${mix(paper, F.kind === "ink" ? paper : st, F.kind === "ink" ? 0 : 0.1)}"`).replace(/ stroke-width="([^"]*)"/, (m, x) => ` stroke-width="${n1(Math.max(0.6, Number(x) - 0.2))}"`); }
       return out;
     });
   }
   // the outline: a shape that shows data (a bar, a part, a zone) is edged in the ink of the charter, whatever edge it had; never the paper, a rule, a see-through
   // band, the ground of a location map (data-layer) or the head of an arrow
-  const O = r.outline, edgeInk = O.ink === "none" ? null : C[O.ink], isShape = (tag, a) => isHex(a.fill) && ![paper, ...rules].includes(a.fill.toUpperCase()) && !a["data-texture"] && !a["data-layer"] && !a["fill-opacity"] && !a["data-annotation"] && !(tag === "path" && /^M[-\d. ]+L[-\d. ]+L[-\d. ]+Z$/.test(a.d ?? ""));
+  const O = r.outline, edgeInk = O.ink === "none" ? null : C[O.ink], isShape = (tag, a) => isHex(a.fill) && ![paper, ...rules].includes(a.fill.toUpperCase()) && !a["data-texture"] && !a["data-layer"] && !a["fill-opacity"] && !a["data-annotation"] && !a["data-arrow"] && !(tag === "path" && /^M[-\d. ]+L[-\d. ]+L[-\d. ]+Z$/.test(a.d ?? ""));
   function outlined(svg) {
     if (!edgeInk) return svg;
     const n = [...svg.matchAll(AREA)].filter(m => isShape(m[1], attrsOf(m[2]))).length, w = n1(O.width * (n > OUTLINE_MANY ? OUTLINE_SMALL : 1));

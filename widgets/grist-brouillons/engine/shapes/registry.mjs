@@ -35,7 +35,7 @@ export const BARS = {
     classes: { type: "object" },
     mark: { type: "object", properties: { at: { type: "number" }, label: { type: "string" }, style: { enum: ["dashed", "solid"] } } },
     axis: { type: "object", additionalProperties: false, properties: { domain: { type: "array", minItems: 2, maxItems: 2, items: { type: "number" } }, ticks: { type: "array", items: { type: "number" } }, title: { type: "string" } } },
-    tail_header: { type: "string" }, full_line: { type: "number", exclusiveMinimum: 0 },
+    tail_header: { type: "string" }, full_line: { type: "number", exclusiveMinimum: 0 }, every_part: { const: true, description: "On every new figure: where the design system paints with a brush, a thin bar is a plain wash, without scraps of strokes" },
     // une seconde colonne de nombres, d'une autre nature que la barre ; jamais dessinée
     extra: { type: "object", required: ["header"], additionalProperties: false, properties: { header: { type: "string", minLength: 1 }, unit: { type: "string", minLength: 1 }, decimals: { type: "number", minimum: 0, maximum: 6 } } },
   } },
@@ -45,11 +45,11 @@ export const MATRIX = {
   kind: "matrix", name: "matrice", draw: drawMatrix, minWidth: 14,
   // une matrice qui peint avec la palette divergente ne dépend pas de la rampe
   capability: spec => (spec?.scale?.palette === "theme:data.diverging" ? null : "matrice"),
-  narrow: "les en-têtes de colonnes se tournent de 90° quand ils ne tiennent pas ; sous 14 px par cellule, erreur",
+  narrow: "les en-têtes de colonnes se tournent de 90° quand ils ne tiennent pas ; sous 14 px par cellule, erreur ; des mois (« 2024-03 ») se suivent jusqu'à 5 px, sous leur année",
   schema: { type: "object", required: ["kind", "scale"], properties: {
     kind: { const: "matrix" },
     scale: { type: "object", required: ["palette", "bins", "labels"], properties: { bins: { type: "array" }, labels: { type: "array" } } },
-    states: { type: "object" }, empty_state: { type: "string" }, show_values: { type: "boolean" }, cell_stroke: REF,
+    states: { type: "object" }, empty_state: { type: "string" }, show_values: { type: "boolean" }, values_from: { type: "number" }, all_values: { const: true }, same: { type: "string", minLength: 1, maxLength: 60 }, cell_stroke: REF,
   } },
 };
 

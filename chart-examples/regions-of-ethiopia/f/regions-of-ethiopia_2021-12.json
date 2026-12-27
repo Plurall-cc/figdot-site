@@ -1,0 +1,186 @@
+{
+ "format": "figdot.published-figure/2",
+ "lang": "en",
+ "collection": {
+  "id": "chart-examples",
+  "title": "Examples for the chart pages",
+  "credit": "Examples for the FigDot chart pages, on published data, each under its publisher’s licence.",
+  "licence": {
+   "id": "CC-BY-4.0",
+   "label": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "figure": {
+  "number": "46",
+  "slug": "regions-of-ethiopia"
+ },
+ "publicity": {
+  "state": "public",
+  "since": "2026-12-24",
+  "updated": "2026-12-24"
+ },
+ "address": {
+  "page": "/chart-examples/regions-of-ethiopia/2021-12/",
+  "embed": "/chart-examples/embed/regions-of-ethiopia/2021-12/"
+ },
+ "framing": {
+  "title": "Ethiopia had 11 regions in 2019; it has 14 today",
+  "subtitle": {
+   "html": "From December 2021, Ethiopia had <b>13</b> regions. Created since October 2019: Sidama and South West Ethiopia.",
+   "text": "From December 2021, Ethiopia had 13 regions. Created since October 2019: Sidama and South West Ethiopia."
+  }
+ },
+ "variables": {
+  "unit": "regions",
+  "option": {
+   "key": "2021-12",
+   "label": "December 2021",
+   "definition": "The regions in the edition of December 2021.",
+   "text": "December 2021",
+   "default": false
+  },
+  "options": [
+   {
+    "key": "2019-10",
+    "label": "October 2019",
+    "address": "/chart-examples/regions-of-ethiopia/2019-10/"
+   },
+   {
+    "key": "2020-10",
+    "label": "October 2020",
+    "address": "/chart-examples/regions-of-ethiopia/2020-10/"
+   },
+   {
+    "key": "2021-12",
+    "label": "December 2021",
+    "address": "/chart-examples/regions-of-ethiopia/2021-12/"
+   },
+   {
+    "key": "2025-01",
+    "label": "January 2025",
+    "address": "/chart-examples/regions-of-ethiopia/"
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "Region of October 2019",
+    "fill": "#FFFFFF",
+    "stroke": "#8A8A8A"
+   },
+   {
+    "label": "Region created since October 2019",
+    "fill": "#FFE45C"
+   }
+  ],
+  "notes": [],
+  "perimeter": "regions and chartered cities (Addis Ababa and Dire Dawa), in the edition in force at each date; the area that the source draws as contested is not counted"
+ },
+ "sources": [
+  {
+   "words": "Ethiopian Statistics Service, via OCHA HDX (COD-AB), CC BY-IGO",
+   "date": "December 2021",
+   "link": "https://data.humdata.org/dataset/cod-ab-eth",
+   "licence": null,
+   "fingerprints": [
+    {
+     "sha256": "75cb4789ee7be41613b3c28b2c7fc77a92c9c7252694d7955f72fc42b36e45a6"
+    }
+   ]
+  }
+ ],
+ "table": {
+  "headers": [
+   "code",
+   "region",
+   "class"
+  ],
+  "rows": [
+   [
+    "ET01",
+    "Tigray",
+    "Region of October 2019"
+   ],
+   [
+    "ET02",
+    "Afar",
+    "Region of October 2019"
+   ],
+   [
+    "ET03",
+    "Amhara",
+    "Region of October 2019"
+   ],
+   [
+    "ET04",
+    "Oromia",
+    "Region of October 2019"
+   ],
+   [
+    "ET05",
+    "Somali",
+    "Region of October 2019"
+   ],
+   [
+    "ET06",
+    "Benishangul-Gumuz",
+    "Region of October 2019"
+   ],
+   [
+    "ET07",
+    "Southern Nations, Nationalities and Peoples",
+    "Region of October 2019"
+   ],
+   [
+    "ET11",
+    "South West Ethiopia",
+    "Region created since October 2019"
+   ],
+   [
+    "ET12",
+    "Gambela",
+    "Region of October 2019"
+   ],
+   [
+    "ET13",
+    "Harari",
+    "Region of October 2019"
+   ],
+   [
+    "ET14",
+    "Addis Ababa",
+    "Region of October 2019"
+   ],
+   [
+    "ET15",
+    "Dire Dawa",
+    "Region of October 2019"
+   ],
+   [
+    "ET16",
+    "Sidama",
+    "Region created since October 2019"
+   ]
+  ]
+ },
+ "theme": {
+  "name": "default",
+  "family": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+ },
+ "drawings": {
+  "288": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.dessin-288.svg",
+  "552": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.dessin-552.svg",
+  "600": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.dessin-600.svg",
+  "852": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.dessin-852.svg"
+ },
+ "downloads": {
+  "png": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.png",
+  "svg": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.svg",
+  "csv": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.csv",
+  "pdf": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.pdf",
+  "copy": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.copie.png",
+  "copyNight": "/chart-examples/regions-of-ethiopia/f/regions-of-ethiopia_2021-12.copie-nuit.png"
+ }
+}
